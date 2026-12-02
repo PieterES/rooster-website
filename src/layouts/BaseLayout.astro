@@ -88,7 +88,7 @@ const structuredData = {
     <link rel="preload" href={soraFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin />
 
-    <!-- Google tag (gtag.js) for Google Ads, with Consent Mode v2: denied until the visitor accepts (see ConsentBanner) -->
+    <!-- Google tag (container GTM-M2XBMTQV, holds the Google Ads tag AW-18594787794), with Consent Mode v2: denied until the visitor accepts (see ConsentBanner). The consent default must stay before the tag loads. -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -104,10 +104,9 @@ const structuredData = {
       });
       gtag('set', 'ads_data_redaction', true);
     </script>
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=AW-18519954342"></script>
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-M2XBMTQV"></script>
     <script is:inline>
       gtag('js', new Date());
-      gtag('config', 'AW-18519954342');
     </script>
   </head>
   <body class="antialiased">
