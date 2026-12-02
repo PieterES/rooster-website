@@ -202,6 +202,8 @@ const label = "block text-sm font-medium text-[var(--color-charcoal)] mb-1.5";
         if (res.ok) {
           // Account created but the welcome e-mail failed: Pieter is notified and gets in touch
           if (json.emailSent === false) success.textContent = success.dataset.noMail!;
+          // Tell Google Ads a trial was created (only after the app accepted it; Consent Mode decides about cookies)
+          (window as any).gtag?.("event", "sign_up", { method: "trial", plan: body.plan });
           form.classList.add("hidden");
           success.classList.remove("hidden");
           success.scrollIntoView({ behavior: "smooth", block: "center" });
