@@ -166,6 +166,17 @@ const screens = {
       <p style="font-weight:600;font-size:15.5px;margin-top:10px">Open diensten claimen</p>
       <div class="seg"><span class="sel">Ik beslis</span><span>Zelfde functie gaat vanzelf</span><span>Altijd goed</span></div>
     </div>${navHtml(4)}`,
+
+  // The page from the example request, as it looks once it is built.
+  sluitdiensten: (venue) => `${barHtml(venue)}
+    <div class="body">
+      <span style="display:inline-block;background:#ffe873;color:#1b2430;font-size:12px;font-weight:700;padding:3px 8px">Nieuw, door jullie gevraagd</span>
+      <p class="ttl" style="font-size:32px;margin-top:10px">Sluitdiensten</p>
+      <p class="muted" style="font-size:14.5px;margin:4px 0 14px">Wie sloot het vaakst, laatste 8 weken.</p>
+      ${[["Thomas Bakker", "Barchef", 9], ["Mila Pietersen", "Bartender", 7], ["Sanne de Graaf", "Bartender", 6], ["Jesse Bos", "Barchef", 4], ["Lisa Kuiper", "Barista", 2], ["Milan Peters", "Bartender", 1]]
+        .map(([n, f, c]) => `<div class="row" style="display:block"><div style="display:flex;justify-content:space-between;align-items:baseline"><p style="font-weight:600;font-size:15.5px">${n} <span class="muted" style="font-weight:400;font-size:13px">${f}</span></p><p class="ttl" style="font-size:20px">${c}</p></div><div style="height:6px;background:var(--rule);margin-top:7px"><div style="width:${c * 11}%;height:100%;background:var(--accent)"></div></div></div>`).join("")}
+      <p class="muted" style="font-size:13px;margin-top:14px">Gemiddeld 4,8 per persoon. Thomas en Mila sluiten het vaakst.</p>
+    </div>${navHtml(0)}`,
 };
 
 // A phone at (x, y) with height h, optionally rotated.
@@ -203,11 +214,11 @@ const S = { w: 1200, h: 1200 };
 const P = { w: 960, h: 1200 };
 const dim = "rgba(243,239,228,.86)";
 const cta = (fs, onDark) => `<span class="btn" style="font-size:${fs}px;${onDark ? `background:${C.yellow};color:${C.ink}` : ""}">Probeer een maand gratis</span>`;
-// The three steps of a request, from the home page. Plain sentences, no numbers.
+// The three steps of a request, as on the home page. Plain sentences, no numbers.
 const steps = (fs, color) => `<div style="font-size:${fs}px;line-height:1.4;color:${color};display:flex;flex-direction:column;gap:.7em">
   <p><b>Jullie beschrijven</b> wat je wilt: een functie, een pagina of een andere look.</p>
-  <p><b>Wij stemmen het af</b> en bouwen het.</p>
-  <p><b>Na controle</b> staat het in jullie app.</p></div>`;
+  <p><b>AI-agents bouwen het</b> meteen voor jullie zaak.</p>
+  <p><b>Even later</b> staat het in jullie app.</p></div>`;
 
 // Three phones side by side, sized to fit the width they are given.
 const trio = ({ x0, y, width, gap, cap }) => {
@@ -400,6 +411,124 @@ const assets = [
       ${phone({ x: 880, y: 120, h: 880, screen: "verzoek", rot: 3 })}
     </body>`,
   },
+  // ===== 6. Beschrijf wat je wilt. De app past zich aan. (request → result) =====
+  ...(() => {
+    const pair = ({ x0, y, h, gap, cap, color = "inherit" }) => {
+      const w = (h * 390) / 844;
+      const caps = ["Jullie vragen", "Even later in de app"];
+      return [["verzoek", -2], ["sluitdiensten", 2]].map(([screen, rot], i) => {
+        const x = x0 + i * (w + gap);
+        return `<p class="abs" style="left:${x}px;top:${y - cap * 2}px;width:${w}px;text-align:center;font-size:${cap}px;font-weight:600;color:${color}">${caps[i]}</p>` +
+          phone({ x, y, h, screen, rot });
+      }).join("");
+    };
+    return [
+      {
+        name: "beschrijf-voorna-landscape", ...L,
+        html: `<body>
+          <div class="abs" style="left:56px;top:52px">${brand(32)}</div>
+          <h1 class="h abs" style="left:56px;top:150px;font-size:48px">Beschrijf wat je wilt.<br>De app past zich aan.</h1>
+          <p class="sub abs" style="left:56px;top:280px;width:420px;font-size:22px">Een functie, een pagina of een eigen look. Vraag het in de app, en even later staat het erin.</p>
+          <div class="abs" style="left:56px;top:510px">${cta(20)}</div>
+          ${pair({ x0: 540, y: 130, h: 640, gap: 24, cap: 16 })}
+        </body>`,
+      },
+      {
+        name: "beschrijf-voorna-square", ...S,
+        html: `<body style="background:${C.green};color:${C.greenInk}">
+          <div class="abs" style="left:72px;top:72px">${brand(44, true)}</div>
+          <h1 class="h abs" style="left:72px;top:170px;font-size:88px">Beschrijf wat je wilt.<br>De app past zich aan.</h1>
+          <p class="sub abs" style="left:72px;top:390px;width:1000px;font-size:30px;color:${dim}">Vraag het in de app, en even later staat het erin.</p>
+          ${pair({ x0: 164, y: 560, h: 900, gap: 40, cap: 24 })}
+        </body>`,
+      },
+      {
+        name: "beschrijf-voorna-portrait", ...P,
+        html: `<body>
+          <div class="abs" style="left:60px;top:60px">${brand(38)}</div>
+          <h1 class="h abs" style="left:60px;top:150px;font-size:72px">Beschrijf wat je wilt.<br>De app past zich aan.</h1>
+          <p class="sub abs" style="left:60px;top:330px;width:780px;font-size:28px">Vraag het in de app, en even later staat het erin.</p>
+          ${pair({ x0: 109, y: 500, h: 760, gap: 40, cap: 22 })}
+        </body>`,
+      },
+    ];
+  })(),
+
+  // ===== 7. Beschrijf wat je wilt, en even later staat het in je app (type poster with the input field) =====
+  ...(() => {
+    const field = ({ x, y, w, h, fs, dark }) => `
+      <div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:#fffdf6;color:${C.ink};padding:${fs * 0.7}px ${fs * 0.8}px;border:3px solid ${dark ? "#fffdf6" : C.ink}">
+        <p style="font-size:${fs * 0.42}px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Wat wil je in de app?</p>
+        <p style="font-size:${fs}px;line-height:1.25;margin-top:${fs * 0.35}px;color:#3d4a1d">Een extra vraag bij het uitklokken: hoe druk was het vandaag?<span style="display:inline-block;width:${fs * 0.07}px;height:${fs * 1.05}px;background:${C.ink};vertical-align:-0.2em;margin-left:4px"></span></p>
+      </div>`;
+    return [
+      {
+        name: "beschrijf-type-geel-square", ...S,
+        html: `<body style="background:${C.yellow}">
+          <div class="abs" style="left:72px;top:72px">${brand(44)}</div>
+          <h1 class="h abs" style="left:72px;top:180px;font-size:104px">Beschrijf wat je wilt.</h1>
+          ${field({ x: 72, y: 360, w: 1056, h: 280, fs: 50 })}
+          <p class="h abs" style="left:72px;top:700px;font-size:72px">Even later staat het in je app.</p>
+          <p class="sub abs" style="left:72px;top:820px;width:1000px;font-size:32px">Een functie, een pagina of een eigen look. Vanaf €10 per maand.</p>
+          <div class="abs" style="left:72px;top:1040px">${cta(30)}</div>
+        </body>`,
+      },
+      {
+        name: "beschrijf-type-geel-landscape", ...L,
+        html: `<body style="background:${C.yellow}">
+          <div class="abs" style="left:56px;top:48px">${brand(30)}</div>
+          <h1 class="h abs" style="left:56px;top:118px;font-size:62px">Beschrijf wat je wilt.</h1>
+          ${field({ x: 56, y: 210, w: 1088, h: 150, fs: 34 })}
+          <p class="h abs" style="left:56px;top:400px;font-size:48px">Even later staat het in je app.</p>
+          <div class="abs" style="right:56px;top:530px">${cta(22)}</div>
+        </body>`,
+      },
+      {
+        name: "beschrijf-type-veld-portrait", ...P,
+        html: `<body style="background:${C.green};color:${C.greenInk}">
+          <div class="abs" style="left:60px;top:60px">${brand(38, true)}</div>
+          <h1 class="h abs" style="left:60px;top:160px;font-size:80px">Beschrijf wat je wilt.</h1>
+          ${field({ x: 60, y: 320, w: 840, h: 330, fs: 52, dark: true })}
+          <p class="h abs" style="left:60px;top:710px;font-size:60px;width:840px">Even later staat het in je app.</p>
+          <p class="sub abs" style="left:60px;top:820px;width:820px;font-size:30px;color:${dim}">Een functie, een pagina of een eigen look. Vanaf €10 per maand.</p>
+          <div class="abs" style="left:60px;top:1050px">${cta(30, true)}</div>
+        </body>`,
+      },
+    ];
+  })(),
+
+  // ===== 8. Begin met een complete roosterapp. Pas hem aan zoals jullie willen. (the home page headline) =====
+  {
+    name: "begin-landscape", ...L,
+    html: `<body>
+      <div class="abs" style="left:56px;top:48px">${brand(30)}</div>
+      <h1 class="h abs" style="left:56px;top:118px;font-size:46px">Begin met een complete roosterapp.<br>Pas hem aan zoals jullie willen.</h1>
+      <p class="sub abs" style="left:56px;top:250px;width:420px;font-size:22px">Beschrijf in de app wat je wilt: een functie, een pagina of een eigen look. Even later staat het erin.</p>
+      <div class="abs" style="left:56px;top:520px">${cta(20)}</div>
+      ${crop({ src: img.schedule, srcW: 2520, x: 540, y: 250, w: 720, h: 420, sx: 60, sy: 130, sw: 1200 })}
+      ${phone({ x: 930, y: 190, h: 540, screen: "sluitdiensten" })}
+    </body>`,
+  },
+  {
+    name: "begin-square", ...S,
+    html: `<body style="background:${C.green};color:${C.greenInk}">
+      <div class="abs" style="left:72px;top:72px">${brand(44, true)}</div>
+      <h1 class="h abs" style="left:72px;top:170px;font-size:60px">Begin met een complete roosterapp.<br>Pas hem aan zoals jullie willen.</h1>
+      <p class="sub abs" style="left:72px;top:320px;width:1000px;font-size:30px;color:${dim}">Beschrijf in de app wat je wilt: een functie, een pagina of een eigen look. Even later staat het erin.</p>
+      ${phone({ x: 183, y: 490, h: 860, screen: "dashboard", rot: -2 })}
+      ${phone({ x: 620, y: 490, h: 860, screen: "sluitdiensten", rot: 2 })}
+    </body>`,
+  },
+  {
+    name: "begin-portrait", ...P,
+    html: `<body style="background:${C.yellow}">
+      <div class="abs" style="left:60px;top:60px">${brand(38)}</div>
+      <h1 class="h abs" style="left:60px;top:150px;font-size:50px">Begin met een complete roosterapp.<br>Pas hem aan zoals jullie willen.</h1>
+      <p class="sub abs" style="left:60px;top:290px;width:800px;font-size:28px">Beschrijf in de app wat je wilt, en even later staat het erin.</p>
+      ${phone({ x: 250, y: 440, h: 1060, screen: "sluitdiensten" })}
+    </body>`,
+  },
+
 ];
 
 const filter = process.argv[2];
