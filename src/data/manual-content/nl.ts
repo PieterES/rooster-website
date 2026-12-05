@@ -323,10 +323,6 @@ const articles: Entry[] = [
         heading: "De standaardweek gebruiken",
         html: `<p>In het rooster kies je <span class="ui">Hulpmiddelen → Template importeren</span> om een week te vullen met deze diensten. Met <span class="ui">Vaste toewijzingen toepassen</span> worden de vaste mensen meteen ingepland. Zie <a href="/handleiding/rooster-maken">Een weekrooster maken</a>.</p>`,
       },
-      {
-        heading: "Meerdere sjablonen (zomer, winter)",
-        html: `<p>Heb je in de zomer een andere week nodig dan in de winter? Via <span class="ui">Nieuw template</span> maak je meerdere sjablonen aan en wissel je met de tabbladen bovenaan. In het rooster kies je welk sjabloon je importeert.</p>`,
-      },
     ],
     related: ["shift-types", "build-schedule", "engine"],
   },

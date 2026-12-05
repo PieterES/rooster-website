@@ -323,10 +323,6 @@ const articles: Entry[] = [
         heading: "Using the standard week",
         html: `<p>In the schedule, choose <span class="ui">Tools → Import template</span> to fill a week with these shifts. <span class="ui">Apply fixed</span> schedules the fixed people straight away. See <a href="/en/manual/build-schedule">Building a weekly schedule</a>.</p>`,
       },
-      {
-        heading: "Several templates (summer, winter)",
-        html: `<p>Do you need a different week in summer than in winter? You create several templates with <span class="ui">New template</span> and switch between them with the tabs at the top. In the schedule you choose which template to import.</p>`,
-      },
     ],
     related: ["shift-types", "build-schedule", "engine"],
   },
