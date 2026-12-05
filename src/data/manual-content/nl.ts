@@ -359,7 +359,7 @@ const articles: Entry[] = [
       },
       {
         heading: "Het overzicht bovenaan",
-        html: `<p>Onder de knoppen zie je hoeveel diensten zijn ingevuld, hoeveel uur er gepland is en wat de loonkosten zijn. Diensten die nog niet gepubliceerd zijn, tellen als <span class="ui">concept</span>. Wil je opnieuw beginnen, kies dan <span class="ui">Hulpmiddelen → Week wissen</span>.</p>
+        html: `<p>Onder de knoppen zie je hoeveel diensten zijn ingevuld, hoeveel uur er gepland is en wat de loonkosten zijn. Diensten die nog niet gepubliceerd zijn, tellen als <span class="ui">concept</span>. Wil je opnieuw beginnen, kies dan <span class="ui">Acties → Week leegmaken</span>.</p>
 <p>Is de week klaar? Lees verder bij <a href="/handleiding/rooster-publiceren">Het rooster publiceren</a>.</p>`,
       },
     ],
