@@ -354,7 +354,7 @@ const articles: Entry[] = [
         html: `<ul>
 <li><strong>Briefing</strong>: klik op een dienst en schrijf bij <span class="ui">Briefing voor deze dienst</span> bijvoorbeeld "groep van 20 om 19:00". De medewerker ziet het in zijn rooster.</li>
 <li><strong>Vergrendelen</strong>: met <span class="ui">Vergrendelen</span> blijft een toewijzing gegarandeerd staan als je het rooster automatisch laat vullen.</li>
-<li><strong>Extra dienst</strong>: <span class="ui">Hulpmiddelen → Extra dienst toevoegen</span> maakt een eenmalige dienst buiten je standaardweek, bijvoorbeeld om iemand in te werken.</li>
+<li><strong>Extra dienst</strong>: <span class="ui">Dienst toevoegen</span> bij een afdeling, kies daarna <span class="ui">Eenmalig</span>, maakt een eenmalige dienst buiten je standaardweek, bijvoorbeeld om iemand in te werken.</li>
 </ul>`,
       },
       {
@@ -421,7 +421,7 @@ const articles: Entry[] = [
       },
       {
         heading: "Een dienst blijft open",
-        html: `<p>Kon de motor een dienst niet vullen, dan blijft die open staan. Los dat op en genereer opnieuw, of gebruik <span class="ui">Hulpmiddelen → Roostersuggesties</span> (<a href="/handleiding/open-diensten-vullen">open diensten vullen</a>).</p>`,
+        html: `<p>Kon de motor een dienst niet vullen, dan blijft die open staan. Los dat op en genereer opnieuw, of kijk bij <a href="/handleiding/open-diensten-vullen">open diensten vullen</a>.</p>`,
       },
       {
         heading: "Automatisch op een vaste dag",
@@ -435,7 +435,7 @@ const articles: Entry[] = [
     slug: "open-diensten-vullen",
     category: "schedule",
     title: "Open diensten gevuld krijgen",
-    description: "Medewerkers open diensten laten claimen, ze automatisch laten aanbieden, en met \"Wie kan ik bellen?\" zien wie je kunt vragen.",
+    description: "Medewerkers open diensten laten claimen en ze automatisch laten aanbieden.",
     sections: [
       {
         heading: "Medewerkers laten claimen",
@@ -445,11 +445,6 @@ const articles: Entry[] = [
         heading: "Automatisch aanbieden",
         html: `<p>Zet <span class="ui">Instellingen → Geavanceerde opties → Automatisch aanbieden</span> aan. Elk uur worden open, gepubliceerde diensten aangeboden aan medewerkers die ervoor in aanmerking komen. Bij <span class="ui">Vooruitblik</span> kies je hoeveel uur van tevoren dat gebeurt.</p>
 <p>Zet je <span class="ui">Direct toewijzen (geen goedkeuring)</span> aan, dan krijgt de eerste die reageert de dienst meteen.</p>`,
-      },
-      {
-        heading: "\"Wie kan ik bellen?\"",
-        html: `<p>Blijven er diensten open, dan zie je onder het rooster <span class="ui">Wie kan ik bellen?</span> (Pro en Business). Klik op <span class="ui">Toon suggesties</span>. Je krijgt per persoon het beste plan: wie je belt, wie er doorschuift en hoeveel open diensten daardoor gevuld worden.</p>
-<p>Zegt iemand ja, klik dan op <span class="ui">Zei ja, doorvoeren</span> en alle verschuivingen worden in één keer gedaan. Alle regels blijven gelden, behalve de beschikbaarheid van wie je belt.</p>`,
       },
     ],
     related: ["engine", "swaps-claims", "sick"],
@@ -568,7 +563,6 @@ const articles: Entry[] = [
         html: `<ul>
 <li>Collega's zien de vrijgekomen dienst bij de open diensten en kunnen hem claimen.</li>
 <li>Met automatisch aanbieden krijgen geschikte collega's vanzelf een bericht.</li>
-<li>Met <span class="ui">Wie kan ik bellen?</span> zie je wie je het beste kunt vragen.</li>
 <li>Of plan zelf iemand in via het rooster. Die persoon krijgt dan een melding.</li>
 </ul>
 <p>Meer in <a href="/handleiding/open-diensten-vullen">Open diensten gevuld krijgen</a>.</p>`,

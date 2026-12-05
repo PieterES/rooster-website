@@ -354,7 +354,7 @@ const articles: Entry[] = [
         html: `<ul>
 <li><strong>Briefing</strong>: click a shift and write something under <span class="ui">Briefing for this shift</span>, such as "group of 20 at 7 pm". The employee sees it in their schedule.</li>
 <li><strong>Locking</strong>: <span class="ui">Lock</span> guarantees an assignment stays put when you let the engine fill the schedule.</li>
-<li><strong>Extra shift</strong>: <span class="ui">Tools → Add extra shift</span> creates a one-off shift outside your standard week, for example to train someone new.</li>
+<li><strong>Extra shift</strong>: <span class="ui">Add shift</span> next to a department, then choosing <span class="ui">One-off</span>, creates a one-off shift outside your standard week, for example to train someone new.</li>
 </ul>`,
       },
       {
@@ -421,7 +421,7 @@ const articles: Entry[] = [
       },
       {
         heading: "A shift stays open",
-        html: `<p>If the engine couldn't fill a shift, it stays open. Fix that and generate again, or use <span class="ui">Tools → Schedule suggestions</span> (<a href="/en/manual/fill-open-shifts">filling open shifts</a>).</p>`,
+        html: `<p>If the engine couldn't fill a shift, it stays open. Fix that and generate again, or see <a href="/en/manual/fill-open-shifts">filling open shifts</a>.</p>`,
       },
       {
         heading: "Automatically on a set day",
@@ -435,7 +435,7 @@ const articles: Entry[] = [
     slug: "fill-open-shifts",
     category: "schedule",
     title: "Getting open shifts filled",
-    description: "Let employees claim open shifts, offer them automatically, and use \"Who can I call?\" to see who to ask.",
+    description: "Let employees claim open shifts and offer them automatically.",
     sections: [
       {
         heading: "Letting employees claim",
@@ -445,11 +445,6 @@ const articles: Entry[] = [
         heading: "Auto-offer",
         html: `<p>Switch on <span class="ui">Settings → Advanced options → Auto-offer</span>. Every hour, open published shifts are offered to employees who qualify. Under <span class="ui">Lookahead window</span> you choose how many hours in advance that happens.</p>
 <p>If you switch on <span class="ui">Auto-assign (skip approval)</span>, the first person to respond gets the shift straight away.</p>`,
-      },
-      {
-        heading: "\"Who can I call?\"",
-        html: `<p>If shifts stay open, <span class="ui">Who can I call?</span> appears below the schedule (Pro and Business). Click <span class="ui">Show suggestions</span>. For each person you get the best plan: who you call, who moves over and how many open shifts that fills.</p>
-<p>If someone says yes, click <span class="ui">Said yes, apply</span> and all the moves are made at once. Every rule still applies, except the availability of the person you call.</p>`,
       },
     ],
     related: ["engine", "swaps-claims", "sick"],
@@ -568,7 +563,6 @@ const articles: Entry[] = [
         html: `<ul>
 <li>Colleagues see the released shift among the open shifts and can claim it.</li>
 <li>With auto-offer, suitable colleagues get a message automatically.</li>
-<li><span class="ui">Who can I call?</span> shows who you'd best ask.</li>
 <li>Or schedule someone yourself in the schedule. They'll get a notification.</li>
 </ul>
 <p>More in <a href="/en/manual/fill-open-shifts">Getting open shifts filled</a>.</p>`,
