@@ -16,7 +16,7 @@ const articles: Entry[] = [
         html: `<p>Each step builds on the one before. Follow this order and you won't have to redo anything:</p>
 <ol>
 <li><strong>Departments and functions</strong>: for example Bar, Floor and Kitchen, with functions such as Manager and Bartender. See <a href="/en/manual/departments-and-functions">Setting up departments and functions</a>.</li>
-<li><strong>Locations</strong>, only if you work at more than one site (Pro and Business). See <a href="/en/manual/locations">Working with multiple locations</a>.</li>
+<li><strong>Locations</strong>, only if you work at more than one site. See <a href="/en/manual/locations">Working with multiple locations</a>.</li>
 <li><strong>Shift types</strong>: your shifts with start and end times per department. See <a href="/en/manual/shift-types">Setting up shift types</a>.</li>
 <li><strong>Employees</strong>: link everyone to a department and function. See <a href="/en/manual/add-employee">Adding an employee</a>.</li>
 <li><strong>Fixed shifts</strong>: your standard week, optionally with fixed people. See <a href="/en/manual/fixed-shifts">Setting up your standard week</a>.</li>
@@ -80,7 +80,7 @@ const articles: Entry[] = [
 <ul>
 <li><span class="ui">Team chat</span> on or off.</li>
 <li><span class="ui">Scheduling cadence</span>: whether you schedule per week, month or quarter. This sets how many weeks one scheduling action and the reminders handle at once.</li>
-<li>The scheduling engine, <span class="ui">Auto-schedule</span> and <span class="ui">Auto-offer</span> (Pro and Business).</li>
+<li>The scheduling engine and <span class="ui">Auto-schedule</span> (Pro and Business). <span class="ui">Auto-offer</span> is in every plan.</li>
 <li><span class="ui">Availability reminder</span>.</li>
 <li><span class="ui">Clock kiosk</span>. See <a href="/en/manual/clock-kiosk">Setting up the clock kiosk</a>.</li>
 </ul>
@@ -325,7 +325,7 @@ const articles: Entry[] = [
       },
       {
         heading: "Several templates (summer, winter)",
-        html: `<p>Do you need a different week in summer than in winter? With Business you create several templates with <span class="ui">New template</span> and switch between them with the tabs at the top. In the schedule you choose which template to import.</p>`,
+        html: `<p>Do you need a different week in summer than in winter? You create several templates with <span class="ui">New template</span> and switch between them with the tabs at the top. In the schedule you choose which template to import.</p>`,
       },
     ],
     related: ["shift-types", "build-schedule", "engine"],
@@ -408,7 +408,6 @@ const articles: Entry[] = [
     title: "Letting the scheduling engine build the schedule",
     description: "Fill the whole week in one click based on availability, function, contract hours and rest time, and see why a shift stayed open.",
     path: ["Schedule", "Schedule", "Generate & publish"],
-    plan: "pro",
     sections: [
       {
         heading: "Generating a schedule",
@@ -448,7 +447,7 @@ const articles: Entry[] = [
       },
       {
         heading: "Auto-offer",
-        html: `<p>With Pro or Business, switch on <span class="ui">Settings → Advanced options → Auto-offer</span>. Every hour, open published shifts are offered to employees who qualify. Under <span class="ui">Lookahead window</span> you choose how many hours in advance that happens.</p>
+        html: `<p>Switch on <span class="ui">Settings → Advanced options → Auto-offer</span>. Every hour, open published shifts are offered to employees who qualify. Under <span class="ui">Lookahead window</span> you choose how many hours in advance that happens.</p>
 <p>If you switch on <span class="ui">Auto-assign (skip approval)</span>, the first person to respond gets the shift straight away.</p>`,
       },
       {
@@ -572,7 +571,7 @@ const articles: Entry[] = [
         heading: "Filling the shift again",
         html: `<ul>
 <li>Colleagues see the released shift among the open shifts and can claim it.</li>
-<li>With auto-offer (Pro and Business), suitable colleagues get a message automatically.</li>
+<li>With auto-offer, suitable colleagues get a message automatically.</li>
 <li><span class="ui">Who can I call?</span> shows who you'd best ask.</li>
 <li>Or schedule someone yourself in the schedule. They'll get a notification.</li>
 </ul>

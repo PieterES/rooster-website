@@ -16,7 +16,7 @@ const articles: Entry[] = [
         html: `<p>Elke stap bouwt voort op de vorige. Houd deze volgorde aan, dan hoef je niets dubbel te doen:</p>
 <ol>
 <li><strong>Afdelingen en functies</strong>: bijvoorbeeld Bar, Bediening en Keuken, met functies als Manager en Bartender. Zie <a href="/handleiding/afdelingen-en-functies">Afdelingen en functies instellen</a>.</li>
-<li><strong>Locaties</strong>, alleen als je op meer dan één plek werkt (Pro en Business). Zie <a href="/handleiding/locaties">Werken met meerdere locaties</a>.</li>
+<li><strong>Locaties</strong>, alleen als je op meer dan één plek werkt. Zie <a href="/handleiding/locaties">Werken met meerdere locaties</a>.</li>
 <li><strong>Diensten</strong>: je diensten met begin- en eindtijd per afdeling. Zie <a href="/handleiding/diensten-instellen">Diensten instellen</a>.</li>
 <li><strong>Medewerkers</strong>: koppel iedereen aan een afdeling en functie. Zie <a href="/handleiding/medewerker-toevoegen">Een medewerker toevoegen</a>.</li>
 <li><strong>Vaste diensten</strong>: je standaardweek, eventueel met vaste mensen. Zie <a href="/handleiding/vaste-diensten">Je standaardweek vastleggen</a>.</li>
@@ -80,7 +80,7 @@ const articles: Entry[] = [
 <ul>
 <li><span class="ui">Teamchat</span> aan of uit.</li>
 <li><span class="ui">Roosterritme</span>: of je per week, maand of kwartaal roostert. Dit bepaalt hoeveel weken één rooster-actie en de herinneringen tegelijk afhandelen.</li>
-<li><span class="ui">Roostermotor</span>, <span class="ui">Automatisch rooster</span> en <span class="ui">Automatisch aanbieden</span> (Pro en Business).</li>
+<li><span class="ui">Roostermotor</span> en <span class="ui">Automatisch rooster</span> (Pro en Business). <span class="ui">Automatisch aanbieden</span> zit in elk plan.</li>
 <li><span class="ui">Beschikbaarheidsherinnering</span>.</li>
 <li><span class="ui">Klokpaal (kiosk)</span>. Zie <a href="/handleiding/klokpaal-instellen">De klokpaal instellen</a>.</li>
 </ul>
@@ -325,7 +325,7 @@ const articles: Entry[] = [
       },
       {
         heading: "Meerdere sjablonen (zomer, winter)",
-        html: `<p>Heb je in de zomer een andere week nodig dan in de winter? Met Business maak je via <span class="ui">Nieuw template</span> meerdere sjablonen aan en wissel je met de tabbladen bovenaan. In het rooster kies je welk sjabloon je importeert.</p>`,
+        html: `<p>Heb je in de zomer een andere week nodig dan in de winter? Via <span class="ui">Nieuw template</span> maak je meerdere sjablonen aan en wissel je met de tabbladen bovenaan. In het rooster kies je welk sjabloon je importeert.</p>`,
       },
     ],
     related: ["shift-types", "build-schedule", "engine"],
@@ -408,7 +408,6 @@ const articles: Entry[] = [
     title: "Automatisch een rooster laten maken (roostermotor)",
     description: "De hele week in één klik laten vullen op basis van beschikbaarheid, functie, contracturen en rusttijd, en zien waarom een dienst open bleef.",
     path: ["Rooster", "Rooster", "Genereren & publiceren"],
-    plan: "pro",
     sections: [
       {
         heading: "Een rooster genereren",
@@ -448,7 +447,7 @@ const articles: Entry[] = [
       },
       {
         heading: "Automatisch aanbieden",
-        html: `<p>Met Pro of Business zet je <span class="ui">Instellingen → Geavanceerde opties → Automatisch aanbieden</span> aan. Elk uur worden open, gepubliceerde diensten aangeboden aan medewerkers die ervoor in aanmerking komen. Bij <span class="ui">Vooruitblik</span> kies je hoeveel uur van tevoren dat gebeurt.</p>
+        html: `<p>Zet <span class="ui">Instellingen → Geavanceerde opties → Automatisch aanbieden</span> aan. Elk uur worden open, gepubliceerde diensten aangeboden aan medewerkers die ervoor in aanmerking komen. Bij <span class="ui">Vooruitblik</span> kies je hoeveel uur van tevoren dat gebeurt.</p>
 <p>Zet je <span class="ui">Direct toewijzen (geen goedkeuring)</span> aan, dan krijgt de eerste die reageert de dienst meteen.</p>`,
       },
       {
@@ -572,7 +571,7 @@ const articles: Entry[] = [
         heading: "De dienst weer vullen",
         html: `<ul>
 <li>Collega's zien de vrijgekomen dienst bij de open diensten en kunnen hem claimen.</li>
-<li>Met automatisch aanbieden (Pro en Business) krijgen geschikte collega's vanzelf een bericht.</li>
+<li>Met automatisch aanbieden krijgen geschikte collega's vanzelf een bericht.</li>
 <li>Met <span class="ui">Wie kan ik bellen?</span> zie je wie je het beste kunt vragen.</li>
 <li>Of plan zelf iemand in via het rooster. Die persoon krijgt dan een melding.</li>
 </ul>

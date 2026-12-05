@@ -6,27 +6,34 @@ import Button from "../components/Button.astro";
 import { faqPage, softwareApplication } from "../data/seo";
 
 const starterFeatures = [
-  { text: "Handmatige roosterbouwer", included: true },
-  { text: "Beschikbaarheidsbeheer", included: true },
-  { text: "Dienstwisselingen & verlofaanvragen", included: true },
-  { text: "Open diensten", included: true },
-  { text: "PWA mobiele app", included: true },
-  { text: "E-mailmeldingen", included: true },
-  { text: "In- en uitklokken & urenregistratie", included: true },
+  { text: "Roosterbouwer met vaste diensten en templates", included: true },
+  { text: "Afdelingen, functies en meerdere locaties", included: true },
+  { text: "Beschikbaarheid per medewerker, op tijd of per dienst", included: true },
+  { text: "Dienstwisselingen, open diensten en claims", included: true },
+  { text: "Verlof en ziekmelden, met goedkeuring of automatisch", included: true },
+  { text: "In- en uitklokken via kiosk of telefoon", included: true },
+  { text: "Urenregistratie, correcties en urenrapporten", included: true },
+  { text: "Loonexport en loonkosten", included: true },
+  { text: "Automatisch open diensten aanbieden", included: true },
+  { text: "Mededelingen, teamchat en checklists", included: true },
+  { text: "Push-, app- en e-mailmeldingen", included: true },
+  { text: "PWA mobiele app voor iedereen, agenda-koppeling", included: true },
+  { text: "Rooster als PDF of Excel", included: true },
+  { text: "Documenten per medewerker", included: true },
   { text: "E-mailondersteuning", included: false },
 ];
 
 const proFeatures = [
   { text: "Alles in Starter", included: true },
-  { text: "Automatisch rooster genereren", included: true },
-  { text: "Meerdere locaties", included: true },
-  { text: "Verlofgoedkeuringsworkflow", included: true },
+  { text: "Automatisch rooster genereren, de best mogelijke week", included: true },
+  { text: "Roosterwensen: lange reeksen, losse vrije dagen", included: true },
+  { text: "Automatisch rooster op een vaste dag", included: true },
   { text: "E-mailondersteuning (1 werkdag)", included: true },
 ];
 
 const businessFeatures = [
   { text: "Alles in Pro", included: true },
-  { text: "Meerdere roosters genereren, beste kiezen", included: true },
+  { text: "Hulpassistent (AI) voor beheerders", included: true },
   { text: "Prioriteitsondersteuning", included: true },
   { text: "Persoonlijke onboarding", included: true },
 ];
@@ -119,7 +126,7 @@ const faq = [
           priceMonthly="\u20ac10"
           priceAnnualMonthly="\u20ac8,33"
           priceAnnual="\u20ac100"
-          staffLimit="Tot 15 medewerkers \u00b7 1 locatie"
+          staffLimit="Tot 15 medewerkers"
           features={starterFeatures}
           cta="Start gratis \u2192"
           ctaHref="/aanmelden?plan=starter"
@@ -130,7 +137,7 @@ const faq = [
           priceMonthly="\u20ac20"
           priceAnnualMonthly="\u20ac16,67"
           priceAnnual="\u20ac200"
-          staffLimit="Tot 25 medewerkers \u00b7 meerdere locaties"
+          staffLimit="Tot 25 medewerkers"
           features={proFeatures}
           cta="Probeer Pro gratis \u2192"
           ctaHref="/aanmelden?plan=pro"
@@ -143,7 +150,7 @@ const faq = [
           priceMonthly="\u20ac50"
           priceAnnualMonthly="\u20ac41,67"
           priceAnnual="\u20ac500"
-          staffLimit="26 tot 50 medewerkers \u00b7 meerdere locaties"
+          staffLimit="26 tot 50 medewerkers"
           features={businessFeatures}
           cta="Probeer Business gratis \u2192"
           ctaHref="/aanmelden?plan=business"

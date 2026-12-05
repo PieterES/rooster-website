@@ -6,27 +6,34 @@ import Button from "../../components/Button.astro";
 import { faqPage, softwareApplication } from "../../data/seo";
 
 const starterFeatures = [
-  { text: "Manual schedule builder", included: true },
-  { text: "Availability management", included: true },
-  { text: "Shift swaps & leave requests", included: true },
-  { text: "Open shifts", included: true },
-  { text: "PWA mobile app", included: true },
-  { text: "Email notifications", included: true },
-  { text: "Clock in/out & hours tracking", included: true },
+  { text: "Schedule builder with fixed shifts and templates", included: true },
+  { text: "Departments, functions and multiple locations", included: true },
+  { text: "Availability per employee, by time or by shift", included: true },
+  { text: "Shift swaps, open shifts and claims", included: true },
+  { text: "Leave and sick reports, approved by you or automatically", included: true },
+  { text: "Clock in/out by kiosk or phone", included: true },
+  { text: "Hours tracking, corrections and hours reports", included: true },
+  { text: "Payroll export and labour cost", included: true },
+  { text: "Open shifts offered automatically", included: true },
+  { text: "Announcements, team chat and checklists", included: true },
+  { text: "Push, in-app and email notifications", included: true },
+  { text: "PWA mobile app for everyone, calendar link", included: true },
+  { text: "Schedule as PDF or Excel", included: true },
+  { text: "Documents per employee", included: true },
   { text: "Email support", included: false },
 ];
 
 const proFeatures = [
   { text: "Everything in Starter", included: true },
-  { text: "Auto-generate scheduling", included: true },
-  { text: "Multiple locations", included: true },
-  { text: "Leave approval workflow", included: true },
+  { text: "Auto-generate the schedule, the best possible week", included: true },
+  { text: "Schedule wishes: long runs, single days off", included: true },
+  { text: "Automatic schedule on a set day", included: true },
   { text: "Email support (1 business day)", included: true },
 ];
 
 const businessFeatures = [
   { text: "Everything in Pro", included: true },
-  { text: "Generate multiple schedules, pick the best", included: true },
+  { text: "Help assistant (AI) for admins", included: true },
   { text: "Priority support", included: true },
   { text: "Dedicated onboarding", included: true },
 ];
@@ -124,7 +131,7 @@ const faq = [
           priceAnnual="\u20ac100"
           periodLabel="/month"
           yearLabel="/year"
-          staffLimit="Up to 15 staff \u00b7 1 location"
+          staffLimit="Up to 15 staff"
           features={starterFeatures}
           cta="Start free \u2192"
           ctaHref="/en/sign-up?plan=starter"
@@ -137,7 +144,7 @@ const faq = [
           priceAnnual="\u20ac200"
           periodLabel="/month"
           yearLabel="/year"
-          staffLimit="Up to 25 staff \u00b7 multiple locations"
+          staffLimit="Up to 25 staff"
           features={proFeatures}
           cta="Try Pro free \u2192"
           ctaHref="/en/sign-up?plan=pro"
@@ -152,7 +159,7 @@ const faq = [
           priceAnnual="\u20ac500"
           periodLabel="/month"
           yearLabel="/year"
-          staffLimit="26 to 50 staff \u00b7 multiple locations"
+          staffLimit="26 to 50 staff"
           features={businessFeatures}
           cta="Try Business free \u2192"
           ctaHref="/en/sign-up?plan=business"

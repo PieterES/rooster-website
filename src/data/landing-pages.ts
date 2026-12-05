@@ -142,7 +142,7 @@ export const landingPages: LandingPage[] = [
       },
       {
         q: "Kan ik meerdere locaties plannen?",
-        a: "Ja, met het Enterprise-plan plan je meerdere locaties vanuit één account.",
+        a: "Ja, in elk plan plan je meerdere locaties vanuit één account.",
       },
     ],
     guides: ["restaurant", "cafe-bar", "on-call", "working-time-act"],
