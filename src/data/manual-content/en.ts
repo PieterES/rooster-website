@@ -321,7 +321,7 @@ const articles: Entry[] = [
       },
       {
         heading: "Using the standard week",
-        html: `<p>In the schedule, choose <span class="ui">Tools → Import template</span> to fill a week with these shifts. <span class="ui">Apply fixed</span> schedules the fixed people straight away. See <a href="/en/manual/build-schedule">Building a weekly schedule</a>.</p>`,
+        html: `<p>A new week fills itself with these shifts, with the fixed people already on them. To reset an unpublished week, choose <span class="ui">Actions → Clear week</span>. See <a href="/en/manual/build-schedule">Building a weekly schedule</a>.</p>`,
       },
     ],
     related: ["shift-types", "build-schedule", "engine"],
@@ -338,8 +338,8 @@ const articles: Entry[] = [
         heading: "Filling the week",
         html: `<ol>
 <li>Go to <span class="ui">Schedule → Schedule</span> and choose the week with the arrows, or click the date.</li>
-<li>Open <span class="ui">Tools</span> and choose <span class="ui">Import template</span>. The week gets the shifts from your <a href="/en/manual/fixed-shifts">standard week</a>.</li>
-<li>Choose <span class="ui">Apply fixed</span> to schedule the fixed people.</li>
+<li>A new week automatically gets the shifts from your <a href="/en/manual/fixed-shifts">standard week</a>, with the fixed people already scheduled.</li>
+<li>To start over, choose <span class="ui">Actions → Clear week</span> in an unpublished week.</li>
 </ol>
 <p>Is this week like last week? Choose <span class="ui">Copy prev. week</span> instead. Note: this overwrites what's already there.</p>`,
       },
@@ -359,7 +359,7 @@ const articles: Entry[] = [
       },
       {
         heading: "The summary at the top",
-        html: `<p>Below the buttons you see how many shifts are filled, how many hours are scheduled and what the labour cost is. Shifts that aren't published yet count as <span class="ui">draft</span>. To start over, choose <span class="ui">Tools → Clear week</span>.</p>
+        html: `<p>Below the buttons you see how many shifts are filled, how many hours are scheduled and what the labour cost is. Shifts that aren't published yet count as <span class="ui">draft</span>. To start over, choose <span class="ui">Actions → Clear week</span>.</p>
 <p>Is the week ready? Continue with <a href="/en/manual/publish-schedule">Publishing the schedule</a>.</p>`,
       },
     ],
@@ -402,26 +402,26 @@ const articles: Entry[] = [
     slug: "scheduling-engine",
     category: "schedule",
     title: "Letting the scheduling engine build the schedule",
-    description: "Fill the whole week in one click based on availability, function, contract hours and rest time, and see why a shift stayed open.",
+    description: "Fill the whole week in one click based on availability, function and contract hours, and see which shifts stayed open.",
     path: ["Schedule", "Schedule", "Generate & publish"],
     sections: [
       {
         heading: "Generating a schedule",
         html: `<ol>
-<li>Set up the week's shifts with <span class="ui">Tools → Import template</span>. If you like, schedule some people yourself first and lock what must stay.</li>
+<li>The week's shifts come from your standard week. If you like, schedule some people yourself first and lock what must stay.</li>
 <li>Open <span class="ui">Generate & publish</span> and choose <span class="ui">Generate</span>.</li>
 <li>Check the result, adjust where needed and then choose <span class="ui">Publish</span>.</li>
 </ol>`,
       },
       {
         heading: "What the engine takes into account",
-        html: `<p>Availability, approved vacation, function and fill rules, contract hours, the maximum days per week and per department, and the rest time between shifts (11 hours by default, also across the week boundary). It also spreads shifts fairly across the team.</p>
+        html: `<p>Availability, approved vacation, function and fill rules, contract hours, the maximum days per week and per department. Note that the engine does not check the rest time between shifts. It also spreads shifts fairly across the team.</p>
 <p>The engine fills open shifts. It leaves filled shifts alone, but to fill an open shift it may move an assignment that isn't locked. Locked shifts always stay put.</p>
-<p><span class="ui">Schedule → Engine Guide</span> explains exactly which rules apply and who goes first. In <span class="ui">Settings → Advanced options</span> you switch parts of the engine on or off and set the <span class="ui">Minimum rest between shifts</span>.</p>`,
+<p><span class="ui">Schedule → Engine Guide</span> explains exactly which rules apply and who goes first. In <span class="ui">Settings → Advanced options</span> you switch parts of the engine on or off.</p>`,
       },
       {
-        heading: "\"No match found\"",
-        html: `<p>If the engine couldn't fill a shift, it shows <span class="ui">No match found</span> in red. Hover over it to see why, for example that nobody is available that day. Fix that and generate again, or use <a href="/en/manual/fill-open-shifts">"Who can I call?"</a>.</p>`,
+        heading: "A shift stays open",
+        html: `<p>If the engine couldn't fill a shift, it stays open. Fix that and generate again, or use <span class="ui">Tools → Schedule suggestions</span> (<a href="/en/manual/fill-open-shifts">filling open shifts</a>).</p>`,
       },
       {
         heading: "Automatically on a set day",

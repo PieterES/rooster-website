@@ -55,7 +55,7 @@ export const landingPages: LandingPage[] = [
         title: "Een rooster dat rekening houdt met je hele team",
         body: "De roostermotor vult diensten in op basis van beschikbaarheid, afdeling, functie en contracturen. Contractmedewerkers komen eerst aan de beurt, en wie achterloopt in uren gaat voor.",
         bullets: [
-          "Minimale rusttijd tussen diensten, zelf in te stellen",
+          "Roosterwensen: lange reeksen en losse vrije dagen vermijden",
           "Je ziet per dienst wie er beschikbaar en geschikt is",
           "Pas alles handmatig aan voordat je publiceert",
         ],
@@ -138,7 +138,7 @@ export const landingPages: LandingPage[] = [
       },
       {
         q: "Houdt Gedekt rekening met rusttijden?",
-        a: "De roostermotor houdt een minimale rusttijd tussen diensten aan, standaard 11 uur. Je stelt dat zelf in. Lees meer over de regels in onze gids over de Arbeidstijdenwet in de horeca.",
+        a: "Nee, de roostermotor controleert de rusttijd tussen diensten niet. De Arbeidstijdenwet vraagt minimaal 11 uur rust, dus kijk dat zelf na voordat je het rooster publiceert. Lees meer over de regels in onze gids over de Arbeidstijdenwet in de horeca.",
       },
       {
         q: "Kan ik meerdere locaties plannen?",
@@ -162,7 +162,7 @@ export const landingPages: LandingPage[] = [
         title: "Eén klik voor een volledig rooster",
         body: "Vaste krachten staan er al op. De roostermotor vult de rest in op basis van beschikbaarheid, functie en contracturen. Daarna kijk je het na en publiceer je.",
         bullets: [
-          "Waarschuwingen bij dubbele boekingen, te korte rusttijd en verkeerde afdeling",
+          "Waarschuwingen bij dubbele boekingen en verkeerde afdeling",
           "Vergrendelde diensten blijven staan als je opnieuw genereert",
           "Automatisch genereren op een vaste dag in de week (Pro)",
         ],

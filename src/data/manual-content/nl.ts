@@ -321,7 +321,7 @@ const articles: Entry[] = [
       },
       {
         heading: "De standaardweek gebruiken",
-        html: `<p>In het rooster kies je <span class="ui">Hulpmiddelen → Template importeren</span> om een week te vullen met deze diensten. Met <span class="ui">Vaste toewijzingen toepassen</span> worden de vaste mensen meteen ingepland. Zie <a href="/handleiding/rooster-maken">Een weekrooster maken</a>.</p>`,
+        html: `<p>Een nieuwe week vult zich vanzelf met deze diensten, en de vaste mensen staan er meteen op. Wil je een nog niet gepubliceerde week terugzetten, kies dan <span class="ui">Acties → Week leegmaken</span>. Zie <a href="/handleiding/rooster-maken">Een weekrooster maken</a>.</p>`,
       },
     ],
     related: ["shift-types", "build-schedule", "engine"],
@@ -338,8 +338,8 @@ const articles: Entry[] = [
         heading: "De week vullen",
         html: `<ol>
 <li>Ga naar <span class="ui">Rooster → Rooster</span> en kies de week met de pijlen, of klik op de datum.</li>
-<li>Open <span class="ui">Hulpmiddelen</span> en kies <span class="ui">Template importeren</span>. De week krijgt dan de diensten uit je <a href="/handleiding/vaste-diensten">standaardweek</a>.</li>
-<li>Kies <span class="ui">Vaste toewijzingen toepassen</span> om de vaste mensen in te plannen.</li>
+<li>Een nieuwe week krijgt vanzelf de diensten uit je <a href="/handleiding/vaste-diensten">standaardweek</a>, met de vaste mensen al ingepland.</li>
+<li>Wil je opnieuw beginnen? Kies in een nog niet gepubliceerde week <span class="ui">Acties → Week leegmaken</span>.</li>
 </ol>
 <p>Lijkt deze week op vorige week? Kies dan <span class="ui">Kopieer vorige week</span>. Let op: dat overschrijft wat er al staat.</p>`,
       },
@@ -402,26 +402,26 @@ const articles: Entry[] = [
     slug: "roostermotor",
     category: "schedule",
     title: "Automatisch een rooster laten maken (roostermotor)",
-    description: "De hele week in één klik laten vullen op basis van beschikbaarheid, functie, contracturen en rusttijd, en zien waarom een dienst open bleef.",
+    description: "De hele week in één klik laten vullen op basis van beschikbaarheid, functie en contracturen, en zien welke diensten open bleven.",
     path: ["Rooster", "Rooster", "Genereren & publiceren"],
     sections: [
       {
         heading: "Een rooster genereren",
         html: `<ol>
-<li>Zet de diensten voor de week klaar met <span class="ui">Hulpmiddelen → Template importeren</span>. Plan eventueel al zelf mensen in en vergrendel wat zeker moet blijven.</li>
+<li>De diensten van de week komen uit je standaardweek. Plan eventueel al zelf mensen in en vergrendel wat zeker moet blijven.</li>
 <li>Open <span class="ui">Genereren & publiceren</span> en kies <span class="ui">Genereren</span>.</li>
 <li>Controleer het resultaat, pas aan waar nodig en kies daarna <span class="ui">Publiceren</span>.</li>
 </ol>`,
       },
       {
         heading: "Waar de motor rekening mee houdt",
-        html: `<p>Beschikbaarheid, goedgekeurde vakantie, functie en invulregels, contracturen, het maximum aantal dagen per week en per afdeling, en de rusttijd tussen diensten (standaard 11 uur, ook over de weekgrens heen). Daarnaast verdeelt hij diensten eerlijk over het team.</p>
+        html: `<p>Beschikbaarheid, goedgekeurde vakantie, functie en invulregels, contracturen en het maximum aantal dagen per week en per afdeling. Let op: de rusttijd tussen diensten controleert de motor niet. Daarnaast verdeelt hij diensten eerlijk over het team.</p>
 <p>De motor vult de open diensten. Diensten die al zijn ingevuld laat hij staan, maar om een open dienst te vullen kan hij een niet-vergrendelde toewijzing verschuiven. Vergrendelde diensten blijven altijd staan.</p>
-<p>Onder <span class="ui">Rooster → Roostermotor</span> lees je precies welke regels gelden en wie voorgaat. In <span class="ui">Instellingen → Geavanceerde opties → Roostermotor</span> zet je onderdelen aan of uit en stel je de <span class="ui">Minimale rusttijd tussen diensten</span> in.</p>`,
+<p>Onder <span class="ui">Rooster → Roostermotor</span> lees je precies welke regels gelden en wie voorgaat. In <span class="ui">Instellingen → Geavanceerde opties → Roostermotor</span> zet je onderdelen aan of uit.</p>`,
       },
       {
-        heading: "\"Geen match gevonden\"",
-        html: `<p>Kon de motor een dienst niet vullen, dan staat daar in rood <span class="ui">Geen match gevonden</span>. Houd je muis erboven om de reden te zien, bijvoorbeeld dat niemand beschikbaar is op die dag. Los dat op en genereer opnieuw, of gebruik <a href="/handleiding/open-diensten-vullen">"Wie kan ik bellen?"</a>.</p>`,
+        heading: "Een dienst blijft open",
+        html: `<p>Kon de motor een dienst niet vullen, dan blijft die open staan. Los dat op en genereer opnieuw, of gebruik <span class="ui">Hulpmiddelen → Roostersuggesties</span> (<a href="/handleiding/open-diensten-vullen">open diensten vullen</a>).</p>`,
       },
       {
         heading: "Automatisch op een vaste dag",
