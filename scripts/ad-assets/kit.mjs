@@ -116,8 +116,8 @@ const navIcons = [
   '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   '<path d="M4 6h16M4 12h16M4 18h16"/>',
 ];
-const navHtml = (on = 0) =>
-  `<div class="nav">${["Rooster", "Beschikbaar", "Ruilen", "Klokken", "Meer"].map((n, i) => `<div class="${i === on ? "on" : ""}">${icon(navIcons[i])}${n}</div>`).join("")}</div>`;
+const navHtml = (on = 0, labels = ["Rooster", "Beschikbaar", "Ruilen", "Klokken", "Meer"]) =>
+  `<div class="nav">${labels.map((n, i) => `<div class="${i === on ? "on" : ""}">${icon(navIcons[i])}${n}</div>`).join("")}</div>`;
 
 const screens = {
   dashboard: (venue, mono) => `${barHtml(venue, mono)}

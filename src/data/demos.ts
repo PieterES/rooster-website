@@ -166,6 +166,27 @@ export const demos: Demo[] = [
     ],
     seconds: 30,
   },
+  {
+    slug: { nl: "eigen-functie-aanvragen", en: "request-a-feature" },
+    clips: [
+      { name: "build-sluitdiensten", caption: { nl: "Een eigen pagina", en: "Your own page" } },
+      { name: "build-look", caption: { nl: "Een eigen look", en: "Your own look" } },
+      { name: "build-weer", caption: { nl: "Weer bij elke dienst", en: "Weather on every shift" } },
+    ],
+    device: "phone",
+    menuLabel: { nl: "Zelf iets laten bouwen", en: "Have something built" },
+    title: { nl: "Beschrijf wat je wilt. Even later staat het in je app.", en: "Describe what you want. Shortly after, it's in your app." },
+    lede: {
+      nl: "Mis je een overzicht, een extra vraag bij het uitklokken of je eigen kleuren? Je beschrijft het in de app, onder Hulp. Het wordt voor jullie zaak gebouwd, je krijgt een melding en het staat in je app. Drie voorbeelden van zo'n aanvraag.",
+      en: "Missing an overview, an extra question when clocking out or your own colours? You describe it in the app, under Help. It's built for your business, you get a notification and it's in your app. Three examples of such a request.",
+    },
+    steps: [
+      { nl: "Open Hulp, kies Eigen functie en beschrijf wat je wilt", en: "Open Help, choose Own feature and describe what you want" },
+      { nl: "Versturen: het wordt voor jullie zaak gebouwd", en: "Send: it's built for your business" },
+      { nl: "Je krijgt een melding en het staat in je app", en: "You get a notification and it's in your app" },
+    ],
+    seconds: 14,
+  },
 ];
 
 export const demoHref = (demo: Demo, lang: "nl" | "en") =>

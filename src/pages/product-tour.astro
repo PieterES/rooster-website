@@ -311,6 +311,40 @@ import DemoVideo from "../components/DemoVideo.astro";
   </section>
 
 
+  <!-- OWN FEATURE: DESCRIBE IT, IT'S BUILT -->
+  <section class="bg-[var(--color-forest)] py-24 px-6 lg:px-8 text-white">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <p class="text-[var(--color-amber)] font-semibold text-sm uppercase tracking-widest mb-3">Jouw zaak, jouw app</p>
+        <h2 class="font-display font-bold text-3xl md:text-4xl mb-4 leading-tight">
+          Beschrijf wat je wilt.<br/>Even later staat het in je app.
+        </h2>
+        <p class="text-white/80 leading-relaxed mb-6">
+          Mis je iets? Je typt in de app wat je nodig hebt, bijvoorbeeld een overzicht van wie de meeste sluitdiensten draait. Het wordt voor jullie zaak gebouwd en je krijgt een melding als het klaar is.
+        </p>
+        <ul class="space-y-3 mb-8">
+          {[
+            "Een eigen pagina of overzicht",
+            "Een extra vraag bij het uitklokken",
+            "Jullie eigen kleuren en logo",
+          ].map((item) => (
+            <li class="flex items-start gap-3 text-white/90 text-sm">
+              <span class="w-5 h-5 rounded-full bg-white/15 flex items-center justify-center text-[var(--color-amber)] shrink-0 mt-0.5">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              {item}
+            </li>
+          ))}
+        </ul>
+        <a href="/hoe-het-werkt/eigen-functie-aanvragen" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-amber)] hover:text-white transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          Bekijk hoe dat gaat
+        </a>
+      </div>
+      <DemoVideo name="build-sluitdiensten" lang="nl" label="Een eigen pagina aanvragen en zien verschijnen" device="phone" />
+    </div>
+  </section>
+
   <!-- CTA -->
   <section class="bg-[var(--color-dark)] py-28 px-6 lg:px-8">
     <div class="max-w-3xl mx-auto text-center text-white">

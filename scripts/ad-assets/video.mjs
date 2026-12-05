@@ -2,6 +2,9 @@
 // Usage: node scripts/ad-assets/video.mjs [story] [v|h|s]   (STILLS=2,7,11 renders single frames instead)
 //   stories: sluitdiensten (a new page), look (their own colours and logo), weer (weather per shift)
 //   formats: v = 1080x1920 (9:16, Shorts), h = 1920x1080 (16:9), s = 1080x1080 (1:1). Default: all.
+//   site:    `p` renders only the phone screen (no captions, no end card), in Dutch and English, straight into
+//            public/videos/build-<story>-<lang>.{mp4,webm,jpg} for the "Wat jij wilt, staat er even later" demo page.
+//            Usage: node scripts/ad-assets/video.mjs p [story] [nl|en]
 //
 // The page is loaded once and stepped frame by frame with window.seek(t), then encoded with
 // ffmpeg-static, so every run gives the same video. Frames go to ~/.cache/gedekt-ad-frames.
@@ -13,6 +16,46 @@ import os from "node:os";
 import path from "node:path";
 import ffmpeg from "ffmpeg-static";
 import { root, C, base, brand, themes, navHtml } from "./kit.mjs";
+
+// English for the site clips (`en`): every Dutch phrase on the phone, with enough context to be unique.
+const EN = [
+  ["Een overzicht van wie de meeste sluitdiensten draait.", "An overview of who works the most closing shifts."],
+  ["de sluitdiensten eerlijk verdelen.", "share the closing shifts fairly."],
+  ["Onze eigen kleuren en ons logo: bordeauxrood met goud.", "Our own colours and logo: burgundy with gold."],
+  ["dat het voelt als onze eigen app.", "it feels like our own app."],
+  ["Laat bij elke dienst zien wat voor weer het wordt.", "Show the weather for every shift."],
+  ["op tijd extra mensen op het terras zetten.", "put extra people on the terrace in time."],
+  ["Jullie pagina<br>wordt gebouwd", "Your page<br>is being built"],
+  ["Jullie nieuwe look<br>wordt gebouwd", "Your new look<br>is being built"],
+  ["Jullie functie<br>wordt gebouwd", "Your feature<br>is being built"],
+  ["Pagina gebouwd", "Page built"], ["Look gebouwd", "Look built"], ["Functie gebouwd", "Feature built"],
+  ["Nieuw in jullie app: Sluitdiensten", "New in your app: Closing shifts"],
+  ["Jullie nieuwe look staat klaar", "Your new look is ready"],
+  ["Nieuw in jullie app: het weer bij elke dienst", "New in your app: the weather on every shift"],
+  ["<span>nu</span>", "<span>now</span>"],
+  ["Verzoek ontvangen", "Request received"],
+  ["Klaar voor ", "Ready for "],
+  ["Bijv. een overzicht van wie de meeste sluitdiensten draait, een extra vraag bij het uitklokken of jullie eigen kleuren", "E.g. an overview of who works the most closing shifts, an extra question when clocking out or your own colours"],
+  ["Een eigen functie, pagina of look. Beschrijf wat jullie nodig hebben en we bouwen het voor jullie zaak.", "An own feature, page or look. Describe what you need and we build it for your business."],
+  ["<span>Vraag</span><span>Probleem</span><span class=\"sel\">Eigen functie</span>", "<span>Question</span><span>Problem</span><span class=\"sel\">Own feature</span>"],
+  ["Wat wil je in de app?", "What do you want in the app?"],
+  ["Zodat ik kan… <span", "So that I can… <span"], ["(optioneel)", "(optional)"],
+  [">Versturen<", ">Send<"], [">Hulp<", ">Help<"],
+  ["Nieuw, door jullie gevraagd", "New, requested by you"],
+  [">Sluitdiensten<", ">Closing shifts<"],
+  ["Wie sloot het vaakst, laatste 8 weken.", "Who closed most often, last 8 weeks."],
+  ["Gemiddeld 4,8 per persoon. Thomas en Mila sluiten het vaakst.", "On average 4.8 per person. Thomas and Mila close most often."],
+  ["Nieuw: weer bij elke dienst", "New: weather on every shift"],
+  [">Jouw rooster<", ">Your schedule<"],
+  ["Donderdag<br>19 november", "Thursday<br>19 November"],
+  ["Week 47", "Week 47"], ["16 t/m 22 november", "16 to 22 November"], ["DEZE WEEK GEWERKT", "WORKED THIS WEEK"], ["22,5 / 38 u", "22.5 / 38 h"],
+  ["21°, zon", "21°, sun"], ["24°, zon", "24°, sun"], ["17°, bewolkt", "17°, cloudy"], ["13°, regen", "13°, rain"],
+  [">NU<", ">NOW<"], [">VR<", ">FRI<"], [">ZA<", ">SAT<"], [">MA<", ">MON<"], [">bezig<", ">on<"],
+  ["Bediening</span>", "Floor</span>"], ["Bediening<span>", "Floor<span>"], ["Diner<", "Dinner<"], ["Avond<", "Evening<"], ["Terras<", "Terrace<"],
+  ["Barchef", "Head bartender"], ["Barista", "Barista"],
+];
+const NAV_EN = ["Schedule", "Availability", "Swaps", "Clock", "More"];
+const tr = (html, lang) => (lang === "en" ? EN.reduce((h, [nl, en]) => h.split(nl).join(en), html) : html);
 
 const out = path.join(root, "scripts/ad-assets/out/video");
 mkdirSync(out, { recursive: true });
@@ -151,7 +194,7 @@ const phoneHtml = ({ x, y, h }, S) => `
       </div>
     </div>` : ""}
     <div id="notif"><b>Gedekt</b><span>nu</span><p>${S.notif}</p></div>
-    ${navHtml(S.fromDashboard ? 0 : 4)}
+    ${navHtml(S.fromDashboard ? 0 : 4, S.lang === "en" ? NAV_EN : undefined)}
   </div>
 </div>`;
 
@@ -190,6 +233,16 @@ const pageHtml = (f, S) => {
     ${f.cta ? `<div class="abs say" id="cta" style="left:${f.cta[0]}px;top:${f.cta[1]}px;z-index:5"><span class="btn" style="font-size:${f.cta[2]}px;background:${C.yellow};color:${C.ink}">Probeer een maand gratis · gedekt.com</span></div>` : ""}
     ${phoneHtml(f.phone, S)}
   </body></html>`;
+};
+
+// Site clips: just the phone screen, edge to edge (the site draws its own bezel). 390x844, 2x.
+const sitePageHtml = (S) => {
+  const [sx, sy, sfs, sw] = [0, 0, 1, 1];
+  const html = pageHtml({ w: 390, h: 844, brand: [0, 0, 1], say: [sx, sy, sfs, sw], phone: { x: 0, y: 0, h: 844 }, cta: null, endFs: 1 }, S);
+  return html
+    .replace(/<div class="abs" style="left:0px;top:0px">.*?<\/div>(?=\s*<h1)/s, "")
+    .replace(/<h1 class="h say".*?<\/h1>/gs, "")
+    .replace("</style>", ".phone{padding:0!important;border-radius:0!important;background:none!important} .scr{border-radius:0!important}</style>");
 };
 
 // Runs in the page: puts every element in its state at time t.
@@ -278,8 +331,56 @@ function seek(t, T, S, themeA, themeB) {
 // ---------- render ----------
 const args = process.argv.slice(2);
 const stories = args.filter((a) => STORIES[a]);
+const siteMode = args.includes("p");
+const langs = args.filter((a) => a === "nl" || a === "en");
 const sizes = args.filter((a) => formats[a]);
 const browser = await chromium.launch();
+if (siteMode) {
+  // Phone-only clips for the website, per story and language.
+  const SITE_DURATION = 13.5;
+  const file = (name, lang) => path.join(root, "public/videos", `build-${name}-${lang}`);
+  for (const name of stories.length ? stories : Object.keys(STORIES)) {
+    for (const lang of langs.length ? langs : ["nl", "en"]) {
+      const S0 = STORIES[name];
+      const S = { ...S0, lang, request: tr(S0.request, lang), value: tr(S0.value, lang) };
+      const T = timeline(S0.request, S0.value, S0.fromDashboard);
+      const themeA = themes[S0.startTheme], themeB = S0.endTheme ? themes[S0.endTheme] : null;
+      const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+      await page.setContent(tr(sitePageHtml(S), lang), { waitUntil: "load" });
+      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(`window.seek = ${seek.toString()}`);
+      const step = (t) => page.evaluate(([t, T, S, a, b]) => window.seek(t, T, S, a, b), [t, T, S, themeA, themeB]);
+      if (process.env.STILLS) {
+        for (const t of process.env.STILLS.split(",").map(Number)) {
+          await step(t);
+          await page.screenshot({ path: path.join(out, `still-site-${name}-${lang}-${t}s.png`) });
+        }
+        await page.close();
+        continue;
+      }
+      const frames = path.join(os.homedir(), ".cache/gedekt-ad-frames", `site-${name}-${lang}`);
+      rmSync(frames, { recursive: true, force: true });
+      mkdirSync(frames, { recursive: true });
+      for (let i = 0; i < SITE_DURATION * FPS; i++) {
+        await step(i / FPS);
+        await page.screenshot({ path: path.join(frames, `f${String(i).padStart(4, "0")}.jpg`), type: "jpeg", quality: 92 });
+      }
+      await page.close();
+      const input = ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", path.join(frames, "f%04d.jpg")];
+      const base = file(name, lang);
+      const run = (a) => { const r = spawnSync(ffmpeg, a, { stdio: "inherit" }); if (r.status !== 0) throw new Error("ffmpeg failed"); };
+      const vf = "fps=30,scale='trunc(min(iw,780)/2)*2':-2:flags=lanczos,format=yuv420p";
+      run([...input, "-vf", vf, "-c:v", "libx264", "-preset", "slow", "-crf", "24", "-movflags", "+faststart", "-an", `${base}.mp4`]);
+      run([...input, "-vf", vf, "-c:v", "libvpx-vp9", "-crf", "36", "-b:v", "0", "-row-mt", "1", "-deadline", "good", "-cpu-used", "4", "-an", `${base}.webm`]);
+      // Poster: the finished state, so the page looks like the result before play.
+      run(["-y", "-loglevel", "error", "-i", `${base}.mp4`, "-ss", String(T.effect + 1.6), "-frames:v", "1", "-q:v", "3", `${base}.jpg`]);
+      rmSync(frames, { recursive: true, force: true });
+      console.log(path.relative(root, base));
+    }
+  }
+  await browser.close();
+  process.exit(0);
+}
 for (const name of stories.length ? stories : Object.keys(STORIES)) {
   const S = STORIES[name];
   const T = timeline(S.request, S.value, S.fromDashboard);
