@@ -30,11 +30,13 @@ const beats = [
 
   <div class="relative w-full max-w-6xl mx-auto px-6 lg:px-8 pt-28 pb-12 grid lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-[auto_auto] gap-x-12 gap-y-8 items-center">
     <div class="text-center lg:text-left lg:self-end lg:col-start-1 lg:row-start-1">
-      <h1 class="font-display font-bold text-[1.85rem] sm:text-5xl xl:text-[3.4rem] leading-[1.1] mb-5">
-        {t("Simpel roosteren.", "Simple scheduling.")}<br /><span class="text-[#FBBF24]">{t("Precies zoals jij het wilt.", "Exactly the way you want it.")}</span>
+      <h1 class="font-display font-bold text-[min(1.85rem,6.4vw)] sm:text-5xl lg:text-[2.6rem] leading-[1.1] mb-5">
+        {t("Simpel roosteren.", "Simple scheduling.")}<br /><span class="text-[#FBBF24]">{t("Precies zoals jij wil.", "Just how you want it.")}</span>
       </h1>
-      <!-- above the phone: fixed text -->
-      <p class="font-display font-semibold whitespace-nowrap text-[clamp(0.95rem,4.5vw,1.35rem)] sm:text-3xl lg:text-[1.65rem]">{beats[2]}</p>
+      <!-- above the phone: the three steps follow the first clip, then stay on the last one -->
+      <div class="hm-texts">
+        {beats.map((b, i) => <p class:list={["hm-beat font-display font-semibold whitespace-nowrap text-[clamp(0.95rem,4.5vw,1.35rem)] sm:text-3xl lg:text-[1.65rem]", i === 0 && "is-on"]} data-beat={i}>{b}</p>)}
+      </div>
     </div>
 
     <div class="relative flex flex-col items-center lg:col-start-2 lg:row-start-1 lg:row-span-2">
@@ -88,6 +90,7 @@ const beats = [
     const FEAT = 2; // last shift (reduced motion shows this one)
     const cuts = [0, 5.2, 9.6]; // seconds where typing, building and "ready" start in these clips
     const FADE = 700; // ms, crossfade between clips
+    const beatEls = hero.querySelectorAll<HTMLElement>("[data-beat]");
     const lows = hero.querySelectorAll<HTMLElement>("[data-low]");
     const dashes = hero.querySelectorAll<HTMLElement>("[data-dashes] [data-i]");
     const phone = hero.querySelector<HTMLElement>("[data-hm-phone]")!;
@@ -108,6 +111,11 @@ const beats = [
       if (b === beat) return;
       beat = b;
       phone.classList.toggle("is-ready", b === 2); // glow once the app is "ready"
+      if (clip !== 0) return; // only the first clip steps through the texts
+      beatEls.forEach((el, i) => {
+        el.classList.toggle("is-on", i === b);
+        el.classList.toggle("is-past", i < b);
+      });
     };
     // Text for the shift that just started: the text below follows the clip, the steps above settle on the last one.
     const showText = () => {
@@ -115,6 +123,7 @@ const beats = [
       lows.forEach((el, i) => el.classList.toggle("is-on", i === clip));
       dashes.forEach((d) => d.classList.toggle("is-on", Number(d.dataset.i) === clip));
       if (clip === 0) setBeat(0);
+      else beatEls.forEach((el, i) => { el.classList.toggle("is-on", i === 2); el.classList.toggle("is-past", i < 2); });
     };
 
     // Fade the target clip in over the current one, then preload the clip after it on the old video.
