@@ -194,10 +194,19 @@ const beats = [
     } else {
       load(0, 0);
       load(1, 1);
-      vids[0].play().catch(() => {});
+      // Hold the first frame for a second so the first screen can be seen before the typing starts.
+      let held = true;
+      let visible = false;
+      setTimeout(() => {
+        held = false;
+        if (visible) vids[front].play().catch(() => {});
+      }, 1000);
       new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
         const v = vids[front];
-        e.isIntersecting ? v.play().catch(() => {}) : v.pause();
+        if (visible) {
+          if (!held) v.play().catch(() => {});
+        } else v.pause();
       }, { threshold: 0.2 }).observe(hero);
     }
   }

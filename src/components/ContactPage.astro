@@ -68,16 +68,7 @@ const iconCheck = '<svg class="w-5 h-5 shrink-0 text-[var(--color-forest)]" view
   )}
   lang={lang}
 >
-  <!-- Jump links; the one for the section in view is highlighted -->
-  <nav data-ct-nav class="sticky top-16 mt-16 z-30 bg-[var(--color-cream)]/90 backdrop-blur border-b border-gray-100" aria-label={t("Op deze pagina", "On this page")}>
-    <div class="max-w-5xl mx-auto px-6 py-3 flex gap-2 justify-center">
-      <a href="#bericht" class="ct-jump is-on" data-jump="bericht">{t("Stuur een bericht", "Send a message")}</a>
-      <a href="#verhaal" class="ct-jump" data-jump="verhaal">{t("Ons verhaal", "Our story")}</a>
-      <a href="#gegevens" class="ct-jump" data-jump="gegevens">{t("Bedrijfsgegevens", "Company details")}</a>
-    </div>
-  </nav>
-
-  <section id="bericht" data-ct-section class="bg-[var(--color-cream)] px-6 lg:px-8 py-14 scroll-mt-28">
+  <section id="bericht" data-ct-section class="bg-[var(--color-cream)] px-6 lg:px-8 pt-[7.5rem] pb-14 scroll-mt-28">
     <div class="max-w-5xl mx-auto grid md:grid-cols-[1fr_1.2fr] gap-10 lg:gap-14 items-start">
       <div class="space-y-6">
         <div data-reveal>
@@ -267,15 +258,6 @@ const iconCheck = '<svg class="w-5 h-5 shrink-0 text-[var(--color-forest)]" view
       setTimeout(() => { label.textContent = label.dataset.default!; el.classList.remove("is-copied"); }, 1600);
     }),
   );
-
-  // highlight the jump link of the section in view
-  const jumps = [...document.querySelectorAll<HTMLElement>("[data-jump]")];
-  const secs = jumps.map((j) => document.getElementById(j.dataset.jump!)!).filter(Boolean);
-  const spy = new IntersectionObserver(
-    (entries) => entries.forEach((e) => e.isIntersecting && jumps.forEach((j) => j.classList.toggle("is-on", j.dataset.jump === e.target.id))),
-    { rootMargin: "-35% 0px -55% 0px" },
-  );
-  secs.forEach((s) => spy.observe(s));
 </script>
 
 <style>
@@ -336,23 +318,6 @@ const iconCheck = '<svg class="w-5 h-5 shrink-0 text-[var(--color-forest)]" view
     font-size: 0.82rem;
     opacity: 0.75;
     overflow-wrap: anywhere;
-  }
-  .ct-jump {
-    padding: 0.4rem 1rem;
-    border-radius: 999px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--color-forest);
-    background: rgba(27, 67, 50, 0.07);
-    transition: all 0.25s ease;
-    white-space: nowrap;
-  }
-  .ct-jump:hover {
-    background: rgba(27, 67, 50, 0.14);
-  }
-  .ct-jump.is-on {
-    background: var(--color-forest);
-    color: #fff;
   }
   .ct-label {
     display: block;
@@ -417,7 +382,6 @@ const iconCheck = '<svg class="w-5 h-5 shrink-0 text-[var(--color-forest)]" view
   }
   @media (prefers-reduced-motion: reduce) {
     .ct-row,
-    .ct-jump,
     .ct-role span {
       transition: none;
     }
