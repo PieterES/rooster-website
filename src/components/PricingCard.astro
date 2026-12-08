@@ -1,4 +1,9 @@
 ---
+// One plan on the pricing pages. `rank` gives the card a bronze, silver or gold top edge (the cards
+// are set up like a podium: Pro is the tallest, so it reads as number one). With `visible` the list
+// shows only the first rows and an "all features" button opens the rest.
+import PricingFeature from "./PricingFeature.astro";
+
 interface Feature {
   text: string;
   included: boolean;
@@ -8,129 +13,154 @@ interface Feature {
 interface Props {
   tier: string;
   priceMonthly: string;
-  priceAnnual?: string;
-  priceAnnualMonthly?: string;
   periodLabel?: string;
-  yearLabel?: string;
-  staffLimit?: string;
-  staffLimitAnnual?: string; // shown instead of staffLimit when the yearly toggle is on
   features: Feature[];
   cta: string;
   ctaHref: string;
   highlighted?: boolean;
   badge?: string;
   note?: string;
+  rank?: "bronze" | "silver" | "gold";
+  /** How many rows to show before the "all features" button. Leave out to show everything. */
+  visible?: number;
+  moreLabel?: string;
+  lessLabel?: string;
+  /** Extra classes, used to set the podium heights. */
+  class?: string;
 }
 
 const {
   tier,
   priceMonthly,
-  priceAnnual,
-  priceAnnualMonthly,
   periodLabel = "/maand",
-  yearLabel = "/jaar",
-  staffLimit,
-  staffLimitAnnual,
   features,
   cta,
   ctaHref,
   highlighted = false,
   badge,
   note,
+  rank,
+  visible,
+  moreLabel = "Alle functies tonen",
+  lessLabel = "Minder tonen",
+  class: extra = "",
 } = Astro.props;
+
+const shown = visible ? features.slice(0, visible) : features;
+const rest = visible ? features.slice(visible) : [];
+const strip = {
+  bronze: "linear-gradient(90deg, #c98a4b, #a86a2d)",
+  silver: "linear-gradient(90deg, #d7dbe0, #9ca3af)",
+  gold: "linear-gradient(90deg, #fde68a, #f59e0b)",
+};
 ---
 
-<a
-  href={ctaHref}
+<div
+  data-plan-card
   class:list={[
-    "relative rounded-2xl p-8 flex flex-col gap-6 cursor-pointer transition-transform duration-200 hover:-translate-y-1",
+    "relative overflow-hidden rounded-2xl p-8 pt-9 flex flex-col gap-6 transition-transform duration-200 hover:-translate-y-1",
     highlighted
       ? "bg-[var(--color-forest)] text-white shadow-2xl shadow-[#1B4332]/30 ring-2 ring-[var(--color-forest)] scale-105"
       : "bg-white border border-gray-100 shadow-sm hover:shadow-md",
+    extra,
   ]}
 >
+  {rank && <span class="absolute inset-x-0 top-0 h-2" style={`background:${strip[rank]}`} aria-hidden="true"></span>}
   {badge && (
-    <div class="absolute -top-4 left-1/2 -translate-x-1/2">
-      <span class="bg-[var(--color-amber)] text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wide">
+    <div class="absolute top-3 left-1/2 -translate-x-1/2">
+      <span class="bg-[var(--color-amber)] text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wide whitespace-nowrap">
         {badge}
       </span>
     </div>
   )}
 
-  <div>
-    <p class:list={["text-sm font-semibold uppercase tracking-wider mb-2", highlighted ? "text-green-300" : "text-[var(--color-stone)]"]}>
-      {tier}
-    </p>
-    <div data-billing="monthly">
-      <div class="flex items-end gap-1 mb-1">
-        <span class:list={["font-display font-bold text-5xl", highlighted ? "text-white" : "text-[var(--color-charcoal)]"]}>
-          {priceMonthly}
-        </span>
-        {priceMonthly !== "Free" && (
-          <span class:list={["text-sm mb-2", highlighted ? "text-green-300" : "text-[var(--color-stone)]"]}>{periodLabel}</span>
-        )}
-      </div>
+  <div class:list={[badge && "pt-5"]}>
+    <p class:list={["text-sm font-semibold uppercase tracking-wider mb-2", highlighted ? "text-green-300" : "text-[var(--color-stone)]"]}>{tier}</p>
+    <div class="flex items-end gap-1 mb-1">
+      <span class:list={["font-display font-bold text-5xl", highlighted ? "text-white" : "text-[var(--color-charcoal)]"]}>{priceMonthly}</span>
+      <span class:list={["text-sm mb-2", highlighted ? "text-green-300" : "text-[var(--color-stone)]"]}>{periodLabel}</span>
     </div>
-    {priceAnnualMonthly && (
-      <div data-billing="annual" class="hidden">
-        <div class="flex items-end gap-1 mb-1">
-          <span class:list={["font-display font-bold text-5xl", highlighted ? "text-white" : "text-[var(--color-charcoal)]"]}>
-            {priceAnnualMonthly}
-          </span>
-          <span class:list={["text-sm mb-2", highlighted ? "text-green-300" : "text-[var(--color-stone)]"]}>{periodLabel}</span>
+    {note && <p class:list={["text-xs mt-1", highlighted ? "text-green-300" : "text-[var(--color-amber)]"]}>{note}</p>}
+  </div>
+
+  <div class="flex-1">
+    <ul class="space-y-3">
+      {shown.map((f) => <PricingFeature {...f} highlighted={highlighted} />)}
+    </ul>
+    {rest.length > 0 && (
+      <div class="plan-more" data-more>
+        <div>
+          <ul class="space-y-3 pt-3">
+            {rest.map((f) => <PricingFeature {...f} highlighted={highlighted} />)}
+          </ul>
         </div>
-        {priceAnnual && (
-          <p class:list={["text-xs mt-1", highlighted ? "text-green-300" : "text-[var(--color-amber)]"]}>
-            {priceAnnual}{yearLabel}
-          </p>
-        )}
       </div>
     )}
-    {staffLimit && (
-      <p data-billing="monthly" class:list={["text-sm mt-2 font-medium", highlighted ? "text-green-200" : "text-[var(--color-stone)]"]}>
-        {staffLimit}
-      </p>
-    )}
-    {staffLimitAnnual && (
-      <p data-billing="annual" class:list={["hidden text-sm mt-2 font-medium", highlighted ? "text-green-200" : "text-[var(--color-stone)]"]}>
-        {staffLimitAnnual}
-      </p>
-    )}
-    {note && (
-      <p class:list={["text-xs mt-1", highlighted ? "text-green-300" : "text-[var(--color-amber)]"]}>
-        {note}
-      </p>
+    {rest.length > 0 && (
+      <button type="button" class:list={["plan-toggle", highlighted && "is-light"]} data-more-toggle aria-expanded="false" data-more-label={moreLabel} data-less-label={lessLabel}>
+        <span data-toggle-text>{moreLabel}</span> <span class="plan-count">+{rest.length}</span>
+      </button>
     )}
   </div>
 
-  <ul class="space-y-3 flex-1">
-    {features.map((f) => (
-      <li class:list={["flex items-center gap-3 text-sm", !f.included && "text-[var(--color-stone)]"]}>
-        {f.included ? (
-          <svg class:list={["w-5 h-5 shrink-0", highlighted ? "text-green-300" : "text-[var(--color-forest)]"]} viewBox="0 0 20 20" fill="currentColor">
-            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-          </svg>
-        ) : (
-          <svg class="w-5 h-5 shrink-0 text-gray-300" viewBox="0 0 20 20" fill="currentColor">
-            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
-          </svg>
-        )}
-        <span class={[f.included ? (highlighted ? "text-green-50" : "text-[var(--color-charcoal)]") : (highlighted ? "text-green-50/50" : "text-[var(--color-stone)]/70")]}>{f.text}</span>
-        {!f.included && f.tag && (
-          <span class="ml-auto shrink-0 rounded-full bg-[var(--color-amber)]/15 text-[var(--color-amber)] text-[11px] font-bold uppercase tracking-wide px-2 py-0.5">{f.tag}</span>
-        )}
-      </li>
-    ))}
-  </ul>
-
-  <span
+  <a
+    href={ctaHref}
     class:list={[
       "w-full text-center font-semibold py-3 px-6 rounded-xl transition-all duration-200",
-      highlighted
-        ? "bg-[var(--color-amber)] text-white"
-        : "bg-[var(--color-forest)] text-white",
+      highlighted ? "bg-[var(--color-amber)] hover:bg-[var(--color-amber-light)] text-white" : "bg-[var(--color-forest)] hover:bg-[var(--color-forest-light)] text-white",
     ]}
   >
     {cta}
-  </span>
-</a>
+  </a>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-plan-card]").forEach((card) => {
+    const btn = card.querySelector<HTMLButtonElement>("[data-more-toggle]");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const open = card.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+      btn.querySelector("[data-toggle-text]")!.textContent = open ? btn.dataset.lessLabel! : btn.dataset.moreLabel!;
+    });
+  });
+</script>
+
+<style>
+  .plan-more {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s ease;
+  }
+  .plan-more > div {
+    overflow: hidden;
+  }
+  :global([data-plan-card].is-open) .plan-more {
+    grid-template-rows: 1fr;
+  }
+  .plan-toggle {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-forest);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .plan-toggle.is-light {
+    color: #bbf7d0;
+  }
+  .plan-count {
+    font-size: 0.72rem;
+    color: var(--color-amber);
+    text-decoration: none;
+    display: inline-block;
+  }
+  :global([data-plan-card].is-open) .plan-count {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .plan-more {
+      transition: none;
+    }
+  }
+</style>

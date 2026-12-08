@@ -1,0 +1,26 @@
+---
+// One row of a pricing card: a tick (included) or a cross with the plan that unlocks it.
+interface Props {
+  text: string;
+  included: boolean;
+  tag?: string;
+  highlighted?: boolean;
+}
+const { text, included, tag, highlighted = false } = Astro.props;
+---
+
+<li class:list={["flex items-center gap-3 text-sm", !included && "text-[var(--color-stone)]"]}>
+  {included ? (
+    <svg class:list={["w-5 h-5 shrink-0", highlighted ? "text-green-300" : "text-[var(--color-forest)]"]} viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+    </svg>
+  ) : (
+    <svg class="w-5 h-5 shrink-0 text-gray-300" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+    </svg>
+  )}
+  <span class={[included ? (highlighted ? "text-green-50" : "text-[var(--color-charcoal)]") : (highlighted ? "text-green-50/50" : "text-[var(--color-stone)]/70")]}>{text}</span>
+  {!included && tag && (
+    <span class="ml-auto shrink-0 rounded-full bg-[var(--color-amber)]/15 text-[var(--color-amber)] text-[11px] font-bold uppercase tracking-wide px-2 py-0.5">{tag}</span>
+  )}
+</li>

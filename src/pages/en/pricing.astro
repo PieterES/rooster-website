@@ -7,12 +7,13 @@ import Button from "../../components/Button.astro";
 import { faqPage, softwareApplication } from "../../data/seo";
 
 const starterFeatures = [
+  { text: "Everything you need for scheduling", included: true },
+  { text: "Swaps, open shifts and claims", included: true },
+  { text: "Clocking in and out and hours tracking", included: true },
   { text: "Scheduling with fixed shifts and templates", included: true },
   { text: "Availability from your team", included: true },
-  { text: "Swaps, open shifts and claims", included: true },
   { text: "Open shifts offered automatically", included: true },
   { text: "Leave and sick reports, with approval", included: true },
-  { text: "Clocking in and out and hours tracking", included: true },
   { text: "Hours, labour cost and payroll export", included: true },
   { text: "Departments, functions and multiple locations", included: true },
   { text: "Announcements, team chat and checklists", included: true },
@@ -105,10 +106,14 @@ const faq = [
   <!-- Pricing cards -->
   <section class="bg-[var(--color-cream)] py-12 px-6 lg:px-8">
     <div class="max-w-5xl mx-auto">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start md:items-end">
 
         <PricingCard
           tier="Starter"
+          rank="bronze"
+          visible={3}
+          moreLabel="Show all features"
+          lessLabel="Show less"
           priceMonthly="\u20ac2"
           periodLabel=" per employee / month"
           features={starterFeatures}
@@ -118,6 +123,8 @@ const faq = [
 
         <PricingCard
           tier="Pro"
+          rank="gold"
+          class="md:min-h-[36rem]"
           priceMonthly="\u20ac2.50"
           periodLabel=" per employee / month"
           features={proFeatures}
@@ -129,6 +136,8 @@ const faq = [
 
         <PricingCard
           tier="Business"
+          rank="silver"
+          class="md:min-h-[29rem]"
           priceMonthly="\u20ac3"
           periodLabel=" per employee / month"
           features={businessFeatures}
