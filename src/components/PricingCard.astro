@@ -12,7 +12,7 @@ interface Props {
   priceAnnualMonthly?: string;
   periodLabel?: string;
   yearLabel?: string;
-  staffLimit: string;
+  staffLimit?: string;
   staffLimitAnnual?: string; // shown instead of staffLimit when the yearly toggle is on
   features: Feature[];
   cta: string;
@@ -86,9 +86,11 @@ const {
         )}
       </div>
     )}
-    <p data-billing="monthly" class:list={["text-sm mt-2 font-medium", highlighted ? "text-green-200" : "text-[var(--color-stone)]"]}>
-      {staffLimit}
-    </p>
+    {staffLimit && (
+      <p data-billing="monthly" class:list={["text-sm mt-2 font-medium", highlighted ? "text-green-200" : "text-[var(--color-stone)]"]}>
+        {staffLimit}
+      </p>
+    )}
     {staffLimitAnnual && (
       <p data-billing="annual" class:list={["hidden text-sm mt-2 font-medium", highlighted ? "text-green-200" : "text-[var(--color-stone)]"]}>
         {staffLimitAnnual}

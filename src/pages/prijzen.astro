@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PricingCard from "../components/PricingCard.astro";
-import SectionHeading from "../components/SectionHeading.astro";
+import PricingFaq from "../components/PricingFaq.astro";
 import DemoPopup from "../components/DemoPopup.astro";
 import RevealScript from "../components/RevealScript.astro";
 import { whatsappDemoUrl } from "../data/contact";
@@ -19,10 +19,6 @@ const starterFeatures = [
   { text: "Uren, loonkosten en loonexport", included: true },
   { text: "Afdelingen, functies en meerdere locaties", included: true },
   { text: "Mededelingen, teamchat en checklists", included: true },
-  { text: "Meldingen via push en e-mail", included: true },
-  { text: "Rooster als PDF of Excel, en in je agenda", included: true },
-  { text: "Documenten per medewerker", included: true },
-  { text: "E-mailondersteuning (1 werkdag)", included: true },
   { text: "Automatisch roosteren", included: false, tag: "Pro" },
   { text: "Hulpassistent (AI) voor beheerders", included: false, tag: "Business" },
 ];
@@ -30,7 +26,6 @@ const starterFeatures = [
 const proFeatures = [
   { text: "Alles in Starter", included: true },
   { text: "Automatisch rooster genereren, de best mogelijke week", included: true },
-  { text: "Roosterwensen: lange reeksen, losse vrije dagen", included: true },
   { text: "Automatisch rooster op een vaste dag", included: true },
   { text: "Hulpassistent (AI) voor beheerders", included: false, tag: "Business" },
 ];
@@ -38,41 +33,42 @@ const proFeatures = [
 const businessFeatures = [
   { text: "Alles in Pro", included: true },
   { text: "Hulpassistent (AI) voor beheerders", included: true },
-  { text: "Prioriteitsondersteuning", included: true },
-  { text: "Persoonlijke onboarding", included: true },
 ];
 
 const faq = [
   {
     q: "Hoe werkt de gratis maand?",
+    cat: "start",
     a: "Elk plan begint met een maand gratis. Je hoeft geen betaalgegevens in te vullen. Na die maand kies je zelf of je doorgaat; er wordt niets automatisch afgeschreven. Ga je niet door, dan blijven je gegevens bewaard, maar kun je niets meer wijzigen totdat je een abonnement afsluit.",
   },
   {
     q: "Kunnen we eigen functies of een eigen look laten maken?",
+    cat: "aanpassen",
     a: "Ja. Naast de instellingen beschrijf je in de app welke functie, pagina of look je wilt. Die wordt meteen voor jullie zaak gebouwd en staat even later in jullie app.",
   },
   {
-    q: "Is er een jaarlijks abonnement?",
-    a: "Ja. Bij jaarlijkse betaling krijg je 2 maanden gratis \u2014 je betaalt 10 maanden en gebruikt 12. Gebruik de toggle hierboven om de jaarprijs te zien. Je tarief staat voor het hele jaar vast.",
-  },
-  {
     q: "Kan ik halverwege de maand van abonnement wisselen?",
+    cat: "prijs",
     a: "Ja. Wisselen gaat direct en wordt naar ratio berekend — je betaalt alleen voor de dagen dat je elk plan gebruikte.",
   },
   {
     q: "Hoe tellen jullie medewerkers?",
+    cat: "prijs",
     a: "Op de eerste dag van de maand tellen we je actieve medewerkers. Dat aantal bepaalt je prijs voor die maand. Voeg je halverwege de maand iemand toe, dan telt die pas vanaf de volgende maand mee.",
   },
   {
     q: "Is er een prijs voor grote teams of meerdere vestigingen?",
+    cat: "prijs",
     a: "Ja. Met een groot team of meerdere vestigingen kijken we samen wat past. Neem contact op, dan regelen we het.",
   },
   {
     q: "Is er een korting voor seizoensbedrijven?",
+    cat: "prijs",
     a: "Ja. Neem direct contact op en we regelen iets passends. We houden je liever op een eerlijk tarief dan je 4 maanden kwijt te zijn.",
   },
   {
     q: "Bieden jullie kortingen aan voor non-profits of buurtverenigingen?",
+    cat: "prijs",
     a: "Ja. Neem contact op en we denken mee.",
   },
 ];
@@ -102,26 +98,6 @@ const faq = [
     </div>
   </section>
 
-  <!-- Factuurperiode toggle -->
-  <section class="bg-[var(--color-cream)] pt-8 pb-0 px-6 lg:px-8">
-    <div class="max-w-5xl mx-auto flex justify-center">
-      <div class="inline-flex items-center bg-white border border-gray-200 rounded-xl p-1 gap-1">
-        <button
-          id="billing-monthly"
-          class="px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-[var(--color-forest)] text-white"
-        >
-          Maandelijks
-        </button>
-        <button
-          id="billing-annual"
-          class="px-4 sm:px-5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-all duration-200 text-[var(--color-stone)] hover:text-[var(--color-charcoal)]"
-        >
-          Jaarlijks <span class="ml-1 whitespace-nowrap text-[11px] font-bold uppercase tracking-wide text-[var(--color-amber)]">2 mnd gratis</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
   <!-- Abonnementskaarten -->
   <section class="bg-[var(--color-cream)] py-12 px-6 lg:px-8">
     <div class="max-w-5xl mx-auto">
@@ -130,12 +106,7 @@ const faq = [
         <PricingCard
           tier="Starter"
           priceMonthly="\u20ac2"
-          priceAnnualMonthly="\u20ac1,67"
-          priceAnnual="\u20ac20"
           periodLabel=" per medewerker / maand"
-          yearLabel=" per medewerker per jaar"
-          staffLimit="Bijvoorbeeld 20 medewerkers: \u20ac40 per maand"
-          staffLimitAnnual="Bijvoorbeeld 20 medewerkers: \u20ac400 per jaar"
           features={starterFeatures}
           cta="Start gratis"
           ctaHref="/aanmelden?plan=starter"
@@ -144,12 +115,7 @@ const faq = [
         <PricingCard
           tier="Pro"
           priceMonthly="\u20ac2,50"
-          priceAnnualMonthly="\u20ac2,08"
-          priceAnnual="\u20ac25"
           periodLabel=" per medewerker / maand"
-          yearLabel=" per medewerker per jaar"
-          staffLimit="Bijvoorbeeld 20 medewerkers: \u20ac50 per maand"
-          staffLimitAnnual="Bijvoorbeeld 20 medewerkers: \u20ac500 per jaar"
           features={proFeatures}
           cta="Probeer Pro gratis"
           ctaHref="/aanmelden?plan=pro"
@@ -160,12 +126,7 @@ const faq = [
         <PricingCard
           tier="Business"
           priceMonthly="\u20ac3"
-          priceAnnualMonthly="\u20ac2,50"
-          priceAnnual="\u20ac30"
           periodLabel=" per medewerker / maand"
-          yearLabel=" per medewerker per jaar"
-          staffLimit="Bijvoorbeeld 20 medewerkers: \u20ac60 per maand"
-          staffLimitAnnual="Bijvoorbeeld 20 medewerkers: \u20ac600 per jaar"
           features={businessFeatures}
           cta="Probeer Business gratis"
           ctaHref="/aanmelden?plan=business"
@@ -180,52 +141,16 @@ const faq = [
     </div>
   </section>
 
-  <!-- Vergelijking met marktprijs -->
-  <section class="bg-white py-12 px-6 lg:px-8">
-    <div class="max-w-3xl mx-auto">
-      <div class="bg-[var(--color-cream)] rounded-2xl p-8">
-        <p class="text-xs font-semibold uppercase tracking-wider text-[var(--color-stone)] mb-4">De rekening</p>
-        <p class="text-[var(--color-charcoal)] text-lg leading-relaxed mb-3">
-          Veel planningssoftware rekent <strong>€2,50–€4 per medewerker per maand.</strong>
-        </p>
-        <p class="text-[var(--color-charcoal)] text-lg leading-relaxed">
-          Bij Gedekt begin je bij <strong class="text-[var(--color-forest)]">€2</strong>, met rooster, uren, ruilen en klokken erin. Een team van 25 betaalt <strong class="text-[var(--color-forest)]">€50 per maand</strong>, of <strong class="text-[var(--color-forest)]">€62,50</strong> met automatisch roosteren.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="bg-[var(--color-cream)] py-20 px-6 lg:px-8">
-    <div class="max-w-2xl mx-auto">
-      <SectionHeading title="Veelgestelde vragen over prijzen" align="center" />
-      <div class="bg-[var(--color-amber)]/10 border border-[var(--color-amber)]/30 rounded-xl px-6 py-4 mb-6">
-        <p class="font-semibold text-[var(--color-charcoal)] text-sm mb-1">Past geen van de plannen precies?</p>
-          <p class="text-[var(--color-stone)] text-sm leading-relaxed">
-            Seizoensbedrijf, groot team of een andere situatie? Laat het ons weten — we zoeken samen naar een tarief dat werkt.<br /><a href="/contact" class="text-[var(--color-forest)] font-semibold hover:underline">Neem contact op →</a>
-          </p>
-      </div>
-      <div class="space-y-3" id="faq-list">
-        {faq.map((item, i) => (
-          <div class="bg-white rounded-xl border border-gray-100 overflow-hidden">
-            <button
-              class="w-full text-left px-6 py-4 flex items-center justify-between font-medium text-[var(--color-charcoal)] hover:text-[var(--color-forest)] transition-colors"
-              aria-expanded="false"
-              data-faq-btn
-            >
-              {item.q}
-              <svg class="w-5 h-5 shrink-0 transition-transform duration-200 text-[var(--color-stone)]" viewBox="0 0 20 20" fill="currentColor" data-chevron>
-                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
-              </svg>
-            </button>
-            <div class="px-6 pb-0 max-h-0 overflow-hidden transition-all duration-300" data-faq-body>
-              <p class="text-[var(--color-stone)] pb-4 leading-relaxed">{item.a}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <!-- FAQ: search, categories and a one-at-a-time accordion -->
+  <PricingFaq
+    lang="nl"
+    items={faq}
+    cats={[
+      { key: "prijs", label: "Prijs" },
+      { key: "start", label: "Gratis maand" },
+      { key: "aanpassen", label: "Aanpassen" },
+    ]}
+  />
 
   <!-- Afsluiting CTA: the same ways to start as on the homepage -->
   <section class="bg-[var(--color-dark)] py-20 px-6 lg:px-8">
@@ -247,47 +172,3 @@ const faq = [
 
 </BaseLayout>
 
-<script>
-  // Billing toggle
-  const monthlyBtn = document.getElementById("billing-monthly");
-  const annualBtn = document.getElementById("billing-annual");
-  const monthlyEls = document.querySelectorAll<HTMLElement>('[data-billing="monthly"]');
-  const annualEls = document.querySelectorAll<HTMLElement>('[data-billing="annual"]');
-
-  function setBilling(annual: boolean) {
-    monthlyEls.forEach((el) => el.classList.toggle("hidden", annual));
-    annualEls.forEach((el) => el.classList.toggle("hidden", !annual));
-    if (annual) {
-      monthlyBtn?.classList.remove("bg-[var(--color-forest)]", "text-white");
-      monthlyBtn?.classList.add("text-[var(--color-stone)]", "hover:text-[var(--color-charcoal)]");
-      annualBtn?.classList.add("bg-[var(--color-forest)]", "text-white");
-      annualBtn?.classList.remove("text-[var(--color-stone)]", "hover:text-[var(--color-charcoal)]");
-    } else {
-      annualBtn?.classList.remove("bg-[var(--color-forest)]", "text-white");
-      annualBtn?.classList.add("text-[var(--color-stone)]", "hover:text-[var(--color-charcoal)]");
-      monthlyBtn?.classList.add("bg-[var(--color-forest)]", "text-white");
-      monthlyBtn?.classList.remove("text-[var(--color-stone)]", "hover:text-[var(--color-charcoal)]");
-    }
-  }
-
-  monthlyBtn?.addEventListener("click", () => setBilling(false));
-  annualBtn?.addEventListener("click", () => setBilling(true));
-
-  document.querySelectorAll<HTMLButtonElement>("[data-faq-btn]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const body = btn.nextElementSibling as HTMLElement;
-      const chevron = btn.querySelector<SVGElement>("[data-chevron]");
-      const isOpen = btn.getAttribute("aria-expanded") === "true";
-
-      if (isOpen) {
-        btn.setAttribute("aria-expanded", "false");
-        body.style.maxHeight = "0";
-        chevron?.classList.remove("rotate-180");
-      } else {
-        btn.setAttribute("aria-expanded", "true");
-        body.style.maxHeight = body.scrollHeight + "px";
-        chevron?.classList.add("rotate-180");
-      }
-    });
-  });
-</script>

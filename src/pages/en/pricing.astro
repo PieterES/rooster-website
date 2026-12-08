@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PricingCard from "../../components/PricingCard.astro";
-import SectionHeading from "../../components/SectionHeading.astro";
+import PricingFaq from "../../components/PricingFaq.astro";
 import Button from "../../components/Button.astro";
 import { faqPage, softwareApplication } from "../../data/seo";
 
@@ -15,10 +15,6 @@ const starterFeatures = [
   { text: "Hours, labour cost and payroll export", included: true },
   { text: "Departments, functions and multiple locations", included: true },
   { text: "Announcements, team chat and checklists", included: true },
-  { text: "Push and email notifications", included: true },
-  { text: "Schedule as PDF or Excel, and in your calendar", included: true },
-  { text: "Documents per employee", included: true },
-  { text: "Email support (1 business day)", included: true },
   { text: "Automatic scheduling", included: false, tag: "Pro" },
   { text: "Help assistant (AI) for admins", included: false, tag: "Business" },
 ];
@@ -26,7 +22,6 @@ const starterFeatures = [
 const proFeatures = [
   { text: "Everything in Starter", included: true },
   { text: "Auto-generate the schedule, the best possible week", included: true },
-  { text: "Schedule wishes: long runs, single days off", included: true },
   { text: "Automatic schedule on a set day", included: true },
   { text: "Help assistant (AI) for admins", included: false, tag: "Business" },
 ];
@@ -34,45 +29,47 @@ const proFeatures = [
 const businessFeatures = [
   { text: "Everything in Pro", included: true },
   { text: "Help assistant (AI) for admins", included: true },
-  { text: "Priority support", included: true },
-  { text: "Dedicated onboarding", included: true },
 ];
 
 const faq = [
   {
     q: "How does the free month work?",
+    cat: "start",
     a: "Every plan starts with one month free. You don't enter any payment details. After that month you decide whether to continue; nothing is charged automatically. If you don't continue, your data is kept, but you can't make changes until you subscribe.",
   },
   {
     q: "Can we get our own features or our own look?",
+    cat: "custom",
     a: "Yes. Beyond the settings, you describe in the app which feature, page or look you want. It gets built for your business right away and shortly after it's in your app.",
   },
   {
-    q: "Is there an annual plan?",
-    a: "Yes. With annual billing you get 2 months free \u2014 you pay for 10 months and use 12. Use the toggle above to see the annual price. Your rate is locked in for the full year.",
-  },
-  {
     q: "Can I switch tiers mid-month?",
+    cat: "price",
     a: "Yes. Switching is instant and prorated — you'll only pay for the days you used each plan.",
   },
   {
     q: "How do you count employees?",
+    cat: "price",
     a: "On the first day of the month we count your active employees. That number sets your price for the month. If you add someone mid-month, they count from the next month.",
   },
   {
     q: "Is there a price for big teams or several venues?",
+    cat: "price",
     a: "Yes. With a big team or several venues we'll work out together what fits. Get in touch and we'll sort it out.",
   },
   {
     q: "Is there a discount for seasonal businesses?",
+    cat: "price",
     a: "Yes. Contact us directly and we'll work out a seasonal arrangement. We'd rather keep you on a fair deal than lose you for 4 months.",
   },
   {
     q: "Where is my data stored?",
+    cat: "data",
     a: "All data is stored in the EU — Netherlands-based servers. We comply fully with GDPR.",
   },
   {
     q: "Do you offer discounts for non-profits or community clubs?",
+    cat: "price",
     a: "Yes. Contact us and we'll work something out.",
   },
 ];
@@ -99,26 +96,6 @@ const faq = [
     </div>
   </section>
 
-  <!-- Billing toggle -->
-  <section class="bg-[var(--color-cream)] pt-8 pb-0 px-6 lg:px-8">
-    <div class="max-w-5xl mx-auto flex justify-center">
-      <div class="inline-flex items-center bg-white border border-gray-200 rounded-xl p-1 gap-1">
-        <button
-          id="billing-monthly"
-          class="px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-[var(--color-forest)] text-white"
-        >
-          Monthly
-        </button>
-        <button
-          id="billing-annual"
-          class="px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-[var(--color-stone)] hover:text-[var(--color-charcoal)]"
-        >
-          Annual
-        </button>
-      </div>
-    </div>
-  </section>
-
   <!-- Pricing cards -->
   <section class="bg-[var(--color-cream)] py-12 px-6 lg:px-8">
     <div class="max-w-5xl mx-auto">
@@ -127,12 +104,7 @@ const faq = [
         <PricingCard
           tier="Starter"
           priceMonthly="\u20ac2"
-          priceAnnualMonthly="\u20ac1.67"
-          priceAnnual="\u20ac20"
           periodLabel=" per employee / month"
-          yearLabel=" per employee per year"
-          staffLimit="For example 20 employees: \u20ac40 a month"
-          staffLimitAnnual="For example 20 employees: \u20ac400 a year"
           features={starterFeatures}
           cta="Start free \u2192"
           ctaHref="/en/sign-up?plan=starter"
@@ -141,12 +113,7 @@ const faq = [
         <PricingCard
           tier="Pro"
           priceMonthly="\u20ac2.50"
-          priceAnnualMonthly="\u20ac2.08"
-          priceAnnual="\u20ac25"
           periodLabel=" per employee / month"
-          yearLabel=" per employee per year"
-          staffLimit="For example 20 employees: \u20ac50 a month"
-          staffLimitAnnual="For example 20 employees: \u20ac500 a year"
           features={proFeatures}
           cta="Try Pro free \u2192"
           ctaHref="/en/sign-up?plan=pro"
@@ -157,12 +124,7 @@ const faq = [
         <PricingCard
           tier="Business"
           priceMonthly="\u20ac3"
-          priceAnnualMonthly="\u20ac2.50"
-          priceAnnual="\u20ac30"
           periodLabel=" per employee / month"
-          yearLabel=" per employee per year"
-          staffLimit="For example 20 employees: \u20ac60 a month"
-          staffLimitAnnual="For example 20 employees: \u20ac600 a year"
           features={businessFeatures}
           cta="Try Business free \u2192"
           ctaHref="/en/sign-up?plan=business"
@@ -194,52 +156,17 @@ const faq = [
     </div>
   </section>
 
-  <!-- Competitive math -->
-  <section class="bg-white py-12 px-6 lg:px-8">
-    <div class="max-w-3xl mx-auto">
-      <div class="bg-[var(--color-cream)] rounded-2xl p-8">
-        <p class="text-xs font-semibold uppercase tracking-wider text-[var(--color-stone)] mb-4">The maths</p>
-        <p class="text-[var(--color-charcoal)] text-lg leading-relaxed mb-3">
-          Much scheduling software charges <strong>€2.50–€4 per staff member per month.</strong>
-        </p>
-        <p class="text-[var(--color-charcoal)] text-lg leading-relaxed">
-          With Gedekt you start at <strong class="text-[var(--color-forest)]">€2</strong>, with scheduling, hours, swaps and clocking included. A team of 25 pays <strong class="text-[var(--color-forest)]">€50 a month</strong>, or <strong class="text-[var(--color-forest)]">€62.50</strong> with automatic scheduling.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="bg-[var(--color-cream)] py-20 px-6 lg:px-8">
-    <div class="max-w-2xl mx-auto">
-      <SectionHeading title="Pricing questions" align="center" />
-      <div class="bg-[var(--color-amber)]/10 border border-[var(--color-amber)]/30 rounded-xl px-6 py-4 mb-6">
-        <p class="font-semibold text-[var(--color-charcoal)] text-sm mb-1">None of the plans quite fit?</p>
-          <p class="text-[var(--color-stone)] text-sm leading-relaxed">
-            Seasonal business, big team, or something else? Let us know — we'll work out a rate that works for you.<br /><a href="/en/contact" class="text-[var(--color-forest)] font-semibold hover:underline">Get in touch →</a>
-          </p>
-      </div>
-      <div class="space-y-3" id="faq-list">
-        {faq.map((item, i) => (
-          <div class="bg-white rounded-xl border border-gray-100 overflow-hidden">
-            <button
-              class="w-full text-left px-6 py-4 flex items-center justify-between font-medium text-[var(--color-charcoal)] hover:text-[var(--color-forest)] transition-colors"
-              aria-expanded="false"
-              data-faq-btn
-            >
-              {item.q}
-              <svg class="w-5 h-5 shrink-0 transition-transform duration-200 text-[var(--color-stone)]" viewBox="0 0 20 20" fill="currentColor" data-chevron>
-                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
-              </svg>
-            </button>
-            <div class="px-6 pb-0 max-h-0 overflow-hidden transition-all duration-300" data-faq-body>
-              <p class="text-[var(--color-stone)] pb-4 leading-relaxed">{item.a}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <!-- FAQ: search, categories and a one-at-a-time accordion -->
+  <PricingFaq
+    lang="en"
+    items={faq}
+    cats={[
+      { key: "price", label: "Pricing" },
+      { key: "start", label: "Free month" },
+      { key: "custom", label: "Customising" },
+      { key: "data", label: "Data" },
+    ]}
+  />
 
   <!-- Bottom CTA -->
   <section class="bg-[var(--color-forest)] py-20 px-6 lg:px-8">
@@ -252,47 +179,3 @@ const faq = [
 
 </BaseLayout>
 
-<script>
-  // Billing toggle
-  const monthlyBtn = document.getElementById("billing-monthly");
-  const annualBtn = document.getElementById("billing-annual");
-  const monthlyEls = document.querySelectorAll<HTMLElement>('[data-billing="monthly"]');
-  const annualEls = document.querySelectorAll<HTMLElement>('[data-billing="annual"]');
-
-  function setBilling(annual: boolean) {
-    monthlyEls.forEach((el) => el.classList.toggle("hidden", annual));
-    annualEls.forEach((el) => el.classList.toggle("hidden", !annual));
-    if (annual) {
-      monthlyBtn?.classList.remove("bg-[var(--color-forest)]", "text-white");
-      monthlyBtn?.classList.add("text-[var(--color-stone)]", "hover:text-[var(--color-charcoal)]");
-      annualBtn?.classList.add("bg-[var(--color-forest)]", "text-white");
-      annualBtn?.classList.remove("text-[var(--color-stone)]", "hover:text-[var(--color-charcoal)]");
-    } else {
-      annualBtn?.classList.remove("bg-[var(--color-forest)]", "text-white");
-      annualBtn?.classList.add("text-[var(--color-stone)]", "hover:text-[var(--color-charcoal)]");
-      monthlyBtn?.classList.add("bg-[var(--color-forest)]", "text-white");
-      monthlyBtn?.classList.remove("text-[var(--color-stone)]", "hover:text-[var(--color-charcoal)]");
-    }
-  }
-
-  monthlyBtn?.addEventListener("click", () => setBilling(false));
-  annualBtn?.addEventListener("click", () => setBilling(true));
-
-  document.querySelectorAll<HTMLButtonElement>("[data-faq-btn]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const body = btn.nextElementSibling as HTMLElement;
-      const chevron = btn.querySelector<SVGElement>("[data-chevron]");
-      const isOpen = btn.getAttribute("aria-expanded") === "true";
-
-      if (isOpen) {
-        btn.setAttribute("aria-expanded", "false");
-        body.style.maxHeight = "0";
-        chevron?.classList.remove("rotate-180");
-      } else {
-        btn.setAttribute("aria-expanded", "true");
-        body.style.maxHeight = body.scrollHeight + "px";
-        chevron?.classList.add("rotate-180");
-      }
-    });
-  });
-</script>
