@@ -2,9 +2,13 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PricingCard from "../components/PricingCard.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import Button from "../components/Button.astro";
+import DemoPopup from "../components/DemoPopup.astro";
+import RevealScript from "../components/RevealScript.astro";
+import { whatsappDemoUrl } from "../data/contact";
+import { whatsappPath } from "../data/whatsapp-icon";
 import { faqPage, softwareApplication } from "../data/seo";
 
+// Starter has everything except automatic scheduling (Pro) and the help assistant (Business).
 const starterFeatures = [
   { text: "Roosterbouwer met vaste diensten en templates", included: true },
   { text: "Afdelingen, functies en meerdere locaties", included: true },
@@ -20,7 +24,9 @@ const starterFeatures = [
   { text: "PWA mobiele app voor iedereen, agenda-koppeling", included: true },
   { text: "Rooster als PDF of Excel", included: true },
   { text: "Documenten per medewerker", included: true },
-  { text: "E-mailondersteuning", included: false },
+  { text: "E-mailondersteuning (1 werkdag)", included: true },
+  { text: "Automatisch roosteren", included: false, tag: "Pro" },
+  { text: "Hulpassistent (AI) voor beheerders", included: false, tag: "Business" },
 ];
 
 const proFeatures = [
@@ -28,7 +34,7 @@ const proFeatures = [
   { text: "Automatisch rooster genereren, de best mogelijke week", included: true },
   { text: "Roosterwensen: lange reeksen, losse vrije dagen", included: true },
   { text: "Automatisch rooster op een vaste dag", included: true },
-  { text: "E-mailondersteuning (1 werkdag)", included: true },
+  { text: "Hulpassistent (AI) voor beheerders", included: false, tag: "Business" },
 ];
 
 const businessFeatures = [
@@ -81,17 +87,19 @@ const faq = [
   jsonLd={[softwareApplication("nl"), faqPage(faq)]}
 >
 
-  <!-- Hero -->
-  <section class="bg-[var(--color-cream)] pt-32 pb-12 px-6 lg:px-8">
-    <div class="max-w-3xl mx-auto text-center">
-      <h1 class="font-display font-bold text-4xl md:text-5xl text-[var(--color-charcoal)] leading-tight mb-4">
-        Vaste prijs.<br/>Geen verrassingen per medewerker.
+  <!-- Hero (data-hm-hero is the anchor RevealScript uses: everything below floats up on scroll) -->
+  <section data-hm-hero class="relative overflow-hidden text-white pt-32 pb-24 px-6 lg:px-8" style="background: radial-gradient(120% 90% at 80% 0%, #2d6a4f 0%, #1b4332 45%, #10291f 100%)">
+    <div class="absolute -right-24 top-10 w-80 h-80 rounded-full bg-[#d97706] opacity-40 blur-[70px] pointer-events-none" aria-hidden="true"></div>
+    <div class="relative max-w-3xl mx-auto text-center">
+      <h1 class="font-display font-bold text-4xl md:text-6xl leading-tight mb-4">
+        Vaste prijs.<br /><span class="text-[#FBBF24]">Geen kosten per medewerker.</span>
       </h1>
-      <p class="text-lg text-[var(--color-stone)] leading-relaxed">
-        Geen contracten. Op elk moment opzegbaar. Begint bij €10/maand.
+      <p class="text-lg md:text-xl text-white/85 leading-relaxed">
+        Geen contracten. Op elk moment opzegbaar. Begint bij €10 per maand.
       </p>
-      <p class="inline-flex items-center gap-2 mt-6 bg-[var(--color-amber)]/15 border border-[var(--color-amber)]/30 text-[var(--color-charcoal)] text-lg font-semibold rounded-full px-6 py-3">
-        <svg class="w-5 h-5 text-[var(--color-amber)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 01-2 2H7a2 2 0 01-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 010-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 010 5"/></svg> Eerste maand gratis op elk plan — geen betaalgegevens nodig
+      <p class="inline-flex items-center gap-2 mt-7 bg-white/10 border border-white/20 backdrop-blur-sm text-white font-semibold rounded-full px-6 py-3">
+        <svg class="w-5 h-5 text-[#FBBF24] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 01-2 2H7a2 2 0 01-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 010-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 010 5"/></svg>
+        Eerste maand gratis op elk plan, zonder betaalgegevens
       </p>
     </div>
   </section>
@@ -108,9 +116,9 @@ const faq = [
         </button>
         <button
           id="billing-annual"
-          class="px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-[var(--color-stone)] hover:text-[var(--color-charcoal)]"
+          class="px-4 sm:px-5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-all duration-200 text-[var(--color-stone)] hover:text-[var(--color-charcoal)]"
         >
-          Jaarlijks
+          Jaarlijks <span class="ml-1 whitespace-nowrap text-[11px] font-bold uppercase tracking-wide text-[var(--color-amber)]">2 mnd gratis</span>
         </button>
       </div>
     </div>
@@ -128,7 +136,7 @@ const faq = [
           priceAnnual="\u20ac100"
           staffLimit="Tot 15 medewerkers"
           features={starterFeatures}
-          cta="Start gratis \u2192"
+          cta="Start gratis"
           ctaHref="/aanmelden?plan=starter"
         />
 
@@ -139,7 +147,7 @@ const faq = [
           priceAnnual="\u20ac200"
           staffLimit="Tot 25 medewerkers"
           features={proFeatures}
-          cta="Probeer Pro gratis \u2192"
+          cta="Probeer Pro gratis"
           ctaHref="/aanmelden?plan=pro"
           highlighted={true}
           badge="Meest populair"
@@ -152,7 +160,7 @@ const faq = [
           priceAnnual="\u20ac500"
           staffLimit="26 tot 50 medewerkers"
           features={businessFeatures}
-          cta="Probeer Business gratis \u2192"
+          cta="Probeer Business gratis"
           ctaHref="/aanmelden?plan=business"
         />
       </div>
@@ -161,23 +169,6 @@ const faq = [
           <strong>Meer dan 50 medewerkers?</strong> <span class="text-[var(--color-stone)]">Dan spreken we samen een prijs af die past bij je team en locaties.</span>
         </p>
         <a href="/contact" class="shrink-0 text-[var(--color-forest)] font-semibold hover:underline">Neem contact op →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Callout -->
-  <section class="bg-white py-14 px-6 lg:px-8">
-    <div class="max-w-2xl mx-auto">
-      <div class="bg-[#E8F5EE] border border-[var(--color-forest)]/20 rounded-2xl p-8 text-center">
-        <div class="w-12 h-12 bg-[var(--color-forest)] rounded-xl flex items-center justify-center mx-auto mb-4">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          </svg>
-        </div>
-        <h3 class="font-display font-bold text-2xl text-[var(--color-charcoal)] mb-3">Eerst een maand gratis</h3>
-        <p class="text-[var(--color-charcoal)] leading-relaxed">
-          <strong>Elk plan begint met een gratis maand</strong>, zonder betaalgegevens. Daarna kies je zelf of je doorgaat — er wordt niets automatisch afgeschreven. Geen kosten per medewerker, geen verrassingen op de factuur.
-        </p>
       </div>
     </div>
   </section>
@@ -229,14 +220,23 @@ const faq = [
     </div>
   </section>
 
-  <!-- Afsluiting CTA -->
-  <section class="bg-[var(--color-forest)] py-20 px-6 lg:px-8">
+  <!-- Afsluiting CTA: the same ways to start as on the homepage -->
+  <section class="bg-[var(--color-dark)] py-20 px-6 lg:px-8">
     <div class="max-w-2xl mx-auto text-center text-white">
-      <h2 class="font-display font-bold text-3xl mb-4">Klaar om te beginnen?</h2>
-      <p class="text-white/80 mb-8">Eerste maand gratis, daarna vanaf €10/maand. Geen jaarcontract. Maak vandaag je eerste rooster.</p>
-      <Button href="/aanmelden" variant="secondary" size="lg">Aan de slag →</Button>
+      <h2 class="font-display font-bold text-3xl md:text-4xl mb-4">Klaar om te beginnen?</h2>
+      <p class="text-white/80 mb-8">Eerste maand gratis, daarna vanaf €10 per maand. Geen jaarcontract.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <a href="/aanmelden" class="w-full sm:w-auto bg-[var(--color-amber)] hover:bg-[var(--color-amber-light)] text-white font-semibold text-base px-8 py-4 rounded-xl transition-colors shadow-[0_10px_40px_-8px_rgba(217,119,6,0.7)]">Probeer een maand gratis</a>
+        <a href={whatsappDemoUrl} target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold text-base px-8 py-4 rounded-xl transition-colors">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={whatsappPath} /></svg>
+          Vraag een demo via WhatsApp
+        </a>
+      </div>
     </div>
   </section>
+
+  <DemoPopup />
+  <RevealScript />
 
 </BaseLayout>
 

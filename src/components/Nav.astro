@@ -16,6 +16,7 @@ const alternatePath = translatedPath(normalised) ?? (isNL ? "/en/" : "/");
 
 const links = isNL
   ? [
+      { href: "/",              label: "Home" },
       { href: "/prijzen",       label: "Prijzen" },
       { href: "/gidsen",        label: "Gidsen" },
       { href: "/handleiding",   label: "Help" },
@@ -23,6 +24,7 @@ const links = isNL
       { href: "/over-ons",      label: "Over ons" },
     ]
   : [
+      { href: "/en",               label: "Home" },
       { href: "/en/product-tour",  label: "Product" },
       { href: "/en/how-it-works",  label: "How It Works" },
       { href: "/en/pricing",       label: "Pricing" },
@@ -37,11 +39,14 @@ const featuresHref = isNL ? "/hoe-het-werkt" : "/en/how-it-works";
 const demoLinks = demos.map((d) => ({ href: demoHref(d, isNL ? "nl" : "en"), label: d.menuLabel[isNL ? "nl" : "en"] }));
 const allFeaturesLabel = isNL ? "Alles over hoe het werkt" : "Everything about how it works";
 const seeItLabel = isNL ? "Zie hoe het werkt" : "See how it works";
+// The page you are on gets a green pill. Home only matches exactly (every /en page starts with /en).
+const homeHref = isNL ? "/" : "/en";
+const isActive = (href: string) => (href === homeHref ? normalised === href : normalised === href || normalised.startsWith(href + "/"));
 const linkClass = (href: string) => [
-  "text-sm font-medium whitespace-nowrap transition-colors duration-200 hover:text-[var(--color-amber)]",
-  normalised === href || normalised.startsWith(href + "/")
-    ? "text-[var(--color-forest)] font-semibold"
-    : "text-[var(--color-charcoal)]",
+  "text-sm font-medium whitespace-nowrap transition-colors duration-200 rounded-full px-2 xl:px-3 py-1.5",
+  isActive(href)
+    ? "bg-[var(--color-forest)] text-white font-semibold"
+    : "text-[var(--color-charcoal)] hover:text-[var(--color-amber)]",
 ];
 
 const ctaLabel = isNL ? "Aan de slag →" : "Get started →";
@@ -59,7 +64,7 @@ const ctaLabel = isNL ? "Aan de slag →" : "Get started →";
     </a>
 
     <!-- Desktop nav -->
-    <nav class="hidden lg:flex items-center gap-4 xl:gap-8" aria-label="Main navigation">
+    <nav class="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Main navigation">
       {links.map((l) => l.href === featuresHref ? (
         <div class="relative group">
           <a href={l.href} class:list={[...linkClass(l.href), "inline-flex items-center gap-1"]} aria-haspopup="true">
@@ -146,7 +151,7 @@ const ctaLabel = isNL ? "Aan de slag →" : "Get started →";
   <nav class="flex flex-col gap-6" aria-label="Mobile navigation">
     {links.map((l) => (
       <div>
-        <a href={l.href} class="text-2xl font-display font-semibold text-[var(--color-charcoal)] hover:text-[var(--color-forest)]">
+        <a href={l.href} class:list={["text-2xl font-display font-semibold hover:text-[var(--color-forest)]", isActive(l.href) ? "text-[var(--color-forest)] border-l-4 border-[var(--color-forest)] pl-3" : "text-[var(--color-charcoal)]"]}>
           {l.label}
         </a>
         {l.href === featuresHref && (
