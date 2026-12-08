@@ -89,6 +89,7 @@ const beats = [
     const names = ["build-sluitdiensten", "build-weer", "build-look"];
     const FEAT = 2; // last shift (reduced motion shows this one)
     const cuts = [[0, 5.2, 9.6], [0, 6.3, 10.3], [0, 5.8, 10.4]]; // per clip: seconds where typing, building and "ready" start
+    const starts = [0, 1.25, 1.25]; // seconds to skip at the start of each clip
     const FADE = 700; // ms, crossfade between clips
     const beatEls = hero.querySelectorAll<HTMLElement>("[data-beat]");
     const lows = hero.querySelectorAll<HTMLElement>("[data-low]");
@@ -130,8 +131,18 @@ const beats = [
       fading = true;
       const old = front;
       const next = 1 - front;
+      let seeked = false;
       const go = () => {
-        vids[next].currentTime = 0;
+        // These clips open on the roster page for a second; start on the "Hulp" page instead.
+        const start = starts[target];
+        if (start > 0 && !seeked) {
+          const again = () => { if (seeked) return; seeked = true; go(); };
+          vids[next].currentTime = start;
+          vids[next].addEventListener("seeked", again, { once: true });
+          setTimeout(again, 500); // in case "seeked" never fires
+          return;
+        }
+        if (start === 0) vids[next].currentTime = 0;
         vids[next].play().catch(() => {});
         vids[next].classList.add("is-front");
         vids[old].classList.remove("is-front");
