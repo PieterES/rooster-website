@@ -28,21 +28,34 @@ const beats = [
     <span class="hm-grid"></span>
   </div>
 
-  <div class="relative w-full max-w-6xl mx-auto px-6 lg:px-8 pt-28 pb-14 grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-12 items-center">
-    <div class="text-center lg:text-left">
+  <div class="relative w-full max-w-6xl mx-auto px-6 lg:px-8 pt-28 pb-12 grid lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-[auto_auto] gap-x-12 gap-y-8 items-center">
+    <div class="text-center lg:text-left lg:self-end lg:col-start-1 lg:row-start-1">
       <h1 class="font-display font-bold text-[2rem] sm:text-5xl xl:text-6xl leading-[1.08] mb-5">
         {t("Jouw rooster,", "Your schedule,")}<br /><span class="text-[#FBBF24]">{t("jouw app.", "your app.")}</span>
       </h1>
-      <!-- shift 1: beats follow the clip; shift 2: the subtitle; shift 3: everything that is included -->
-      <div class="hm-texts">
-        {beats.map((b, i) => <p class:list={["hm-beat font-display font-semibold text-[1.35rem] sm:text-3xl", i === 0 && "is-on"]} data-beat={i}>{b}</p>)}
-        <p class="hm-sub text-base sm:text-xl text-white/85 leading-relaxed" data-sub>
+      <!-- above the phone: fixed text -->
+      <p class="font-display font-semibold text-[1.35rem] sm:text-3xl">{beats[2]}</p>
+    </div>
+
+    <div class="relative flex flex-col items-center lg:col-start-2 lg:row-start-1 lg:row-span-2">
+      <div class="hm-phone-glow" aria-hidden="true"></div>
+      <div class="hm-phone" data-hm-phone>
+        <!-- two stacked videos so one clip can fade into the next -->
+        <video data-hm-video class="is-front" muted playsinline preload="metadata" poster={`/videos/build-sluitdiensten-${lang}.jpg`} aria-label={t("Een aanvraag voor een eigen pagina wordt in de app getypt, gebouwd en staat even later in de app", "A request for your own page is typed in the app, built, and shortly after it is in the app")}></video>
+        <video data-hm-video muted playsinline preload="auto" aria-hidden="true"></video>
+      </div>
+    </div>
+
+    <!-- below the phone: one text per clip. Swipe left/right to change clip. -->
+    <div class="text-center lg:text-left lg:self-start lg:col-start-1 lg:row-start-2">
+      <div class="hm-texts" data-swipe>
+        <p class="hm-low is-on text-base sm:text-xl text-white/85 leading-relaxed" data-low="0">
           {t(
-            "Iedere zaak is anders, maar iedere roosterapp werkt hetzelfde. Gedekt is een complete roosterapp die zich aanpast aan jullie wensen. Vanaf €2 per medewerker per maand.",
-            "Every venue is different, but every scheduling app works the same. Gedekt is a complete scheduling app that adapts to what you need. From €2 per employee per month.",
+            "Iedere zaak is anders, maar iedere roosterapp werkt hetzelfde. Gedekt is een complete roosterapp die zich aanpast aan jullie wensen. Maar €2 per medewerker per maand.",
+            "Every venue is different, but every scheduling app works the same. Gedekt is a complete scheduling app that adapts to what you need. Only €2 per employee per month.",
           )}
         </p>
-        <div class="hm-feat" data-feat>
+        <div class="hm-low" data-low="1">
           <p class="font-display font-semibold text-[1.35rem] sm:text-3xl leading-snug">{t("Alles inbegrepen in de prijs.", "Everything included in the price.")}</p>
           <p class="mt-2 text-sm sm:text-lg text-white/85 leading-relaxed">
             {t(
@@ -51,18 +64,12 @@ const beats = [
             )}
           </p>
         </div>
-      </div>
-    </div>
-
-    <div class="relative flex flex-col items-center">
-      <div class="hm-phone-glow" aria-hidden="true"></div>
-      <div class="hm-phone" data-hm-phone>
-        <!-- two stacked videos so one clip can fade into the next -->
-        <video data-hm-video class="is-front" muted playsinline preload="metadata" poster={`/videos/build-sluitdiensten-${lang}.jpg`} aria-label={t("Een aanvraag voor een eigen pagina wordt in de app getypt, gebouwd en staat even later in de app", "A request for your own page is typed in the app, built, and shortly after it is in the app")}></video>
-        <video data-hm-video muted playsinline preload="auto" aria-hidden="true"></video>
-      </div>
-      <div class="mt-6 flex gap-2 flex-wrap justify-center">
-        {clips.map((c, i) => <button type="button" class:list={["hm-chip", i === 0 && "is-on"]} data-clip={c.name} data-i={i}>{c.label}</button>)}
+        <p class="hm-low text-base sm:text-xl text-white/85 leading-relaxed" data-low="2">
+          {t(
+            "Vertel in je eigen woorden wat je wilt, bijvoorbeeld een pagina voor sluitdiensten. Wij bouwen het voor je en even later staat het in je app.",
+            "Tell us in your own words what you want, for example a page for closing duties. We build it for you and shortly after it is in your app.",
+          )}
+        </p>
       </div>
     </div>
   </div>
@@ -74,14 +81,10 @@ const beats = [
   const vids = [...(hero?.querySelectorAll<HTMLVideoElement>("[data-hm-video]") ?? [])];
   if (hero && vids.length === 2) {
     const names = ["build-sluitdiensten", "build-weer", "build-look"];
-    const SUB = 1; // shift that shows the subtitle
-    const FEAT = 2; // shift that shows the "everything included" text
+    const FEAT = 2; // last shift (reduced motion shows this one)
     const cuts = [0, 5.2, 9.6]; // seconds where typing, building and "ready" start in these clips
     const FADE = 700; // ms, crossfade between clips
-    const beats = hero.querySelectorAll<HTMLElement>("[data-beat]");
-    const sub = hero.querySelector<HTMLElement>("[data-sub]")!;
-    const feat = hero.querySelector<HTMLElement>("[data-feat]")!;
-    const chips = hero.querySelectorAll<HTMLElement>("[data-clip]");
+    const lows = hero.querySelectorAll<HTMLElement>("[data-low]");
     const phone = hero.querySelector<HTMLElement>("[data-hm-phone]")!;
     const ext = vids[0].canPlayType("video/webm") ? "webm" : "mp4";
     const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
@@ -99,21 +102,13 @@ const beats = [
     const setBeat = (b: number) => {
       if (b === beat) return;
       beat = b;
-      phone.classList.toggle("is-ready", b === 2);
-      if (clip !== 0) return; // only shift 1 uses the beats
-      beats.forEach((el, i) => {
-        el.classList.toggle("is-on", i === b);
-        el.classList.toggle("is-past", i < b);
-      });
+      phone.classList.toggle("is-ready", b === 2); // glow once the app is "ready"
     };
-    // Text for the shift that just started: beats, subtitle or the list.
+    // Text for the shift that just started: the text below follows the clip, the steps above settle on the last one.
     const showText = () => {
       beat = -1;
-      sub.classList.toggle("is-on", clip === SUB);
-      feat.classList.toggle("is-on", clip === FEAT);
-      if (clip !== 0) beats.forEach((el) => el.classList.remove("is-on", "is-past"));
-      else setBeat(0);
-      chips.forEach((c) => c.classList.toggle("is-on", Number(c.dataset.i) === clip));
+      lows.forEach((el, i) => el.classList.toggle("is-on", i === clip));
+      if (clip === 0) setBeat(0);
     };
 
     // Fade the target clip in over the current one, then preload the clip after it on the old video.
@@ -153,13 +148,17 @@ const beats = [
       v.addEventListener("ended", () => idx === front && crossfade());
     });
 
-    // The labels under the phone jump to that shift.
-    chips.forEach((c) =>
-      c.addEventListener("click", () => {
-        const i = Number(c.dataset.i);
-        if (i !== clip) crossfade(i);
-      }),
-    );
+    // Swipe the text (or the phone) left/right to change shift.
+    let sx = 0;
+    let sy = 0;
+    [hero.querySelector<HTMLElement>("[data-swipe]")!, phone].forEach((el) => {
+      el.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+      el.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - sx;
+        if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(e.changedTouches[0].clientY - sy)) return;
+        crossfade((clip + (dx < 0 ? 1 : names.length - 1)) % names.length);
+      }, { passive: true });
+    });
 
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || saver) {
       clip = FEAT; // no video: the poster and the full text
@@ -229,15 +228,13 @@ const beats = [
   .hm-texts > * {
     grid-area: 1 / 1;
   }
-  .hm-sub,
-  .hm-feat {
+  .hm-low {
     opacity: 0;
     transform: translate3d(0, 22px, 0);
     filter: blur(6px);
     transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.7s ease;
   }
-  .hm-sub.is-on,
-  .hm-feat.is-on {
+  .hm-low.is-on {
     opacity: 1;
     transform: none;
     filter: none;
@@ -299,24 +296,8 @@ const beats = [
   .hm-phone.is-ready {
     box-shadow: 0 40px 90px -20px rgba(0, 0, 0, 0.6), 0 0 60px 6px rgba(251, 191, 36, 0.45), 0 0 0 1.5px rgba(255, 255, 255, 0.14) inset, 0 0 0 1px #000;
   }
-  .hm-chip {
-    cursor: pointer;
-    font-size: 0.75rem;
-    padding: 0.35rem 0.8rem;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: rgba(255, 255, 255, 0.6);
-    transition: all 0.4s ease;
-  }
-  .hm-chip:not(.is-on):hover {
-    color: #fff;
-    border-color: rgba(255, 255, 255, 0.5);
-  }
-  .hm-chip.is-on {
-    background: #fbbf24;
-    border-color: #fbbf24;
-    color: #1b4332;
-    font-weight: 600;
+  .hm-texts {
+    touch-action: pan-y;
   }
   @media (prefers-reduced-motion: reduce) {
     .hm-blob,

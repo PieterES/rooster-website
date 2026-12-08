@@ -52,12 +52,31 @@ const ctaLabel = isNL ? "Gratis demo" : "Free demo";
   id="site-nav"
   class="fixed top-0 left-0 right-0 z-50 bg-[#FAFAF7] border-b border-gray-100 shadow-sm"
 >
-  <div class="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between h-16">
-    <!-- Logo -->
-    <a href={isNL ? "/" : "/en/"} class="flex items-center gap-2 font-display font-700 text-xl" aria-label="Gedekt home">
-      <img src="/favicon.svg" alt="Gedekt logo" width="28" height="28" class="rounded-md" />
-      <span class="text-[var(--color-charcoal)]">Gedekt</span>
-    </a>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+    <!-- Hamburger (mobile, left) + logo -->
+    <div class="flex items-center gap-2">
+      <!-- Mobile hamburger -->
+      <button
+        id="mobile-menu-btn"
+        class="lg:hidden p-2 -ml-2 rounded-lg text-[var(--color-charcoal)]"
+        aria-label="Open menu"
+        aria-expanded="false"
+      >
+        <svg id="icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <svg id="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="hidden">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <a href={isNL ? "/" : "/en/"} class="flex items-center gap-2 font-display font-700 text-xl" aria-label="Gedekt home">
+        <img src="/favicon.svg" alt="Gedekt logo" width="28" height="28" class="rounded-md" />
+        <span class="text-[var(--color-charcoal)]">Gedekt</span>
+      </a>
+    </div>
 
     <!-- Desktop nav -->
     <nav class="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Main navigation">
@@ -118,23 +137,31 @@ const ctaLabel = isNL ? "Gratis demo" : "Free demo";
       </a>
     </div>
 
-    <!-- Mobile hamburger -->
-    <button
-      id="mobile-menu-btn"
-      class="lg:hidden p-2 rounded-lg text-[var(--color-charcoal)]"
-      aria-label="Open menu"
-      aria-expanded="false"
-    >
-      <svg id="icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <line x1="3" y1="6" x2="21" y2="6"/>
-        <line x1="3" y1="12" x2="21" y2="12"/>
-        <line x1="3" y1="18" x2="21" y2="18"/>
-      </svg>
-      <svg id="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="hidden">
-        <line x1="18" y1="6" x2="6" y2="18"/>
-        <line x1="6" y1="6" x2="18" y2="18"/>
-      </svg>
-    </button>
+
+    <!-- Mobile: language + demo on the right -->
+    <div class="lg:hidden flex items-center gap-2 whitespace-nowrap">
+      <div class="flex items-center text-xs font-medium">
+        <a
+          href={isNL ? normalised : alternatePath}
+          hreflang="nl"
+          aria-label="Schakel naar Nederlands"
+          class:list={["px-1.5 py-1", isNL ? "text-[var(--color-forest)] font-semibold" : "text-[var(--color-stone)]"]}
+        >NL</a>
+        <span class="text-gray-300">|</span>
+        <a
+          href={!isNL ? normalised : alternatePath}
+          hreflang="en"
+          aria-label="Switch to English"
+          class:list={["px-1.5 py-1", !isNL ? "text-[var(--color-forest)] font-semibold" : "text-[var(--color-stone)]"]}
+        >EN</a>
+      </div>
+      <a
+        href={isNL ? "/aanmelden" : "/en/sign-up"}
+        class="bg-[var(--color-forest)] text-white text-xs font-semibold px-3 py-2 rounded-lg"
+      >
+        {ctaLabel}
+      </a>
+    </div>
   </div>
 </header>
 

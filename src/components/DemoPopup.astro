@@ -1,6 +1,6 @@
 ---
 // Homepage pop-up at the bottom: ask for a demo on WhatsApp (to the business number in
-// src/data/contact.ts) or start the free month. Shows after 6 seconds or some scrolling, waits while
+// src/data/contact.ts) or start the free month. Shows after 3 seconds or some scrolling, waits while
 // the cookie banner is open, and stays closed for the rest of the tab session once dismissed.
 import { whatsappDemoUrl, whatsappDemoUrlEn } from "../data/contact";
 import { whatsappPath } from "../data/whatsapp-icon";
@@ -40,7 +40,7 @@ const wa = lang === "nl" ? whatsappDemoUrl : whatsappDemoUrlEn;
       pop.hidden = false;
       requestAnimationFrame(() => pop.classList.add("is-in"));
     };
-    setTimeout(show, 6000);
+    setTimeout(show, 3000);
     addEventListener("scroll", () => scrollY > innerHeight * 0.6 && show(), { passive: true });
     pop.querySelector("[data-hm-popup-x]")!.addEventListener("click", () => {
       pop.classList.remove("is-in");

@@ -34,10 +34,12 @@ const still = (id: string) => stills[`../assets/home-ring/${id}${ringSuffix(lang
       </div>
       <button type="button" class="hm-arrow" data-step="1" aria-label={t("Volgende pagina", "Next page")}>→</button>
     </div>
-    <!-- every page of the side you are on; the one in view is highlighted -->
-    <div class="hm-tabs" data-tabs>
-      {ringCards.map((c, i) => <button type="button" class="hm-tab" data-tab={i} data-tabside={c.side}>{c.title}</button>)}
-    </div>
+  </div>
+
+  <!-- phone: the caption sits above the screens -->
+  <div class="relative max-w-2xl mx-auto px-6 text-center hm-caption sm:hidden mt-4" aria-live="polite">
+    <p class="font-display font-bold text-base text-[var(--color-forest)] mb-0.5" data-cap-title></p>
+    <p class="text-[var(--color-stone)] text-sm" data-cap-text></p>
   </div>
 
   <div class="hm-deck" data-deck tabindex="0" aria-label={t("Galerij van app-schermen. Veeg of gebruik de pijltjestoetsen.", "Gallery of app screens. Swipe or use the arrow keys.")}>
@@ -55,9 +57,8 @@ const still = (id: string) => stills[`../assets/home-ring/${id}${ringSuffix(lang
     </div>
   </div>
 
-  <div class="relative max-w-2xl mx-auto px-6 text-center hm-caption" aria-live="polite">
-    <p class="text-[var(--color-stone)] text-sm sm:hidden" data-cap-text></p>
-    <p class="hidden sm:block text-[var(--color-stone)] text-base leading-relaxed" data-cap-detail></p>
+  <div class="relative max-w-2xl mx-auto px-6 text-center hm-caption hidden sm:block" aria-live="polite">
+    <p class="text-[var(--color-stone)] text-base leading-relaxed" data-cap-detail></p>
   </div>
 </section>
 
@@ -108,6 +109,7 @@ const still = (id: string) => stills[`../assets/home-ring/${id}${ringSuffix(lang
       el.textContent = txt;
       el.classList.add("in");
     };
+    fill("[data-cap-title]", c.title);
     fill("[data-cap-text]", c.caption);
     fill("[data-cap-detail]", c.detail);
     section.dataset.side = c.side;
@@ -115,11 +117,6 @@ const still = (id: string) => stills[`../assets/home-ring/${id}${ringSuffix(lang
       const on = b.dataset.side === c.side;
       b.classList.toggle("is-on", on);
       b.setAttribute("aria-pressed", String(on));
-    });
-    section.querySelectorAll<HTMLElement>("[data-tab]").forEach((t) => {
-      const on = Number(t.dataset.tab) === idx;
-      t.classList.toggle("is-on", on);
-      t.setAttribute("aria-current", String(on));
     });
   };
 
@@ -167,7 +164,6 @@ const still = (id: string) => stills[`../assets/home-ring/${id}${ringSuffix(lang
   };
 
   section.querySelectorAll<HTMLButtonElement>(".hm-toggle [data-side]").forEach((b) => b.addEventListener("click", () => setSide(b.dataset.side!)));
-  section.querySelectorAll<HTMLElement>("[data-tab]").forEach((t) => t.addEventListener("click", () => goTo(cards[Number(t.dataset.tab)])));
   section.querySelectorAll<HTMLElement>("[data-step]").forEach((b) => b.addEventListener("click", () => step(Number(b.dataset.step))));
   deck.addEventListener("scroll", draw, { passive: true });
   deck.addEventListener("keydown", (e) => {
@@ -228,6 +224,11 @@ const still = (id: string) => stills[`../assets/home-ring/${id}${ringSuffix(lang
     inset: 0;
     background: radial-gradient(60% 40% at 50% 55%, rgba(27, 67, 50, 0.1), transparent 70%), radial-gradient(40% 30% at 85% 10%, rgba(217, 119, 6, 0.1), transparent 70%);
     pointer-events: none;
+  }
+  @media (max-width: 639px) {
+    .hm-deck {
+      margin-top: -0.4rem !important;
+    }
   }
   .hm-deck {
     position: relative;
@@ -388,38 +389,8 @@ const still = (id: string) => stills[`../assets/home-ring/${id}${ringSuffix(lang
     color: #fff;
     box-shadow: 0 6px 18px -6px rgba(27, 67, 50, 0.6);
   }
-  .hm-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.35rem;
-    margin-top: 0.85rem;
-  }
-  .hm-tab {
-    padding: 0.28rem 0.6rem;
-    border-radius: 999px;
-    font-size: 0.74rem;
-    font-weight: 600;
-    color: var(--color-stone);
-    background: rgba(27, 67, 50, 0.06);
-    transition: all 0.3s ease;
-  }
-  .hm-tab.is-on {
-    background: var(--color-forest);
-    color: #fff;
-    box-shadow: 0 6px 14px -6px rgba(27, 67, 50, 0.7);
-  }
-  /* only the pages of the side you are looking at */
-  .hm-ring[data-side="employee"] .hm-tab[data-tabside="admin"],
-  .hm-ring[data-side="admin"] .hm-tab[data-tabside="employee"] {
-    display: none;
-  }
-  .hm-ring[data-side="admin"] .hm-tab.is-on {
-    background: var(--color-amber);
-    box-shadow: 0 6px 14px -6px rgba(217, 119, 6, 0.8);
-  }
   .hm-caption {
-    min-height: 3.2rem;
+    min-height: 4.2rem;
   }
   @media (min-width: 640px) {
     .hm-caption {
