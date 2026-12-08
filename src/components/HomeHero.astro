@@ -1,0 +1,215 @@
+---
+// Homepage hero: headline and, beside/above a static phone, three beats that follow the phone's
+// clip (request typed → built → in the app). The three "build" demo clips play one after another.
+const clips = [
+  { name: "build-sluitdiensten", label: "Een eigen pagina" },
+  { name: "build-weer", label: "Weer bij elke dienst" },
+  { name: "build-look", label: "Een eigen look" },
+];
+const beats = ["Beschrijf wat je wilt.", "Wij bouwen het meteen.", "Even later staat het in je app."];
+---
+
+<section data-hm-hero class="hm-hero relative overflow-hidden text-white min-h-[100svh] flex items-center">
+  <div class="hm-hero-bg" aria-hidden="true">
+    <span class="hm-blob hm-blob-1"></span>
+    <span class="hm-blob hm-blob-2"></span>
+    <span class="hm-grid"></span>
+  </div>
+
+  <div class="relative w-full max-w-6xl mx-auto px-6 lg:px-8 pt-28 pb-14 grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-12 items-center">
+    <div class="text-center lg:text-left">
+      <h1 class="font-display font-bold text-[2.5rem] sm:text-6xl xl:text-7xl leading-[1.05] mb-5">
+        Jouw rooster, <span class="text-[#FBBF24]">jouw app.</span>
+      </h1>
+      <div class="relative h-[3.4rem] sm:h-[4.2rem]" aria-live="polite">
+        {beats.map((b, i) => <p class:list={["hm-beat font-display font-semibold text-[1.35rem] sm:text-3xl", i === 0 && "is-on"]} data-beat={i}>{b}</p>)}
+      </div>
+    </div>
+
+    <div class="relative flex flex-col items-center">
+      <div class="hm-phone-glow" aria-hidden="true"></div>
+      <div class="hm-phone" data-hm-phone>
+        <video
+          data-hm-video
+          muted
+          playsinline
+          preload="metadata"
+          poster="/videos/build-sluitdiensten-nl.jpg"
+          aria-label="Een aanvraag voor een eigen pagina wordt in de app getypt, gebouwd en staat even later in de app"
+        ></video>
+      </div>
+      <div class="mt-6 flex gap-2 flex-wrap justify-center">
+        {clips.map((c, i) => <span class:list={["hm-chip", i === 0 && "is-on"]} data-clip={c.name}>{c.label}</span>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const hero = document.querySelector<HTMLElement>("[data-hm-hero]");
+  const video = hero?.querySelector<HTMLVideoElement>("[data-hm-video]");
+  if (hero && video) {
+    const names = ["build-sluitdiensten", "build-weer", "build-look"];
+    const cuts = [0, 5.2, 9.6]; // seconds where typing, building and "ready" start in these clips
+    const beats = hero.querySelectorAll<HTMLElement>("[data-beat]");
+    const chips = hero.querySelectorAll<HTMLElement>("[data-clip]");
+    const phone = hero.querySelector<HTMLElement>("[data-hm-phone]")!;
+    const ext = video.canPlayType("video/webm") ? "webm" : "mp4";
+    const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+    let clip = 0;
+    let beat = -1;
+
+    const setBeat = (b: number) => {
+      if (b === beat) return;
+      beat = b;
+      beats.forEach((el, i) => {
+        el.classList.toggle("is-on", i === b);
+        el.classList.toggle("is-past", i < b);
+      });
+      phone.classList.toggle("is-ready", b === 2);
+    };
+    const load = (i: number) => {
+      clip = i;
+      video.src = `/videos/${names[i]}-nl.${ext}`;
+      chips.forEach((c) => c.classList.toggle("is-on", c.dataset.clip === names[i]));
+      video.play().catch(() => {});
+    };
+
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || saver) {
+      setBeat(2); // no video: the poster and the final line
+    } else {
+      load(0);
+      video.addEventListener("timeupdate", () => {
+        const t = video.currentTime;
+        setBeat(t >= cuts[2] ? 2 : t >= cuts[1] ? 1 : 0);
+      });
+      video.addEventListener("ended", () => {
+        setBeat(-1);
+        load((clip + 1) % names.length);
+      });
+      new IntersectionObserver(([e]) => (e.isIntersecting ? video.play().catch(() => {}) : video.pause()), { threshold: 0.2 }).observe(hero);
+    }
+  }
+</script>
+
+<style>
+  .hm-hero {
+    background: radial-gradient(120% 90% at 80% 10%, #2d6a4f 0%, #1b4332 45%, #10291f 100%);
+  }
+  .hm-hero-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .hm-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.55;
+  }
+  .hm-blob-1 {
+    width: 360px;
+    height: 360px;
+    right: -80px;
+    top: 8%;
+    background: #d97706;
+    animation: hm-drift 14s ease-in-out infinite alternate;
+  }
+  .hm-blob-2 {
+    width: 300px;
+    height: 300px;
+    left: -100px;
+    bottom: 5%;
+    background: #52b788;
+    opacity: 0.35;
+    animation: hm-drift 18s ease-in-out infinite alternate-reverse;
+  }
+  .hm-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(70% 60% at 60% 40%, #000, transparent);
+  }
+  @keyframes hm-drift {
+    to {
+      transform: translate3d(-40px, 50px, 0) scale(1.15);
+    }
+  }
+  .hm-beat {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    filter: blur(6px);
+    transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.55s ease;
+  }
+  .hm-beat.is-on {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .hm-beat.is-past:not(.is-on) {
+    transform: translate3d(0, -22px, 0);
+  }
+  .hm-phone-glow {
+    position: absolute;
+    width: 120%;
+    aspect-ratio: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -52%);
+    background: radial-gradient(closest-side, rgba(251, 191, 36, 0.38), transparent 70%);
+    animation: hm-pulse 4s ease-in-out infinite;
+  }
+  @keyframes hm-pulse {
+    50% {
+      opacity: 0.6;
+      transform: translate(-50%, -52%) scale(1.08);
+    }
+  }
+  .hm-phone {
+    position: relative;
+    width: clamp(190px, 54vw, 270px);
+    aspect-ratio: 780 / 1688;
+    border-radius: 34px;
+    padding: 8px;
+    background: linear-gradient(145deg, #2b2b2e, #0c0c0d);
+    box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.6), 0 0 0 1.5px rgba(255, 255, 255, 0.14) inset, 0 0 0 1px #000;
+    transition: box-shadow 0.8s ease;
+  }
+  .hm-phone video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 27px;
+    background: #fafaf7;
+    display: block;
+  }
+  .hm-phone.is-ready {
+    box-shadow: 0 40px 90px -20px rgba(0, 0, 0, 0.6), 0 0 60px 6px rgba(251, 191, 36, 0.45), 0 0 0 1.5px rgba(255, 255, 255, 0.14) inset, 0 0 0 1px #000;
+  }
+  .hm-chip {
+    font-size: 0.75rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.6);
+    transition: all 0.4s ease;
+  }
+  .hm-chip.is-on {
+    background: #fbbf24;
+    border-color: #fbbf24;
+    color: #1b4332;
+    font-weight: 600;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hm-blob,
+    .hm-phone-glow {
+      animation: none;
+    }
+  }
+</style>

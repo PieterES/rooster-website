@@ -1,0 +1,383 @@
+---
+// Homepage "Eén app, twee kanten": a flat coverflow row (native scroll-snap, so the browser provides
+// the momentum) of the app's screens. The toggle switches between the employee screens (phone) and
+// the admin screens (laptop); only that side's cards are in the row, the front card plays its demo
+// clip and the arrows cycle through the side. Data: src/data/home-ring.ts.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { ringCards } from "../data/home-ring";
+
+const stills = import.meta.glob<{ default: ImageMetadata }>("../assets/home-ring/*.webp", { eager: true });
+const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
+---
+
+<section data-hm-ring data-side="employee" class="hm-ring relative bg-[var(--color-cream)] pt-8 pb-6 sm:py-20 overflow-x-clip">
+  <div class="hm-ring-bg" aria-hidden="true"></div>
+  <div class="relative max-w-3xl mx-auto px-6 text-center">
+    <p data-reveal class="text-[var(--color-amber)] font-semibold text-xs sm:text-sm uppercase tracking-widest mb-2">Eén app, twee kanten</p>
+    <h2 data-reveal style="--d:80ms" class="font-display font-bold text-[1.7rem] sm:text-4xl leading-tight text-[var(--color-forest)]">Alles wat je team en jij nodig hebben.</h2>
+    <p data-reveal style="--d:160ms" class="hidden sm:block text-[var(--color-stone)] text-lg max-w-2xl mx-auto mt-3">Je team regelt het op de telefoon. Jij houdt het overzicht vanaf je laptop.</p>
+  </div>
+
+  <div class="hm-deck" data-deck tabindex="0" aria-label="Galerij van app-schermen. Veeg of gebruik de pijltjestoetsen.">
+    <div class="hm-track" data-track>
+      <span class="hm-pad" aria-hidden="true"></span>
+      {ringCards.map((c, i) => (
+        <figure class:list={["hm-card", c.side === "employee" ? "hm-phone-card" : "hm-laptop-card"]} data-card data-i={i} data-id={c.id} data-side={c.side} hidden={c.side !== "employee"}>
+          <div class="hm-frame">
+            <Image src={still(c.id)} alt={c.title} draggable="false" loading={i === 0 ? "eager" : "lazy"} widths={c.side === "employee" ? [210, 420] : [480, 960]} sizes={c.side === "employee" ? "210px" : "(min-width: 640px) 480px, 86vw"} />
+            <video muted loop playsinline preload="none" aria-hidden="true"></video>
+          </div>
+          {c.side === "admin" && <div class="hm-base" aria-hidden="true"></div>}
+        </figure>
+      ))}
+      <span class="hm-pad" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <div class="relative max-w-xl mx-auto px-6 text-center">
+    <div class="hm-controls">
+      <button type="button" class="hm-arrow" data-step="-1" aria-label="Vorige pagina">←</button>
+      <div class="hm-toggle" role="group" aria-label="Kies een kant">
+        <button type="button" data-side="employee" class="is-on" aria-pressed="true">Medewerker</button>
+        <button type="button" data-side="admin" aria-pressed="false">Beheerder</button>
+      </div>
+      <button type="button" class="hm-arrow" data-step="1" aria-label="Volgende pagina">→</button>
+    </div>
+    <span class="hm-dots" data-dots>{ringCards.map((c) => <i data-dotside={c.side}></i>)}</span>
+
+    <div class="hm-caption mt-4" aria-live="polite">
+      <p class="text-xs font-semibold uppercase tracking-widest text-[var(--color-amber)] mb-1" data-cap-side></p>
+      <h3 class="font-display font-bold text-xl text-[var(--color-forest)] mb-1" data-cap-title></h3>
+      <p class="text-[var(--color-stone)] text-sm sm:text-base" data-cap-text></p>
+      <a class="hm-cap-link" data-cap-link href="/hoe-het-werkt">Bekijk de demo →</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { ringCards } from "../data/home-ring";
+
+  const section = document.querySelector<HTMLElement>("[data-hm-ring]")!;
+  const deck = section.querySelector<HTMLElement>("[data-deck]")!;
+  const track = section.querySelector<HTMLElement>("[data-track]")!;
+  const cards = [...section.querySelectorAll<HTMLElement>("[data-card]")];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+  const ext = document.createElement("video").canPlayType("video/webm") ? "webm" : "mp4";
+  const visible = () => cards.filter((c) => !c.hidden);
+  let front: HTMLElement | null = null;
+  let settle = 0;
+
+  const centerOf = (el: HTMLElement) => el.offsetLeft + el.offsetWidth / 2 - deck.clientWidth / 2;
+  const goTo = (el: HTMLElement, smooth = true) => deck.scrollTo({ left: centerOf(el), behavior: smooth && !reduce ? "smooth" : "instant" });
+
+  // The front card plays its clip; every other card goes back to its still and frees its video.
+  const play = (el: HTMLElement | null) => {
+    cards.forEach((c) => {
+      const v = c.querySelector("video")!;
+      if (c === el && !reduce && !saver) {
+        if (!v.getAttribute("src")) {
+          v.src = `/videos/ring-${c.dataset.id}.${ext}`;
+          v.addEventListener("playing", () => v.classList.add("is-playing"), { once: true });
+        }
+        v.play().catch(() => {});
+      } else if (v.getAttribute("src")) {
+        v.pause();
+        v.classList.remove("is-playing");
+        v.removeAttribute("src");
+        v.load();
+      }
+    });
+  };
+
+  const showCaption = (idx: number) => {
+    const c = ringCards[idx];
+    const set = (sel: string, txt: string) => {
+      const el = section.querySelector<HTMLElement>(sel)!;
+      el.classList.remove("in");
+      void el.offsetWidth; // restart the fade
+      el.textContent = txt;
+      el.classList.add("in");
+    };
+    set("[data-cap-side]", c.side === "employee" ? "Voor je team" : "Voor jou als beheerder");
+    set("[data-cap-title]", c.title);
+    set("[data-cap-text]", c.caption);
+    section.dataset.side = c.side;
+    section.querySelectorAll<HTMLElement>(".hm-toggle [data-side]").forEach((b) => {
+      const on = b.dataset.side === c.side;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    section.querySelector<HTMLAnchorElement>("[data-cap-link]")!.href = c.href;
+    section.querySelectorAll<HTMLElement>("[data-dots] i").forEach((d, i) => d.classList.toggle("is-on", i === idx));
+  };
+
+  // Scale, fade and lift each card by its distance from the centre; the nearest one is "front".
+  const draw = () => {
+    const mid = deck.scrollLeft + deck.clientWidth / 2;
+    let best: HTMLElement | null = null;
+    let bestD = Infinity;
+    visible().forEach((el) => {
+      const c = el.offsetLeft + el.offsetWidth / 2;
+      const ad = Math.min(1.6, Math.abs((c - mid) / (deck.clientWidth * 0.6)));
+      if (Math.abs(c - mid) < bestD) {
+        bestD = Math.abs(c - mid);
+        best = el;
+      }
+      el.style.transform = `translate3d(0,${ad * 26}px,0) scale(${1 - ad * 0.28})`;
+      el.style.opacity = String(Math.max(0.25, 1 - ad * 0.55));
+      el.style.zIndex = String(100 - Math.round(ad * 50));
+    });
+    const next = best as HTMLElement | null;
+    if (next && next !== front) {
+      front = next;
+      showCaption(Number(next.dataset.i));
+    }
+    clearTimeout(settle);
+    settle = window.setTimeout(() => play(front), 220); // start the clip once the row stops moving
+  };
+
+  const setSide = (side: string) => {
+    if (front?.dataset.side === side) return;
+    track.classList.add("is-swap");
+    setTimeout(() => {
+      cards.forEach((c) => (c.hidden = c.dataset.side !== side));
+      front = null;
+      goTo(visible()[0], false);
+      draw();
+      track.classList.remove("is-swap");
+    }, 160);
+  };
+  const step = (delta: number) => {
+    const v = visible();
+    const pos = Math.max(0, v.indexOf(front!));
+    goTo(v[(pos + delta + v.length) % v.length]); // cycles round within the side
+  };
+
+  section.querySelectorAll<HTMLButtonElement>(".hm-toggle [data-side]").forEach((b) => b.addEventListener("click", () => setSide(b.dataset.side!)));
+  section.querySelectorAll<HTMLElement>("[data-step]").forEach((b) => b.addEventListener("click", () => step(Number(b.dataset.step))));
+  deck.addEventListener("scroll", draw, { passive: true });
+  deck.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      step(e.key === "ArrowRight" ? 1 : -1);
+    }
+  });
+  addEventListener("resize", draw);
+  goTo(visible()[0], false);
+  draw();
+</script>
+
+<style>
+  .hm-ring-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(60% 40% at 50% 55%, rgba(27, 67, 50, 0.1), transparent 70%), radial-gradient(40% 30% at 85% 10%, rgba(217, 119, 6, 0.1), transparent 70%);
+    pointer-events: none;
+  }
+  .hm-deck {
+    position: relative;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    outline: none;
+    padding: 0.5rem 0 1rem;
+    margin-top: 0.25rem;
+    min-height: calc(clamp(150px, 44vw, 210px) * 2.16 + 12px + 1.5rem); /* phone height: no jump when switching side */
+    display: flex;
+    align-items: center;
+    -webkit-overflow-scrolling: touch;
+  }
+  .hm-deck::-webkit-scrollbar {
+    display: none;
+  }
+  .hm-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    transition: opacity 0.16s ease;
+  }
+  .hm-track.is-swap {
+    opacity: 0;
+  }
+  .hm-pad {
+    flex: none;
+    width: 50vw;
+  }
+  .hm-card {
+    flex: none;
+    margin: 0 -2vw;
+    scroll-snap-align: center;
+    position: relative;
+    transition: opacity 0.2s linear;
+    will-change: transform, opacity;
+  }
+  .hm-card[hidden] {
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .hm-card {
+      margin: 0 1.75rem;
+    }
+  }
+  .hm-phone-card {
+    width: clamp(150px, 44vw, 210px);
+  }
+  .hm-laptop-card {
+    width: clamp(260px, 86vw, 480px);
+  }
+  .hm-frame {
+    position: relative;
+    background: linear-gradient(145deg, #2b2b2e, #0c0c0d);
+    box-shadow: 0 30px 60px -18px rgba(0, 0, 0, 0.5), 0 0 0 1px #000;
+    overflow: hidden;
+  }
+  .hm-phone-card .hm-frame {
+    padding: 6px;
+    border-radius: 26px;
+  }
+  .hm-laptop-card .hm-frame {
+    padding: 7px 7px 9px;
+    border-radius: 12px 12px 4px 4px;
+  }
+  .hm-frame :global(img),
+  .hm-frame video {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+  }
+  /* the clip sits on top of its still and fades in once it plays */
+  .hm-frame video {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    width: calc(100% - 12px);
+    height: calc(100% - 12px);
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+  .hm-laptop-card .hm-frame video {
+    left: 7px;
+    top: 7px;
+    width: calc(100% - 14px);
+    height: calc(100% - 16px);
+  }
+  .hm-frame video.is-playing {
+    opacity: 1;
+  }
+  .hm-phone-card .hm-frame :global(img),
+  .hm-phone-card .hm-frame video {
+    border-radius: 20px;
+  }
+  .hm-laptop-card .hm-frame :global(img),
+  .hm-laptop-card .hm-frame video {
+    border-radius: 5px;
+  }
+  .hm-base {
+    position: absolute;
+    left: -6%;
+    right: -6%;
+    bottom: -9px;
+    height: 9px;
+    border-radius: 0 0 14px 14px;
+    background: linear-gradient(#d4d4d8, #9ca3af);
+  }
+
+  .hm-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+  .hm-arrow {
+    flex: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: var(--color-forest);
+    color: #fff;
+    font-size: 1.1rem;
+    box-shadow: 0 8px 18px -8px rgba(27, 67, 50, 0.7);
+    transition: transform 0.2s;
+  }
+  .hm-arrow:active {
+    transform: scale(0.92);
+  }
+  .hm-toggle {
+    display: inline-flex;
+    padding: 0.25rem;
+    border-radius: 999px;
+    background: rgba(27, 67, 50, 0.1);
+  }
+  .hm-toggle button {
+    padding: 0.55rem 1.3rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--color-forest);
+    transition: all 0.35s ease;
+  }
+  .hm-toggle button.is-on {
+    background: var(--color-forest);
+    color: #fff;
+    box-shadow: 0 6px 18px -6px rgba(27, 67, 50, 0.6);
+  }
+  .hm-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 0.75rem;
+  }
+  .hm-dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(27, 67, 50, 0.2);
+    transition: all 0.3s;
+  }
+  .hm-dots i.is-on {
+    width: 20px;
+    border-radius: 6px;
+    background: var(--color-forest);
+  }
+  /* only the dots of the side you are looking at */
+  .hm-ring[data-side="employee"] .hm-dots i[data-dotside="admin"],
+  .hm-ring[data-side="admin"] .hm-dots i[data-dotside="employee"] {
+    display: none;
+  }
+  .hm-ring[data-side="admin"] .hm-dots i.is-on {
+    background: var(--color-amber);
+  }
+  .hm-caption {
+    min-height: 7.2rem;
+  }
+  .hm-caption p,
+  .hm-caption h3 {
+    opacity: 0;
+  }
+  .hm-caption .in {
+    animation: hm-cap-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  }
+  @keyframes hm-cap-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .hm-cap-link {
+    display: inline-block;
+    margin-top: 0.4rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--color-forest);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

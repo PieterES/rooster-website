@@ -1,0 +1,32 @@
+---
+// Float-up on scroll: marks the content of the sections below the hero (plus anything with
+// data-reveal) with .reveal, then adds .in once it scrolls into view. Elements in the same grid or
+// list rise one after another. The classes are added here in JS, so without JS everything stays
+// visible. The hero and the FeatureRing row use data-reveal / their own motion.
+---
+
+<script>
+  const sections = [...document.querySelectorAll<HTMLElement>("[data-hm-hero] ~ section:not([data-hm-ring])")];
+  const targets = new Set<HTMLElement>(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+  sections.forEach((s) => s.querySelectorAll<HTMLElement>(":scope > div > *, :scope > div > .grid > *, :scope ol > li, :scope h2, :scope h3").forEach((el) => targets.add(el)));
+
+  // Skip the wrappers of other targets so a block and its children don't both rise.
+  const list = [...targets].filter((el) => ![...targets].some((o) => o !== el && el.contains(o)));
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      }),
+    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+  );
+  list.forEach((el) => {
+    if (!el.hasAttribute("style") || !el.style.getPropertyValue("--d")) {
+      const siblings = el.parentElement ? [...el.parentElement.children].filter((c) => list.includes(c as HTMLElement)) : [];
+      el.style.setProperty("--d", `${Math.min(siblings.indexOf(el), 5) * 90}ms`);
+    }
+    el.classList.add("reveal");
+    io.observe(el);
+  });
+</script>

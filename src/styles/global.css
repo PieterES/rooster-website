@@ -155,3 +155,22 @@ h1, h2, h3, h4, h5 {
   padding: 0.25rem 0.65rem;
   border-radius: 8px;
 }
+
+/* Float-up on scroll (RevealScript adds .reveal, then .in when the element is in view) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 38px, 0) scale(0.98);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
