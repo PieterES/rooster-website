@@ -51,7 +51,6 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
   <div class="relative max-w-2xl mx-auto px-6 text-center hm-caption" aria-live="polite">
     <p class="text-[var(--color-stone)] text-sm sm:hidden" data-cap-text></p>
     <p class="hidden sm:block text-[var(--color-stone)] text-base leading-relaxed" data-cap-detail></p>
-    <a class="hm-cap-link" data-cap-link href="/hoe-het-werkt">Bekijk de demo →</a>
   </div>
 </section>
 
@@ -108,7 +107,6 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
       b.classList.toggle("is-on", on);
       b.setAttribute("aria-pressed", String(on));
     });
-    section.querySelector<HTMLAnchorElement>("[data-cap-link]")!.href = c.href;
     section.querySelectorAll<HTMLElement>("[data-tab]").forEach((t) => {
       const on = Number(t.dataset.tab) === idx;
       t.classList.toggle("is-on", on);
@@ -412,11 +410,11 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
     box-shadow: 0 6px 14px -6px rgba(217, 119, 6, 0.8);
   }
   .hm-caption {
-    min-height: 4.6rem;
+    min-height: 3.2rem;
   }
   @media (min-width: 640px) {
     .hm-caption {
-      min-height: 6.5rem;
+      min-height: 5rem;
     }
   }
   .hm-caption p {
@@ -434,14 +432,5 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
       opacity: 1;
       transform: none;
     }
-  }
-  .hm-cap-link {
-    display: inline-block;
-    margin-top: 0.4rem;
-    font-weight: 600;
-    font-size: 0.9rem;
-    color: var(--color-forest);
-    text-decoration: underline;
-    text-underline-offset: 4px;
   }
 </style>
