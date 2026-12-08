@@ -9,7 +9,7 @@ const clips = [
 const beats = ["Beschrijf wat je wilt.", "Wij bouwen het meteen.", "Even later staat het in je app."];
 ---
 
-<section data-hm-hero class="hm-hero relative overflow-hidden text-white min-h-[100svh] flex items-center">
+<section data-hm-hero class="hm-hero relative isolate overflow-hidden text-white min-h-[100svh] flex items-center">
   <div class="hm-hero-bg" aria-hidden="true">
     <span class="hm-blob hm-blob-1"></span>
     <span class="hm-blob hm-blob-2"></span>
@@ -18,8 +18,8 @@ const beats = ["Beschrijf wat je wilt.", "Wij bouwen het meteen.", "Even later s
 
   <div class="relative w-full max-w-6xl mx-auto px-6 lg:px-8 pt-28 pb-14 grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-12 items-center">
     <div class="text-center lg:text-left">
-      <h1 class="font-display font-bold text-[2.5rem] sm:text-6xl xl:text-7xl leading-[1.05] mb-5">
-        Jouw rooster, <span class="text-[#FBBF24]">jouw app.</span>
+      <h1 class="font-display font-bold text-[2rem] sm:text-5xl xl:text-6xl leading-[1.08] mb-4">
+        Jouw rooster,<br /><span class="text-[#FBBF24]">jouw app.</span>
       </h1>
       <div class="relative h-[3.4rem] sm:h-[4.2rem]" aria-live="polite">
         {beats.map((b, i) => <p class:list={["hm-beat font-display font-semibold text-[1.35rem] sm:text-3xl", i === 0 && "is-on"]} data-beat={i}>{b}</p>)}

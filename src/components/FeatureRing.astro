@@ -11,7 +11,7 @@ const stills = import.meta.glob<{ default: ImageMetadata }>("../assets/home-ring
 const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
 ---
 
-<section data-hm-ring data-side="employee" class="hm-ring relative bg-[var(--color-cream)] pt-8 pb-6 sm:py-16 overflow-x-clip">
+<section data-hm-ring data-side="employee" class="hm-ring relative isolate bg-[var(--color-cream)] pt-8 pb-6 sm:py-16 overflow-x-clip">
   <div class="hm-ring-bg" aria-hidden="true"></div>
   <div class="relative max-w-3xl mx-auto px-6 text-center">
     <p data-reveal class="text-[var(--color-amber)] font-semibold text-xs sm:text-sm uppercase tracking-widest mb-2">Eén app, twee kanten</p>
