@@ -30,11 +30,11 @@ const beats = [
 
   <div class="relative w-full max-w-6xl mx-auto px-6 lg:px-8 pt-28 pb-12 grid lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-[auto_auto] gap-x-12 gap-y-8 items-center">
     <div class="text-center lg:text-left lg:self-end lg:col-start-1 lg:row-start-1">
-      <h1 class="font-display font-bold text-[2rem] sm:text-5xl xl:text-6xl leading-[1.08] mb-5">
-        {t("Jouw rooster,", "Your schedule,")}<br /><span class="text-[#FBBF24]">{t("jouw app.", "your app.")}</span>
+      <h1 class="font-display font-bold text-[1.85rem] sm:text-5xl xl:text-[3.4rem] leading-[1.1] mb-5">
+        {t("Simpel roosteren.", "Simple scheduling.")}<br /><span class="text-[#FBBF24]">{t("Precies zoals jij het wilt.", "Exactly the way you want it.")}</span>
       </h1>
       <!-- above the phone: fixed text -->
-      <p class="font-display font-semibold text-[1.35rem] sm:text-3xl">{beats[2]}</p>
+      <p class="font-display font-semibold whitespace-nowrap text-[clamp(0.95rem,4.5vw,1.35rem)] sm:text-3xl lg:text-[1.65rem]">{beats[2]}</p>
     </div>
 
     <div class="relative flex flex-col items-center lg:col-start-2 lg:row-start-1 lg:row-span-2">
@@ -44,17 +44,24 @@ const beats = [
         <video data-hm-video class="is-front" muted playsinline preload="metadata" poster={`/videos/build-sluitdiensten-${lang}.jpg`} aria-label={t("Een aanvraag voor een eigen pagina wordt in de app getypt, gebouwd en staat even later in de app", "A request for your own page is typed in the app, built, and shortly after it is in the app")}></video>
         <video data-hm-video muted playsinline preload="auto" aria-hidden="true"></video>
       </div>
+      <!-- one dash per text below -->
+      <div class="mt-5 flex gap-2" data-dashes>
+        {clips.map((c, i) => <button type="button" class:list={["hm-dash", i === 0 && "is-on"]} data-i={i} aria-label={c.label}></button>)}
+      </div>
     </div>
 
     <!-- below the phone: one text per clip. Swipe left/right to change clip. -->
     <div class="text-center lg:text-left lg:self-start lg:col-start-1 lg:row-start-2">
       <div class="hm-texts" data-swipe>
-        <p class="hm-low is-on text-base sm:text-xl text-white/85 leading-relaxed" data-low="0">
-          {t(
+        <div class="hm-low is-on" data-low="0">
+          <p class="font-display font-semibold text-[1.35rem] sm:text-3xl leading-snug">{t("Gemaakt voor jouw zaak.", "Built around your venue.")}</p>
+          <p class="mt-2 text-sm sm:text-lg text-white/85 leading-relaxed">
+            {t(
             "Iedere zaak is anders, maar iedere roosterapp werkt hetzelfde. Gedekt is een complete roosterapp die zich aanpast aan jullie wensen. Maar €2 per medewerker per maand.",
             "Every venue is different, but every scheduling app works the same. Gedekt is a complete scheduling app that adapts to what you need. Only €2 per employee per month.",
           )}
-        </p>
+          </p>
+        </div>
         <div class="hm-low" data-low="1">
           <p class="font-display font-semibold text-[1.35rem] sm:text-3xl leading-snug">{t("Alles inbegrepen in de prijs.", "Everything included in the price.")}</p>
           <p class="mt-2 text-sm sm:text-lg text-white/85 leading-relaxed">
@@ -64,11 +71,8 @@ const beats = [
             )}
           </p>
         </div>
-        <p class="hm-low text-base sm:text-xl text-white/85 leading-relaxed" data-low="2">
-          {t(
-            "Vertel in je eigen woorden wat je wilt, bijvoorbeeld een pagina voor sluitdiensten. Wij bouwen het voor je en even later staat het in je app.",
-            "Tell us in your own words what you want, for example a page for closing duties. We build it for you and shortly after it is in your app.",
-          )}
+        <p class="hm-low font-display font-bold text-[1.7rem] sm:text-4xl leading-tight" data-low="2">
+          {t("Jouw zaak,", "Your venue,")}<br />{t("jouw regels,", "your rules,")}<br /><span class="text-[#FBBF24]">{t("jouw app.", "your app.")}</span>
         </p>
       </div>
     </div>
@@ -85,6 +89,7 @@ const beats = [
     const cuts = [0, 5.2, 9.6]; // seconds where typing, building and "ready" start in these clips
     const FADE = 700; // ms, crossfade between clips
     const lows = hero.querySelectorAll<HTMLElement>("[data-low]");
+    const dashes = hero.querySelectorAll<HTMLElement>("[data-dashes] [data-i]");
     const phone = hero.querySelector<HTMLElement>("[data-hm-phone]")!;
     const ext = vids[0].canPlayType("video/webm") ? "webm" : "mp4";
     const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
@@ -108,6 +113,7 @@ const beats = [
     const showText = () => {
       beat = -1;
       lows.forEach((el, i) => el.classList.toggle("is-on", i === clip));
+      dashes.forEach((d) => d.classList.toggle("is-on", Number(d.dataset.i) === clip));
       if (clip === 0) setBeat(0);
     };
 
@@ -147,6 +153,8 @@ const beats = [
       });
       v.addEventListener("ended", () => idx === front && crossfade());
     });
+
+    dashes.forEach((d) => d.addEventListener("click", () => Number(d.dataset.i) !== clip && crossfade(Number(d.dataset.i))));
 
     // Swipe the text (or the phone) left/right to change shift.
     let sx = 0;
@@ -271,7 +279,7 @@ const beats = [
   }
   .hm-phone {
     position: relative;
-    width: clamp(190px, 54vw, 270px);
+    width: clamp(220px, 62vw, 300px);
     aspect-ratio: 780 / 1688;
     border-radius: 34px;
     padding: 8px;
@@ -295,6 +303,19 @@ const beats = [
   }
   .hm-phone.is-ready {
     box-shadow: 0 40px 90px -20px rgba(0, 0, 0, 0.6), 0 0 60px 6px rgba(251, 191, 36, 0.45), 0 0 0 1.5px rgba(255, 255, 255, 0.14) inset, 0 0 0 1px #000;
+  }
+  .hm-dash {
+    cursor: pointer;
+    width: 1.1rem;
+    height: 0.28rem;
+    padding: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.3);
+    transition: all 0.4s ease;
+  }
+  .hm-dash.is-on {
+    width: 2rem;
+    background: #fbbf24;
   }
   .hm-texts {
     touch-action: pan-y;
