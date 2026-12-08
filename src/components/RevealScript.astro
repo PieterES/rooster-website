@@ -3,6 +3,8 @@
 // data-reveal) with .reveal, then adds .in once it scrolls into view. Elements in the same grid or
 // list rise one after another. The classes are added here in JS, so without JS everything stays
 // visible. The hero and the FeatureRing row use data-reveal / their own motion.
+// A container with data-reveal-group="x" fades its children in one after another from the left
+// when it comes into view (the pricing cards), then gives them back their normal hover styling.
 ---
 
 <script>
@@ -11,7 +13,8 @@
   sections.forEach((s) => s.querySelectorAll<HTMLElement>(":scope > div > *, :scope > div > .grid > *, :scope ol > li, :scope h2, :scope h3").forEach((el) => targets.add(el)));
 
   // Skip the wrappers of other targets so a block and its children don't both rise.
-  const list = [...targets].filter((el) => ![...targets].some((o) => o !== el && el.contains(o)));
+  const inGroup = (el: HTMLElement) => Boolean(el.parentElement?.hasAttribute("data-reveal-group"));
+  const list = [...targets].filter((el) => !inGroup(el) && ![...targets].some((o) => o !== el && el.contains(o)));
   const io = new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {
@@ -26,7 +29,33 @@
       const siblings = el.parentElement ? [...el.parentElement.children].filter((c) => list.includes(c as HTMLElement)) : [];
       el.style.setProperty("--d", `${Math.min(siblings.indexOf(el), 5) * 90}ms`);
     }
-    el.classList.add("reveal");
+    el.classList.add(el.dataset.reveal === "x" ? "reveal-x" : "reveal", "reveal-init");
+    void el.offsetHeight; // apply the hidden start state instantly (no transition), so what is already in view still animates in
+    el.classList.remove("reveal-init");
     io.observe(el);
+  });
+
+  // left-to-right groups
+  const groupIo = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        groupIo.unobserve(e.target);
+        const kids = [...e.target.children] as HTMLElement[];
+        kids.forEach((k) => k.classList.add("in"));
+        // after the animation, drop the helper classes so hover effects work again
+        setTimeout(() => kids.forEach((k) => { k.classList.remove("reveal-x", "in"); k.style.removeProperty("--d"); }), 1800);
+      }),
+    { threshold: 0.01, rootMargin: "0px 0px -12% 0px" },
+  );
+  document.querySelectorAll<HTMLElement>('[data-reveal-group="x"]').forEach((g) => {
+    const kids = [...g.children] as HTMLElement[];
+    kids.forEach((k, i) => {
+      k.classList.add("reveal-x", "reveal-init");
+      k.style.setProperty("--d", `${i * 160}ms`);
+    });
+    void g.offsetHeight; // hidden start state first, without a transition
+    kids.forEach((k) => k.classList.remove("reveal-init"));
+    groupIo.observe(g);
   });
 </script>

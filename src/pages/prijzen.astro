@@ -20,19 +20,19 @@ const starterFeatures = [
   { text: "Afdelingen, functies en meerdere locaties", included: true },
   { text: "Mededelingen, teamchat en checklists", included: true },
   { text: "Automatisch roosteren", included: false, tag: "Pro" },
-  { text: "Hulpassistent (AI) voor beheerders", included: false, tag: "Business" },
+  { text: "Gedekt AI: de hulpassistent voor beheerders", included: false, tag: "Business" },
 ];
 
 const proFeatures = [
   { text: "Alles in Starter", included: true },
   { text: "Automatisch rooster genereren, de best mogelijke week", included: true },
   { text: "Automatisch rooster op een vaste dag", included: true },
-  { text: "Hulpassistent (AI) voor beheerders", included: false, tag: "Business" },
+  { text: "Gedekt AI: de hulpassistent voor beheerders", included: false, tag: "Business" },
 ];
 
 const businessFeatures = [
   { text: "Alles in Pro", included: true },
-  { text: "Hulpassistent (AI) voor beheerders", included: true },
+  { text: "Gedekt AI: de hulpassistent voor beheerders", included: true },
 ];
 
 const faq = [
@@ -60,6 +60,11 @@ const faq = [
     q: "Is er een prijs voor grote teams of meerdere vestigingen?",
     cat: "prijs",
     a: "Ja. Met een groot team of meerdere vestigingen kijken we samen wat past. Neem contact op, dan regelen we het.",
+  },
+  {
+    q: "Wat is Gedekt AI?",
+    cat: "ai",
+    a: "Een assistent in de app voor beheerders, alleen in Business. Je vraagt bijvoorbeeld wie er morgen werkt, of er iemand is ingeklokt of hoe je een ruilverzoek goedkeurt. Hij beantwoordt vragen over je eigen rooster, personeel, uren en verzoeken, maar kan niets voor je wijzigen.",
   },
   {
     q: "Is er een korting voor seizoensbedrijven?",
@@ -101,7 +106,7 @@ const faq = [
   <!-- Abonnementskaarten -->
   <section class="bg-[var(--color-cream)] py-12 px-6 lg:px-8">
     <div class="max-w-5xl mx-auto">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start" data-reveal-group="x">
 
         <PricingCard
           tier="Starter"
@@ -132,11 +137,39 @@ const faq = [
           ctaHref="/aanmelden?plan=business"
         />
       </div>
-      <div class="mt-6 bg-white border border-gray-100 rounded-2xl px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <p class="text-[var(--color-charcoal)] leading-relaxed">
-          <strong>Groot team of meerdere vestigingen?</strong> <span class="text-[var(--color-stone)]">Dan spreken we samen een prijs af die past bij je team en locaties.</span>
+
+    </div>
+  </section>
+
+  <!-- Gedekt AI: what the assistant does (the panel text is the app's own) -->
+  <section id="gedekt-ai" class="bg-white py-20 px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <div>
+        <p data-reveal class="text-[var(--color-amber)] font-semibold text-sm uppercase tracking-widest mb-3">Alleen in Business</p>
+        <h2 data-reveal style="--d:80ms" class="font-display font-bold text-3xl md:text-4xl text-[var(--color-forest)] leading-tight mb-4">Gedekt AI: vraag het gewoon.</h2>
+        <p data-reveal style="--d:120ms" class="text-[var(--color-stone)] text-lg leading-relaxed mb-6">
+          Een assistent in de app voor beheerders. Hij kent het rooster, de uren en de medewerkers van jouw zaak, en de handleiding van Gedekt.
         </p>
-        <a href="/contact" class="shrink-0 text-[var(--color-forest)] font-semibold hover:underline">Neem contact op →</a>
+        <ul class="space-y-3 text-[var(--color-charcoal)]" data-reveal style="--d:160ms">
+          <li class="flex gap-3"><span class="text-[var(--color-forest)] font-bold">✓</span>Antwoorden over je eigen rooster, personeel, uren, beschikbaarheid en openstaande verzoeken</li>
+          <li class="flex gap-3"><span class="text-[var(--color-forest)] font-bold">✓</span>Hulp bij &ldquo;hoe doe ik...?&rdquo;, uit onze handleiding</li>
+          <li class="flex gap-3"><span class="text-[var(--color-forest)] font-bold">✓</span>Hij kan niets wijzigen: jij houdt zelf de controle</li>
+        </ul>
+        <a href="/handleiding/gedekt-ai" class="inline-block mt-6 font-semibold text-[var(--color-forest)] underline underline-offset-4">Zo gebruik je Gedekt AI</a>
+      </div>
+      <div data-reveal style="--d:120ms" class="ai-panel" aria-hidden="true">
+        <div class="ai-head">Gedekt AI</div>
+        <div class="ai-body">
+          <p>Vraag me iets over je rooster, personeel, uren — of hoe je iets in de app doet.</p>
+          <div class="ai-chips">
+            <span>Wie staat er morgen ingeroosterd?</span>
+            <span>Is er nu iemand ingeklokt?</span>
+            <span>Hoe keur ik een ruilverzoek goed?</span>
+            <span>Zijn er openstaande verzoeken om te bekijken?</span>
+          </div>
+        </div>
+        <div class="ai-input">Stel een vraag…</div>
+        <p class="ai-note">Kan vragen beantwoorden, maar kan niets voor je wijzigen.</p>
       </div>
     </div>
   </section>
@@ -149,6 +182,7 @@ const faq = [
       { key: "prijs", label: "Prijs" },
       { key: "start", label: "Gratis maand" },
       { key: "aanpassen", label: "Aanpassen" },
+      { key: "ai", label: "Gedekt AI" },
     ]}
   />
 
@@ -172,3 +206,54 @@ const faq = [
 
 </BaseLayout>
 
+<style>
+  .ai-panel {
+    background: #fff;
+    border: 1px solid rgba(27, 67, 50, 0.15);
+    border-radius: 1.2rem;
+    box-shadow: 0 30px 60px -30px rgba(27, 67, 50, 0.5);
+    overflow: hidden;
+    max-width: 24rem;
+    margin-inline: auto;
+    width: 100%;
+  }
+  .ai-head {
+    padding: 0.9rem 1.2rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: #fff;
+    background: var(--color-forest);
+  }
+  .ai-body {
+    padding: 1.2rem;
+    display: grid;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: var(--color-stone);
+  }
+  .ai-chips {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .ai-chips span {
+    padding: 0.55rem 0.8rem;
+    border-radius: 0.7rem;
+    background: #e8f5ee;
+    color: var(--color-forest);
+    font-weight: 600;
+    font-size: 0.82rem;
+  }
+  .ai-input {
+    margin: 0 1.2rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid #d6d9d6;
+    border-radius: 0.7rem;
+    color: #8a918c;
+    font-size: 0.9rem;
+  }
+  .ai-note {
+    padding: 0.6rem 1.2rem 1.1rem;
+    font-size: 0.72rem;
+    color: var(--color-stone);
+  }
+</style>

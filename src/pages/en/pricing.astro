@@ -16,19 +16,19 @@ const starterFeatures = [
   { text: "Departments, functions and multiple locations", included: true },
   { text: "Announcements, team chat and checklists", included: true },
   { text: "Automatic scheduling", included: false, tag: "Pro" },
-  { text: "Help assistant (AI) for admins", included: false, tag: "Business" },
+  { text: "Gedekt AI: the help assistant for admins", included: false, tag: "Business" },
 ];
 
 const proFeatures = [
   { text: "Everything in Starter", included: true },
   { text: "Auto-generate the schedule, the best possible week", included: true },
   { text: "Automatic schedule on a set day", included: true },
-  { text: "Help assistant (AI) for admins", included: false, tag: "Business" },
+  { text: "Gedekt AI: the help assistant for admins", included: false, tag: "Business" },
 ];
 
 const businessFeatures = [
   { text: "Everything in Pro", included: true },
-  { text: "Help assistant (AI) for admins", included: true },
+  { text: "Gedekt AI: the help assistant for admins", included: true },
 ];
 
 const faq = [
@@ -56,6 +56,11 @@ const faq = [
     q: "Is there a price for big teams or several venues?",
     cat: "price",
     a: "Yes. With a big team or several venues we'll work out together what fits. Get in touch and we'll sort it out.",
+  },
+  {
+    q: "What is Gedekt AI?",
+    cat: "ai",
+    a: "An assistant in the app for admins, Business only. You ask, for example, who is working tomorrow, whether anyone is clocked in, or how to approve a shift swap. It answers questions about your own schedule, staff, hours and requests, but can't change anything for you.",
   },
   {
     q: "Is there a discount for seasonal businesses?",
@@ -130,12 +135,7 @@ const faq = [
           ctaHref="/en/sign-up?plan=business"
         />
       </div>
-      <div class="mt-6 bg-white border border-gray-100 rounded-2xl px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <p class="text-[var(--color-charcoal)] leading-relaxed">
-          <strong>Big team or several venues?</strong> <span class="text-[var(--color-stone)]">We'll agree on a price that fits your team and locations.</span>
-        </p>
-        <a href="/en/contact" class="shrink-0 text-[var(--color-forest)] font-semibold hover:underline">Get in touch →</a>
-      </div>
+
     </div>
   </section>
 
@@ -156,6 +156,39 @@ const faq = [
     </div>
   </section>
 
+  <!-- Gedekt AI: what the assistant does (the panel text is the app's own) -->
+  <section id="gedekt-ai" class="bg-white py-20 px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <div>
+        <p data-reveal class="text-[var(--color-amber)] font-semibold text-sm uppercase tracking-widest mb-3">Business only</p>
+        <h2 data-reveal style="--d:80ms" class="font-display font-bold text-3xl md:text-4xl text-[var(--color-forest)] leading-tight mb-4">Gedekt AI: just ask.</h2>
+        <p data-reveal style="--d:120ms" class="text-[var(--color-stone)] text-lg leading-relaxed mb-6">
+          An assistant in the app for admins. It knows your business's schedule, hours and employees, and the Gedekt manual.
+        </p>
+        <ul class="space-y-3 text-[var(--color-charcoal)]" data-reveal style="--d:160ms">
+          <li class="flex gap-3"><span class="text-[var(--color-forest)] font-bold">✓</span>Answers about your own schedule, staff, hours, availability and open requests</li>
+          <li class="flex gap-3"><span class="text-[var(--color-forest)] font-bold">✓</span>Help with &ldquo;how do I...?&rdquo;, from our manual</li>
+          <li class="flex gap-3"><span class="text-[var(--color-forest)] font-bold">✓</span>It can't change anything: you stay in control</li>
+        </ul>
+        <a href="/en/manual/gedekt-ai" class="inline-block mt-6 font-semibold text-[var(--color-forest)] underline underline-offset-4">How to use Gedekt AI</a>
+      </div>
+      <div data-reveal style="--d:120ms" class="ai-panel" aria-hidden="true">
+        <div class="ai-head">Gedekt AI</div>
+        <div class="ai-body">
+          <p>Ask me about your schedule, staff, hours — or how to do something in the app.</p>
+          <div class="ai-chips">
+            <span>Who is scheduled tomorrow?</span>
+            <span>Is anyone clocked in right now?</span>
+            <span>How do I approve a shift swap?</span>
+            <span>Any pending requests I should look at?</span>
+          </div>
+        </div>
+        <div class="ai-input">Ask a question…</div>
+        <p class="ai-note">Can answer questions, but can't make changes for you.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ: search, categories and a one-at-a-time accordion -->
   <PricingFaq
     lang="en"
@@ -164,6 +197,7 @@ const faq = [
       { key: "price", label: "Pricing" },
       { key: "start", label: "Free month" },
       { key: "custom", label: "Customising" },
+      { key: "ai", label: "Gedekt AI" },
       { key: "data", label: "Data" },
     ]}
   />
@@ -179,3 +213,54 @@ const faq = [
 
 </BaseLayout>
 
+<style>
+  .ai-panel {
+    background: #fff;
+    border: 1px solid rgba(27, 67, 50, 0.15);
+    border-radius: 1.2rem;
+    box-shadow: 0 30px 60px -30px rgba(27, 67, 50, 0.5);
+    overflow: hidden;
+    max-width: 24rem;
+    margin-inline: auto;
+    width: 100%;
+  }
+  .ai-head {
+    padding: 0.9rem 1.2rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: #fff;
+    background: var(--color-forest);
+  }
+  .ai-body {
+    padding: 1.2rem;
+    display: grid;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: var(--color-stone);
+  }
+  .ai-chips {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .ai-chips span {
+    padding: 0.55rem 0.8rem;
+    border-radius: 0.7rem;
+    background: #e8f5ee;
+    color: var(--color-forest);
+    font-weight: 600;
+    font-size: 0.82rem;
+  }
+  .ai-input {
+    margin: 0 1.2rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid #d6d9d6;
+    border-radius: 0.7rem;
+    color: #8a918c;
+    font-size: 0.9rem;
+  }
+  .ai-note {
+    padding: 0.6rem 1.2rem 1.1rem;
+    font-size: 0.72rem;
+    color: var(--color-stone);
+  }
+</style>

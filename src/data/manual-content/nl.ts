@@ -1067,6 +1067,43 @@ const articles: Entry[] = [
     ],
     related: ["clock-in-out"],
   },
+  {
+    id: "gedekt-ai",
+    slug: "gedekt-ai",
+    category: "account",
+    title: "Gedekt AI: vragen stellen over je rooster, uren en personeel",
+    description: "Stel een vraag over je rooster, personeel, uren of verzoeken, of vraag hoe je iets doet. Gedekt AI geeft antwoord, maar wijzigt niets.",
+    path: ["Gedekt AI"],
+    plan: "business",
+    sections: [
+      {
+        heading: "Wat kun je vragen?",
+        html: `<p>Gedekt AI is een assistent voor beheerders, ingebouwd in de app. Hij kent de gegevens van jouw zaak en de handleiding van Gedekt. Je kunt hem twee soorten vragen stellen:</p>
+<ul>
+<li><strong>Over je eigen gegevens</strong>: rooster, medewerkers, uren, beschikbaarheid en openstaande verzoeken. Bijvoorbeeld <em>Wie staat er morgen ingeroosterd?</em>, <em>Is er nu iemand ingeklokt?</em> of <em>Zijn er openstaande verzoeken om te bekijken?</em></li>
+<li><strong>Hoe doe ik...?</strong> Bijvoorbeeld <em>Hoe keur ik een ruilverzoek goed?</em>. Hij zoekt het antwoord op in de handleiding.</li>
+</ul>`,
+      },
+      {
+        heading: "Gedekt AI openen",
+        html: `<ol>
+<li>Tik op de ronde knop rechtsonder in de app (<span class="ui">Gedekt AI openen</span>).</li>
+<li>Kies een van de voorbeeldvragen, of typ je eigen vraag bij <span class="ui">Stel een vraag…</span>.</li>
+<li>Met de duimpjes bij een antwoord laat je weten of het klopte. Met <span class="ui">Gesprek wissen</span> begin je opnieuw.</li>
+</ol>`,
+      },
+      {
+        heading: "Wat doet hij niet?",
+        html: `<p>Gedekt AI kan vragen beantwoorden, maar kan niets voor je wijzigen: hij past geen rooster, medewerker of instelling aan. Vraag je dat toch, dan wijst hij je de pagina in de app waar je het zelf doet.</p>
+<p>Hij beantwoordt alleen vragen over Gedekt en over jouw eigen gegevens. Weet hij iets niet, dan zegt hij dat, in plaats van te gokken. Controleer belangrijke aantallen of afspraken altijd even op de pagina zelf.</p>`,
+      },
+      {
+        heading: "Zie je de knop niet?",
+        html: `<p>Gedekt AI zit alleen in het Business-abonnement en wordt per zaak aangezet. Zie je de knop niet, dan is hij voor jullie zaak nog niet aan. <a href="/contact">Neem contact met ons op</a>, dan kijken we ernaar.</p>`,
+      },
+    ],
+    related: ["swaps-claims", "view-schedule"],
+  },
 ];
 
 export const nlManual: ManualArticle[] = articles.map((a) => ({ ...a, lang: "nl" }));

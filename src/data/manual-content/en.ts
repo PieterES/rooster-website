@@ -1067,6 +1067,43 @@ const articles: Entry[] = [
     ],
     related: ["clock-in-out"],
   },
+  {
+    id: "gedekt-ai",
+    slug: "gedekt-ai",
+    category: "account",
+    title: "Gedekt AI: ask questions about your schedule, hours and staff",
+    description: "Ask about your schedule, staff, hours or requests, or ask how to do something. Gedekt AI answers, but never changes anything.",
+    path: ["Gedekt AI"],
+    plan: "business",
+    sections: [
+      {
+        heading: "What can you ask?",
+        html: `<p>Gedekt AI is an assistant for admins, built into the app. It knows your business's data and the Gedekt manual. You can ask it two kinds of questions:</p>
+<ul>
+<li><strong>About your own data</strong>: schedule, employees, hours, availability and open requests. For example <em>Who is scheduled tomorrow?</em>, <em>Is anyone clocked in right now?</em> or <em>Any pending requests I should look at?</em></li>
+<li><strong>How do I...?</strong> For example <em>How do I approve a shift swap?</em>. It looks the answer up in the manual.</li>
+</ul>`,
+      },
+      {
+        heading: "Opening Gedekt AI",
+        html: `<ol>
+<li>Tap the round button at the bottom right of the app (<span class="ui">Open Gedekt AI</span>).</li>
+<li>Pick one of the example questions, or type your own at <span class="ui">Ask a question…</span>.</li>
+<li>Use the thumbs on an answer to say whether it was right. <span class="ui">Clear chat</span> starts over.</li>
+</ol>`,
+      },
+      {
+        heading: "What doesn't it do?",
+        html: `<p>Gedekt AI can answer questions, but it can't change anything for you: it won't edit a schedule, an employee or a setting. If you ask, it points you to the page in the app where you do it yourself.</p>
+<p>It only answers questions about Gedekt and about your own data. If it doesn't know, it says so instead of guessing. Always double-check important numbers or agreements on the page itself.</p>`,
+      },
+      {
+        heading: "Don't see the button?",
+        html: `<p>Gedekt AI is only in the Business plan and is switched on per business. If you don't see the button, it isn't on for your business yet. <a href="/en/contact">Get in touch</a> and we'll look into it.</p>`,
+      },
+    ],
+    related: ["swaps-claims", "view-schedule"],
+  },
 ];
 
 export const enManual: ManualArticle[] = articles.map((a) => ({ ...a, lang: "en" }));
