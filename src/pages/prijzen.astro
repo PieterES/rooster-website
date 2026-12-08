@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PricingCard from "../components/PricingCard.astro";
 import PricingFaq from "../components/PricingFaq.astro";
+import GedektAiDemo from "../components/GedektAiDemo.astro";
 import DemoPopup from "../components/DemoPopup.astro";
 import RevealScript from "../components/RevealScript.astro";
 import { whatsappDemoUrl } from "../data/contact";
@@ -157,20 +158,7 @@ const faq = [
         </ul>
         <a href="/handleiding/gedekt-ai" class="inline-block mt-6 font-semibold text-[var(--color-forest)] underline underline-offset-4">Zo gebruik je Gedekt AI</a>
       </div>
-      <div data-reveal style="--d:120ms" class="ai-panel" aria-hidden="true">
-        <div class="ai-head">Gedekt AI</div>
-        <div class="ai-body">
-          <p>Vraag me iets over je rooster, personeel, uren — of hoe je iets in de app doet.</p>
-          <div class="ai-chips">
-            <span>Wie staat er morgen ingeroosterd?</span>
-            <span>Is er nu iemand ingeklokt?</span>
-            <span>Hoe keur ik een ruilverzoek goed?</span>
-            <span>Zijn er openstaande verzoeken om te bekijken?</span>
-          </div>
-        </div>
-        <div class="ai-input">Stel een vraag…</div>
-        <p class="ai-note">Kan vragen beantwoorden, maar kan niets voor je wijzigen.</p>
-      </div>
+      <div><GedektAiDemo lang="nl" /></div>
     </div>
   </section>
 
@@ -205,55 +193,3 @@ const faq = [
   <RevealScript />
 
 </BaseLayout>
-
-<style>
-  .ai-panel {
-    background: #fff;
-    border: 1px solid rgba(27, 67, 50, 0.15);
-    border-radius: 1.2rem;
-    box-shadow: 0 30px 60px -30px rgba(27, 67, 50, 0.5);
-    overflow: hidden;
-    max-width: 24rem;
-    margin-inline: auto;
-    width: 100%;
-  }
-  .ai-head {
-    padding: 0.9rem 1.2rem;
-    font-family: var(--font-display);
-    font-weight: 700;
-    color: #fff;
-    background: var(--color-forest);
-  }
-  .ai-body {
-    padding: 1.2rem;
-    display: grid;
-    gap: 1rem;
-    font-size: 0.9rem;
-    color: var(--color-stone);
-  }
-  .ai-chips {
-    display: grid;
-    gap: 0.5rem;
-  }
-  .ai-chips span {
-    padding: 0.55rem 0.8rem;
-    border-radius: 0.7rem;
-    background: #e8f5ee;
-    color: var(--color-forest);
-    font-weight: 600;
-    font-size: 0.82rem;
-  }
-  .ai-input {
-    margin: 0 1.2rem;
-    padding: 0.7rem 0.9rem;
-    border: 1px solid #d6d9d6;
-    border-radius: 0.7rem;
-    color: #8a918c;
-    font-size: 0.9rem;
-  }
-  .ai-note {
-    padding: 0.6rem 1.2rem 1.1rem;
-    font-size: 0.72rem;
-    color: var(--color-stone);
-  }
-</style>

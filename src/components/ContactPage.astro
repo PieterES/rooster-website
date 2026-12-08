@@ -94,10 +94,6 @@ const iconCheck = '<svg class="w-5 h-5 shrink-0 text-[var(--color-forest)]" view
             <span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={whatsappPath} /></svg></span>
             <span class="ct-rt"><b>WhatsApp</b><small>{t("Sneller dan mail. Stuur gerust een bericht.", "Faster than email. Send us a message.")}</small></span>
           </a>
-          <a href={`tel:${contact.phone}`} class="ct-row">
-            <span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
-            <span class="ct-rt"><b>{t("Bellen", "Call")}</b><small>{contact.phoneDisplay}</small></span>
-          </a>
           <button type="button" class="ct-row" data-copy={contact.email} aria-label={t("Kopieer e-mailadres", "Copy email address")}>
             <span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
             <span class="ct-rt"><b>{t("E-mail", "Email")}</b><small data-copy-label data-default={contact.email} data-done={t("Gekopieerd!", "Copied!")}>{contact.email}</small></span>
@@ -220,7 +216,6 @@ const iconCheck = '<svg class="w-5 h-5 shrink-0 text-[var(--color-forest)]" view
         <p><span class="block text-[var(--color-stone)]">{t("Handelsnaam", "Trade name")}</span><span class="font-medium text-[var(--color-charcoal)]">Gedekt ({contact.legalName})</span></p>
         <p><span class="block text-[var(--color-stone)]">{t("Adres", "Address")}</span><span class="font-medium text-[var(--color-charcoal)]">{contact.street}, {contact.postalCode} {contact.city}{lang === "en" ? ", the Netherlands" : ""}</span></p>
         <p><span class="block text-[var(--color-stone)]">{t("E-mail", "Email")}</span><a href={`mailto:${contact.email}`} class="font-medium text-[var(--color-forest)] underline underline-offset-2">{contact.email}</a></p>
-        <p><span class="block text-[var(--color-stone)]">{t("Telefoon", "Phone")}</span><a href={`tel:${contact.phone}`} class="font-medium text-[var(--color-forest)] underline underline-offset-2">{contact.phoneDisplay}</a></p>
         {contact.kvk && <p><span class="block text-[var(--color-stone)]">{t("KvK-nummer", "Chamber of Commerce (KvK)")}</span><span class="font-medium text-[var(--color-charcoal)]">{contact.kvk}</span></p>}
         {contact.vat && <p><span class="block text-[var(--color-stone)]">{t("Btw-nummer", "VAT number")}</span><span class="font-medium text-[var(--color-charcoal)]">{contact.vat}</span></p>}
       </address>
