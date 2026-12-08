@@ -11,12 +11,26 @@ const stills = import.meta.glob<{ default: ImageMetadata }>("../assets/home-ring
 const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
 ---
 
-<section data-hm-ring data-side="employee" class="hm-ring relative bg-[var(--color-cream)] pt-8 pb-6 sm:py-20 overflow-x-clip">
+<section data-hm-ring data-side="employee" class="hm-ring relative bg-[var(--color-cream)] pt-8 pb-6 sm:py-16 overflow-x-clip">
   <div class="hm-ring-bg" aria-hidden="true"></div>
   <div class="relative max-w-3xl mx-auto px-6 text-center">
     <p data-reveal class="text-[var(--color-amber)] font-semibold text-xs sm:text-sm uppercase tracking-widest mb-2">Eén app, twee kanten</p>
-    <h2 data-reveal style="--d:80ms" class="font-display font-bold text-[1.7rem] sm:text-4xl leading-tight text-[var(--color-forest)]">Alles wat je team en jij nodig hebben.</h2>
-    <p data-reveal style="--d:160ms" class="hidden sm:block text-[var(--color-stone)] text-lg max-w-2xl mx-auto mt-3">Je team regelt het op de telefoon. Jij houdt het overzicht vanaf je laptop.</p>
+    <h2 data-reveal style="--d:80ms" class="font-display font-bold text-[1.7rem] sm:text-4xl leading-tight text-[var(--color-forest)]">Alles wat je nodig hebt.</h2>
+  </div>
+
+  <div class="relative max-w-xl mx-auto px-6 text-center mt-5">
+    <div class="hm-controls">
+      <button type="button" class="hm-arrow" data-step="-1" aria-label="Vorige pagina">←</button>
+      <div class="hm-toggle" role="group" aria-label="Kies een kant">
+        <button type="button" data-side="employee" class="is-on" aria-pressed="true">Medewerker</button>
+        <button type="button" data-side="admin" aria-pressed="false">Beheerder</button>
+      </div>
+      <button type="button" class="hm-arrow" data-step="1" aria-label="Volgende pagina">→</button>
+    </div>
+    <!-- every page of the side you are on; the one in view is highlighted -->
+    <div class="hm-tabs" data-tabs>
+      {ringCards.map((c, i) => <button type="button" class="hm-tab" data-tab={i} data-tabside={c.side}>{c.title}</button>)}
+    </div>
   </div>
 
   <div class="hm-deck" data-deck tabindex="0" aria-label="Galerij van app-schermen. Veeg of gebruik de pijltjestoetsen.">
@@ -35,23 +49,9 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
     </div>
   </div>
 
-  <div class="relative max-w-xl mx-auto px-6 text-center">
-    <div class="hm-controls">
-      <button type="button" class="hm-arrow" data-step="-1" aria-label="Vorige pagina">←</button>
-      <div class="hm-toggle" role="group" aria-label="Kies een kant">
-        <button type="button" data-side="employee" class="is-on" aria-pressed="true">Medewerker</button>
-        <button type="button" data-side="admin" aria-pressed="false">Beheerder</button>
-      </div>
-      <button type="button" class="hm-arrow" data-step="1" aria-label="Volgende pagina">→</button>
-    </div>
-    <span class="hm-dots" data-dots>{ringCards.map((c) => <i data-dotside={c.side}></i>)}</span>
-
-    <div class="hm-caption mt-4" aria-live="polite">
-      <p class="text-xs font-semibold uppercase tracking-widest text-[var(--color-amber)] mb-1" data-cap-side></p>
-      <h3 class="font-display font-bold text-xl text-[var(--color-forest)] mb-1" data-cap-title></h3>
-      <p class="text-[var(--color-stone)] text-sm sm:text-base" data-cap-text></p>
-      <a class="hm-cap-link" data-cap-link href="/hoe-het-werkt">Bekijk de demo →</a>
-    </div>
+  <div class="relative max-w-xl mx-auto px-6 text-center hm-caption" aria-live="polite">
+    <p class="text-[var(--color-stone)] text-sm sm:text-base" data-cap-text></p>
+    <a class="hm-cap-link" data-cap-link href="/hoe-het-werkt">Bekijk de demo →</a>
   </div>
 </section>
 
@@ -93,16 +93,11 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
 
   const showCaption = (idx: number) => {
     const c = ringCards[idx];
-    const set = (sel: string, txt: string) => {
-      const el = section.querySelector<HTMLElement>(sel)!;
-      el.classList.remove("in");
-      void el.offsetWidth; // restart the fade
-      el.textContent = txt;
-      el.classList.add("in");
-    };
-    set("[data-cap-side]", c.side === "employee" ? "Voor je team" : "Voor jou als beheerder");
-    set("[data-cap-title]", c.title);
-    set("[data-cap-text]", c.caption);
+    const text = section.querySelector<HTMLElement>("[data-cap-text]")!;
+    text.classList.remove("in");
+    void text.offsetWidth; // restart the fade
+    text.textContent = c.caption;
+    text.classList.add("in");
     section.dataset.side = c.side;
     section.querySelectorAll<HTMLElement>(".hm-toggle [data-side]").forEach((b) => {
       const on = b.dataset.side === c.side;
@@ -110,7 +105,11 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
       b.setAttribute("aria-pressed", String(on));
     });
     section.querySelector<HTMLAnchorElement>("[data-cap-link]")!.href = c.href;
-    section.querySelectorAll<HTMLElement>("[data-dots] i").forEach((d, i) => d.classList.toggle("is-on", i === idx));
+    section.querySelectorAll<HTMLElement>("[data-tab]").forEach((t) => {
+      const on = Number(t.dataset.tab) === idx;
+      t.classList.toggle("is-on", on);
+      t.setAttribute("aria-current", String(on));
+    });
   };
 
   // Scale, fade and lift each card by its distance from the centre; the nearest one is "front".
@@ -156,6 +155,7 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
   };
 
   section.querySelectorAll<HTMLButtonElement>(".hm-toggle [data-side]").forEach((b) => b.addEventListener("click", () => setSide(b.dataset.side!)));
+  section.querySelectorAll<HTMLElement>("[data-tab]").forEach((t) => t.addEventListener("click", () => goTo(cards[Number(t.dataset.tab)])));
   section.querySelectorAll<HTMLElement>("[data-step]").forEach((b) => b.addEventListener("click", () => step(Number(b.dataset.step))));
   deck.addEventListener("scroll", draw, { passive: true });
   deck.addEventListener("keydown", (e) => {
@@ -182,9 +182,9 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     outline: none;
-    padding: 0.5rem 0 1rem;
-    margin-top: 0.25rem;
-    min-height: calc(clamp(150px, 44vw, 210px) * 2.16 + 12px + 1.5rem); /* phone height: no jump when switching side */
+    padding: 0.5rem 0 2.4rem; /* room for the card shadow, which the scroll container would clip */
+    margin-top: 0.5rem;
+    margin-bottom: -1.2rem;
     display: flex;
     align-items: center;
     -webkit-overflow-scrolling: touch;
@@ -325,37 +325,40 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
     color: #fff;
     box-shadow: 0 6px 18px -6px rgba(27, 67, 50, 0.6);
   }
-  .hm-dots {
+  .hm-tabs {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 6px;
-    margin-top: 0.75rem;
+    gap: 0.35rem;
+    margin-top: 0.85rem;
   }
-  .hm-dots i {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: rgba(27, 67, 50, 0.2);
-    transition: all 0.3s;
+  .hm-tab {
+    padding: 0.28rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--color-stone);
+    background: rgba(27, 67, 50, 0.06);
+    transition: all 0.3s ease;
   }
-  .hm-dots i.is-on {
-    width: 20px;
-    border-radius: 6px;
+  .hm-tab.is-on {
     background: var(--color-forest);
+    color: #fff;
+    box-shadow: 0 6px 14px -6px rgba(27, 67, 50, 0.7);
   }
-  /* only the dots of the side you are looking at */
-  .hm-ring[data-side="employee"] .hm-dots i[data-dotside="admin"],
-  .hm-ring[data-side="admin"] .hm-dots i[data-dotside="employee"] {
+  /* only the pages of the side you are looking at */
+  .hm-ring[data-side="employee"] .hm-tab[data-tabside="admin"],
+  .hm-ring[data-side="admin"] .hm-tab[data-tabside="employee"] {
     display: none;
   }
-  .hm-ring[data-side="admin"] .hm-dots i.is-on {
+  .hm-ring[data-side="admin"] .hm-tab.is-on {
     background: var(--color-amber);
+    box-shadow: 0 6px 14px -6px rgba(217, 119, 6, 0.8);
   }
   .hm-caption {
-    min-height: 7.2rem;
+    min-height: 4.6rem;
   }
-  .hm-caption p,
-  .hm-caption h3 {
+  .hm-caption p {
     opacity: 0;
   }
   .hm-caption .in {
