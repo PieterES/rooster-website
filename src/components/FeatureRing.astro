@@ -72,6 +72,7 @@ const still = (id: string) => stills[`../assets/home-ring/${id}${ringSuffix(lang
 
 <script>
   import { ringCardsFor, ringSuffix } from "../data/home-ring";
+  import { pointerPaths } from "../data/home-ring-paths";
 
   const section = document.querySelector<HTMLElement>("[data-hm-ring]")!;
   const lang = (section.dataset.lang ?? "nl") as "nl" | "en";
@@ -97,6 +98,17 @@ const still = (id: string) => stills[`../assets/home-ring/${id}${ringSuffix(lang
         if (!v.getAttribute("src")) {
           v.src = `/videos/ring-${c.dataset.id}${ringSuffix(lang)}.${ext}`;
           v.addEventListener("playing", () => v.classList.add("is-playing"), { once: true });
+          // Fade out over the last half second and fade back in after the loop restarts, so the jump is soft.
+          v.addEventListener("playing", () => {
+            if (v.dataset.fade) return;
+            v.dataset.fade = "1";
+            const watch = () => {
+              if (!v.getAttribute("src")) return void delete v.dataset.fade;
+              v.classList.toggle("is-out", v.duration > 0 && v.duration - v.currentTime < 0.5);
+              requestAnimationFrame(watch);
+            };
+            watch();
+          }, { once: true });
         }
         v.play().catch(() => {});
       } else if (v.getAttribute("src")) {
@@ -224,6 +236,110 @@ const still = (id: string) => stills[`../assets/home-ring/${id}${ringSuffix(lang
 
   goTo(visible()[0], false);
   draw();
+
+  // ---- PROTOTYPE: zoom on the admin screens (?zoom=lens | cam | off). A round magnifier, or a camera that
+  // pans/zooms the whole screen, both following the mouse pointer that is visible in the admin clips.
+  {
+    const param = new URLSearchParams(location.search).get("zoom");
+    if (param) {
+      let mode = param;
+      const bar = document.createElement("div");
+      bar.style.cssText = "position:fixed;top:72px;right:8px;z-index:45;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(0,0,0,.75);font:600 12px system-ui";
+      (["off", "lens", "cam"] as const).forEach((m) => {
+        const b = document.createElement("button");
+        b.textContent = m === "off" ? "Uit" : m === "lens" ? "Lens" : "Camera";
+        b.style.cssText = "padding:6px 10px;border-radius:999px;color:#fff";
+        b.addEventListener("click", () => { mode = m; paint(); });
+        bar.appendChild(b);
+      });
+      const paint = () => [...bar.children].forEach((b, i) => ((b as HTMLElement).style.background = ["off", "lens", "cam"][i] === mode ? "#d97706" : "transparent"));
+      paint();
+      document.body.appendChild(bar);
+
+      // Pointer path with jitter removed: a point only counts once the pointer really moved, and over a gap
+      // without detections (the pointer was still or hidden) the lens holds still, then glides to the next point.
+      const cleaned: Record<string, [number, number, number][]> = {};
+      const pathOf = (key: string) => {
+        if (cleaned[key]) return cleaned[key];
+        const out: [number, number, number][] = [];
+        for (const q of pointerPaths[key]?.p ?? []) {
+          const l = out[out.length - 1];
+          if (!l || Math.hypot(q[1] - l[1], q[2] - l[2]) > 0.008) out.push([q[0], q[1], q[2]]);
+        }
+        return (cleaned[key] = out);
+      };
+      const GLIDE = 0.35; // seconds over which the lens travels to the next point
+      const posAt = (key: string, t: number): [number, number] | null => {
+        const p = pathOf(key);
+        if (!p.length) return null;
+        if (t <= p[0][0]) return [p[0][1], p[0][2]];
+        for (let i = 1; i < p.length; i++) {
+          if (t <= p[i][0]) {
+            const a = p[i - 1], b = p[i];
+            const k = Math.min(1, Math.max(0, (t - Math.max(a[0], b[0] - GLIDE)) / (Math.min(GLIDE, b[0] - a[0]) || 1)));
+            return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+          }
+        }
+        const l = p[p.length - 1];
+        return [l[1], l[2]];
+      };
+      const LENS = 200, LZ = 1.7, CZ = 2.3;
+      const cur = { x: 0.5, y: 0.5 };
+      const reset = (c: HTMLElement) => {
+        c.querySelectorAll<HTMLElement>(".hm-lens").forEach((l) => (l.style.display = "none"));
+        c.querySelectorAll<HTMLElement>("img, video").forEach((e) => (e.style.transform = ""));
+      };
+      const tick = () => {
+        requestAnimationFrame(tick);
+        cards.forEach((c) => c !== front && reset(c));
+        if (!front || front.dataset.side !== "admin" || mode === "off") return front && reset(front);
+        const v = front.querySelector("video")!;
+        const img = front.querySelector<HTMLElement>("img")!;
+        const frame = front.querySelector<HTMLElement>(".hm-frame")!;
+        if (!v.getAttribute("src") || v.paused || !v.videoWidth) return;
+        const to = posAt(front.dataset.id + (lang === "en" ? "-en" : ""), v.currentTime);
+        if (!to) return;
+        const k = mode === "cam" ? 0.07 : 0.2;
+        cur.x += (to[0] - cur.x) * k;
+        cur.y += (to[1] - cur.y) * k;
+        const W = v.offsetWidth, H = v.offsetHeight;
+        let lens = frame.querySelector<HTMLElement>(".hm-lens");
+        if (!lens) {
+          lens = document.createElement("div");
+          lens.className = "hm-lens";
+          lens.style.cssText = `position:absolute;width:${LENS}px;height:${LENS}px;border-radius:50%;border:3px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 2px #d97706;overflow:hidden;pointer-events:none;z-index:5;background:#fff`;
+          const cv = document.createElement("canvas");
+          cv.width = cv.height = Math.round(LENS * 2);
+          cv.style.cssText = "width:100%;height:100%;display:block";
+          lens.appendChild(cv);
+          frame.appendChild(lens);
+        }
+        if (mode === "cam") {
+          lens.style.display = "none";
+          const tx = Math.min(0, Math.max(W - W * CZ, W / 2 - cur.x * W * CZ));
+          const ty = Math.min(0, Math.max(H - H * CZ, H / 2 - cur.y * H * CZ));
+          [v, img].forEach((e) => {
+            e.style.transformOrigin = "0 0";
+            e.style.transform = `translate(${tx}px,${ty}px) scale(${CZ})`;
+          });
+          return;
+        }
+        [v, img].forEach((e) => (e.style.transform = ""));
+        const px = v.offsetLeft + cur.x * W, py = v.offsetTop + cur.y * H;
+        const r = LENS / 2;
+        const lx = Math.min(frame.clientWidth - r, Math.max(r, px)), ly = Math.min(frame.clientHeight - r, Math.max(r, py));
+        lens.style.display = "block";
+        lens.style.left = `${lx - r}px`;
+        lens.style.top = `${ly - r}px`;
+        const cv = lens.firstElementChild as HTMLCanvasElement;
+        const sw = ((LENS / LZ) / W) * v.videoWidth, sh = ((LENS / LZ) / H) * v.videoHeight;
+        const sx = Math.min(v.videoWidth - sw, Math.max(0, cur.x * v.videoWidth - sw / 2));
+        const sy = Math.min(v.videoHeight - sh, Math.max(0, cur.y * v.videoHeight - sh / 2));
+        cv.getContext("2d")!.drawImage(v, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
+      };
+      requestAnimationFrame(tick);
+    }
+  }
 </script>
 
 <style>
@@ -348,6 +464,10 @@ const still = (id: string) => stills[`../assets/home-ring/${id}${ringSuffix(lang
   }
   .hm-frame video.is-playing {
     opacity: 1;
+  }
+  .hm-frame video.is-playing.is-out {
+    opacity: 0;
+    transition-duration: 0.45s;
   }
   .hm-phone-card .hm-frame :global(img),
   .hm-phone-card .hm-frame video {
