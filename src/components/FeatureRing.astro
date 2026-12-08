@@ -39,7 +39,7 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
       {ringCards.map((c, i) => (
         <figure class:list={["hm-card", c.side === "employee" ? "hm-phone-card" : "hm-laptop-card"]} data-card data-i={i} data-id={c.id} data-side={c.side} hidden={c.side !== "employee"}>
           <div class="hm-frame">
-            <Image src={still(c.id)} alt={c.title} draggable="false" loading={i === 0 ? "eager" : "lazy"} widths={c.side === "employee" ? [210, 420] : [640, 1280]} sizes={c.side === "employee" ? "210px" : "(min-width: 681px) 640px, 94vw"} />
+            <Image src={still(c.id)} alt={c.title} draggable="false" loading={i === 0 ? "eager" : "lazy"} widths={c.side === "employee" ? [270, 540] : [840, 1400]} sizes={c.side === "employee" ? "(min-width: 614px) 270px, 44vw" : "(min-width: 894px) 840px, 94vw"} />
             <video muted loop playsinline preload="none" aria-hidden="true"></video>
           </div>
         </figure>
@@ -286,10 +286,10 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
     }
   }
   .hm-phone-card {
-    width: clamp(150px, 44vw, 210px);
+    width: clamp(150px, 44vw, 270px);
   }
   .hm-laptop-card {
-    width: clamp(300px, 94vw, 640px);
+    width: clamp(300px, 94vw, 840px);
   }
   .hm-frame {
     position: relative;

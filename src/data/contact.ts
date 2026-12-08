@@ -14,3 +14,6 @@ export const contact = {
   kvk: "93002351",
   vat: "NL004992171B61", // btw-identificatienummer (not the omzetbelastingnummer)
 };
+
+// "Vraag een demo": opens WhatsApp on the business number with a prefilled message.
+export const whatsappDemoUrl = `https://wa.me/${contact.phone.replace(/\D/g, "")}?text=${encodeURIComponent("Hoi! Ik wil graag een demo van Gedekt.")}`;
