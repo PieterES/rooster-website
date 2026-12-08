@@ -21,9 +21,12 @@ const beats = ["Beschrijf wat je wilt.", "Wij bouwen het meteen.", "Even later s
       <h1 class="font-display font-bold text-[2rem] sm:text-5xl xl:text-6xl leading-[1.08] mb-5">
         Jouw rooster,<br /><span class="text-[#FBBF24]">jouw app.</span>
       </h1>
-      <!-- shifts 1 and 2: beats follow the clip; shift 3: everything that is included -->
+      <!-- shift 1: beats follow the clip; shift 2: the subtitle; shift 3: everything that is included -->
       <div class="hm-texts">
         {beats.map((b, i) => <p class:list={["hm-beat font-display font-semibold text-[1.35rem] sm:text-3xl", i === 0 && "is-on"]} data-beat={i}>{b}</p>)}
+        <p class="hm-sub text-base sm:text-xl text-white/85 leading-relaxed" data-sub>
+          Iedere zaak is anders, maar iedere roosterapp werkt hetzelfde. Gedekt is een complete roosterapp die zich aanpast aan jullie wensen. Vanaf €10 per maand.
+        </p>
         <div class="hm-feat" data-feat>
           <p class="font-display font-semibold text-[1.35rem] sm:text-3xl leading-snug">Alles inbegrepen in de prijs.</p>
           <p class="mt-2 text-sm sm:text-lg text-white/85 leading-relaxed">
@@ -52,10 +55,12 @@ const beats = ["Beschrijf wat je wilt.", "Wij bouwen het meteen.", "Even later s
   const vids = [...(hero?.querySelectorAll<HTMLVideoElement>("[data-hm-video]") ?? [])];
   if (hero && vids.length === 2) {
     const names = ["build-sluitdiensten", "build-weer", "build-look"];
-    const FEAT = 2; // the shift that shows the "everything included" text instead of the beats
+    const SUB = 1; // shift that shows the subtitle
+    const FEAT = 2; // shift that shows the "everything included" text
     const cuts = [0, 5.2, 9.6]; // seconds where typing, building and "ready" start in these clips
     const FADE = 700; // ms, crossfade between clips
     const beats = hero.querySelectorAll<HTMLElement>("[data-beat]");
+    const sub = hero.querySelector<HTMLElement>("[data-sub]")!;
     const feat = hero.querySelector<HTMLElement>("[data-feat]")!;
     const chips = hero.querySelectorAll<HTMLElement>("[data-clip]");
     const phone = hero.querySelector<HTMLElement>("[data-hm-phone]")!;
@@ -76,17 +81,18 @@ const beats = ["Beschrijf wat je wilt.", "Wij bouwen het meteen.", "Even later s
       if (b === beat) return;
       beat = b;
       phone.classList.toggle("is-ready", b === 2);
-      if (clip === FEAT) return;
+      if (clip !== 0) return; // only shift 1 uses the beats
       beats.forEach((el, i) => {
         el.classList.toggle("is-on", i === b);
         el.classList.toggle("is-past", i < b);
       });
     };
-    // Text for the shift that just started: beats for shifts 1 and 2, the list for shift 3.
+    // Text for the shift that just started: beats, subtitle or the list.
     const showText = () => {
       beat = -1;
+      sub.classList.toggle("is-on", clip === SUB);
       feat.classList.toggle("is-on", clip === FEAT);
-      if (clip === FEAT) beats.forEach((el) => el.classList.remove("is-on", "is-past"));
+      if (clip !== 0) beats.forEach((el) => el.classList.remove("is-on", "is-past"));
       else setBeat(0);
       chips.forEach((c) => c.classList.toggle("is-on", Number(c.dataset.i) === clip));
     };
@@ -204,12 +210,14 @@ const beats = ["Beschrijf wat je wilt.", "Wij bouwen het meteen.", "Even later s
   .hm-texts > * {
     grid-area: 1 / 1;
   }
+  .hm-sub,
   .hm-feat {
     opacity: 0;
     transform: translate3d(0, 22px, 0);
     filter: blur(6px);
     transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.7s ease;
   }
+  .hm-sub.is-on,
   .hm-feat.is-on {
     opacity: 1;
     transform: none;
