@@ -18,18 +18,16 @@ const links = isNL
   ? [
       { href: "/",              label: "Home" },
       { href: "/prijzen",       label: "Prijzen" },
-      { href: "/handleiding",   label: "Help & gidsen" },
+      { href: "/handleiding",   label: "Help" },
       { href: "/contact",       label: "Contact" },
-      { href: "/over-ons",      label: "Over ons" },
     ]
   : [
       { href: "/en",               label: "Home" },
       { href: "/en/product-tour",  label: "Product" },
       { href: "/en/how-it-works",  label: "How It Works" },
       { href: "/en/pricing",       label: "Pricing" },
-      { href: "/en/manual",        label: "Help & guides" },
+      { href: "/en/manual",        label: "Help" },
       { href: "/en/contact",       label: "Contact" },
-      { href: "/en/about",         label: "About" },
     ];
 
 // Demo pages shown in the dropdown under the "how it works" link
@@ -47,7 +45,7 @@ const linkClass = (href: string) => [
     : "text-[var(--color-charcoal)] hover:text-[var(--color-amber)]",
 ];
 
-const ctaLabel = isNL ? "Aan de slag →" : "Get started →";
+const ctaLabel = isNL ? "Gratis demo" : "Free demo";
 ---
 
 <header

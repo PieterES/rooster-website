@@ -1,0 +1,450 @@
+---
+// Contact page (/contact, /en/contact): how to reach us, the message form, and the story behind
+// Gedekt (this used to be the separate "Over ons" page, which now redirects here). Both languages.
+// The form posts to Web3Forms exactly as the old contact page did.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import RevealScript from "./RevealScript.astro";
+import { contact } from "../data/contact";
+import { whatsappDemoUrl } from "../data/contact";
+import { whatsappPath } from "../data/whatsapp-icon";
+
+interface Props {
+  lang: "nl" | "en";
+}
+const { lang } = Astro.props;
+const t = (nl: string, en: string) => (lang === "nl" ? nl : en);
+const home = lang === "nl" ? "/" : "/en/";
+const privacy = lang === "nl" ? "/privacy" : "/en/privacy";
+const signup = lang === "nl" ? "/aanmelden" : "/en/sign-up";
+const wa = whatsappDemoUrl; // "Hoi! Ik wil graag een demo van Gedekt." (Dutch prefilled message)
+const waGeneral = `https://wa.me/${contact.phone.replace(/\D/g, "")}?text=${encodeURIComponent(t("Hoi! Ik heb een vraag over Gedekt.", "Hi! I have a question about Gedekt."))}`;
+
+const ic = (path: string) => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
+const values =
+  lang === "nl"
+    ? [
+        { title: "Meer tijd voor je mensen", body: "Een rooster maken kost een manager uren per week. Dat is tijd die niet naar het personeel of de gasten gaat. Gedekt neemt die klus uit handen, zodat jij je aandacht kunt geven aan wat er écht toe doet op de werkvloer.", icon: ic('<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>') },
+        { title: "Op menselijke schaal", body: "Gebouwd voor de kleine locaties waar de manager ook op de werkvloer staat. Elke ontwerpkeuze is gemaakt met een team van 12 in een café in gedachten, niet een hotelketen van 200 man.", icon: ic('<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>') },
+        { title: "Geen dure software, geen Excel-sheet", body: "Marges in de horeca zijn krap. Een dure planningtool past daar niet bij, maar een Excel-sheet is ook geen professionele oplossing. Gedekt is bewust eenvoudig en betaalbaar gehouden: de juiste tool, zonder dat het pijn doet.", icon: ic('<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>') },
+      ]
+    : [
+        { title: "Honest by default", body: "No hidden fees, no dark patterns, no enterprise bait-and-switch. Transparent pricing and features: what you see on the pricing page is exactly what you pay.", icon: ic('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>') },
+        { title: "Human-scale", body: "Built for venues where the manager is also on the floor. Every design decision is made with a 12-person café team in mind, not a 200-person hotel chain.", icon: ic('<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>') },
+        { title: "EU-native", body: "Data in the EU. Dutch/English interface. Built for local labor realities. Not an afterthought retrofit of a US product.", icon: ic('<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>') },
+      ];
+
+const story =
+  lang === "nl"
+    ? [
+        "Met een achtergrond in data-engineering met een focus op AI hebben wij professionele productiepipelines gebouwd en rommelige data omgezet in producten die echt werken. Daarnaast zijn wij Floormanager geweest bij een van de grootste horecazaken van Utrecht.",
+        "Wij weten hoe een rooster van 40+ personeel, 3 afdelingen en meerdere locaties tegelijk eruitziet op een vrijdagavond om 19.00 uur als twee mensen zich ziek melden. We weten ook hoe je software bouwt die niet instort onder druk. Gedekt is waar die twee samenkomen.",
+        "Met een passie voor horeca en frustratie voor inefficiënte planningstools hebben wij Gedekt opgericht. Alleen een product dat echt nuttig moet zijn voor mensen die kleine Nederlandse horecalocaties runnen, want die zijn wij zelf geweest.",
+      ]
+    : [
+        "With a background in data engineering with a focus on AI and machine learning, we have built professional production pipelines, trained models, and turned messy data into products that actually work. On top of that, we have been floor managers at one of the biggest hospitality venues in Utrecht.",
+        "At Gedekt, we know what a roster of 30+ staff, 3 departments, and multiple locations at once looks like on a Friday evening at 7pm when two people call in sick. We also know how to build software that doesn't fall apart under pressure. Gedekt is where those two things meet.",
+        "There's no growth team here optimizing for upgrade conversions. Just a product built to be genuinely useful for people running small Dutch venues, because I've been one of those people.",
+      ];
+
+const expect = [
+  t("Reactie binnen 1 werkdag", "Response within 1 business day"),
+  t("Je spreekt met degenen die het gebouwd hebben", "You'll talk to the people who built it"),
+  t("Nederlands en Engels zijn beide prima", "NL and EN both fine"),
+];
+const roles = [
+  { v: "owner", l: t("Eigenaar locatie", "Venue owner") },
+  { v: "manager", l: t("Manager", "Manager") },
+  { v: "jobseeker", l: t("Werkzoekende", "Job seeker") },
+  { v: "other", l: t("Anders", "Other") },
+];
+const iconCheck = '<svg class="w-5 h-5 shrink-0 text-[var(--color-forest)]" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>';
+---
+
+<BaseLayout
+  title={t("Contact: bereik het team achter Gedekt", "Contact: reach the team behind Gedekt")}
+  description={t(
+    "Neem contact op met het Gedekt-team, via WhatsApp, e-mail of het formulier. We reageren binnen één werkdag. Lees ook waarom Gedekt bestaat.",
+    "Get in touch with the Gedekt team by WhatsApp, email or the form. We respond within one business day. Read why Gedekt exists, too.",
+  )}
+  lang={lang}
+>
+  <section data-hm-hero class="relative text-white pt-32 pb-20 px-6 lg:px-8" style="background: radial-gradient(120% 90% at 80% 0%, #2d6a4f 0%, #1b4332 45%, #10291f 100%)">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      <div class="absolute -right-24 top-6 w-80 h-80 rounded-full bg-[#d97706] opacity-35 blur-[70px]"></div>
+    </div>
+    <div class="relative max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="inline-flex items-center gap-2 bg-white/10 border border-white/20 backdrop-blur-sm rounded-full px-4 py-1.5 text-sm font-medium mb-6">
+          <span class="w-2 h-2 rounded-full bg-[#25D366] animate-pulse"></span>
+          {t("We reageren binnen één werkdag", "We reply within one business day")}
+        </p>
+        <h1 class="font-display font-bold text-4xl md:text-6xl leading-tight mb-4">{t("Neem contact op.", "Get in touch.")}</h1>
+        <p class="text-white/80 text-lg leading-relaxed">
+          {t("Een klein team, geen supportwachtrij. Je bericht komt direct bij ons terecht.", "A small team, no support queue. Your message goes straight to us.")}
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-4">
+        <a href={waGeneral} target="_blank" rel="noopener" class="ct-card ct-wa">
+          <span class="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={whatsappPath} /></svg></span>
+          <span class="ct-t">WhatsApp</span>
+          <span class="ct-s">{t("Sneller dan mail. Stuur gerust een bericht.", "Faster than email. Send us a message.")}</span>
+        </a>
+        <a href={`tel:${contact.phone}`} class="ct-card" data-copy={contact.phoneDisplay}>
+          <span class="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+          <span class="ct-t">{t("Bellen", "Call")}</span>
+          <span class="ct-s">{contact.phoneDisplay}</span>
+        </a>
+        <button type="button" class="ct-card" data-copy={contact.email} aria-label={t("Kopieer e-mailadres", "Copy email address")}>
+          <span class="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+          <span class="ct-t">{t("E-mail", "Email")}</span>
+          <span class="ct-s break-all" data-copy-label data-default={contact.email} data-done={t("Gekopieerd!", "Copied!")}>{contact.email}</span>
+        </button>
+      </div>
+      <p class="text-center mt-6 text-sm text-white/70">
+        {t("Liever een rondleiding?", "Prefer a walkthrough?")}
+        <a href={wa} target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-white">{t("Vraag een gratis demo via WhatsApp", "Ask for a free demo on WhatsApp")}</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Jump links; the one for the section in view is highlighted -->
+  <nav data-ct-nav class="sticky top-16 z-30 bg-[var(--color-cream)]/90 backdrop-blur border-b border-gray-100" aria-label={t("Op deze pagina", "On this page")}>
+    <div class="max-w-5xl mx-auto px-6 py-3 flex gap-2 justify-center">
+      <a href="#bericht" class="ct-jump is-on" data-jump="bericht">{t("Stuur een bericht", "Send a message")}</a>
+      <a href="#verhaal" class="ct-jump" data-jump="verhaal">{t("Ons verhaal", "Our story")}</a>
+      <a href="#gegevens" class="ct-jump" data-jump="gegevens">{t("Bedrijfsgegevens", "Company details")}</a>
+    </div>
+  </nav>
+
+  <section id="bericht" data-ct-section class="bg-[var(--color-cream)] px-6 lg:px-8 py-16 scroll-mt-28">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-[1fr_1.2fr] gap-10 lg:gap-14 items-start">
+      <div class="space-y-6">
+        <div data-reveal>
+          <h2 class="font-display font-bold text-3xl text-[var(--color-forest)] mb-3">{t("Stuur een bericht", "Send a message")}</h2>
+          <p class="text-[var(--color-stone)] leading-relaxed">
+            {t("Vertel ons over je locatie en wat je nodig hebt, dan komen we bij je terug.", "Tell us about your venue and what you need, and we'll get back to you.")}
+          </p>
+        </div>
+        <ul class="space-y-3" data-reveal style="--d:80ms">
+          {expect.map((e) => <li class="flex items-center gap-3 text-[var(--color-charcoal)]"><Fragment set:html={iconCheck} />{e}</li>)}
+        </ul>
+        <div data-reveal class="rounded-2xl p-6 text-white" style="--d:160ms; background: radial-gradient(120% 120% at 100% 0%, #2d6a4f 0%, #1b4332 60%)">
+          <h3 class="font-display font-bold text-lg mb-1">{t("Wil je een gratis demo?", "Want a free demo?")}</h3>
+          <p class="text-white/80 text-sm leading-relaxed mb-4">
+            {t("We komen graag langs voor een live demo, om te laten zien hoe Gedekt werkt voor jouw specifieke locatie.", "We'd love to come by for a live demo, to show you how Gedekt would work for your specific venue.")}
+          </p>
+          <a href={wa} target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={whatsappPath} /></svg>
+            {t("Vraag een demo via WhatsApp", "Ask for a demo on WhatsApp")}
+          </a>
+        </div>
+      </div>
+
+      <div data-reveal style="--d:120ms" class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 md:p-8">
+        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-5">
+          <input type="hidden" name="access_key" value="959378dc-1635-4f42-9948-927920b5d150" />
+          <input type="hidden" name="subject" value={t("Nieuw contactbericht via Gedekt", "New contact message via Gedekt")} />
+
+          <fieldset>
+            <legend class="ct-label">{t("Ik ben een...", "I am a...")}</legend>
+            <div class="flex flex-wrap gap-2">
+              {roles.map((r, i) => (
+                <label class="ct-role">
+                  <input type="radio" name="type" value={r.v} class="sr-only" checked={i === 0} />
+                  <span>{r.l}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="name" class="ct-label">{t("Naam", "Name")}</label>
+              <input type="text" id="name" name="name" required placeholder={t("Jouw naam", "Your name")} class="ct-input" />
+            </div>
+            <div>
+              <label for="email" class="ct-label">{t("E-mail", "Email")}</label>
+              <input type="email" id="email" name="email" required placeholder={t("jij@locatie.nl", "you@venue.nl")} class="ct-input" />
+            </div>
+          </div>
+          <div>
+            <label for="venue" class="ct-label">{t("Naam locatie", "Venue name")}</label>
+            <input type="text" id="venue" name="venue" placeholder="Café De Kroon" class="ct-input" />
+          </div>
+          <div>
+            <label for="message" class="ct-label">{t("Bericht", "Message")}</label>
+            <textarea id="message" name="message" rows="4" required placeholder={t("Vertel ons over je locatie en wat je nodig hebt...", "Tell us about your venue and what you need...")} class="ct-input"></textarea>
+          </div>
+          <button id="submit-btn" type="submit" class="w-full bg-[var(--color-forest)] hover:bg-[var(--color-forest-light)] text-white font-semibold py-3.5 rounded-xl transition-colors disabled:opacity-60" data-send={t("Verstuur bericht", "Send message")} data-sending={t("Verzenden…", "Sending…")}>
+            {t("Verstuur bericht", "Send message")}
+          </button>
+          <p class="text-xs text-[var(--color-stone)] leading-relaxed">
+            {t("We gebruiken je gegevens alleen om je bericht te beantwoorden. Lees meer in onze", "We only use your details to reply to your message. See our")}
+            <a href={privacy} class="underline underline-offset-2">{t("privacyverklaring", "privacy statement")}</a>.
+          </p>
+          <div id="form-error" class="hidden text-sm text-red-700 bg-red-50 border border-red-100 rounded-lg px-4 py-3">
+            {t("Er is iets misgegaan. Probeer het opnieuw, stuur een WhatsApp of mail naar", "Something went wrong. Try again, send a WhatsApp or email")}
+            <a href={`mailto:${contact.email}`} class="underline">{contact.email}</a>.
+          </div>
+        </form>
+        <div id="form-success" class="hidden text-center py-10">
+          <div class="mx-auto mb-4 w-14 h-14 rounded-full bg-[#E8F5EE] text-[var(--color-forest)] grid place-items-center ct-pop">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+          </div>
+          <p class="font-display font-bold text-xl text-[var(--color-forest)] mb-1">{t("Bedankt!", "Thank you!")}</p>
+          <p class="text-[var(--color-stone)]">{t("We nemen zo snel mogelijk contact met je op.", "We'll get back to you as soon as possible.")}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="verhaal" data-ct-section class="bg-white px-6 lg:px-8 py-20 scroll-mt-28">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid md:grid-cols-[18rem_1fr] gap-10 items-start">
+        <div data-reveal class="md:sticky md:top-36">
+          <p class="text-[var(--color-amber)] font-semibold text-sm uppercase tracking-widest mb-3">{t("Ons verhaal", "Our story")}</p>
+          <h2 class="font-display font-bold text-3xl text-[var(--color-forest)] leading-tight mb-4">
+            {t("Gebouwd door iemand die het van twee kanten kent.", "Built by people who've seen the chaos firsthand.")}
+          </h2>
+          <div class="flex items-center gap-3">
+            <span class="w-12 h-12 rounded-full bg-[var(--color-forest)] text-white grid place-items-center font-display font-bold">PE</span>
+            <div class="leading-tight">
+              <p class="font-semibold text-[var(--color-charcoal)]">Pieter El Sharouni</p>
+              <p class="text-sm text-[var(--color-stone)]">{t("Oprichter van Gedekt", "Founder of Gedekt")}</p>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-5 text-[var(--color-charcoal)] leading-relaxed text-lg">
+          <p data-reveal class="font-display font-semibold text-xl md:text-2xl text-[var(--color-forest)] leading-snug">
+            {t(
+              "Gedekt bestaat omdat kleine Nederlandse horecabedrijven planningstools verdienen die echt passen bij hoe ze werken.",
+              "Gedekt exists because small Dutch hospitality venues deserve planning tools that actually fit how they work.",
+            )}
+          </p>
+          {story.map((p, i) => <p data-reveal style={`--d:${(i + 1) * 80}ms`}>{p}</p>)}
+        </div>
+      </div>
+
+      <h3 data-reveal class="font-display font-bold text-2xl text-[var(--color-charcoal)] text-center mt-20 mb-8">{t("Waar we in geloven", "What we believe")}</h3>
+      <div class="grid md:grid-cols-3 gap-5">
+        {values.map((v, i) => (
+          <div data-reveal style={`--d:${i * 100}ms`} class="ct-value">
+            <div class="w-12 h-12 rounded-xl bg-[#E8F5EE] text-[var(--color-forest)] flex items-center justify-center mb-4" set:html={v.icon} />
+            <h4 class="font-display font-semibold text-lg text-[var(--color-charcoal)] mb-2">{v.title}</h4>
+            <p class="text-sm text-[var(--color-stone)] leading-relaxed">{v.body}</p>
+          </div>
+        ))}
+      </div>
+      <p data-reveal class="text-center mt-10 text-[var(--color-stone)]"><span class="mr-1">🇳🇱</span>{t("Met trots gemaakt in Nederland", "Proudly made in the Netherlands")}</p>
+    </div>
+  </section>
+
+  <section id="gegevens" data-ct-section class="bg-[var(--color-cream)] px-6 lg:px-8 py-16 scroll-mt-28">
+    <div class="max-w-3xl mx-auto">
+      <h2 data-reveal class="font-display font-bold text-2xl text-[var(--color-forest)] mb-6 text-center">{t("Bedrijfsgegevens", "Company details")}</h2>
+      <address data-reveal style="--d:80ms" class="not-italic bg-white rounded-2xl border border-gray-100 p-6 md:p-8 grid sm:grid-cols-2 gap-x-8 gap-y-3 text-sm">
+        <p><span class="block text-[var(--color-stone)]">{t("Handelsnaam", "Trade name")}</span><span class="font-medium text-[var(--color-charcoal)]">Gedekt ({contact.legalName})</span></p>
+        <p><span class="block text-[var(--color-stone)]">{t("Adres", "Address")}</span><span class="font-medium text-[var(--color-charcoal)]">{contact.street}, {contact.postalCode} {contact.city}{lang === "en" ? ", the Netherlands" : ""}</span></p>
+        <p><span class="block text-[var(--color-stone)]">{t("E-mail", "Email")}</span><a href={`mailto:${contact.email}`} class="font-medium text-[var(--color-forest)] underline underline-offset-2">{contact.email}</a></p>
+        <p><span class="block text-[var(--color-stone)]">{t("Telefoon", "Phone")}</span><a href={`tel:${contact.phone}`} class="font-medium text-[var(--color-forest)] underline underline-offset-2">{contact.phoneDisplay}</a></p>
+        {contact.kvk && <p><span class="block text-[var(--color-stone)]">{t("KvK-nummer", "Chamber of Commerce (KvK)")}</span><span class="font-medium text-[var(--color-charcoal)]">{contact.kvk}</span></p>}
+        {contact.vat && <p><span class="block text-[var(--color-stone)]">{t("Btw-nummer", "VAT number")}</span><span class="font-medium text-[var(--color-charcoal)]">{contact.vat}</span></p>}
+      </address>
+    </div>
+  </section>
+
+  <section class="bg-[var(--color-dark)] py-20 px-6 lg:px-8">
+    <div class="max-w-2xl mx-auto text-center text-white">
+      <h2 class="font-display font-bold text-3xl md:text-4xl mb-4">{t("Liever eerst zelf proberen?", "Rather try it yourself first?")}</h2>
+      <p class="text-white/80 mb-8">{t("Eerste maand gratis, daarna vanaf €2 per medewerker per maand. Geen jaarcontract.", "First month free, then from €2 per employee per month. No annual contract.")}</p>
+      <a href={signup} class="inline-block bg-[var(--color-amber)] hover:bg-[var(--color-amber-light)] text-white font-semibold text-base px-8 py-4 rounded-xl transition-colors shadow-[0_10px_40px_-8px_rgba(217,119,6,0.7)]">{t("Probeer een maand gratis", "Try a month free")}</a>
+    </div>
+  </section>
+
+  <RevealScript />
+</BaseLayout>
+
+<script>
+  // contact form (same Web3Forms flow as before)
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  const btn = document.getElementById("submit-btn") as HTMLButtonElement | null;
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const success = document.getElementById("form-success");
+    const error = document.getElementById("form-error");
+    if (btn) { btn.disabled = true; btn.textContent = btn.dataset.sending!; }
+    error?.classList.add("hidden");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: new FormData(form) });
+      const json = await res.json();
+      if (!json.success) throw new Error("submission failed");
+      form.classList.add("hidden");
+      success?.classList.remove("hidden");
+    } catch {
+      error?.classList.remove("hidden");
+      success?.classList.add("hidden");
+      if (btn) { btn.disabled = false; btn.textContent = btn.dataset.send!; }
+    }
+  });
+
+  // click the email (or phone) card to copy; phone still dials on touch devices
+  document.querySelectorAll<HTMLElement>("button[data-copy]").forEach((el) =>
+    el.addEventListener("click", async () => {
+      const label = el.querySelector<HTMLElement>("[data-copy-label]");
+      try { await navigator.clipboard.writeText(el.dataset.copy!); } catch { location.href = `mailto:${el.dataset.copy}`; return; }
+      if (!label) return;
+      label.textContent = label.dataset.done!;
+      el.classList.add("is-copied");
+      setTimeout(() => { label.textContent = label.dataset.default!; el.classList.remove("is-copied"); }, 1600);
+    }),
+  );
+
+  // highlight the jump link of the section in view
+  const jumps = [...document.querySelectorAll<HTMLElement>("[data-jump]")];
+  const secs = jumps.map((j) => document.getElementById(j.dataset.jump!)!).filter(Boolean);
+  const spy = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.isIntersecting && jumps.forEach((j) => j.classList.toggle("is-on", j.dataset.jump === e.target.id))),
+    { rootMargin: "-35% 0px -55% 0px" },
+  );
+  secs.forEach((s) => spy.observe(s));
+</script>
+
+<style>
+  .ct-card {
+    display: grid;
+    gap: 0.3rem;
+    justify-items: start;
+    text-align: left;
+    padding: 1.25rem 1.4rem;
+    border-radius: 1.1rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.25s ease, background 0.25s, border-color 0.25s;
+  }
+  .ct-card:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .ct-card.is-copied {
+    border-color: #25d366;
+  }
+  .ct-wa {
+    background: #25d366;
+    border-color: #25d366;
+  }
+  .ct-wa:hover {
+    background: #20bd5a;
+    border-color: #20bd5a;
+  }
+  .ct-ic {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 0.8rem;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.14);
+    margin-bottom: 0.4rem;
+  }
+  .ct-t {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .ct-s {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .ct-jump {
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-forest);
+    background: rgba(27, 67, 50, 0.07);
+    transition: all 0.25s ease;
+    white-space: nowrap;
+  }
+  .ct-jump:hover {
+    background: rgba(27, 67, 50, 0.14);
+  }
+  .ct-jump.is-on {
+    background: var(--color-forest);
+    color: #fff;
+  }
+  .ct-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-charcoal);
+    margin-bottom: 0.4rem;
+  }
+  .ct-input {
+    width: 100%;
+    border: 1px solid #d6d9d6;
+    border-radius: 0.75rem;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.95rem;
+    color: var(--color-charcoal);
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .ct-input:focus {
+    outline: none;
+    border-color: var(--color-forest);
+    box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.14);
+  }
+  .ct-role span {
+    display: inline-block;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: rgba(27, 67, 50, 0.07);
+    color: var(--color-forest);
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .ct-role input:checked + span {
+    background: var(--color-forest);
+    color: #fff;
+    box-shadow: 0 6px 14px -6px rgba(27, 67, 50, 0.7);
+  }
+  .ct-role input:focus-visible + span {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+  .ct-value {
+    background: var(--color-cream);
+    border-radius: 1.1rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(27, 67, 50, 0.08);
+  }
+  .ct-pop {
+    animation: ct-pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+  }
+  @keyframes ct-pop {
+    from {
+      transform: scale(0.4);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ct-card,
+    .ct-jump,
+    .ct-role span {
+      transition: none;
+    }
+    .ct-pop {
+      animation: none;
+    }
+  }
+</style>

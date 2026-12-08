@@ -11,7 +11,6 @@ const pairs: [nl: string, en: string][] = [
   ["/prijzen", "/en/pricing"],
   ["/hoe-het-werkt", "/en/how-it-works"],
   ["/product-tour", "/en/product-tour"],
-  ["/over-ons", "/en/about"],
   ["/contact", "/en/contact"],
   ["/aanmelden", "/en/sign-up"],
   ["/handleiding", "/en/manual"],

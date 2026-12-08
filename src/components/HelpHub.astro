@@ -110,19 +110,19 @@ const waUrl = `https://wa.me/${contact.phone.replace(/\D/g, "")}?text=${encodeUR
 const jsonLd = [
   {
     "@type": "CollectionPage",
-    name: t("Help en gidsen", "Help and guides"),
+    name: t("Help", "Help"),
     url: absoluteUrl(hubHref),
     hasPart: guides.map((g) => ({ "@type": "Article", headline: g.title, url: absoluteUrl(guideHref(g)) })),
   },
   breadcrumbs([
     { name: "Gedekt", url: absoluteUrl(lang === "nl" ? "/" : "/en/") },
-    { name: t("Help en gidsen", "Help and guides"), url: absoluteUrl(hubHref) },
+    { name: t("Help", "Help"), url: absoluteUrl(hubHref) },
   ]),
 ];
 ---
 
 <BaseLayout
-  title={t("Help en gidsen: hulp bij Gedekt en roosteren in de horeca", "Help and guides: using Gedekt and hospitality scheduling")}
+  title={t("Help: hulp bij Gedekt en roosteren in de horeca", "Help: using Gedekt and hospitality scheduling")}
   description={t(
     "Zoek hoe je iets doet in Gedekt of lees onze gidsen over roosters, de Arbeidstijdenwet, oproepkrachten en loonkosten in de horeca.",
     "Find out how to do things in Gedekt, or read our guides on rotas, Dutch working-hours rules, on-call staff and labour cost in hospitality.",

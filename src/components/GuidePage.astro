@@ -15,7 +15,7 @@ const t = (nl: string, en: string) => (lang === "nl" ? nl : en);
 
 const homeHref = lang === "nl" ? "/" : "/en/";
 const overviewHref = lang === "nl" ? "/handleiding" : "/en/manual";
-const overviewLabel = t("Help & gidsen", "Help & guides");
+const overviewLabel = t("Help", "Help");
 const url = absoluteUrl(guideHref(guide));
 const related = relatedGuides(guide);
 const updatedLabel = new Date(guide.updated).toLocaleDateString(lang === "nl" ? "nl-NL" : "en-GB", {

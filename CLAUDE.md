@@ -17,7 +17,7 @@ No test suite or linter is configured.
 **Stack:** Astro 6 + Tailwind CSS v4 (via `@tailwindcss/vite` plugin). No JS framework — all components are `.astro` files with vanilla script blocks where interactivity is needed.
 
 **Bilingual routing (NL / EN):**
-- Dutch pages live at the root: `/`, `/hoe-het-werkt`, `/prijzen`, `/product-tour`, `/over-ons`, `/contact` (`/functies` redirects to `/hoe-het-werkt`)
+- Dutch pages live at the root: `/`, `/hoe-het-werkt`, `/prijzen`, `/product-tour`, `/contact` (`/functies` redirects to `/hoe-het-werkt`, `/over-ons` to `/contact#verhaal`: the contact page also holds the story, see [ContactPage](src/components/ContactPage.astro))
 - English equivalents are under `/en/`: `/en/`, `/en/how-it-works`, `/en/pricing`, etc.
 - The NL <-> EN slug mapping is maintained in [src/data/routes.ts](src/data/routes.ts) (`pairs`). It drives both the language switcher in Nav and the `hreflang` tags in BaseLayout. When adding a new page, add the NL/EN pair there and add the route to the `links` arrays in [src/components/Nav.astro](src/components/Nav.astro) for both languages.
 - Demo video pages (`/hoe-het-werkt/<slug>`, `/en/how-it-works/<slug>`) are generated from [src/data/demos.ts](src/data/demos.ts); adding an entry there creates both pages, the nav dropdown item and the route pairs. Clips are recorded with `npm run record:demos` (see [scripts/demo-videos/README.md](scripts/demo-videos/README.md)).

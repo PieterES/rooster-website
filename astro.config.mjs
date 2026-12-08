@@ -12,6 +12,9 @@ const redirects = {
   // The guides overview was merged into the help centre.
   '/gidsen': '/handleiding?view=guides',
   '/en/guides': '/en/manual?view=guides',
+  // Over ons was merged into the contact page.
+  '/over-ons': '/contact#verhaal',
+  '/en/about': '/en/contact#verhaal',
 };
 
 // https://astro.build/config
