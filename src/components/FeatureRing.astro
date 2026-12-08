@@ -27,19 +27,23 @@ const still = (id: string) => stills[`../assets/home-ring/${id}${ringSuffix(lang
 
   <div class="relative max-w-3xl mx-auto px-6 text-center mt-5">
     <div class="hm-controls">
-      <button type="button" class="hm-arrow" data-step="-1" aria-label={t("Vorige pagina", "Previous page")}>←</button>
+      <button type="button" class="hm-arrow hidden sm:block" data-step="-1" aria-label={t("Vorige pagina", "Previous page")}>←</button>
       <div class="hm-toggle" role="group" aria-label={t("Kies een kant", "Choose a side")}>
         <button type="button" data-side="employee" class="is-on" aria-pressed="true">{t("Medewerker", "Employee")}</button>
         <button type="button" data-side="admin" aria-pressed="false">{t("Beheerder", "Admin")}</button>
       </div>
-      <button type="button" class="hm-arrow" data-step="1" aria-label={t("Volgende pagina", "Next page")}>→</button>
+      <button type="button" class="hm-arrow hidden sm:block" data-step="1" aria-label={t("Volgende pagina", "Next page")}>→</button>
     </div>
   </div>
 
   <!-- phone: the caption sits above the screens -->
-  <div class="relative max-w-2xl mx-auto px-6 text-center hm-caption sm:hidden mt-4" aria-live="polite">
-    <p class="font-display font-bold text-base text-[var(--color-forest)] mb-0.5" data-cap-title></p>
-    <p class="text-[var(--color-stone)] text-sm" data-cap-text></p>
+  <div class="relative max-w-2xl mx-auto px-4 hm-caption-row sm:hidden mt-4">
+    <button type="button" class="hm-arrow hm-arrow-s" data-step="-1" aria-label={t("Vorige pagina", "Previous page")}>←</button>
+    <div class="hm-caption text-center" aria-live="polite">
+      <p class="font-display font-bold text-base text-[var(--color-forest)] mb-0.5" data-cap-title></p>
+      <p class="text-[var(--color-stone)] text-sm" data-cap-text></p>
+    </div>
+    <button type="button" class="hm-arrow hm-arrow-s" data-step="1" aria-label={t("Volgende pagina", "Next page")}>→</button>
   </div>
 
   <div class="hm-deck" data-deck tabindex="0" aria-label={t("Galerij van app-schermen. Veeg of gebruik de pijltjestoetsen.", "Gallery of app screens. Swipe or use the arrow keys.")}>
@@ -60,6 +64,10 @@ const still = (id: string) => stills[`../assets/home-ring/${id}${ringSuffix(lang
   <div class="relative max-w-2xl mx-auto px-6 text-center hm-caption hidden sm:block" aria-live="polite">
     <p class="text-[var(--color-stone)] text-base leading-relaxed" data-cap-detail></p>
   </div>
+
+  <p class="relative text-center mt-3 px-6">
+    <a href={t("/prijzen", "/en/pricing")} class="font-display font-semibold text-base sm:text-lg text-[var(--color-forest)] underline underline-offset-4 decoration-2 decoration-[var(--color-amber)] hover:text-[var(--color-forest-light)]">{t("Alles voor maar €2 per medewerker", "Everything for just €2 per employee")}</a>
+  </p>
 </section>
 
 <script>
@@ -366,6 +374,20 @@ const still = (id: string) => stills[`../assets/home-ring/${id}${ringSuffix(lang
     font-size: 1.1rem;
     box-shadow: 0 8px 18px -8px rgba(27, 67, 50, 0.7);
     transition: transform 0.2s;
+  }
+  .hm-caption-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .hm-caption-row .hm-caption {
+    flex: 1;
+    min-width: 0;
+  }
+  .hm-arrow-s {
+    width: 2.3rem;
+    height: 2.3rem;
+    font-size: 1rem;
   }
   .hm-arrow:active {
     transform: scale(0.92);
