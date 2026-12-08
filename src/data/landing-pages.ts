@@ -76,7 +76,7 @@ export const landingPages: LandingPage[] = [
     faq: [
       {
         q: "Wat kost personeelsplanning met Gedekt?",
-        a: "Gedekt begint bij €10 per maand voor teams tot 15 medewerkers, met een vaste prijs in plaats van een bedrag per medewerker. De eerste maand is gratis, zonder betaalgegevens; daarna kun je maandelijks opzeggen.",
+        a: "Gedekt begint bij €2 per medewerker per maand, met rooster, uren, ruilen en klokken erin. De eerste maand is gratis, zonder betaalgegevens; daarna kun je maandelijks opzeggen.",
       },
       {
         q: "Hebben mijn medewerkers een aparte app nodig?",
@@ -134,7 +134,7 @@ export const landingPages: LandingPage[] = [
     faq: [
       {
         q: "Is Gedekt geschikt voor kleine horecazaken?",
-        a: "Ja. Gedekt is juist gemaakt voor cafés, restaurants en bars. Je probeert het eerst een maand gratis; daarna kost het Starter-plan €10 per maand voor teams tot 15 medewerkers.",
+        a: "Ja. Gedekt is juist gemaakt voor cafés, restaurants en bars. Je probeert het eerst een maand gratis; daarna kost het Starter-plan €2 per medewerker per maand.",
       },
       {
         q: "Houdt Gedekt rekening met rusttijden?",

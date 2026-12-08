@@ -42,9 +42,9 @@ export const website = {
 };
 
 const plans = [
-  { name: "Starter", price: "10" },
-  { name: "Pro", price: "20" },
-  { name: "Business", price: "50" },
+  { name: "Starter", price: "2" },
+  { name: "Pro", price: "2.5" },
+  { name: "Business", price: "3" },
 ];
 
 /** The app itself, with its plans — used on the home and pricing pages. */
@@ -59,8 +59,8 @@ export const softwareApplication = (lang: "nl" | "en") => ({
   inLanguage: ["nl-NL", "en"],
   description:
     lang === "nl"
-      ? "Rooster app en personeelsplanning voor de Nederlandse horeca. Automatisch roosters maken op basis van beschikbaarheid, functie en contracturen. Vaste prijs, geen kosten per medewerker."
-      : "Staff scheduling and rota app for Dutch hospitality. Generates schedules from availability, function and contract hours. Flat pricing, no per-employee fees.",
+      ? "Rooster app en personeelsplanning voor de Nederlandse horeca. Automatisch roosters maken op basis van beschikbaarheid, functie en contracturen. Vanaf €2 per medewerker per maand."
+      : "Staff scheduling and rota app for Dutch hospitality. Generates schedules from availability, function and contract hours. From €2 per employee per month.",
   publisher: { "@id": `${SITE}/#organization` },
   offers: plans.map((p) => ({
     "@type": "Offer",
@@ -73,6 +73,7 @@ export const softwareApplication = (lang: "nl" | "en") => ({
       price: p.price,
       priceCurrency: "EUR",
       unitCode: "MON",
+      referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitText: lang === "nl" ? "medewerker per maand" : "employee per month" },
     },
   })),
 });

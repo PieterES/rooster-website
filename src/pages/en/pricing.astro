@@ -6,19 +6,17 @@ import Button from "../../components/Button.astro";
 import { faqPage, softwareApplication } from "../../data/seo";
 
 const starterFeatures = [
-  { text: "Schedule builder with fixed shifts and templates", included: true },
-  { text: "Departments, functions and multiple locations", included: true },
-  { text: "Availability per employee, by time or by shift", included: true },
-  { text: "Shift swaps, open shifts and claims", included: true },
-  { text: "Leave and sick reports, approved by you or automatically", included: true },
-  { text: "Clock in/out by kiosk or phone", included: true },
-  { text: "Hours tracking, corrections and hours reports", included: true },
-  { text: "Payroll export and labour cost", included: true },
+  { text: "Scheduling with fixed shifts and templates", included: true },
+  { text: "Availability from your team", included: true },
+  { text: "Swaps, open shifts and claims", included: true },
   { text: "Open shifts offered automatically", included: true },
+  { text: "Leave and sick reports, with approval", included: true },
+  { text: "Clocking in and out and hours tracking", included: true },
+  { text: "Hours, labour cost and payroll export", included: true },
+  { text: "Departments, functions and multiple locations", included: true },
   { text: "Announcements, team chat and checklists", included: true },
-  { text: "Push, in-app and email notifications", included: true },
-  { text: "PWA mobile app for everyone, calendar link", included: true },
-  { text: "Schedule as PDF or Excel", included: true },
+  { text: "Push and email notifications", included: true },
+  { text: "Schedule as PDF or Excel, and in your calendar", included: true },
   { text: "Documents per employee", included: true },
   { text: "Email support (1 business day)", included: true },
   { text: "Automatic scheduling", included: false, tag: "Pro" },
@@ -58,12 +56,12 @@ const faq = [
     a: "Yes. Switching is instant and prorated — you'll only pay for the days you used each plan.",
   },
   {
-    q: "What happens if I exceed my staff limit?",
-    a: "You'll be prompted to upgrade. There's no hard cutoff, no data loss, and no service interruption — we just ask you to move up when you've grown beyond your tier.",
+    q: "How do you count employees?",
+    a: "On the first day of the month we count your active employees. That number sets your price for the month. If you add someone mid-month, they count from the next month.",
   },
   {
-    q: "What if we have more than 50 staff?",
-    a: "Then we'll agree on a custom price. Business is meant for teams of up to 50; for a bigger team or several venues we'll work out together what fits. Get in touch and we'll sort it out.",
+    q: "Is there a price for big teams or several venues?",
+    a: "Yes. With a big team or several venues we'll work out together what fits. Get in touch and we'll sort it out.",
   },
   {
     q: "Is there a discount for seasonal businesses?",
@@ -81,8 +79,8 @@ const faq = [
 ---
 
 <BaseLayout
-  title="Pricing – hospitality scheduling app from €10/month"
-  description="Try Gedekt free for a month. Then flat pricing from €10/month, with no per-employee fees and no annual contract. Request your own features and look in the app."
+  title="Pricing – hospitality scheduling app from €2 per employee"
+  description="Try Gedekt free for a month. Then from €2 per employee per month, with no annual contract. Request your own features and look in the app."
   jsonLd={[softwareApplication("en"), faqPage(faq)]}
 >
 
@@ -90,10 +88,10 @@ const faq = [
   <section class="bg-[var(--color-cream)] pt-32 pb-12 px-6 lg:px-8">
     <div class="max-w-3xl mx-auto text-center">
       <h1 class="font-display font-bold text-4xl md:text-5xl text-[var(--color-charcoal)] leading-tight mb-4">
-        Flat pricing.<br/>No per-employee surprises.
+        From €2 per employee.<br/>No surprises.
       </h1>
       <p class="text-lg text-[var(--color-stone)] leading-relaxed">
-        No contracts. Cancel any time. Starts at €10/month.
+        No contracts. Cancel any time. You pay for your employees on the 1st of the month.
       </p>
       <p class="inline-flex items-center gap-2 mt-6 bg-[var(--color-amber)]/15 border border-[var(--color-amber)]/30 text-[var(--color-charcoal)] text-lg font-semibold rounded-full px-6 py-3">
         <svg class="w-5 h-5 text-[var(--color-amber)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 01-2 2H7a2 2 0 01-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 010-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 010 5"/></svg> First month free on every plan — no payment details needed
@@ -128,12 +126,13 @@ const faq = [
 
         <PricingCard
           tier="Starter"
-          priceMonthly="\u20ac10"
-          priceAnnualMonthly="\u20ac8.33"
-          priceAnnual="\u20ac100"
-          periodLabel="/month"
-          yearLabel="/year"
-          staffLimit="Up to 15 staff"
+          priceMonthly="\u20ac2"
+          priceAnnualMonthly="\u20ac1.67"
+          priceAnnual="\u20ac20"
+          periodLabel=" per employee / month"
+          yearLabel=" per employee per year"
+          staffLimit="For example 20 employees: \u20ac40 a month"
+          staffLimitAnnual="For example 20 employees: \u20ac400 a year"
           features={starterFeatures}
           cta="Start free \u2192"
           ctaHref="/en/sign-up?plan=starter"
@@ -141,12 +140,13 @@ const faq = [
 
         <PricingCard
           tier="Pro"
-          priceMonthly="\u20ac20"
-          priceAnnualMonthly="\u20ac16.67"
-          priceAnnual="\u20ac200"
-          periodLabel="/month"
-          yearLabel="/year"
-          staffLimit="Up to 25 staff"
+          priceMonthly="\u20ac2.50"
+          priceAnnualMonthly="\u20ac2.08"
+          priceAnnual="\u20ac25"
+          periodLabel=" per employee / month"
+          yearLabel=" per employee per year"
+          staffLimit="For example 20 employees: \u20ac50 a month"
+          staffLimitAnnual="For example 20 employees: \u20ac500 a year"
           features={proFeatures}
           cta="Try Pro free \u2192"
           ctaHref="/en/sign-up?plan=pro"
@@ -156,12 +156,13 @@ const faq = [
 
         <PricingCard
           tier="Business"
-          priceMonthly="\u20ac50"
-          priceAnnualMonthly="\u20ac41.67"
-          priceAnnual="\u20ac500"
-          periodLabel="/month"
-          yearLabel="/year"
-          staffLimit="26 to 50 staff"
+          priceMonthly="\u20ac3"
+          priceAnnualMonthly="\u20ac2.50"
+          priceAnnual="\u20ac30"
+          periodLabel=" per employee / month"
+          yearLabel=" per employee per year"
+          staffLimit="For example 20 employees: \u20ac60 a month"
+          staffLimitAnnual="For example 20 employees: \u20ac600 a year"
           features={businessFeatures}
           cta="Try Business free \u2192"
           ctaHref="/en/sign-up?plan=business"
@@ -169,7 +170,7 @@ const faq = [
       </div>
       <div class="mt-6 bg-white border border-gray-100 rounded-2xl px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <p class="text-[var(--color-charcoal)] leading-relaxed">
-          <strong>More than 50 staff?</strong> <span class="text-[var(--color-stone)]">We'll agree on a price that fits your team and locations.</span>
+          <strong>Big team or several venues?</strong> <span class="text-[var(--color-stone)]">We'll agree on a price that fits your team and locations.</span>
         </p>
         <a href="/en/contact" class="shrink-0 text-[var(--color-forest)] font-semibold hover:underline">Get in touch →</a>
       </div>
@@ -187,7 +188,7 @@ const faq = [
         </div>
         <h3 class="font-display font-bold text-2xl text-[var(--color-charcoal)] mb-3">A free month first</h3>
         <p class="text-[var(--color-charcoal)] leading-relaxed">
-          <strong>Every plan starts with a free month</strong>, no payment details needed. After that you decide whether to continue — nothing is charged automatically. No per-employee pricing, no surprise invoices.
+          <strong>Every plan starts with a free month</strong>, no payment details needed. After that you decide whether to continue — nothing is charged automatically. No surprise invoices.
         </p>
       </div>
     </div>
@@ -199,10 +200,10 @@ const faq = [
       <div class="bg-[var(--color-cream)] rounded-2xl p-8">
         <p class="text-xs font-semibold uppercase tracking-wider text-[var(--color-stone)] mb-4">The maths</p>
         <p class="text-[var(--color-charcoal)] text-lg leading-relaxed mb-3">
-          Most scheduling software charges <strong>€2.50–€4 per staff member per month.</strong>
+          Much scheduling software charges <strong>€2.50–€4 per staff member per month.</strong>
         </p>
         <p class="text-[var(--color-charcoal)] text-lg leading-relaxed">
-          With Gedekt, a team of 25 pays a total of <strong class="text-[var(--color-forest)]">€20/month</strong> — that's <strong class="text-[var(--color-forest)]">€0.80 per person.</strong>
+          With Gedekt you start at <strong class="text-[var(--color-forest)]">€2</strong>, with scheduling, hours, swaps and clocking included. A team of 25 pays <strong class="text-[var(--color-forest)]">€50 a month</strong>, or <strong class="text-[var(--color-forest)]">€62.50</strong> with automatic scheduling.
         </p>
       </div>
     </div>
@@ -215,7 +216,7 @@ const faq = [
       <div class="bg-[var(--color-amber)]/10 border border-[var(--color-amber)]/30 rounded-xl px-6 py-4 mb-6">
         <p class="font-semibold text-[var(--color-charcoal)] text-sm mb-1">None of the plans quite fit?</p>
           <p class="text-[var(--color-stone)] text-sm leading-relaxed">
-            Seasonal business, just over a limit, or something else? Let us know — we'll work out a rate that works for you.<br /><a href="/en/contact" class="text-[var(--color-forest)] font-semibold hover:underline">Get in touch →</a>
+            Seasonal business, big team, or something else? Let us know — we'll work out a rate that works for you.<br /><a href="/en/contact" class="text-[var(--color-forest)] font-semibold hover:underline">Get in touch →</a>
           </p>
       </div>
       <div class="space-y-3" id="faq-list">
@@ -244,7 +245,7 @@ const faq = [
   <section class="bg-[var(--color-forest)] py-20 px-6 lg:px-8">
     <div class="max-w-2xl mx-auto text-center text-white">
       <h2 class="font-display font-bold text-3xl mb-4">Ready to try it?</h2>
-      <p class="text-white/80 mb-8">First month free, then from €10/month. No long-term contract. Set up your first schedule today.</p>
+      <p class="text-white/80 mb-8">First month free, then from €2 per employee per month. No long-term contract. Set up your first schedule today.</p>
       <Button href="/en/sign-up" variant="secondary" size="lg">Get started →</Button>
     </div>
   </section>
@@ -263,14 +264,14 @@ const faq = [
     annualEls.forEach((el) => el.classList.toggle("hidden", !annual));
     if (annual) {
       monthlyBtn?.classList.remove("bg-[var(--color-forest)]", "text-white");
-      monthlyBtn?.classList.add("text-[var(--color-stone)]");
+      monthlyBtn?.classList.add("text-[var(--color-stone)]", "hover:text-[var(--color-charcoal)]");
       annualBtn?.classList.add("bg-[var(--color-forest)]", "text-white");
-      annualBtn?.classList.remove("text-[var(--color-stone)]");
+      annualBtn?.classList.remove("text-[var(--color-stone)]", "hover:text-[var(--color-charcoal)]");
     } else {
       annualBtn?.classList.remove("bg-[var(--color-forest)]", "text-white");
-      annualBtn?.classList.add("text-[var(--color-stone)]");
+      annualBtn?.classList.add("text-[var(--color-stone)]", "hover:text-[var(--color-charcoal)]");
       monthlyBtn?.classList.add("bg-[var(--color-forest)]", "text-white");
-      monthlyBtn?.classList.remove("text-[var(--color-stone)]");
+      monthlyBtn?.classList.remove("text-[var(--color-stone)]", "hover:text-[var(--color-charcoal)]");
     }
   }
 

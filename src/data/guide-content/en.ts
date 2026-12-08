@@ -274,7 +274,7 @@ export const enGuides: Guide[] = [
       },
       {
         heading: "The real cost of a spreadsheet rota",
-        html: `<p>Spend 3 hours a week on rotas, availability and swaps and that's over 150 hours a year. Even at €25 an hour, that's more than €3,900. Gedekt costs <a href="/en/pricing">from €10 a month</a>, flat — not per employee.</p>`,
+        html: `<p>Spend 3 hours a week on rotas, availability and swaps and that's over 150 hours a year. Even at €25 an hour, that's more than €3,900. Gedekt starts at <a href="/en/pricing">€2 per employee per month</a>; for 15 staff that's €30 a month.</p>`,
       },
       {
         heading: "When to switch",
@@ -351,7 +351,7 @@ export const enGuides: Guide[] = [
       {
         heading: "The checklist",
         html: `<ol>
-<li><strong>Pricing:</strong> many tools charge €2.50–€4 per employee per month. With 25 staff that's €60–€100, rising with every hire. Flat pricing is more predictable. Watch out for annual contracts and setup fees.</li>
+<li><strong>Pricing:</strong> many tools charge €2.50–€4 per employee per month. With 25 staff that's €60–€100. Check what's included (hours, clock-in, swaps) and what costs extra, and watch out for annual contracts and setup fees.</li>
 <li><strong>Auto-scheduling:</strong> the real time saver is software that fills shifts from availability, function and contract hours.</li>
 <li><strong>A staff app people actually use</strong> for viewing shifts, sharing availability and swapping.</li>
 <li><strong>Built for hospitality:</strong> functions per shift, late closes, on-call staff, fluctuating demand.</li>
@@ -365,13 +365,13 @@ export const enGuides: Guide[] = [
       },
       {
         heading: "How Gedekt compares",
-        html: `<p>Gedekt is built for Dutch hospitality venues with 5 to 20 staff: flat pricing <a href="/en/pricing">from €10 a month</a>, automatic scheduling, a staff app, swaps and open shifts, clock-in and labour cost reports, in Dutch and English. No annual contract, and from setup to first rota in under 30 minutes. <a href="/en/how-it-works">See how it works</a>.</p>`,
+        html: `<p>Gedekt is built for Dutch hospitality venues with 5 to 20 staff: <a href="/en/pricing">from €2 per employee per month</a>, automatic scheduling, a staff app, swaps and open shifts, clock-in and labour cost reports, in Dutch and English. No annual contract, and from setup to first rota in under 30 minutes. <a href="/en/how-it-works">See how it works</a>.</p>`,
       },
     ],
     faq: [
       {
         q: "How much does scheduling software for restaurants cost?",
-        a: "Many providers charge €2.50 to €4 per employee per month. Gedekt uses flat pricing from €10 a month for up to 15 staff.",
+        a: "Many providers charge €2.50 to €4 per employee per month. Gedekt starts at €2 per employee per month.",
       },
     ],
     related: ["excel", "schedule"],

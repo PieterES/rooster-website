@@ -328,7 +328,7 @@ export const nlGuides: Guide[] = [
       {
         heading: "Rekensom: wat kost je Excel-rooster echt?",
         html: `<p>Stel: je bent elke week 3 uur kwijt aan het rooster maken, beschikbaarheid verzamelen en ruilen regelen. Dat is ruim 150 uur per jaar. Zelfs als je je eigen uur maar op €25 waardeert, kost dat ruim €3.900 per jaar.</p>
-<p>Een rooster app als Gedekt kost <a href="/prijzen">vanaf €10 per maand</a>, met een vaste prijs in plaats van een prijs per medewerker.</p>`,
+<p>Een rooster app als Gedekt kost <a href="/prijzen">vanaf €2 per medewerker per maand</a>, met rooster, uren, ruilen en klokken erin.</p>`,
       },
       {
         heading: "Wanneer overstappen?",
@@ -436,7 +436,7 @@ export const nlGuides: Guide[] = [
       },
       {
         heading: "Klein team, kleine prijs",
-        html: `<p>Veel roosterprogramma's rekenen per medewerker per maand. Voor een café met 15 vaste en flexibele krachten loopt dat snel op. Gedekt werkt met een vaste prijs: Starter kost <a href="/prijzen">€10 per maand tot 15 medewerkers</a>, zonder jaarcontract.</p>`,
+        html: `<p>Veel roosterprogramma's rekenen €2,50 tot €4 per medewerker per maand. Gedekt begint bij <a href="/prijzen">€2 per medewerker per maand</a>, met rooster, uren, ruilen en klokken erin. Voor een café met 15 krachten is dat €30 per maand, zonder jaarcontract.</p>`,
       },
     ],
     faq: [
@@ -446,7 +446,7 @@ export const nlGuides: Guide[] = [
       },
       {
         q: "Wat kost een rooster app voor een klein café?",
-        a: "Dat verschilt sterk. Veel aanbieders rekenen €2,50 tot €4 per medewerker per maand. Gedekt kost vanaf €10 per maand voor tot 15 medewerkers.",
+        a: "Dat verschilt sterk. Veel aanbieders rekenen €2,50 tot €4 per medewerker per maand. Gedekt kost vanaf €2 per medewerker per maand, met rooster, uren, ruilen en klokken erin.",
       },
     ],
     related: ["young-workers", "swaps", "availability", "restaurant"],
@@ -666,8 +666,8 @@ export const nlGuides: Guide[] = [
       "Er zijn tientallen roosterprogramma's op de markt, van grote internationale pakketten tot eenvoudige apps. Welke past bij een horecazaak met 5 tot 30 medewerkers? Met deze tien punten vergelijk je ze eerlijk.",
     sections: [
       {
-        heading: "1. Prijs: per medewerker of vast?",
-        html: `<p>Veel aanbieders rekenen €2,50 tot €4 per medewerker per maand. Met 25 medewerkers betaal je dan €60 tot €100 per maand, en elke nieuwe oproepkracht maakt het duurder. Een vaste prijs is voorspelbaarder. Let ook op jaarcontracten en opstartkosten.</p>`,
+        heading: "1. Prijs: wat betaal je per medewerker?",
+        html: `<p>Veel aanbieders rekenen €2,50 tot €4 per medewerker per maand. Met 25 medewerkers betaal je dan €60 tot €100 per maand. Kijk wat daar standaard in zit (uren, klokken, ruilen) en wat extra kost, en let ook op jaarcontracten en opstartkosten.</p>`,
       },
       {
         heading: "2. Kan het automatisch roosteren?",
@@ -707,13 +707,13 @@ export const nlGuides: Guide[] = [
       },
       {
         heading: "Hoe Gedekt scoort",
-        html: `<p>Gedekt is gebouwd voor Nederlandse horecazaken met 5 tot 20 medewerkers: vaste prijs <a href="/prijzen">vanaf €10 per maand</a>, automatisch rooster, een app voor je team, ruilen en open diensten, in- en uitklokken en loonkostenoverzichten. Geen jaarcontract, en van setup tot je eerste rooster in minder dan 30 minuten. <a href="/hoe-het-werkt">Bekijk hoe het werkt</a>.</p>`,
+        html: `<p>Gedekt is gebouwd voor Nederlandse horecazaken met 5 tot 20 medewerkers: <a href="/prijzen">vanaf €2 per medewerker per maand</a>, automatisch rooster, een app voor je team, ruilen en open diensten, in- en uitklokken en loonkostenoverzichten. Geen jaarcontract, en van setup tot je eerste rooster in minder dan 30 minuten. <a href="/hoe-het-werkt">Bekijk hoe het werkt</a>.</p>`,
       },
     ],
     faq: [
       {
         q: "Wat kost een rooster app voor de horeca?",
-        a: "Veel aanbieders rekenen €2,50 tot €4 per medewerker per maand. Gedekt werkt met een vaste prijs vanaf €10 per maand voor maximaal 15 medewerkers.",
+        a: "Veel aanbieders rekenen €2,50 tot €4 per medewerker per maand. Gedekt kost vanaf €2 per medewerker per maand.",
       },
       {
         q: "Wat is de beste rooster app voor een klein horecabedrijf?",

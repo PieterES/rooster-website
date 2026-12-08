@@ -10,19 +10,17 @@ import { faqPage, softwareApplication } from "../data/seo";
 
 // Starter has everything except automatic scheduling (Pro) and the help assistant (Business).
 const starterFeatures = [
-  { text: "Roosterbouwer met vaste diensten en templates", included: true },
+  { text: "Rooster maken met vaste diensten en templates", included: true },
+  { text: "Beschikbaarheid doorgeven door je team", included: true },
+  { text: "Ruilen, open diensten en claims", included: true },
+  { text: "Open diensten automatisch aanbieden", included: true },
+  { text: "Verlof en ziekmelden, met goedkeuring", included: true },
+  { text: "In- en uitklokken en urenregistratie", included: true },
+  { text: "Uren, loonkosten en loonexport", included: true },
   { text: "Afdelingen, functies en meerdere locaties", included: true },
-  { text: "Beschikbaarheid per medewerker, op tijd of per dienst", included: true },
-  { text: "Dienstwisselingen, open diensten en claims", included: true },
-  { text: "Verlof en ziekmelden, met goedkeuring of automatisch", included: true },
-  { text: "In- en uitklokken via kiosk of telefoon", included: true },
-  { text: "Urenregistratie, correcties en urenrapporten", included: true },
-  { text: "Loonexport en loonkosten", included: true },
-  { text: "Automatisch open diensten aanbieden", included: true },
   { text: "Mededelingen, teamchat en checklists", included: true },
-  { text: "Push-, app- en e-mailmeldingen", included: true },
-  { text: "PWA mobiele app voor iedereen, agenda-koppeling", included: true },
-  { text: "Rooster als PDF of Excel", included: true },
+  { text: "Meldingen via push en e-mail", included: true },
+  { text: "Rooster als PDF of Excel, en in je agenda", included: true },
   { text: "Documenten per medewerker", included: true },
   { text: "E-mailondersteuning (1 werkdag)", included: true },
   { text: "Automatisch roosteren", included: false, tag: "Pro" },
@@ -62,12 +60,12 @@ const faq = [
     a: "Ja. Wisselen gaat direct en wordt naar ratio berekend — je betaalt alleen voor de dagen dat je elk plan gebruikte.",
   },
   {
-    q: "Wat gebeurt er als ik het limiet voor medewerkers overschrijd?",
-    a: "Je krijgt een melding om te upgraden. Er is geen harde afsluiting, geen dataverlies en geen onderbrekingen in de dienst — we vragen je gewoon om op te schalen wanneer je gegroeid bent.",
+    q: "Hoe tellen jullie medewerkers?",
+    a: "Op de eerste dag van de maand tellen we je actieve medewerkers. Dat aantal bepaalt je prijs voor die maand. Voeg je halverwege de maand iemand toe, dan telt die pas vanaf de volgende maand mee.",
   },
   {
-    q: "Wat als we meer dan 50 medewerkers hebben?",
-    a: "Dan maken we een prijs op maat. Business is bedoeld voor teams tot 50 medewerkers; met een groter team of meerdere vestigingen kijken we samen wat past. Neem contact op, dan regelen we het.",
+    q: "Is er een prijs voor grote teams of meerdere vestigingen?",
+    a: "Ja. Met een groot team of meerdere vestigingen kijken we samen wat past. Neem contact op, dan regelen we het.",
   },
   {
     q: "Is er een korting voor seizoensbedrijven?",
@@ -81,8 +79,8 @@ const faq = [
 ---
 
 <BaseLayout
-  title="Prijzen rooster app horeca – vanaf €10/maand"
-  description="Probeer Gedekt een maand gratis. Daarna vaste prijzen vanaf €10/maand, zonder kosten per medewerker en zonder jaarcontract. Eigen functies en een eigen look vraag je aan in de app."
+  title="Prijzen rooster app horeca – vanaf €2 per medewerker"
+  description="Probeer Gedekt een maand gratis. Daarna vanaf €2 per medewerker per maand, zonder jaarcontract. Eigen functies en een eigen look vraag je aan in de app."
   lang="nl"
   jsonLd={[softwareApplication("nl"), faqPage(faq)]}
 >
@@ -92,10 +90,10 @@ const faq = [
     <div class="absolute -right-24 top-10 w-80 h-80 rounded-full bg-[#d97706] opacity-40 blur-[70px] pointer-events-none" aria-hidden="true"></div>
     <div class="relative max-w-3xl mx-auto text-center">
       <h1 class="font-display font-bold text-4xl md:text-6xl leading-tight mb-4">
-        Vaste prijs.<br /><span class="text-[#FBBF24]">Geen kosten per medewerker.</span>
+        Vanaf €2 per medewerker.<br /><span class="text-[#FBBF24]">Geen verrassingen.</span>
       </h1>
       <p class="text-lg md:text-xl text-white/85 leading-relaxed">
-        Geen contracten. Op elk moment opzegbaar. Begint bij €10 per maand.
+        Geen contracten. Op elk moment opzegbaar. Je betaalt voor je medewerkers op de 1e van de maand.
       </p>
       <p class="inline-flex items-center gap-2 mt-7 bg-white/10 border border-white/20 backdrop-blur-sm text-white font-semibold rounded-full px-6 py-3">
         <svg class="w-5 h-5 text-[#FBBF24] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 01-2 2H7a2 2 0 01-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 010-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 010 5"/></svg>
@@ -131,10 +129,13 @@ const faq = [
 
         <PricingCard
           tier="Starter"
-          priceMonthly="\u20ac10"
-          priceAnnualMonthly="\u20ac8,33"
-          priceAnnual="\u20ac100"
-          staffLimit="Tot 15 medewerkers"
+          priceMonthly="\u20ac2"
+          priceAnnualMonthly="\u20ac1,67"
+          priceAnnual="\u20ac20"
+          periodLabel=" per medewerker / maand"
+          yearLabel=" per medewerker per jaar"
+          staffLimit="Bijvoorbeeld 20 medewerkers: \u20ac40 per maand"
+          staffLimitAnnual="Bijvoorbeeld 20 medewerkers: \u20ac400 per jaar"
           features={starterFeatures}
           cta="Start gratis"
           ctaHref="/aanmelden?plan=starter"
@@ -142,10 +143,13 @@ const faq = [
 
         <PricingCard
           tier="Pro"
-          priceMonthly="\u20ac20"
-          priceAnnualMonthly="\u20ac16,67"
-          priceAnnual="\u20ac200"
-          staffLimit="Tot 25 medewerkers"
+          priceMonthly="\u20ac2,50"
+          priceAnnualMonthly="\u20ac2,08"
+          priceAnnual="\u20ac25"
+          periodLabel=" per medewerker / maand"
+          yearLabel=" per medewerker per jaar"
+          staffLimit="Bijvoorbeeld 20 medewerkers: \u20ac50 per maand"
+          staffLimitAnnual="Bijvoorbeeld 20 medewerkers: \u20ac500 per jaar"
           features={proFeatures}
           cta="Probeer Pro gratis"
           ctaHref="/aanmelden?plan=pro"
@@ -155,10 +159,13 @@ const faq = [
 
         <PricingCard
           tier="Business"
-          priceMonthly="\u20ac50"
-          priceAnnualMonthly="\u20ac41,67"
-          priceAnnual="\u20ac500"
-          staffLimit="26 tot 50 medewerkers"
+          priceMonthly="\u20ac3"
+          priceAnnualMonthly="\u20ac2,50"
+          priceAnnual="\u20ac30"
+          periodLabel=" per medewerker / maand"
+          yearLabel=" per medewerker per jaar"
+          staffLimit="Bijvoorbeeld 20 medewerkers: \u20ac60 per maand"
+          staffLimitAnnual="Bijvoorbeeld 20 medewerkers: \u20ac600 per jaar"
           features={businessFeatures}
           cta="Probeer Business gratis"
           ctaHref="/aanmelden?plan=business"
@@ -166,7 +173,7 @@ const faq = [
       </div>
       <div class="mt-6 bg-white border border-gray-100 rounded-2xl px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <p class="text-[var(--color-charcoal)] leading-relaxed">
-          <strong>Meer dan 50 medewerkers?</strong> <span class="text-[var(--color-stone)]">Dan spreken we samen een prijs af die past bij je team en locaties.</span>
+          <strong>Groot team of meerdere vestigingen?</strong> <span class="text-[var(--color-stone)]">Dan spreken we samen een prijs af die past bij je team en locaties.</span>
         </p>
         <a href="/contact" class="shrink-0 text-[var(--color-forest)] font-semibold hover:underline">Neem contact op →</a>
       </div>
@@ -179,10 +186,10 @@ const faq = [
       <div class="bg-[var(--color-cream)] rounded-2xl p-8">
         <p class="text-xs font-semibold uppercase tracking-wider text-[var(--color-stone)] mb-4">De rekening</p>
         <p class="text-[var(--color-charcoal)] text-lg leading-relaxed mb-3">
-          De meeste planningssoftware rekent <strong>€2,50–€4 per medewerker per maand.</strong>
+          Veel planningssoftware rekent <strong>€2,50–€4 per medewerker per maand.</strong>
         </p>
         <p class="text-[var(--color-charcoal)] text-lg leading-relaxed">
-          Bij Gedekt betaalt een team van 25 personen in totaal <strong class="text-[var(--color-forest)]">€20/maand</strong> — dat is <strong class="text-[var(--color-forest)]">€0,80 per persoon.</strong>
+          Bij Gedekt begin je bij <strong class="text-[var(--color-forest)]">€2</strong>, met rooster, uren, ruilen en klokken erin. Een team van 25 betaalt <strong class="text-[var(--color-forest)]">€50 per maand</strong>, of <strong class="text-[var(--color-forest)]">€62,50</strong> met automatisch roosteren.
         </p>
       </div>
     </div>
@@ -195,7 +202,7 @@ const faq = [
       <div class="bg-[var(--color-amber)]/10 border border-[var(--color-amber)]/30 rounded-xl px-6 py-4 mb-6">
         <p class="font-semibold text-[var(--color-charcoal)] text-sm mb-1">Past geen van de plannen precies?</p>
           <p class="text-[var(--color-stone)] text-sm leading-relaxed">
-            Seizoensbedrijf, net boven een limiet of een andere situatie? Laat het ons weten — we zoeken samen naar een tarief dat werkt.<br /><a href="/contact" class="text-[var(--color-forest)] font-semibold hover:underline">Neem contact op →</a>
+            Seizoensbedrijf, groot team of een andere situatie? Laat het ons weten — we zoeken samen naar een tarief dat werkt.<br /><a href="/contact" class="text-[var(--color-forest)] font-semibold hover:underline">Neem contact op →</a>
           </p>
       </div>
       <div class="space-y-3" id="faq-list">
@@ -224,7 +231,7 @@ const faq = [
   <section class="bg-[var(--color-dark)] py-20 px-6 lg:px-8">
     <div class="max-w-2xl mx-auto text-center text-white">
       <h2 class="font-display font-bold text-3xl md:text-4xl mb-4">Klaar om te beginnen?</h2>
-      <p class="text-white/80 mb-8">Eerste maand gratis, daarna vanaf €10 per maand. Geen jaarcontract.</p>
+      <p class="text-white/80 mb-8">Eerste maand gratis, daarna vanaf €2 per medewerker per maand. Geen jaarcontract.</p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
         <a href="/aanmelden" class="w-full sm:w-auto bg-[var(--color-amber)] hover:bg-[var(--color-amber-light)] text-white font-semibold text-base px-8 py-4 rounded-xl transition-colors shadow-[0_10px_40px_-8px_rgba(217,119,6,0.7)]">Probeer een maand gratis</a>
         <a href={whatsappDemoUrl} target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold text-base px-8 py-4 rounded-xl transition-colors">
@@ -252,14 +259,14 @@ const faq = [
     annualEls.forEach((el) => el.classList.toggle("hidden", !annual));
     if (annual) {
       monthlyBtn?.classList.remove("bg-[var(--color-forest)]", "text-white");
-      monthlyBtn?.classList.add("text-[var(--color-stone)]");
+      monthlyBtn?.classList.add("text-[var(--color-stone)]", "hover:text-[var(--color-charcoal)]");
       annualBtn?.classList.add("bg-[var(--color-forest)]", "text-white");
-      annualBtn?.classList.remove("text-[var(--color-stone)]");
+      annualBtn?.classList.remove("text-[var(--color-stone)]", "hover:text-[var(--color-charcoal)]");
     } else {
       annualBtn?.classList.remove("bg-[var(--color-forest)]", "text-white");
-      annualBtn?.classList.add("text-[var(--color-stone)]");
+      annualBtn?.classList.add("text-[var(--color-stone)]", "hover:text-[var(--color-charcoal)]");
       monthlyBtn?.classList.add("bg-[var(--color-forest)]", "text-white");
-      monthlyBtn?.classList.remove("text-[var(--color-stone)]");
+      monthlyBtn?.classList.remove("text-[var(--color-stone)]", "hover:text-[var(--color-charcoal)]");
     }
   }
 
