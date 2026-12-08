@@ -33,7 +33,7 @@ const beats = [
       <h1 class="font-display font-bold text-[min(2.7rem,7.7vw)] sm:text-5xl lg:text-[2.6rem] leading-[1.1] mb-5">
         {t("Simpel roosteren.", "Simple scheduling.")}<br /><span class="text-[#FBBF24]">{t("Precies zoals jij wil.", "Just how you want it.")}</span>
       </h1>
-      <!-- above the phone: the three steps follow the first clip, then stay on the last one -->
+      <!-- above the phone: the three steps follow every clip -->
       <div class="hm-texts">
         {beats.map((b, i) => <p class:list={["hm-beat font-display font-semibold whitespace-nowrap text-[clamp(0.95rem,4.5vw,1.35rem)] sm:text-3xl lg:text-[1.65rem]", i === 0 && "is-on"]} data-beat={i}>{b}</p>)}
       </div>
@@ -88,7 +88,7 @@ const beats = [
   if (hero && vids.length === 2) {
     const names = ["build-sluitdiensten", "build-weer", "build-look"];
     const FEAT = 2; // last shift (reduced motion shows this one)
-    const cuts = [0, 5.2, 9.6]; // seconds where typing, building and "ready" start in these clips
+    const cuts = [[0, 5.2, 9.6], [0, 6.3, 10.3], [0, 5.8, 10.4]]; // per clip: seconds where typing, building and "ready" start
     const FADE = 700; // ms, crossfade between clips
     const beatEls = hero.querySelectorAll<HTMLElement>("[data-beat]");
     const lows = hero.querySelectorAll<HTMLElement>("[data-low]");
@@ -111,19 +111,17 @@ const beats = [
       if (b === beat) return;
       beat = b;
       phone.classList.toggle("is-ready", b === 2); // glow once the app is "ready"
-      if (clip !== 0) return; // only the first clip steps through the texts
       beatEls.forEach((el, i) => {
         el.classList.toggle("is-on", i === b);
         el.classList.toggle("is-past", i < b);
       });
     };
-    // Text for the shift that just started: the text below follows the clip, the steps above settle on the last one.
+    // Text for the shift that just started: the text below follows the clip and the steps above start again at the first one.
     const showText = () => {
       beat = -1;
       lows.forEach((el, i) => el.classList.toggle("is-on", i === clip));
       dashes.forEach((d) => d.classList.toggle("is-on", Number(d.dataset.i) === clip));
-      if (clip === 0) setBeat(0);
-      else beatEls.forEach((el, i) => { el.classList.toggle("is-on", i === 2); el.classList.toggle("is-past", i < 2); });
+      setBeat(0);
     };
 
     // Fade the target clip in over the current one, then preload the clip after it on the old video.
@@ -157,7 +155,8 @@ const beats = [
       v.addEventListener("timeupdate", () => {
         if (idx !== front) return;
         const t = v.currentTime;
-        setBeat(t >= cuts[2] ? 2 : t >= cuts[1] ? 1 : 0);
+        const c = cuts[clip];
+        setBeat(t >= c[2] ? 2 : t >= c[1] ? 1 : 0);
         if (v.duration && v.duration - t < 0.8) crossfade(); // start fading before the clip ends
       });
       v.addEventListener("ended", () => idx === front && crossfade());
