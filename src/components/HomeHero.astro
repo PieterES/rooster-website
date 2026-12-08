@@ -1,15 +1,27 @@
 ---
-// Homepage hero: headline and, beside/above a static phone, three beats that follow the phone's
-// clip (request typed → built → in the app). The three "build" demo clips play one after another.
+// Homepage hero: headline and, beside/above a static phone, text that follows the phone's clips (the
+// three "build" demo clips play one after another and can be pressed): shift 1 request typed -> built
+// -> in the app, shift 2 the subtitle, shift 3 everything that is included. Dutch and English.
+interface Props {
+  lang?: "nl" | "en";
+}
+const { lang = "nl" } = Astro.props;
+const t = (nl: string, en: string) => (lang === "nl" ? nl : en);
+
 const clips = [
-  { name: "build-sluitdiensten", label: "Een eigen pagina" },
-  { name: "build-weer", label: "Weer bij elke dienst" },
-  { name: "build-look", label: "Een eigen look" },
+  { name: "build-sluitdiensten", label: t("Een eigen pagina", "Your own page") },
+  { name: "build-weer", label: t("Weer bij elke dienst", "Weather on every shift") },
+  { name: "build-look", label: t("Een eigen look", "Your own look") },
 ];
-const beats = ["Beschrijf wat je wilt.", "Wij bouwen het meteen.", "Even later staat het in je app."];
+const beats = [
+  t("Beschrijf wat je wilt.", "Describe what you want."),
+  t("Wij bouwen het meteen.", "We build it right away."),
+  t("Even later staat het in je app.", "Shortly after, it's in your app."),
+];
 ---
 
-<section data-hm-hero class="hm-hero relative isolate overflow-hidden text-white min-h-[100svh] flex items-center">
+
+<section data-hm-hero data-lang={lang} class="hm-hero relative isolate overflow-hidden text-white min-h-[100svh] flex items-center">
   <div class="hm-hero-bg" aria-hidden="true">
     <span class="hm-blob hm-blob-1"></span>
     <span class="hm-blob hm-blob-2"></span>
@@ -19,18 +31,24 @@ const beats = ["Beschrijf wat je wilt.", "Wij bouwen het meteen.", "Even later s
   <div class="relative w-full max-w-6xl mx-auto px-6 lg:px-8 pt-28 pb-14 grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-12 items-center">
     <div class="text-center lg:text-left">
       <h1 class="font-display font-bold text-[2rem] sm:text-5xl xl:text-6xl leading-[1.08] mb-5">
-        Jouw rooster,<br /><span class="text-[#FBBF24]">jouw app.</span>
+        {t("Jouw rooster,", "Your schedule,")}<br /><span class="text-[#FBBF24]">{t("jouw app.", "your app.")}</span>
       </h1>
       <!-- shift 1: beats follow the clip; shift 2: the subtitle; shift 3: everything that is included -->
       <div class="hm-texts">
         {beats.map((b, i) => <p class:list={["hm-beat font-display font-semibold text-[1.35rem] sm:text-3xl", i === 0 && "is-on"]} data-beat={i}>{b}</p>)}
         <p class="hm-sub text-base sm:text-xl text-white/85 leading-relaxed" data-sub>
-          Iedere zaak is anders, maar iedere roosterapp werkt hetzelfde. Gedekt is een complete roosterapp die zich aanpast aan jullie wensen. Vanaf €2 per medewerker per maand.
+          {t(
+            "Iedere zaak is anders, maar iedere roosterapp werkt hetzelfde. Gedekt is een complete roosterapp die zich aanpast aan jullie wensen. Vanaf €2 per medewerker per maand.",
+            "Every venue is different, but every scheduling app works the same. Gedekt is a complete scheduling app that adapts to what you need. From €2 per employee per month.",
+          )}
         </p>
         <div class="hm-feat" data-feat>
-          <p class="font-display font-semibold text-[1.35rem] sm:text-3xl leading-snug">Alles inbegrepen in de prijs.</p>
+          <p class="font-display font-semibold text-[1.35rem] sm:text-3xl leading-snug">{t("Alles inbegrepen in de prijs.", "Everything included in the price.")}</p>
           <p class="mt-2 text-sm sm:text-lg text-white/85 leading-relaxed">
-            Automatisch roosteren, beschikbaarheid, ruilen en vrij vragen, klokken, uren en loonkosten, checklists, chat, en je eigen pagina's en look.
+            {t(
+              "Automatisch roosteren, beschikbaarheid, ruilen en vrij vragen, klokken, uren en loonkosten, checklists, chat, en je eigen pagina's en look.",
+              "Automatic scheduling, availability, swaps and time off, clocking, hours and labour cost, checklists, chat, and your own pages and look.",
+            )}
           </p>
         </div>
       </div>
@@ -40,7 +58,7 @@ const beats = ["Beschrijf wat je wilt.", "Wij bouwen het meteen.", "Even later s
       <div class="hm-phone-glow" aria-hidden="true"></div>
       <div class="hm-phone" data-hm-phone>
         <!-- two stacked videos so one clip can fade into the next -->
-        <video data-hm-video class="is-front" muted playsinline preload="metadata" poster="/videos/build-sluitdiensten-nl.jpg" aria-label="Een aanvraag voor een eigen pagina wordt in de app getypt, gebouwd en staat even later in de app"></video>
+        <video data-hm-video class="is-front" muted playsinline preload="metadata" poster={`/videos/build-sluitdiensten-${lang}.jpg`} aria-label={t("Een aanvraag voor een eigen pagina wordt in de app getypt, gebouwd en staat even later in de app", "A request for your own page is typed in the app, built, and shortly after it is in the app")}></video>
         <video data-hm-video muted playsinline preload="auto" aria-hidden="true"></video>
       </div>
       <div class="mt-6 flex gap-2 flex-wrap justify-center">
@@ -52,6 +70,7 @@ const beats = ["Beschrijf wat je wilt.", "Wij bouwen het meteen.", "Even later s
 
 <script>
   const hero = document.querySelector<HTMLElement>("[data-hm-hero]");
+  const lang = hero?.dataset.lang ?? "nl";
   const vids = [...(hero?.querySelectorAll<HTMLVideoElement>("[data-hm-video]") ?? [])];
   if (hero && vids.length === 2) {
     const names = ["build-sluitdiensten", "build-weer", "build-look"];
@@ -74,7 +93,7 @@ const beats = ["Beschrijf wat je wilt.", "Wij bouwen het meteen.", "Even later s
 
     const load = (v: number, i: number) => {
       loaded[v] = i;
-      vids[v].src = `/videos/${names[i]}-nl.${ext}`;
+      vids[v].src = `/videos/${names[i]}-${lang}.${ext}`;
       vids[v].load();
     };
     const setBeat = (b: number) => {

@@ -2,19 +2,25 @@
 // Homepage pop-up at the bottom: ask for a demo on WhatsApp (to the business number in
 // src/data/contact.ts) or start the free month. Shows after 6 seconds or some scrolling, waits while
 // the cookie banner is open, and stays closed for the rest of the tab session once dismissed.
-import { whatsappDemoUrl as wa } from "../data/contact";
+import { whatsappDemoUrl, whatsappDemoUrlEn } from "../data/contact";
 import { whatsappPath } from "../data/whatsapp-icon";
+interface Props {
+  lang?: "nl" | "en";
+}
+const { lang = "nl" } = Astro.props;
+const t = (nl: string, en: string) => (lang === "nl" ? nl : en);
+const wa = lang === "nl" ? whatsappDemoUrl : whatsappDemoUrlEn;
 ---
 
-<aside class="hm-popup" data-hm-popup hidden aria-label="Demo aanvragen of gratis proberen">
-  <button type="button" class="hm-popup-x" data-hm-popup-x aria-label="Sluiten">×</button>
-  <p class="hm-popup-t">Benieuwd hoe het voor jouw zaak werkt?</p>
+<aside class="hm-popup" data-hm-popup hidden aria-label={t("Demo aanvragen of gratis proberen", "Ask for a demo or try it free")}>
+  <button type="button" class="hm-popup-x" data-hm-popup-x aria-label={t("Sluiten", "Close")}>×</button>
+  <p class="hm-popup-t">{t("Benieuwd hoe het voor jouw zaak werkt?", "Curious how it works for your business?")}</p>
   <div class="hm-popup-b">
     <a class="hm-popup-wa" href={wa} target="_blank" rel="noopener">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={whatsappPath} /></svg>
-      Vraag een demo
+      {t("Vraag een demo", "Ask for a demo")}
     </a>
-    <a class="hm-popup-try" href="/aanmelden">Eerste maand gratis</a>
+    <a class="hm-popup-try" href={lang === "nl" ? "/aanmelden" : "/en/sign-up"}>{t("Eerste maand gratis", "First month free")}</a>
   </div>
 </aside>
 

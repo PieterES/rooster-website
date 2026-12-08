@@ -15,5 +15,8 @@ export const contact = {
   vat: "NL004992171B61", // btw-identificatienummer (not the omzetbelastingnummer)
 };
 
-// "Vraag een demo": opens WhatsApp on the business number with a prefilled message.
-export const whatsappDemoUrl = `https://wa.me/${contact.phone.replace(/\D/g, "")}?text=${encodeURIComponent("Hoi! Ik wil graag een demo van Gedekt.")}`;
+// WhatsApp links on the business number, with a prefilled message.
+export const whatsappUrl = (text: string) => `https://wa.me/${contact.phone.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
+// "Vraag een demo" / "Ask for a demo"
+export const whatsappDemoUrl = whatsappUrl("Hoi! Ik wil graag een demo van Gedekt.");
+export const whatsappDemoUrlEn = whatsappUrl("Hi! I'd like a demo of Gedekt.");
