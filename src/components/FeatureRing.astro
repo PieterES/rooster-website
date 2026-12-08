@@ -11,14 +11,14 @@ const stills = import.meta.glob<{ default: ImageMetadata }>("../assets/home-ring
 const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
 ---
 
-<section data-hm-ring data-side="employee" class="hm-ring relative isolate bg-[var(--color-cream)] pt-8 pb-6 sm:py-16 overflow-x-clip">
+<section data-hm-ring data-side="employee" class="hm-ring relative isolate bg-[var(--color-cream)] pt-8 pb-6 sm:pt-10 sm:pb-8 overflow-x-clip">
   <div class="hm-ring-bg" aria-hidden="true"></div>
   <div class="relative max-w-3xl mx-auto px-6 text-center">
     <p data-reveal class="text-[var(--color-amber)] font-semibold text-xs sm:text-sm uppercase tracking-widest mb-2">Eén app, twee kanten</p>
     <h2 data-reveal style="--d:80ms" class="font-display font-bold text-[1.7rem] sm:text-4xl leading-tight text-[var(--color-forest)]">Alles wat je nodig hebt.</h2>
   </div>
 
-  <div class="relative max-w-xl mx-auto px-6 text-center mt-5">
+  <div class="relative max-w-3xl mx-auto px-6 text-center mt-5">
     <div class="hm-controls">
       <button type="button" class="hm-arrow" data-step="-1" aria-label="Vorige pagina">←</button>
       <div class="hm-toggle" role="group" aria-label="Kies een kant">
@@ -39,7 +39,7 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
       {ringCards.map((c, i) => (
         <figure class:list={["hm-card", c.side === "employee" ? "hm-phone-card" : "hm-laptop-card"]} data-card data-i={i} data-id={c.id} data-side={c.side} hidden={c.side !== "employee"}>
           <div class="hm-frame">
-            <Image src={still(c.id)} alt={c.title} draggable="false" loading={i === 0 ? "eager" : "lazy"} widths={c.side === "employee" ? [210, 420] : [480, 960]} sizes={c.side === "employee" ? "210px" : "(min-width: 640px) 480px, 86vw"} />
+            <Image src={still(c.id)} alt={c.title} draggable="false" loading={i === 0 ? "eager" : "lazy"} widths={c.side === "employee" ? [210, 420] : [640, 1280]} sizes={c.side === "employee" ? "210px" : "(min-width: 681px) 640px, 94vw"} />
             <video muted loop playsinline preload="none" aria-hidden="true"></video>
           </div>
           {c.side === "admin" && <div class="hm-base" aria-hidden="true"></div>}
@@ -49,8 +49,9 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
     </div>
   </div>
 
-  <div class="relative max-w-xl mx-auto px-6 text-center hm-caption" aria-live="polite">
-    <p class="text-[var(--color-stone)] text-sm sm:text-base" data-cap-text></p>
+  <div class="relative max-w-2xl mx-auto px-6 text-center hm-caption" aria-live="polite">
+    <p class="text-[var(--color-stone)] text-sm sm:hidden" data-cap-text></p>
+    <p class="hidden sm:block text-[var(--color-stone)] text-base leading-relaxed" data-cap-detail></p>
     <a class="hm-cap-link" data-cap-link href="/hoe-het-werkt">Bekijk de demo →</a>
   </div>
 </section>
@@ -93,11 +94,15 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
 
   const showCaption = (idx: number) => {
     const c = ringCards[idx];
-    const text = section.querySelector<HTMLElement>("[data-cap-text]")!;
-    text.classList.remove("in");
-    void text.offsetWidth; // restart the fade
-    text.textContent = c.caption;
-    text.classList.add("in");
+    const fill = (sel: string, txt: string) => {
+      const el = section.querySelector<HTMLElement>(sel)!;
+      el.classList.remove("in");
+      void el.offsetWidth; // restart the fade
+      el.textContent = txt;
+      el.classList.add("in");
+    };
+    fill("[data-cap-text]", c.caption);
+    fill("[data-cap-detail]", c.detail);
     section.dataset.side = c.side;
     section.querySelectorAll<HTMLElement>(".hm-toggle [data-side]").forEach((b) => {
       const on = b.dataset.side === c.side;
@@ -130,6 +135,7 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
     });
     const next = best as HTMLElement | null;
     if (next && next !== front) {
+      cards.forEach((c) => c.classList.toggle("is-front", c === next));
       front = next;
       showCaption(Number(next.dataset.i));
     }
@@ -165,6 +171,47 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
     }
   });
   addEventListener("resize", draw);
+
+  // Tap or click another screen to bring it to the front.
+  let moved = false;
+  cards.forEach((c) => c.addEventListener("click", () => !moved && c !== front && goTo(c)));
+  deck.addEventListener("click", (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); } }, true);
+
+  // Mouse drag (touch already scrolls natively). Release snaps to the nearest screen; a quick flick moves one.
+  let drag: { x: number; left: number; t: number; v: number; from: HTMLElement | null } | null = null;
+  deck.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    drag = { x: e.clientX, left: deck.scrollLeft, t: e.timeStamp, v: 0, from: front };
+    moved = false;
+  });
+  addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!moved && Math.abs(dx) < 5) return;
+    moved = true;
+    deck.classList.add("is-drag"); // turns scroll-snap off while dragging
+    drag.v = (drag.left - dx - deck.scrollLeft) / Math.max(1, e.timeStamp - drag.t) ; // px per ms, recent direction
+    drag.t = e.timeStamp;
+    deck.scrollLeft = drag.left - dx;
+  });
+  const endDrag = () => {
+    if (!drag) return;
+    const { v, from } = drag;
+    drag = null;
+    deck.classList.remove("is-drag");
+    if (moved && front) {
+      const list = visible();
+      const at = from ? list.indexOf(from) : -1;
+      // a quick flick moves one screen from where the drag began; a slow drag snaps to the nearest
+      if (Math.abs(v) > 0.6 && at >= 0) goTo(list[(at + (v > 0 ? 1 : -1) + list.length) % list.length]);
+      else goTo(front);
+    }
+    setTimeout(() => (moved = false), 0);
+  };
+  addEventListener("pointerup", endDrag);
+  addEventListener("pointercancel", endDrag);
+  deck.addEventListener("dragstart", (e) => e.preventDefault());
+
   goTo(visible()[0], false);
   draw();
 </script>
@@ -188,6 +235,19 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
     display: flex;
     align-items: center;
     -webkit-overflow-scrolling: touch;
+  }
+  .hm-deck.is-drag {
+    scroll-snap-type: none;
+    cursor: grabbing;
+    user-select: none;
+  }
+  @media (hover: hover) {
+    .hm-deck {
+      cursor: grab;
+    }
+  }
+  .hm-card:not(.is-front) {
+    cursor: pointer;
   }
   .hm-deck::-webkit-scrollbar {
     display: none;
@@ -225,7 +285,7 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
     width: clamp(150px, 44vw, 210px);
   }
   .hm-laptop-card {
-    width: clamp(260px, 86vw, 480px);
+    width: clamp(300px, 94vw, 640px);
   }
   .hm-frame {
     position: relative;
@@ -357,6 +417,11 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
   }
   .hm-caption {
     min-height: 4.6rem;
+  }
+  @media (min-width: 640px) {
+    .hm-caption {
+      min-height: 6.5rem;
+    }
   }
   .hm-caption p {
     opacity: 0;
