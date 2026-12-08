@@ -8,8 +8,6 @@ import { faqPage, softwareApplication } from "../../data/seo";
 
 const starterFeatures = [
   { text: "Everything you need for scheduling", included: true },
-  { text: "Swaps, open shifts and claims", included: true },
-  { text: "Clocking in and out and hours tracking", included: true },
   { text: "Scheduling with fixed shifts and templates", included: true },
   { text: "Availability from your team", included: true },
   { text: "Open shifts offered automatically", included: true },
@@ -24,7 +22,6 @@ const starterFeatures = [
 const proFeatures = [
   { text: "Everything in Starter", included: true },
   { text: "Auto-generate the schedule, the best possible week", included: true },
-  { text: "Automatic schedule on a set day", included: true },
   { text: "Gedekt AI: the help assistant for admins", included: false, tag: "Business" },
 ];
 
@@ -106,11 +103,10 @@ const faq = [
   <!-- Pricing cards -->
   <section class="bg-[var(--color-cream)] py-12 px-6 lg:px-8">
     <div class="max-w-5xl mx-auto">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start md:items-end">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
 
         <PricingCard
           tier="Starter"
-          rank="bronze"
           visible={3}
           moreLabel="Show all features"
           lessLabel="Show less"
@@ -123,8 +119,6 @@ const faq = [
 
         <PricingCard
           tier="Pro"
-          rank="gold"
-          class="md:min-h-[36rem]"
           priceMonthly="\u20ac2.50"
           periodLabel=" per employee / month"
           features={proFeatures}
@@ -136,8 +130,6 @@ const faq = [
 
         <PricingCard
           tier="Business"
-          rank="silver"
-          class="md:min-h-[29rem]"
           priceMonthly="\u20ac3"
           periodLabel=" per employee / month"
           features={businessFeatures}
@@ -168,7 +160,7 @@ const faq = [
 
   <!-- Gedekt AI: what the assistant does (the panel text is the app's own) -->
   <section id="gedekt-ai" class="bg-white py-20 px-6 lg:px-8">
-    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 lg:gap-16 items-start">
       <div>
         <p data-reveal class="text-[var(--color-amber)] font-semibold text-sm uppercase tracking-widest mb-3">Business only</p>
         <h2 data-reveal style="--d:80ms" class="font-display font-bold text-3xl md:text-4xl text-[var(--color-forest)] leading-tight mb-4">Gedekt AI: just ask.</h2>

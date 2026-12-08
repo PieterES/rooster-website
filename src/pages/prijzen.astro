@@ -12,8 +12,6 @@ import { faqPage, softwareApplication } from "../data/seo";
 // Starter has everything except automatic scheduling (Pro) and the help assistant (Business).
 const starterFeatures = [
   { text: "Alles wat je nodig hebt voor roosteren", included: true },
-  { text: "Ruilen, open diensten en claims", included: true },
-  { text: "In- en uitklokken en urenregistratie", included: true },
   { text: "Rooster maken met vaste diensten en templates", included: true },
   { text: "Beschikbaarheid doorgeven door je team", included: true },
   { text: "Open diensten automatisch aanbieden", included: true },
@@ -28,7 +26,6 @@ const starterFeatures = [
 const proFeatures = [
   { text: "Alles in Starter", included: true },
   { text: "Automatisch rooster genereren, de best mogelijke week", included: true },
-  { text: "Automatisch rooster op een vaste dag", included: true },
   { text: "Gedekt AI: de hulpassistent voor beheerders", included: false, tag: "Business" },
 ];
 
@@ -108,11 +105,10 @@ const faq = [
   <!-- Abonnementskaarten -->
   <section class="bg-[var(--color-cream)] py-12 px-6 lg:px-8">
     <div class="max-w-5xl mx-auto">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start md:items-end" data-reveal-group="x">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start" data-reveal-group="x">
 
         <PricingCard
           tier="Starter"
-          rank="bronze"
           visible={3}
           moreLabel="Alle functies tonen"
           lessLabel="Minder tonen"
@@ -125,8 +121,6 @@ const faq = [
 
         <PricingCard
           tier="Pro"
-          rank="gold"
-          class="md:min-h-[36rem]"
           priceMonthly="\u20ac2,50"
           periodLabel=" per medewerker / maand"
           features={proFeatures}
@@ -138,8 +132,6 @@ const faq = [
 
         <PricingCard
           tier="Business"
-          rank="silver"
-          class="md:min-h-[29rem]"
           priceMonthly="\u20ac3"
           periodLabel=" per medewerker / maand"
           features={businessFeatures}
@@ -153,7 +145,7 @@ const faq = [
 
   <!-- Gedekt AI: what the assistant does (the panel text is the app's own) -->
   <section id="gedekt-ai" class="bg-white py-20 px-6 lg:px-8">
-    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 lg:gap-16 items-start">
       <div>
         <p data-reveal class="text-[var(--color-amber)] font-semibold text-sm uppercase tracking-widest mb-3">Alleen in Business</p>
         <h2 data-reveal style="--d:80ms" class="font-display font-bold text-3xl md:text-4xl text-[var(--color-forest)] leading-tight mb-4">Gedekt AI: vraag het gewoon.</h2>

@@ -1,7 +1,6 @@
 ---
-// One plan on the pricing pages. `rank` gives the card a bronze, silver or gold top edge (the cards
-// are set up like a podium: Pro is the tallest, so it reads as number one). With `visible` the list
-// shows only the first rows and an "all features" button opens the rest.
+// One plan on the pricing pages. With `visible` the list shows only the first rows and an "all
+// features" button opens the rest. All cards start at the same top edge (Pro scales from the top).
 import PricingFeature from "./PricingFeature.astro";
 
 interface Feature {
@@ -20,7 +19,6 @@ interface Props {
   highlighted?: boolean;
   badge?: string;
   note?: string;
-  rank?: "bronze" | "silver" | "gold";
   /** How many rows to show before the "all features" button. Leave out to show everything. */
   visible?: number;
   moreLabel?: string;
@@ -39,7 +37,6 @@ const {
   highlighted = false,
   badge,
   note,
-  rank,
   visible,
   moreLabel = "Alle functies tonen",
   lessLabel = "Minder tonen",
@@ -48,24 +45,18 @@ const {
 
 const shown = visible ? features.slice(0, visible) : features;
 const rest = visible ? features.slice(visible) : [];
-const strip = {
-  bronze: "linear-gradient(90deg, #c98a4b, #a86a2d)",
-  silver: "linear-gradient(90deg, #d7dbe0, #9ca3af)",
-  gold: "linear-gradient(90deg, #fde68a, #f59e0b)",
-};
 ---
 
 <div
   data-plan-card
   class:list={[
-    "relative overflow-hidden rounded-2xl p-8 pt-9 flex flex-col gap-6 transition-transform duration-200 hover:-translate-y-1",
+    "relative overflow-hidden rounded-2xl p-8 flex flex-col gap-6 transition-transform duration-200 hover:-translate-y-1",
     highlighted
-      ? "bg-[var(--color-forest)] text-white shadow-2xl shadow-[#1B4332]/30 ring-2 ring-[var(--color-forest)] scale-105"
+      ? "bg-[var(--color-forest)] text-white shadow-2xl shadow-[#1B4332]/30 ring-2 ring-[var(--color-forest)] scale-105 origin-top"
       : "bg-white border border-gray-100 shadow-sm hover:shadow-md",
     extra,
   ]}
 >
-  {rank && <span class="absolute inset-x-0 top-0 h-2" style={`background:${strip[rank]}`} aria-hidden="true"></span>}
   {badge && (
     <div class="absolute top-3 left-1/2 -translate-x-1/2">
       <span class="bg-[var(--color-amber)] text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wide whitespace-nowrap">
