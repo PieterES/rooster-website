@@ -14,7 +14,6 @@ const t = {
     clear: "Gesprek wissen",
     empty: "Vraag me iets over je rooster, personeel, uren — of hoe je iets in de app doet.",
     thinking: "Aan het nadenken…",
-    input: "Stel een vraag…",
     disclaimer: "Kan vragen beantwoorden, maar kan niets voor je wijzigen.",
     demo: "Voorbeeld met demogegevens. Klik op een vraag.",
     qa: [
@@ -65,7 +64,6 @@ const t = {
     clear: "Clear chat",
     empty: "Ask me about your schedule, staff, hours — or how to do something in the app.",
     thinking: "Thinking…",
-    input: "Ask a question…",
     disclaimer: "Can answer questions, but can't make changes for you.",
     demo: "Example with demo data. Click a question.",
     qa: [
@@ -125,7 +123,6 @@ const t = {
   <div class="ai-chips">
     {t.qa.map((item, i) => <button type="button" class="ai-chip" data-i={i}>{item.q}</button>)}
   </div>
-  <div class="ai-input" aria-hidden="true">{t.input}</div>
   <p class="ai-note">{t.disclaimer}</p>
   <script type="application/json" data-ai-data set:html={JSON.stringify({ qa: t.qa, thinking: t.thinking })} />
 </div>
@@ -288,16 +285,8 @@ const t = {
   .ai-chip.is-done {
     opacity: 0.55;
   }
-  .ai-input {
-    margin: 0 1.2rem;
-    padding: 0.7rem 0.9rem;
-    border: 1px solid #d6d9d6;
-    border-radius: 0.7rem;
-    color: #8a918c;
-    font-size: 0.9rem;
-  }
   .ai-note {
-    padding: 0.6rem 1.2rem 1.1rem;
+    padding: 0.2rem 1.2rem 1.1rem;
     font-size: 0.72rem;
     color: var(--color-stone);
   }
