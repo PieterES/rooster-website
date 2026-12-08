@@ -42,7 +42,6 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
             <Image src={still(c.id)} alt={c.title} draggable="false" loading={i === 0 ? "eager" : "lazy"} widths={c.side === "employee" ? [210, 420] : [640, 1280]} sizes={c.side === "employee" ? "210px" : "(min-width: 681px) 640px, 94vw"} />
             <video muted loop playsinline preload="none" aria-hidden="true"></video>
           </div>
-          {c.side === "admin" && <div class="hm-base" aria-hidden="true"></div>}
         </figure>
       ))}
       <span class="hm-pad" aria-hidden="true"></span>
@@ -236,6 +235,11 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
     align-items: center;
     -webkit-overflow-scrolling: touch;
   }
+  /* the phone shadow needs room below the row; the admin screens have none */
+  .hm-ring[data-side="admin"] .hm-deck {
+    padding-bottom: 1rem;
+    margin-bottom: 0;
+  }
   .hm-deck.is-drag {
     scroll-snap-type: none;
     cursor: grabbing;
@@ -298,8 +302,9 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
     border-radius: 26px;
   }
   .hm-laptop-card .hm-frame {
-    padding: 7px 7px 9px;
-    border-radius: 12px 12px 4px 4px;
+    padding: 7px;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px #000; /* admin screens: no drop shadow, no laptop base */
   }
   .hm-frame :global(img),
   .hm-frame video {
@@ -323,7 +328,7 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
     left: 7px;
     top: 7px;
     width: calc(100% - 14px);
-    height: calc(100% - 16px);
+    height: calc(100% - 14px);
   }
   .hm-frame video.is-playing {
     opacity: 1;
@@ -335,15 +340,6 @@ const still = (id: string) => stills[`../assets/home-ring/${id}.webp`].default;
   .hm-laptop-card .hm-frame :global(img),
   .hm-laptop-card .hm-frame video {
     border-radius: 5px;
-  }
-  .hm-base {
-    position: absolute;
-    left: -6%;
-    right: -6%;
-    bottom: -9px;
-    height: 9px;
-    border-radius: 0 0 14px 14px;
-    background: linear-gradient(#d4d4d8, #9ca3af);
   }
 
   .hm-controls {
