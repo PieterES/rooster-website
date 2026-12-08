@@ -15,7 +15,6 @@ const pairs: [nl: string, en: string][] = [
   ["/contact", "/en/contact"],
   ["/aanmelden", "/en/sign-up"],
   ["/handleiding", "/en/manual"],
-  ["/gidsen", "/en/guides"],
   ["/privacy", "/en/privacy"],
   ["/voorwaarden", "/en/terms"],
   ...demos.map((d) => [demoHref(d, "nl"), demoHref(d, "en")] as [string, string]),

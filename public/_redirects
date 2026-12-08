@@ -1,3 +1,8 @@
+# The guides overview was merged into the help centre (hub with the guides view preselected).
+/gidsen/ /handleiding?view=guides 301
+/gidsen /handleiding?view=guides 301
+/en/guides/ /en/manual?view=guides 301
+/en/guides /en/manual?view=guides 301
 # Cloudflare redirects. Guides moved from /gidsen/<slug> and /en/guides/<slug> to the site root.
 /gidsen/:slug/ /:slug/ 301
 /gidsen/:slug /:slug/ 301

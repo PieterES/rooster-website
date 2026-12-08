@@ -9,6 +9,9 @@ const redirects = {
   // The features page was merged into "how it works"; keep old links and search results working.
   '/functies': '/hoe-het-werkt',
   '/en/features': '/en/how-it-works',
+  // The guides overview was merged into the help centre.
+  '/gidsen': '/handleiding?view=guides',
+  '/en/guides': '/en/manual?view=guides',
 };
 
 // https://astro.build/config

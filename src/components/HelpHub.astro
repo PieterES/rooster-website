@@ -1,0 +1,476 @@
+---
+// Help centre (/handleiding, /en/manual): the user manual and the guides in one place.
+// One search box (full text through Pagefind, see ManualSearch), three "who are you" tiles that
+// filter the grid live (admin manual / employee manual / guides), topic chips for the admin manual
+// and animated cards. Everything is rendered on the server as plain links, so it is crawlable;
+// the script only shows and hides cards and keeps ?view= in the URL.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ManualSearch from "./ManualSearch.astro";
+import { guideHref, guidesFor } from "../data/guides";
+import {
+  legacyAnchors,
+  manualCategories,
+  manualCategory,
+  manualFor,
+  manualHref,
+  planLabel,
+  type ManualLang,
+} from "../data/manual";
+import { absoluteUrl } from "../data/routes";
+import { breadcrumbs } from "../data/seo";
+import { contact } from "../data/contact";
+
+interface Props {
+  lang: ManualLang;
+}
+
+const { lang } = Astro.props;
+const t = (nl: string, en: string) => (lang === "nl" ? nl : en);
+const hubHref = lang === "nl" ? "/handleiding" : "/en/manual";
+const manual = manualFor(lang);
+const guides = guidesFor(lang);
+
+interface Card {
+  aud: "admin" | "employee" | "guide";
+  cat: string;
+  catLabel: string;
+  href: string;
+  title: string;
+  desc: string;
+  plan?: string;
+  path?: string;
+}
+const cards: Card[] = [
+  ...manualCategories.flatMap((c) =>
+    manual
+      .filter((a) => a.category === c.id)
+      .map((a) => ({
+        aud: c.audience,
+        cat: c.id,
+        catLabel: c.label[lang],
+        href: manualHref(a),
+        title: a.title,
+        desc: a.description,
+        plan: a.plan ? planLabel(a.plan, lang) : undefined,
+        path: a.path?.join(" › "),
+      })),
+  ),
+  ...guides.map((g) => ({
+    aud: "guide" as const,
+    cat: "guide",
+    catLabel: t("Gids", "Guide"),
+    href: guideHref(g),
+    title: g.title,
+    desc: g.description,
+  })),
+];
+const count = (aud: Card["aud"]) => cards.filter((c) => c.aud === aud).length;
+const adminCats = manualCategories
+  .filter((c) => c.audience === "admin")
+  .map((c) => ({ id: c.id, label: c.label[lang], n: cards.filter((x) => x.cat === c.id).length }))
+  .filter((c) => c.n > 0);
+
+const tiles = [
+  {
+    view: "admin",
+    title: t("Ik beheer het rooster", "I manage the schedule"),
+    sub: t("Handleiding voor beheerders", "Manual for admins"),
+    n: count("admin"),
+    icon: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',
+  },
+  {
+    view: "employee",
+    title: t("Ik werk in het team", "I work in the team"),
+    sub: t("Handleiding voor medewerkers", "Manual for employees"),
+    n: count("employee"),
+    icon: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  },
+  {
+    view: "guides",
+    title: t("Ik wil leren over roosteren", "I want to learn about scheduling"),
+    sub: t("Gidsen over regels, kosten en planning", "Guides on rules, cost and planning"),
+    n: count("guide"),
+    icon: '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 8h6M8 12h6"/>',
+  },
+];
+
+// Old single-page manual links (/handleiding#admin-klok) go to the matching article.
+const legacy = Object.fromEntries(
+  Object.entries(legacyAnchors).flatMap(([anchor, id]) => {
+    const a = manual.find((x) => x.id === id);
+    return a ? [[anchor, manualHref(a)]] : [];
+  }),
+);
+
+const popularIds = ["build-schedule", "swaps-claims", "kiosk", "add-employee", "engine", "leave"];
+const popular = popularIds.map((id) => manual.find((a) => a.id === id)!).filter(Boolean);
+
+const waUrl = `https://wa.me/${contact.phone.replace(/\D/g, "")}?text=${encodeURIComponent(t("Hoi! Ik heb een vraag over Gedekt.", "Hi! I have a question about Gedekt."))}`;
+
+const jsonLd = [
+  {
+    "@type": "CollectionPage",
+    name: t("Help en gidsen", "Help and guides"),
+    url: absoluteUrl(hubHref),
+    hasPart: guides.map((g) => ({ "@type": "Article", headline: g.title, url: absoluteUrl(guideHref(g)) })),
+  },
+  breadcrumbs([
+    { name: "Gedekt", url: absoluteUrl(lang === "nl" ? "/" : "/en/") },
+    { name: t("Help en gidsen", "Help and guides"), url: absoluteUrl(hubHref) },
+  ]),
+];
+---
+
+<BaseLayout
+  title={t("Help en gidsen: hulp bij Gedekt en roosteren in de horeca", "Help and guides: using Gedekt and hospitality scheduling")}
+  description={t(
+    "Zoek hoe je iets doet in Gedekt of lees onze gidsen over roosters, de Arbeidstijdenwet, oproepkrachten en loonkosten in de horeca.",
+    "Find out how to do things in Gedekt, or read our guides on rotas, Dutch working-hours rules, on-call staff and labour cost in hospitality.",
+  )}
+  lang={lang}
+  jsonLd={jsonLd}
+>
+  <script is:inline define:vars={{ legacy }}>
+    if (location.hash && legacy[location.hash.slice(1)]) location.replace(legacy[location.hash.slice(1)]);
+  </script>
+
+  <section data-hm-hero class="relative z-20 text-white pt-32 pb-14 px-6 lg:px-8" style="background: radial-gradient(120% 90% at 80% 0%, #2d6a4f 0%, #1b4332 45%, #10291f 100%)">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      <div class="absolute -right-24 top-6 w-80 h-80 rounded-full bg-[#d97706] opacity-35 blur-[70px]"></div>
+    </div>
+    <div class="relative max-w-3xl mx-auto text-center">
+      <h1 class="font-display font-bold text-4xl md:text-6xl leading-tight mb-4">{t("Hoe kunnen we helpen?", "How can we help?")}</h1>
+      <p class="text-white/80 text-lg leading-relaxed max-w-2xl mx-auto mb-8">
+        {t(
+          "Zoek in de handleiding en in onze gidsen, of kies hieronder wat bij je past.",
+          "Search the manual and our guides, or pick what fits you below.",
+        )}
+      </p>
+      <ManualSearch lang={lang} size="hero" readQuery />
+      <p class="mt-5 text-sm text-white/70">
+        <span class="mr-1">{t("Veel gezocht:", "Popular:")}</span>
+        {popular.map((a, i) => (
+          <>
+            <a href={manualHref(a)} class="underline underline-offset-2 decoration-white/30 hover:text-white hover:decoration-white">{a.title}</a>{i < popular.length - 1 && <span class="mx-1.5 text-white/40">·</span>}
+          </>
+        ))}
+      </p>
+    </div>
+  </section>
+
+  <section data-help class="bg-[var(--color-cream)] px-6 lg:px-8 pt-8 pb-20" data-all={t("Alles tonen", "Show everything")}>
+    <div class="max-w-6xl mx-auto">
+      <!-- who are you: these filter the cards below -->
+      <div class="grid sm:grid-cols-3 gap-3 sm:gap-4" role="group" aria-label={t("Kies wat bij je past", "Pick what fits you")}>
+        {tiles.map((tile) => (
+          <button type="button" class="help-tile" data-view={tile.view} aria-pressed="false">
+            <span class="help-tile-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={tile.icon} />
+            </span>
+            <span class="help-tile-text">
+              <span class="help-tile-title">{tile.title}</span>
+              <span class="help-tile-sub">{tile.sub} · {tile.n} {t("artikelen", "articles")}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 mt-8 mb-6 min-h-[2.5rem]">
+        <div class="help-chips" data-chips hidden role="group" aria-label={t("Onderwerp", "Topic")}>
+          {adminCats.map((c) => <button type="button" class="help-chip" data-cat={c.id} aria-pressed="false">{c.label} <span>{c.n}</span></button>)}
+        </div>
+        <p class="text-sm text-[var(--color-stone)] ml-auto" aria-live="polite">
+          <span data-shown>{cards.length}</span> {t("artikelen", "articles")}
+          <button type="button" data-reset hidden class="ml-3 font-semibold text-[var(--color-forest)] underline underline-offset-2">{t("Toon alles", "Show everything")}</button>
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" data-grid>
+        {cards.map((c) => (
+          <a href={c.href} class="help-card" data-aud={c.aud} data-cat={c.cat}>
+            <span class:list={["help-badge", c.aud === "guide" && "is-guide"]}>{c.catLabel}{c.plan && <em>{c.plan}</em>}</span>
+            <span class="help-card-title">{c.title}</span>
+            <span class="help-card-desc">{c.desc}</span>
+            {c.path && <span class="help-card-path">{c.path}</span>}
+            <span class="help-card-arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white px-6 lg:px-8 py-16">
+    <div class="max-w-3xl mx-auto rounded-2xl border border-gray-100 p-8 md:p-10 text-center">
+      <h2 class="font-display font-bold text-2xl text-[var(--color-charcoal)] mb-3">{t("Antwoord niet gevonden?", "Didn't find your answer?")}</h2>
+      <p class="text-[var(--color-stone)] leading-relaxed mb-6">
+        {t(
+          "Stel je vraag in de app via Beheer → Ondersteuning, of stuur ons een bericht. We lezen alles zelf.",
+          "Ask your question in the app through Admin → Support, or send us a message. We read everything ourselves.",
+        )}
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href={waUrl} target="_blank" rel="noopener" class="bg-[#25D366] hover:bg-[#20bd5a] text-white text-sm font-semibold px-6 py-3 rounded-lg transition-colors">
+          {t("Vraag het via WhatsApp", "Ask on WhatsApp")}
+        </a>
+        <a href="https://app.gedekt.com/admin/support" class="border border-[var(--color-forest)] text-[var(--color-forest)] text-sm font-semibold px-6 py-3 rounded-lg hover:bg-[var(--color-cream)] transition-colors">
+          {t("Naar Ondersteuning in de app", "Go to Support in the app")}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-help]");
+  if (root) {
+    const cards = [...root.querySelectorAll<HTMLElement>("[data-grid] > a")];
+    const tiles = [...root.querySelectorAll<HTMLButtonElement>("[data-view]")];
+    const chips = [...root.querySelectorAll<HTMLButtonElement>("[data-cat].help-chip")];
+    const chipBox = root.querySelector<HTMLElement>("[data-chips]")!;
+    const shown = root.querySelector<HTMLElement>("[data-shown]")!;
+    const reset = root.querySelector<HTMLButtonElement>("[data-reset]")!;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    type View = "all" | "admin" | "employee" | "guides";
+    const views: View[] = ["all", "admin", "employee", "guides"];
+    let view: View = "all";
+    let cat = "all";
+
+    const visible = (c: HTMLElement) => {
+      if (view === "all") return true;
+      if (view === "guides") return c.dataset.aud === "guide";
+      if (c.dataset.aud !== view) return false;
+      return view !== "admin" || cat === "all" || c.dataset.cat === cat;
+    };
+
+    const apply = (animate = true) => {
+      let n = 0;
+      cards.forEach((c) => {
+        const show = visible(c);
+        const was = !c.hidden;
+        c.hidden = !show;
+        if (show) {
+          if (animate && !was && !reduce) {
+            c.animate([{ opacity: 0, transform: "translateY(14px) scale(0.98)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: Math.min(n, 12) * 35, easing: "cubic-bezier(0.2,0.7,0.2,1)", fill: "backwards" });
+          }
+          n++;
+        }
+      });
+      shown.textContent = String(n);
+      tiles.forEach((t) => {
+        const on = t.dataset.view === view;
+        t.classList.toggle("is-on", on);
+        t.setAttribute("aria-pressed", String(on));
+      });
+      chipBox.hidden = !(view === "admin");
+      chips.forEach((c) => {
+        const on = c.dataset.cat === cat;
+        c.classList.toggle("is-on", on);
+        c.setAttribute("aria-pressed", String(on));
+      });
+      reset.hidden = view === "all";
+      const url = new URL(location.href);
+      if (view === "all") url.searchParams.delete("view");
+      else url.searchParams.set("view", view);
+      if (view === "admin" && cat !== "all") url.searchParams.set("cat", cat);
+      else url.searchParams.delete("cat");
+      history.replaceState(null, "", url);
+    };
+
+    tiles.forEach((t) =>
+      t.addEventListener("click", () => {
+        const next = t.dataset.view as View;
+        view = view === next ? "all" : next; // press again to clear
+        cat = "all";
+        apply();
+      }),
+    );
+    chips.forEach((c) =>
+      c.addEventListener("click", () => {
+        cat = cat === c.dataset.cat ? "all" : c.dataset.cat!;
+        apply();
+      }),
+    );
+    reset.addEventListener("click", () => {
+      view = "all";
+      cat = "all";
+      apply();
+    });
+
+    // ?view=guides (also ?type=guides from the old overview URLs) and ?cat= preselect a view.
+    const params = new URLSearchParams(location.search);
+    const wanted = (params.get("view") ?? params.get("type")) as View | null;
+    if (wanted && views.includes(wanted)) view = wanted;
+    if (view === "admin" && params.get("cat")) cat = params.get("cat")!;
+    apply(false);
+  }
+</script>
+
+<style>
+  .help-tile {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-align: left;
+    padding: 1.1rem 1.25rem;
+    border-radius: 1.1rem;
+    background: #fff;
+    border: 1px solid rgba(27, 67, 50, 0.1);
+    box-shadow: 0 16px 36px -22px rgba(0, 0, 0, 0.45);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.3s, border-color 0.3s, color 0.3s;
+  }
+  .help-tile:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 22px 40px -22px rgba(27, 67, 50, 0.6);
+  }
+  .help-tile-icon {
+    flex: none;
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 0.9rem;
+    display: grid;
+    place-items: center;
+    background: #e8f5ee;
+    color: var(--color-forest);
+    transition: background 0.3s, color 0.3s;
+  }
+  .help-tile-text {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .help-tile-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-charcoal);
+    line-height: 1.25;
+    transition: color 0.3s;
+  }
+  .help-tile-sub {
+    font-size: 0.78rem;
+    color: var(--color-stone);
+    transition: color 0.3s;
+  }
+  .help-tile.is-on {
+    background: var(--color-forest);
+    border-color: var(--color-forest);
+  }
+  .help-tile.is-on .help-tile-title {
+    color: #fff;
+  }
+  .help-tile.is-on .help-tile-sub {
+    color: rgba(255, 255, 255, 0.75);
+  }
+  .help-tile.is-on .help-tile-icon {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fbbf24;
+  }
+
+  .help-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .help-chip {
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: rgba(27, 67, 50, 0.07);
+    color: var(--color-forest);
+    transition: all 0.25s ease;
+  }
+  .help-chip span {
+    margin-left: 0.2rem;
+    opacity: 0.55;
+    font-weight: 500;
+  }
+  .help-chip:hover {
+    background: rgba(27, 67, 50, 0.14);
+  }
+  .help-chip.is-on {
+    background: var(--color-forest);
+    color: #fff;
+    box-shadow: 0 6px 14px -6px rgba(27, 67, 50, 0.7);
+  }
+
+  .help-card {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.45rem;
+    padding: 1.25rem 1.4rem 1.4rem;
+    border-radius: 1.1rem;
+    background: #fff;
+    border: 1px solid rgba(27, 67, 50, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s;
+  }
+  .help-card[hidden] {
+    display: none;
+  }
+  .help-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(27, 67, 50, 0.3);
+    box-shadow: 0 18px 36px -22px rgba(27, 67, 50, 0.55);
+  }
+  .help-badge {
+    justify-self: start;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-forest);
+    background: #e8f5ee;
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+  }
+  .help-badge.is-guide {
+    color: var(--color-amber);
+    background: rgba(217, 119, 6, 0.12);
+  }
+  .help-badge em {
+    font-style: normal;
+    margin-left: 0.4rem;
+    color: var(--color-amber);
+  }
+  .help-card-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    color: var(--color-charcoal);
+    padding-right: 1.5rem;
+    transition: color 0.2s;
+  }
+  .help-card:hover .help-card-title {
+    color: var(--color-forest);
+  }
+  .help-card-desc {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--color-stone);
+  }
+  .help-card-path {
+    font-size: 0.72rem;
+    color: var(--color-stone);
+    opacity: 0.8;
+  }
+  .help-card-arrow {
+    position: absolute;
+    right: 1.2rem;
+    top: 1.15rem;
+    color: var(--color-forest);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.25s, transform 0.25s;
+  }
+  .help-card:hover .help-card-arrow {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .help-tile,
+    .help-card,
+    .help-card-arrow {
+      transition: none;
+    }
+  }
+</style>

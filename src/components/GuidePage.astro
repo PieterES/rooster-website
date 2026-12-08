@@ -14,8 +14,8 @@ const lang = guide.lang;
 const t = (nl: string, en: string) => (lang === "nl" ? nl : en);
 
 const homeHref = lang === "nl" ? "/" : "/en/";
-const overviewHref = lang === "nl" ? "/gidsen" : "/en/guides";
-const overviewLabel = t("Gidsen", "Guides");
+const overviewHref = lang === "nl" ? "/handleiding" : "/en/manual";
+const overviewLabel = t("Help & gidsen", "Help & guides");
 const url = absoluteUrl(guideHref(guide));
 const related = relatedGuides(guide);
 const updatedLabel = new Date(guide.updated).toLocaleDateString(lang === "nl" ? "nl-NL" : "en-GB", {
@@ -48,11 +48,12 @@ const jsonLd = [
 
 <BaseLayout title={guide.metaTitle} description={guide.description} lang={lang} ogType="article" jsonLd={jsonLd}>
   <article class="bg-white pt-32 pb-16 px-6 lg:px-8">
-    <div class="max-w-3xl mx-auto">
-      <nav aria-label={t("Kruimelpad", "Breadcrumb")} class="text-sm text-[var(--color-stone)] mb-6">
+    <!-- Guides are in the help-centre search index; audience:guide keeps them out of the in-app (admin/employee) search. -->
+    <div class="max-w-3xl mx-auto" data-pagefind-body data-pagefind-filter="audience:guide" data-pagefind-meta={`category:${t("Gids", "Guide")}`}>
+      <nav aria-label={t("Kruimelpad", "Breadcrumb")} class="text-sm text-[var(--color-stone)] mb-6" data-pagefind-ignore>
         <a href={homeHref} class="hover:text-[var(--color-forest)] transition-colors">Gedekt</a>
         <span class="mx-1.5 text-gray-300">/</span>
-        <a href={overviewHref} class="hover:text-[var(--color-forest)] transition-colors">{overviewLabel}</a>
+        <a href={`${overviewHref}?view=guides`} class="hover:text-[var(--color-forest)] transition-colors">{overviewLabel}</a>
       </nav>
 
       <h1 class="font-display font-bold text-3xl md:text-5xl text-[var(--color-charcoal)] leading-tight mb-5">
@@ -91,7 +92,7 @@ const jsonLd = [
         </section>
       )}
 
-      <aside class="mt-16 rounded-2xl bg-[var(--color-forest)] text-white p-8 md:p-10">
+      <aside class="mt-16 rounded-2xl bg-[var(--color-forest)] text-white p-8 md:p-10" data-pagefind-ignore>
         <h2 class="font-display font-bold text-2xl mb-3">
           {t("Elke dienst gedekt, zonder het gedoe.", "Every shift covered, without the hassle.")}
         </h2>
