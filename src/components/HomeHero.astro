@@ -13,6 +13,11 @@ const clips = [
   { name: "build-weer", label: t("Weer bij elke dienst", "Weather on every shift") },
   { name: "build-look", label: t("Een eigen look", "Your own look") },
 ];
+const beats = [
+  t("Beschrijf wat je wilt.", "Describe what you want."),
+  t("Wij bouwen het meteen.", "We build it right away."),
+  t("Even later staat het in je app.", "Shortly after, it's in your app."),
+];
 ---
 
 
@@ -26,9 +31,13 @@ const clips = [
 
   <div class="relative w-full max-w-6xl mx-auto px-6 md:px-8 pt-28 pb-12 grid md:grid-cols-[1.05fr_0.95fr] md:grid-rows-[auto_auto] gap-x-6 lg:gap-x-12 gap-y-8 items-center">
     <div class="text-center md:text-left md:self-end md:col-start-1 md:row-start-1">
-      <h1 class="font-display font-bold text-[min(2.7rem,7.7vw)] sm:text-5xl md:text-[2.2rem] lg:text-[2.6rem] leading-[1.1]">
+      <h1 class="font-display font-bold text-[min(2.7rem,7.7vw)] sm:text-5xl md:text-[2.2rem] lg:text-[2.6rem] leading-[1.1] mb-5">
         {t("Simpel roosteren.", "Simple scheduling.")}<br /><span class="text-[#FBBF24]">{t("Precies zoals jij wil.", "Just how you want it.")}</span>
       </h1>
+      <!-- above the phone: the three steps follow every clip -->
+      <div class="hm-texts">
+        {beats.map((b, i) => <p class:list={["hm-beat font-display font-semibold whitespace-nowrap text-[clamp(0.95rem,4.5vw,1.35rem)] sm:text-3xl md:text-[1.3rem] lg:text-[1.65rem]", i === 0 && "is-on"]} data-beat={i}>{b}</p>)}
+      </div>
     </div>
 
     <div class="relative flex flex-col items-center md:col-start-2 md:row-start-1 md:row-span-2">
