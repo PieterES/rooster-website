@@ -4,6 +4,8 @@
 // The form posts to Web3Forms exactly as the old contact page did.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import RevealScript from "./RevealScript.astro";
+import ContactChat from "./ContactChat.astro";
+import ContactStory from "./ContactStory.astro";
 import { contact } from "../data/contact";
 import { whatsappPath } from "../data/whatsapp-icon";
 
@@ -16,17 +18,6 @@ const home = lang === "nl" ? "/" : "/en/";
 const privacy = lang === "nl" ? "/privacy" : "/en/privacy";
 const signup = lang === "nl" ? "/aanmelden" : "/en/sign-up";
 const waGeneral = `https://wa.me/${contact.phone.replace(/\D/g, "")}?text=${encodeURIComponent(t("Hoi! Ik heb een vraag over Gedekt.", "Hi! I have a question about Gedekt."))}`;
-
-const story =
-  lang === "nl"
-    ? [
-        "Met een passie voor horeca en frustratie voor dure en generieke planningstools hebben wij Gedekt opgericht. Met een achtergrond in AI en jarenlange ervaring als Floormanager weten wij hoe een rooster van 40+ personeel, 3 afdelingen en meerdere locaties tegelijk eruitziet op een vrijdagavond om 19.00 uur als twee mensen zich ziek melden. We weten ook hoe je software en een team bouwt die niet instort onder druk. Gedekt is waar die twee samenkomen.",
-        "Daarom geloven we dat goede software niet duur hoeft te zijn. Een rooster maken kost een manager uren per week, tijd die niet naar je personeel en je gasten gaat. Gedekt neemt die klus uit handen, voor een eerlijke prijs per medewerker. En omdat elke zaak anders is, vraag je zelf om een functie, pagina of look die je mist: beschrijf wat je wilt en wij bouwen het voor je.",
-      ]
-    : [
-        "We founded Gedekt out of a passion for hospitality and frustration with expensive, generic scheduling tools. With a background in AI and years of experience as a floor manager, we know what a roster of 40+ staff, 3 departments and multiple locations looks like on a Friday evening at 7 pm when two people call in sick. We also know how to build software, and a team, that doesn't fall apart under pressure. Gedekt is where those two come together.",
-        "That's why we believe good software doesn't have to be expensive. Making a schedule costs a manager hours every week, time that doesn't go to your staff or your guests. Gedekt takes that job off your hands, for a fair price per employee. And because every venue is different, you ask for the feature, page or look you're missing yourself: describe what you want and we build it for you.",
-      ];
 
 const expect = [
   t("Reactie binnen 1 werkdag", "Response within 1 business day"),
@@ -51,7 +42,7 @@ const roles = [
 >
 <div data-hm-hero class="relative overflow-hidden" style="background: radial-gradient(120% 70% at 80% 0%, #2d6a4f 0%, #1b4332 45%, #10291f 100%)">
   <div class="absolute -right-24 top-10 w-80 h-80 rounded-full bg-[#d97706] opacity-40 blur-[70px] pointer-events-none" aria-hidden="true"></div>
-  <section class="relative text-white pt-32 pb-12 px-6 lg:px-8">
+  <section class="relative text-white pt-32 pb-16 px-6 lg:px-8">
     <div class="relative max-w-4xl mx-auto text-center">
       <h1 class="font-display font-bold text-[1.9rem] sm:text-5xl lg:text-6xl leading-tight">
         {lang === "nl" ? (<Fragment>Omdat bedrijven planningtools verdienen die <span class="text-[#FBBF24]">echt bij ze passen</span>.</Fragment>) : (<Fragment>Because businesses deserve scheduling tools that <span class="text-[#FBBF24]">truly fit them</span>.</Fragment>)}
@@ -59,32 +50,9 @@ const roles = [
     </div>
   </section>
 
-  <section id="verhaal" data-ct-section class="relative px-6 lg:px-8 pb-20 scroll-mt-28">
-    <div class="max-w-5xl mx-auto">
-      <div class="bg-white rounded-3xl shadow-2xl shadow-black/25 p-7 md:p-12">
-        <div class="grid md:grid-cols-[18rem_1fr] gap-10 items-start">
-          <div data-reveal class="md:sticky md:top-36">
-            <p class="text-[var(--color-amber)] font-semibold text-sm uppercase tracking-widest mb-3">{t("Ons verhaal", "Our story")}</p>
-            <h2 class="font-display font-bold text-3xl text-[var(--color-forest)] leading-tight mb-4">
-              {t("Gebouwd met kennis van beide kanten.", "Built with knowledge of both sides.")}
-            </h2>
-            <div class="flex items-center gap-3">
-              <span class="w-12 h-12 rounded-full bg-[var(--color-forest)] text-white grid place-items-center font-display font-bold">PE</span>
-              <div class="leading-tight">
-                <p class="font-semibold text-[var(--color-charcoal)]">Pieter El Sharouni</p>
-                <p class="text-sm text-[var(--color-stone)]">{t("Oprichter van Gedekt", "Founder of Gedekt")}</p>
-              </div>
-            </div>
-          </div>
-          <div class="space-y-5 text-[var(--color-charcoal)] leading-relaxed text-lg">
-            {story.map((p, i) => <p data-reveal style={`--d:${i * 80}ms`}>{p}</p>)}
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
   </div>
+
+  <ContactStory lang={lang} />
 
   <section id="bericht" data-ct-section class="bg-[var(--color-cream)] px-6 lg:px-8 py-16 scroll-mt-28">
     <div class="max-w-5xl mx-auto grid md:grid-cols-[1fr_1.2fr] gap-10 lg:gap-14 items-start">
@@ -110,7 +78,10 @@ const roles = [
         </div>
       </div>
 
-      <div data-reveal style="--d:120ms" class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 md:p-8">
+      <div data-reveal style="--d:120ms">
+        <ContactChat lang={lang} accessKey="959378dc-1635-4f42-9948-927920b5d150" subject={t("Nieuw contactbericht via Gedekt", "New contact message via Gedekt")} />
+        <!-- the classic form: the only form without JavaScript, otherwise behind "Liever een formulier?" -->
+        <div id="classic-form" class="classic bg-white rounded-2xl border border-gray-100 shadow-sm p-6 md:p-8">
         <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-5">
           <input type="hidden" name="access_key" value="959378dc-1635-4f42-9948-927920b5d150" />
           <input type="hidden" name="subject" value={t("Nieuw contactbericht via Gedekt", "New contact message via Gedekt")} />
@@ -164,21 +135,21 @@ const roles = [
           <p class="font-display font-bold text-xl text-[var(--color-forest)] mb-1">{t("Bedankt!", "Thank you!")}</p>
           <p class="text-[var(--color-stone)]">{t("We nemen zo snel mogelijk contact met je op.", "We'll get back to you as soon as possible.")}</p>
         </div>
+        <button type="button" id="to-chat" class="mt-5 block mx-auto text-sm font-semibold text-[var(--color-forest)] underline underline-offset-4">{t("Liever chatten?", "Prefer chatting?")}</button>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="gegevens" data-ct-section class="bg-[var(--color-cream)] px-6 lg:px-8 py-16 scroll-mt-28">
-    <div class="max-w-3xl mx-auto">
-      <h2 data-reveal class="font-display font-bold text-2xl text-[var(--color-forest)] mb-6 text-center">{t("Bedrijfsgegevens", "Company details")}</h2>
-      <address data-reveal style="--d:80ms" class="not-italic bg-white rounded-2xl border border-gray-100 p-6 md:p-8 grid sm:grid-cols-2 gap-x-8 gap-y-3 text-sm">
-        <p><span class="block text-[var(--color-stone)]">{t("Handelsnaam", "Trade name")}</span><span class="font-medium text-[var(--color-charcoal)]">Gedekt ({contact.legalName})</span></p>
-        <p><span class="block text-[var(--color-stone)]">{t("Adres", "Address")}</span><span class="font-medium text-[var(--color-charcoal)]">{contact.street}, {contact.postalCode} {contact.city}{lang === "en" ? ", the Netherlands" : ""}</span></p>
-        <p><span class="block text-[var(--color-stone)]">{t("E-mail", "Email")}</span><a href={`mailto:${contact.email}`} class="font-medium text-[var(--color-forest)] underline underline-offset-2">{contact.email}</a></p>
-        {contact.kvk && <p><span class="block text-[var(--color-stone)]">{t("KvK-nummer", "Chamber of Commerce (KvK)")}</span><span class="font-medium text-[var(--color-charcoal)]">{contact.kvk}</span></p>}
-        {contact.vat && <p><span class="block text-[var(--color-stone)]">{t("Btw-nummer", "VAT number")}</span><span class="font-medium text-[var(--color-charcoal)]">{contact.vat}</span></p>}
-      </address>
-    </div>
+  <section id="gegevens" data-ct-section class="bg-[var(--color-cream)] px-6 lg:px-8 pt-4 pb-14 scroll-mt-28">
+    <address data-reveal class="not-italic max-w-2xl mx-auto border-t border-[var(--color-forest)]/15 pt-6 text-center text-sm leading-relaxed text-[var(--color-stone)]">
+      <p>{t("Gedekt is een handelsnaam van", "Gedekt is a trade name of")} {contact.legalName} · {contact.street}, {contact.postalCode} {contact.city}{lang === "en" ? ", the Netherlands" : ""}</p>
+      <p>
+        <a href={`tel:${contact.phone}`} class="underline underline-offset-2 hover:text-[var(--color-forest)]">{contact.phoneDisplay}</a> ·
+        <a href={`mailto:${contact.email}`} class="underline underline-offset-2 hover:text-[var(--color-forest)]">{contact.email}</a>
+      </p>
+      <p>{contact.kvk && <span>KvK {contact.kvk}</span>}{contact.vat && <span> · {t("Btw", "VAT")} {contact.vat}</span>}</p>
+    </address>
   </section>
 
   <section class="bg-[var(--color-dark)] py-20 px-6 lg:px-8">
@@ -229,6 +200,7 @@ const roles = [
 </script>
 
 <style>
+  :global(html.js) .classic:not(.is-open) { display: none; }
   .ct-row {
     display: flex;
     align-items: center;
@@ -251,15 +223,6 @@ const roles = [
   .ct-row.is-copied {
     border-color: var(--color-forest);
   }
-  .ct-wa {
-    background: #25d366;
-    border-color: #25d366;
-    color: #fff;
-  }
-  .ct-wa:hover {
-    background: #20bd5a;
-    border-color: #20bd5a;
-  }
   .ct-ic {
     flex: none;
     width: 2.4rem;
@@ -269,10 +232,6 @@ const roles = [
     place-items: center;
     background: #e8f5ee;
     color: var(--color-forest);
-  }
-  .ct-wa .ct-ic {
-    background: rgba(255, 255, 255, 0.2);
-    color: #fff;
   }
   .ct-rt {
     display: grid;

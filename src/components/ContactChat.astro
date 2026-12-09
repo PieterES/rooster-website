@@ -1,0 +1,359 @@
+---
+// The contact form as a chat (same look as the pricing chat). Gedekt asks one thing at a time (who you
+// are, your name, your venue, your e-mail, what you need), the visitor answers in the input bar or with
+// a chip, and at the end everything is posted to Web3Forms exactly like the classic form below it:
+// the fields are type, name, venue, email and message. The classic form stays in the page for people
+// without JavaScript and behind "Liever een formulier?"; its submit handling lives in ContactPage.astro.
+import { contact } from "../data/contact";
+
+interface Props {
+  lang: "nl" | "en";
+  accessKey: string;
+  subject: string;
+}
+const { lang, accessKey, subject } = Astro.props;
+
+const roles = {
+  nl: [
+    { v: "owner", l: "Eigenaar locatie" },
+    { v: "manager", l: "Manager" },
+    { v: "jobseeker", l: "Werkzoekende" },
+    { v: "other", l: "Anders" },
+  ],
+  en: [
+    { v: "owner", l: "Venue owner" },
+    { v: "manager", l: "Manager" },
+    { v: "jobseeker", l: "Job seeker" },
+    { v: "other", l: "Other" },
+  ],
+}[lang];
+
+const t = {
+  nl: {
+    sub: "reactie binnen 1 werkdag",
+    greet: "Hoi! Leuk dat je contact opneemt. Wie ben je?",
+    askName: "Fijn je te ontmoeten! Hoe heet je?",
+    askVenue: "Mooi, {name}. Hoe heet je zaak? Overslaan mag.",
+    askEmail: "En waar kunnen we je bereiken? Je e-mailadres graag.",
+    askMessage: "Waarmee kunnen we je helpen?",
+    badEmail: "Hmm, dat lijkt geen geldig e-mailadres. Probeer het nog eens.",
+    tooShort: "Vertel ons iets meer, dan kunnen we je beter helpen.",
+    noName: "Ik heb je naam nodig om je te kunnen aanspreken.",
+    sending: "Dank je wel, {name}! Even versturen…",
+    ok: "Gelukt! We komen binnen 1 werkdag bij je terug.",
+    fail: "Dat is niet gelukt. Probeer het opnieuw, of stuur een WhatsApp of mail naar {email}.",
+    skip: "Overslaan",
+    retry: "Opnieuw proberen",
+    send: "Verstuur",
+    ph: { name: "Jouw naam", venue: "Café De Kroon", email: "jij@locatie.nl", message: "Vertel ons over je locatie en wat je nodig hebt…" },
+    classic: "Liever een formulier?",
+    chat: "Liever chatten?",
+    privacyA: "We gebruiken je gegevens alleen om je bericht te beantwoorden. Lees meer in onze",
+    privacyB: "privacyverklaring",
+    subject: subject,
+  },
+  en: {
+    sub: "reply within 1 business day",
+    greet: "Hi! Great that you're getting in touch. Who are you?",
+    askName: "Nice to meet you! What's your name?",
+    askVenue: "Lovely, {name}. What's your venue called? You can skip this.",
+    askEmail: "And where can we reach you? Your e-mail address please.",
+    askMessage: "What can we help you with?",
+    badEmail: "Hmm, that doesn't look like a valid e-mail address. Try again.",
+    tooShort: "Tell us a bit more so we can help you better.",
+    noName: "I need your name so I know what to call you.",
+    sending: "Thank you, {name}! Sending…",
+    ok: "Done! We'll get back to you within 1 business day.",
+    fail: "That didn't work. Try again, or send a WhatsApp or e-mail to {email}.",
+    skip: "Skip",
+    retry: "Try again",
+    send: "Send",
+    ph: { name: "Your name", venue: "Café De Kroon", email: "you@venue.nl", message: "Tell us about your venue and what you need…" },
+    classic: "Prefer a form?",
+    chat: "Prefer chatting?",
+    privacyA: "We only use your details to reply to your message. See our",
+    privacyB: "privacy statement",
+    subject: subject,
+  },
+}[lang];
+
+const privacy = lang === "nl" ? "/privacy" : "/en/privacy";
+const data = { t, roles, accessKey, email: contact.email };
+---
+
+<div class="cchat-wrap" data-cchat-wrap>
+  <!-- no JavaScript: only the classic form is shown (see the html.js rules below) -->
+  <script is:inline>document.documentElement.classList.add("js");</script>
+
+  <div class="cchat" data-cchat>
+    <div class="cchat-head">
+      <span class="cchat-av">G</span>
+      <span class="cchat-who"><b>Gedekt</b><small>{t.sub}</small></span>
+    </div>
+    <div class="cchat-body" data-body role="log" aria-live="polite"></div>
+
+    <div class="cchat-chips" data-chips hidden></div>
+    <div class="cchat-bar" data-bar hidden>
+      <textarea class="cchat-input" data-input rows="1" aria-label={t.send}></textarea>
+      <button type="button" class="cchat-send" data-send disabled aria-label={t.send}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 22 12 3.4 3.6 3.3 10.1 16 12 3.3 13.9z" /></svg>
+      </button>
+    </div>
+    <button type="button" class="cchat-skip" data-skip hidden>{t.skip}</button>
+  </div>
+
+  <p class="cchat-privacy">{t.privacyA} <a href={privacy}>{t.privacyB}</a>.</p>
+  <button type="button" class="cchat-switch" data-to-classic>{t.classic}</button>
+
+  <script is:inline type="application/json" data-cchat-data set:html={JSON.stringify(data)} />
+</div>
+
+<style>
+  .cchat-wrap { max-width: 32rem; width: 100%; margin-inline: auto; }
+  :global(html:not(.js)) .cchat-wrap { display: none; }
+  .cchat { background: #efe9dd; border-radius: 22px; overflow: hidden; border: 1px solid #e3dccd; box-shadow: 0 30px 60px -30px rgba(17, 24, 39, 0.5); }
+  .cchat-head { display: flex; gap: 0.7rem; align-items: center; padding: 0.8rem 1rem; background: var(--color-forest); color: #fff; }
+  .cchat-who small { display: block; font-size: 0.7rem; opacity: 0.7; }
+  .cchat-av { width: 2.2rem; height: 2.2rem; flex: none; border-radius: 50%; background: #22342b; border: 2px solid #a9ae63; display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; }
+  .cchat-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; height: 21rem; overflow-y: auto; }
+  .cchat :global(.bub) { max-width: 88%; padding: 0.6rem 0.85rem; border-radius: 14px; font-size: 0.92rem; line-height: 1.5; animation: cc-in 0.3s ease both; overflow-wrap: anywhere; }
+  .cchat :global(.bub.in) { background: #fff; align-self: flex-start; border-top-left-radius: 4px; color: var(--color-charcoal); }
+  .cchat :global(.bub.out) { background: #d9fdd3; align-self: flex-end; border-top-right-radius: 4px; color: #1f2937; white-space: pre-wrap; }
+  .cchat :global(.bub.typing) { color: var(--color-stone); letter-spacing: 0.25em; animation: cc-in 0.3s ease both, cc-pulse 1.2s ease-in-out infinite; }
+  .cchat :global(.bub a) { color: var(--color-forest); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .cchat-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.8rem 1rem 1rem; border-top: 1px solid #e3dccd; background: #f7f3ea; }
+  .cchat-chips :global(button) { font-size: 0.85rem; font-weight: 600; padding: 0.5rem 1rem; border-radius: 999px; border: 1px solid var(--color-forest); color: var(--color-forest); background: #fff; transition: background 0.2s, color 0.2s; }
+  .cchat-chips :global(button:hover) { background: var(--color-forest); color: #fff; }
+  .cchat-bar { display: flex; align-items: flex-end; gap: 0.5rem; padding: 0.6rem 0.7rem 0.7rem; background: #f7f3ea; border-top: 1px solid #e3dccd; }
+  .cchat-input { flex: 1; min-height: 2.6rem; max-height: 7rem; resize: none; border: 0; outline: 0; border-radius: 1.4rem; padding: 0.65rem 1rem; background: #fff; font: inherit; font-size: 0.92rem; line-height: 1.4; color: var(--color-charcoal); }
+  .cchat-input:focus-visible { box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.5); }
+  .cchat-send { flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; padding-left: 2px; background: #cfd5d0; color: #fff; transition: background 0.2s, transform 0.2s; }
+  .cchat-send:not(:disabled) { background: #25d366; cursor: pointer; }
+  .cchat-send:not(:disabled):hover { background: #20bd5a; transform: scale(1.06); }
+  .cchat-skip { display: block; width: 100%; padding: 0 0 0.8rem; background: #f7f3ea; font-size: 0.8rem; font-weight: 600; color: var(--color-forest); text-decoration: underline; text-underline-offset: 3px; }
+  .cchat-bar[hidden], .cchat-chips[hidden], .cchat-skip[hidden] { display: none; }
+  .cchat-privacy { margin-top: 0.9rem; font-size: 0.75rem; line-height: 1.5; color: var(--color-stone); text-align: center; }
+  .cchat-privacy a { text-decoration: underline; text-underline-offset: 2px; }
+  .cchat-switch { display: block; margin: 0.6rem auto 0; font-size: 0.85rem; font-weight: 600; color: var(--color-forest); text-decoration: underline; text-underline-offset: 3px; }
+  @keyframes cc-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+  @keyframes cc-pulse { 50% { opacity: 0.55; } }
+  @media (prefers-reduced-motion: reduce) { .cchat :global(.bub) { animation: none !important; } }
+</style>
+
+<script>
+  type Step = { key: "type" | "name" | "venue" | "email" | "message"; ask: string; kind: "chips" | "text"; optional?: boolean };
+
+  document.querySelectorAll<HTMLElement>("[data-cchat-wrap]").forEach((wrap) => {
+    const cfg = JSON.parse(wrap.querySelector("[data-cchat-data]")!.textContent!) as {
+      t: Record<string, any>;
+      roles: { v: string; l: string }[];
+      accessKey: string;
+      email: string;
+    };
+    const t = cfg.t;
+    const body = wrap.querySelector<HTMLElement>("[data-body]")!;
+    const chips = wrap.querySelector<HTMLElement>("[data-chips]")!;
+    const bar = wrap.querySelector<HTMLElement>("[data-bar]")!;
+    const input = wrap.querySelector<HTMLTextAreaElement>("[data-input]")!;
+    const send = wrap.querySelector<HTMLButtonElement>("[data-send]")!;
+    const skip = wrap.querySelector<HTMLButtonElement>("[data-skip]")!;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
+    const fill = (s: string) => s.replace("{name}", answers.name || "").replace("{email}", cfg.email);
+
+    const steps: Step[] = [
+      { key: "type", ask: t.greet, kind: "chips" },
+      { key: "name", ask: t.askName, kind: "text" },
+      { key: "venue", ask: t.askVenue, kind: "text", optional: true },
+      { key: "email", ask: t.askEmail, kind: "text" },
+      { key: "message", ask: t.askMessage, kind: "text" },
+    ];
+    const answers: Record<string, string> = {};
+    let i = -1;
+    let waiting = false; // an answer from the visitor is allowed right now
+    let started = false;
+
+    const toBottom = () => body.scrollTo({ top: body.scrollHeight, behavior: reduce ? "instant" : "smooth" });
+    const bubble = (cls: string, text = "") => {
+      const el = document.createElement("div");
+      el.className = `bub ${cls}`;
+      el.textContent = text;
+      body.appendChild(el);
+      toBottom();
+      return el;
+    };
+    // Gedekt "types" for a moment, then the bubble appears
+    async function say(text: string) {
+      const dots = bubble("in typing", "•••");
+      await wait(550);
+      dots.remove();
+      return bubble("in", text);
+    }
+    const setComposer = (mode: "none" | "chips" | "text") => {
+      chips.hidden = mode !== "chips";
+      bar.hidden = mode !== "text";
+      skip.hidden = true;
+    };
+
+    async function next() {
+      waiting = false;
+      setComposer("none");
+      i++;
+      // job seekers have no venue to name
+      if (steps[i]?.key === "venue" && answers.type === "jobseeker") i++;
+      const step = steps[i];
+      if (!step) return finish();
+      await say(fill(step.ask));
+      if (step.kind === "chips") {
+        chips.textContent = "";
+        cfg.roles.forEach((r) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = r.l;
+          b.addEventListener("click", () => answer(r.v, r.l));
+          chips.appendChild(b);
+        });
+        setComposer("chips");
+      } else {
+        input.value = "";
+        input.placeholder = t.ph[step.key];
+        input.setAttribute("autocomplete", { name: "name", venue: "organization", email: "email", message: "off" }[step.key as "name"]);
+        input.setAttribute("inputmode", step.key === "email" ? "email" : "text");
+        send.disabled = true;
+        setComposer("text");
+        skip.hidden = !step.optional;
+      }
+      waiting = true;
+    }
+
+    async function answer(value: string, shown = value) {
+      if (!waiting) return;
+      waiting = false;
+      answers[steps[i].key] = value;
+      setComposer("none");
+      bubble("out", shown);
+      await wait(250);
+      next();
+    }
+
+    async function submit() {
+      if (!waiting) return;
+      const step = steps[i];
+      const value = input.value.trim();
+      if (!value) return;
+      if (step.key === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        bubble("out", value);
+        input.value = "";
+        send.disabled = true;
+        waiting = false;
+        await say(t.badEmail);
+        waiting = true;
+        return;
+      }
+      if (step.key === "message" && value.length < 4) {
+        bubble("out", value);
+        input.value = "";
+        send.disabled = true;
+        waiting = false;
+        await say(t.tooShort);
+        waiting = true;
+        return;
+      }
+      answer(value);
+    }
+
+    async function finish() {
+      const reply = await say(fill(t.sending));
+      void reply;
+      const fd = new FormData();
+      fd.set("access_key", cfg.accessKey);
+      fd.set("subject", t.subject);
+      fd.set("type", answers.type ?? "");
+      fd.set("name", answers.name ?? "");
+      fd.set("venue", answers.venue ?? "");
+      fd.set("email", answers.email ?? "");
+      fd.set("message", answers.message ?? "");
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: fd });
+        const json = await res.json();
+        if (!json.success) throw new Error("submission failed");
+        await say(t.ok);
+      } catch {
+        const b = await say("");
+        b.innerHTML = "";
+        const [before, after] = t.fail.split("{email}");
+        b.append(before);
+        const a = document.createElement("a");
+        a.href = `mailto:${cfg.email}`;
+        a.textContent = cfg.email;
+        b.append(a, after ?? "");
+        chips.textContent = "";
+        const retry = document.createElement("button");
+        retry.type = "button";
+        retry.textContent = t.retry;
+        retry.addEventListener("click", () => {
+          setComposer("none");
+          finish();
+        });
+        chips.appendChild(retry);
+        setComposer("chips");
+      }
+    }
+
+    input.addEventListener("input", () => {
+      send.disabled = input.value.trim() === "";
+      input.style.height = "auto";
+      input.style.height = `${Math.min(input.scrollHeight, 112)}px`;
+    });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        submit();
+      }
+    });
+    send.addEventListener("click", submit);
+    skip.addEventListener("click", () => answer("", "—"));
+
+    // start when the chat scrolls into view, so the conversation begins in front of the visitor
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting) || started) return;
+        started = true;
+        io.disconnect();
+        next();
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(wrap.querySelector(".cchat")!);
+
+    // "Liever een formulier?" swaps the chat for the classic form (and back)
+    const classic = document.getElementById("classic-form");
+    const toClassic = wrap.querySelector<HTMLButtonElement>("[data-to-classic]")!;
+    const toChat = document.getElementById("to-chat");
+    const chat = wrap.querySelector<HTMLElement>(".cchat")!;
+    const privacy = wrap.querySelector<HTMLElement>(".cchat-privacy")!;
+    toClassic.addEventListener("click", () => {
+      // take over what is already filled in, including the text typed but not yet sent
+      const values: Record<string, string> = { ...answers };
+      const current = steps[i];
+      if (waiting && current && current.kind === "text" && input.value.trim()) values[current.key] = input.value.trim();
+      const form = document.getElementById("contact-form") as HTMLFormElement | null;
+      if (form) {
+        for (const key of ["name", "email", "venue", "message"]) {
+          const field = form.elements.namedItem(key) as HTMLInputElement | HTMLTextAreaElement | null;
+          if (field && values[key]) field.value = values[key];
+        }
+        if (values.type) {
+          const radio = form.querySelector<HTMLInputElement>(`input[name="type"][value="${values.type}"]`);
+          if (radio) radio.checked = true;
+        }
+      }
+      chat.hidden = privacy.hidden = toClassic.hidden = true;
+      classic?.classList.add("is-open");
+    });
+    toChat?.addEventListener("click", () => {
+      chat.hidden = privacy.hidden = toClassic.hidden = false;
+      classic?.classList.remove("is-open");
+    });
+  });
+</script>

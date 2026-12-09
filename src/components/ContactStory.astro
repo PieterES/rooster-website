@@ -1,0 +1,91 @@
+---
+// "Ons verhaal" on the contact page: a timeline that grows as you scroll. A line fills, each of the five
+// beats of the story lights up its node. No dates; only what the story says. Both languages.
+import { contact } from "../data/contact";
+interface Props {
+  lang: "nl" | "en";
+}
+const { lang } = Astro.props;
+const t = (nl: string, en: string) => (lang === "nl" ? nl : en);
+
+const nodes =
+  lang === "nl"
+    ? [
+        { icon: "♥", tag: "Passie voor horeca", text: "Met een passie voor horeca en frustratie voor dure en generieke planningstools hebben wij Gedekt opgericht." },
+        { icon: "!", tag: "Vrijdag 19.00 uur: twee zieken", text: "Met een achtergrond in AI en jarenlange ervaring als Floormanager weten wij hoe een rooster van 40+ personeel, 3 afdelingen en meerdere locaties tegelijk eruitziet op een vrijdagavond om 19.00 uur als twee mensen zich ziek melden." },
+        { icon: "G", tag: "Horeca en software komen samen", text: "We weten ook hoe je software en een team bouwt die niet instort onder druk. Gedekt is waar die twee samenkomen." },
+        { icon: "€", tag: "Een eerlijke prijs per medewerker", text: "Daarom geloven we dat goede software niet duur hoeft te zijn. Een rooster maken kost een manager uren per week, tijd die niet naar je personeel en je gasten gaat. Gedekt neemt die klus uit handen, voor een eerlijke prijs per medewerker." },
+        { icon: "✎", tag: "Jij vraagt, wij bouwen", text: "En omdat elke zaak anders is, vraag je zelf om een functie, pagina of look die je mist: beschrijf wat je wilt en wij bouwen het voor je." },
+      ]
+    : [
+        { icon: "♥", tag: "Passion for hospitality", text: "We founded Gedekt out of a passion for hospitality and frustration with expensive, generic scheduling tools." },
+        { icon: "!", tag: "Friday 7 pm: two sick calls", text: "With a background in AI and years of experience as a floor manager, we know what a roster of 40+ staff, 3 departments and multiple locations looks like on a Friday evening at 7 pm when two people call in sick." },
+        { icon: "G", tag: "Hospitality and software come together", text: "We also know how to build software, and a team, that doesn't fall apart under pressure. Gedekt is where those two come together." },
+        { icon: "€", tag: "A fair price per employee", text: "That's why we believe good software doesn't have to be expensive. Making a schedule costs a manager hours every week, time that doesn't go to your staff or your guests. Gedekt takes that job off your hands, for a fair price per employee." },
+        { icon: "✎", tag: "You ask, we build", text: "And because every venue is different, you ask for the feature, page or look you're missing yourself: describe what you want and we build it for you." },
+      ];
+---
+
+<section id="verhaal" data-tl class="tl scroll-mt-28">
+  <div class="tl-wrap">
+    <p class="tl-kicker">{t("Ons verhaal", "Our story")}</p>
+    <h2 class="tl-title">{t("Gebouwd met kennis van beide kanten.", "Built with knowledge of both sides.")}</h2>
+    <div class="tl-by">
+      <span class="tl-av">PE</span>
+      <div>
+        <p class="font-semibold text-[var(--color-charcoal)]">{contact.legalName === "PieterES" ? "Pieter El Sharouni" : contact.legalName}</p>
+        <p class="text-sm text-[var(--color-stone)]">{t("Oprichter van Gedekt", "Founder of Gedekt")}</p>
+      </div>
+    </div>
+    <div class="tl-list">
+      <div class="tl-rail"><i data-fill></i></div>
+      {nodes.map((n) => (
+        <div class="tl-item" data-node>
+          <span class="tl-dot">{n.icon}</span>
+          <div class="tl-card">
+            <span class="tl-tag">{n.tag}</span>
+            <p>{n.text}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .tl { background: var(--color-cream); padding: 5rem 1.25rem 4rem; }
+  .tl-wrap { max-width: 44rem; margin: 0 auto; }
+  .tl-kicker { color: var(--color-amber); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .tl-title { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.12; color: var(--color-forest); margin-bottom: 1.2rem; }
+  .tl-by { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 3rem; }
+  .tl-av { width: 3rem; height: 3rem; border-radius: 50%; background: var(--color-forest); color: #fff; display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; }
+  .tl-list { position: relative; display: grid; gap: 3rem; padding-left: 4rem; }
+  .tl-rail { position: absolute; left: 1.2rem; top: 0.5rem; bottom: 0.5rem; width: 3px; background: #d9dcd2; border-radius: 3px; }
+  .tl-rail i { display: block; width: 100%; height: 0; background: linear-gradient(#fbbf24, var(--color-forest)); border-radius: 3px; }
+  .tl-item { position: relative; opacity: 0.35; transform: translateX(14px); transition: opacity 0.5s, transform 0.5s; }
+  .tl-item.on { opacity: 1; transform: none; }
+  .tl-dot { position: absolute; left: -4rem; top: 0; width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 3px solid #d9dcd2; color: var(--color-stone); font-weight: 700; transition: all 0.4s; }
+  .tl-item.on .tl-dot { background: var(--color-forest); border-color: var(--color-forest); color: #fbbf24; box-shadow: 0 0 0 6px rgba(27, 67, 50, 0.12); transform: scale(1.08); }
+  .tl-card { background: #fff; border: 1px solid #ebebe6; border-radius: 16px; padding: 1.2rem 1.4rem; box-shadow: 0 18px 40px -28px rgba(17, 24, 39, 0.45); line-height: 1.6; font-size: 1.05rem; color: var(--color-charcoal); }
+  .tl-tag { display: inline-block; margin-bottom: 0.5rem; padding: 0.2rem 0.7rem; border-radius: 999px; background: #fef3c7; color: #92400e; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; }
+  @media (prefers-reduced-motion: reduce) { .tl-item { opacity: 1; transform: none; transition: none; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-tl]").forEach((root) => {
+    const fill = root.querySelector<HTMLElement>("[data-fill]")!;
+    const rail = root.querySelector<HTMLElement>(".tl-rail")!;
+    const nodes = [...root.querySelectorAll<HTMLElement>("[data-node]")];
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const update = () => {
+      const r = rail.getBoundingClientRect();
+      const mid = innerHeight * 0.6; // the line fills up to a point 60% down the screen
+      const h = Math.max(0, Math.min(r.height, mid - r.top));
+      fill.style.height = reduce ? "100%" : `${h}px`;
+      nodes.forEach((n) => n.classList.toggle("on", reduce || n.getBoundingClientRect().top < mid));
+    };
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    update();
+  });
+</script>
