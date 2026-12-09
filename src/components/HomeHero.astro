@@ -26,13 +26,13 @@ const beats = [
     <span class="hm-blob hm-blob-1"></span>
     <span class="hm-blob hm-blob-2"></span>
     <span class="hm-grid"></span>
-    <span class="hm-fade"></span>
   </div>
 
   <div class="relative w-full max-w-6xl mx-auto px-6 md:px-8 pt-28 pb-12 grid md:grid-cols-[1.05fr_0.95fr] md:grid-rows-[auto_auto] gap-x-6 lg:gap-x-12 gap-y-8 items-center">
-    <div class="text-center md:text-left md:self-end md:col-start-1 md:row-start-1">
-      <h1 class="font-display font-bold text-[min(2.7rem,7.7vw)] sm:text-5xl md:text-[2.2rem] lg:text-[2.6rem] leading-[1.1] mb-5">
-        {t("Simpel roosteren.", "Simple scheduling.")}<br /><span class="text-[#FBBF24]">{t("Precies zoals jij wil.", "Just how you want it.")}</span>
+    <div class="text-center md:text-left md:self-end md:col-start-1 md:row-start-1 [container-type:inline-size]">
+      <!-- the size follows the column width, so "Precies zoals jij het wilt." (about 12.3em wide) always stays on one line -->
+      <h1 class="font-display font-bold whitespace-nowrap text-[min(2.8rem,calc(100cqw/12.8))] leading-[1.1] mb-5">
+        {t("Simpel roosteren.", "Simple scheduling.")}<br /><span class="text-[#FBBF24]">{t("Precies zoals jij het wilt.", "Just the way you want it.")}</span>
       </h1>
       <!-- above the phone: the three steps follow every clip -->
       <div class="hm-texts">
@@ -245,13 +245,6 @@ const beats = [
     background: #52b788;
     opacity: 0.35;
     animation: hm-drift 18s ease-in-out infinite alternate-reverse;
-  }
-  /* the bottom of the hero ends in the same dark green the feature ring starts with, so there is no edge between them */
-  .hm-fade {
-    position: absolute;
-    inset: auto 0 0 0;
-    height: 10rem;
-    background: linear-gradient(to bottom, rgba(16, 41, 31, 0), #10291f);
   }
   .hm-grid {
     position: absolute;
