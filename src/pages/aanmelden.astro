@@ -8,18 +8,17 @@ import SignupForm from "../components/SignupForm.astro";
   description="Maak in een minuut een account aan en probeer Gedekt een maand gratis. Geen betaalgegevens nodig."
   lang="nl"
 >
-  <section class="relative overflow-hidden text-white pt-32 pb-32 px-6 lg:px-8" style="background: radial-gradient(120% 90% at 80% 0%, #2d6a4f 0%, #1b4332 45%, #10291f 100%)">
+  <!-- one green block: the title and the form card both sit on it, down to the bottom of the card -->
+  <section class="relative overflow-hidden text-white pt-32 pb-20 px-6 lg:px-8" style="background: radial-gradient(120% 60% at 80% 0%, #2d6a4f 0%, #1b4332 45%, #10291f 100%)">
     <div class="absolute -right-24 top-10 w-80 h-80 rounded-full bg-[#d97706] opacity-40 blur-[70px] pointer-events-none" aria-hidden="true"></div>
-    <div class="relative max-w-2xl mx-auto text-center">
+    <div class="absolute -left-28 bottom-24 w-72 h-72 rounded-full bg-[#52b788] opacity-25 blur-[70px] pointer-events-none" aria-hidden="true"></div>
+    <div class="relative max-w-2xl mx-auto text-center mb-12">
       <h1 class="font-display font-bold text-[1.9rem] sm:text-5xl lg:text-6xl leading-tight mb-3 text-balance">
         Probeer Gedekt een maand <span class="text-[#FBBF24]">gratis</span>
       </h1>
       <p class="text-white/80 text-lg">Account aanmaken duurt een minuut. Je eerste rooster staat er vandaag nog.</p>
     </div>
-  </section>
-
-  <section class="relative -mt-16 px-6 lg:px-8 pb-20" style="background: linear-gradient(to bottom, transparent 4rem, var(--color-cream) 4rem)">
-    <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-gray-100 shadow-2xl shadow-black/15 p-6 md:p-10">
+    <div class="relative max-w-2xl mx-auto bg-white text-[var(--color-charcoal)] rounded-3xl border border-gray-100 shadow-2xl shadow-black/25 p-6 md:p-10">
       <SignupForm lang="nl" />
     </div>
   </section>
