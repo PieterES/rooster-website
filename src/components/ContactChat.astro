@@ -13,27 +13,13 @@ interface Props {
 }
 const { lang, accessKey, subject } = Astro.props;
 
-const roles = {
-  nl: [
-    { v: "owner", l: "Eigenaar locatie" },
-    { v: "manager", l: "Manager" },
-    { v: "jobseeker", l: "Werkzoekende" },
-    { v: "other", l: "Anders" },
-  ],
-  en: [
-    { v: "owner", l: "Venue owner" },
-    { v: "manager", l: "Manager" },
-    { v: "jobseeker", l: "Job seeker" },
-    { v: "other", l: "Other" },
-  ],
-}[lang];
-
 const t = {
   nl: {
     sub: "reactie binnen 1 werkdag",
-    greet: "Hoi! Leuk dat je contact opneemt. Wie ben je?",
-    askName: "Fijn je te ontmoeten! Hoe heet je?",
-    askVenue: "Mooi, {name}. Hoe heet je zaak? Overslaan mag.",
+    reset: "Opnieuw beginnen",
+    greet: "Hoi! Leuk dat je contact opneemt. Wat is je naam?",
+    askFunction: "Fijn je te ontmoeten, {name}! Wat is je functie?",
+    askVenue: "Mooi. En hoe heet je zaak? Overslaan mag.",
     askEmail: "En waar kunnen we je bereiken? Je e-mailadres graag.",
     askMessage: "Waarmee kunnen we je helpen?",
     badEmail: "Hmm, dat lijkt geen geldig e-mailadres. Probeer het nog eens.",
@@ -45,7 +31,7 @@ const t = {
     skip: "Overslaan",
     retry: "Opnieuw proberen",
     send: "Verstuur",
-    ph: { name: "Jouw naam", venue: "Café De Kroon", email: "jij@locatie.nl", message: "Vertel ons over je locatie en wat je nodig hebt…" },
+    ph: { name: "Jouw naam", function: "Bijv. manager of eigenaar", venue: "Café De Kroon", email: "jij@locatie.nl", message: "Vertel ons over je locatie en wat je nodig hebt…" },
     classic: "Liever een formulier?",
     chat: "Liever chatten?",
     privacyA: "We gebruiken je gegevens alleen om je bericht te beantwoorden. Lees meer in onze",
@@ -54,9 +40,10 @@ const t = {
   },
   en: {
     sub: "reply within 1 business day",
-    greet: "Hi! Great that you're getting in touch. Who are you?",
-    askName: "Nice to meet you! What's your name?",
-    askVenue: "Lovely, {name}. What's your venue called? You can skip this.",
+    reset: "Start over",
+    greet: "Hi! Great that you're getting in touch. What's your name?",
+    askFunction: "Nice to meet you, {name}! What's your role?",
+    askVenue: "Lovely. And what's your venue called? You can skip this.",
     askEmail: "And where can we reach you? Your e-mail address please.",
     askMessage: "What can we help you with?",
     badEmail: "Hmm, that doesn't look like a valid e-mail address. Try again.",
@@ -68,7 +55,7 @@ const t = {
     skip: "Skip",
     retry: "Try again",
     send: "Send",
-    ph: { name: "Your name", venue: "Café De Kroon", email: "you@venue.nl", message: "Tell us about your venue and what you need…" },
+    ph: { name: "Your name", function: "E.g. manager or owner", venue: "Café De Kroon", email: "you@venue.nl", message: "Tell us about your venue and what you need…" },
     classic: "Prefer a form?",
     chat: "Prefer chatting?",
     privacyA: "We only use your details to reply to your message. See our",
@@ -78,7 +65,7 @@ const t = {
 }[lang];
 
 const privacy = lang === "nl" ? "/privacy" : "/en/privacy";
-const data = { t, roles, accessKey, email: contact.email };
+const data = { t, accessKey, email: contact.email };
 ---
 
 <div class="cchat-wrap" data-cchat-wrap>
@@ -89,6 +76,7 @@ const data = { t, roles, accessKey, email: contact.email };
     <div class="cchat-head">
       <span class="cchat-av">G</span>
       <span class="cchat-who"><b>Gedekt</b><small>{t.sub}</small></span>
+      <button type="button" class="cchat-reset" data-reset hidden>{t.reset}</button>
     </div>
     <div class="cchat-body" data-body role="log" aria-live="polite"></div>
 
@@ -114,6 +102,8 @@ const data = { t, roles, accessKey, email: contact.email };
   .cchat { background: #efe9dd; border-radius: 22px; overflow: hidden; border: 1px solid #e3dccd; box-shadow: 0 30px 60px -30px rgba(17, 24, 39, 0.5); }
   .cchat-head { display: flex; gap: 0.7rem; align-items: center; padding: 0.8rem 1rem; background: var(--color-forest); color: #fff; }
   .cchat-who small { display: block; font-size: 0.7rem; opacity: 0.7; }
+  .cchat-reset { margin-left: auto; font-size: 0.75rem; font-weight: 600; color: rgba(255, 255, 255, 0.85); text-decoration: underline; text-underline-offset: 3px; }
+  .cchat-reset[hidden] { display: none; }
   .cchat-av { width: 2.2rem; height: 2.2rem; flex: none; border-radius: 50%; background: #22342b; border: 2px solid #a9ae63; display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; }
   .cchat-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; height: 21rem; overflow-y: auto; }
   .cchat :global(.bub) { max-width: 88%; padding: 0.6rem 0.85rem; border-radius: 14px; font-size: 0.92rem; line-height: 1.5; animation: cc-in 0.3s ease both; overflow-wrap: anywhere; }
@@ -141,12 +131,11 @@ const data = { t, roles, accessKey, email: contact.email };
 </style>
 
 <script>
-  type Step = { key: "type" | "name" | "venue" | "email" | "message"; ask: string; kind: "chips" | "text"; optional?: boolean };
+  type Step = { key: "name" | "function" | "venue" | "email" | "message"; ask: string; kind: "text"; optional?: boolean };
 
   document.querySelectorAll<HTMLElement>("[data-cchat-wrap]").forEach((wrap) => {
     const cfg = JSON.parse(wrap.querySelector("[data-cchat-data]")!.textContent!) as {
       t: Record<string, any>;
-      roles: { v: string; l: string }[];
       accessKey: string;
       email: string;
     };
@@ -157,13 +146,14 @@ const data = { t, roles, accessKey, email: contact.email };
     const input = wrap.querySelector<HTMLTextAreaElement>("[data-input]")!;
     const send = wrap.querySelector<HTMLButtonElement>("[data-send]")!;
     const skip = wrap.querySelector<HTMLButtonElement>("[data-skip]")!;
+    const reset = wrap.querySelector<HTMLButtonElement>("[data-reset]")!;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const wait = (ms: number) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
     const fill = (s: string) => s.replace("{name}", answers.name || "").replace("{email}", cfg.email);
 
     const steps: Step[] = [
-      { key: "type", ask: t.greet, kind: "chips" },
-      { key: "name", ask: t.askName, kind: "text" },
+      { key: "name", ask: t.greet, kind: "text" },
+      { key: "function", ask: t.askFunction, kind: "text" },
       { key: "venue", ask: t.askVenue, kind: "text", optional: true },
       { key: "email", ask: t.askEmail, kind: "text" },
       { key: "message", ask: t.askMessage, kind: "text" },
@@ -172,6 +162,7 @@ const data = { t, roles, accessKey, email: contact.email };
     let i = -1;
     let waiting = false; // an answer from the visitor is allowed right now
     let started = false;
+    let run = 0; // bumps on reset, so anything still typing, waiting or sending stops
 
     const toBottom = () => body.scrollTo({ top: body.scrollHeight, behavior: reduce ? "instant" : "smooth" });
     const bubble = (cls: string, text = "") => {
@@ -179,14 +170,17 @@ const data = { t, roles, accessKey, email: contact.email };
       el.className = `bub ${cls}`;
       el.textContent = text;
       body.appendChild(el);
+      if (cls.includes("out")) reset.hidden = false;
       toBottom();
       return el;
     };
     // Gedekt "types" for a moment, then the bubble appears
     async function say(text: string) {
+      const mine = run;
       const dots = bubble("in typing", "•••");
       await wait(550);
       dots.remove();
+      if (mine !== run) return null; // the chat was reset in the meantime
       return bubble("in", text);
     }
     const setComposer = (mode: "none" | "chips" | "text") => {
@@ -199,30 +193,16 @@ const data = { t, roles, accessKey, email: contact.email };
       waiting = false;
       setComposer("none");
       i++;
-      // job seekers have no venue to name
-      if (steps[i]?.key === "venue" && answers.type === "jobseeker") i++;
       const step = steps[i];
       if (!step) return finish();
-      await say(fill(step.ask));
-      if (step.kind === "chips") {
-        chips.textContent = "";
-        cfg.roles.forEach((r) => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.textContent = r.l;
-          b.addEventListener("click", () => answer(r.v, r.l));
-          chips.appendChild(b);
-        });
-        setComposer("chips");
-      } else {
-        input.value = "";
-        input.placeholder = t.ph[step.key];
-        input.setAttribute("autocomplete", { name: "name", venue: "organization", email: "email", message: "off" }[step.key as "name"]);
-        input.setAttribute("inputmode", step.key === "email" ? "email" : "text");
-        send.disabled = true;
-        setComposer("text");
-        skip.hidden = !step.optional;
-      }
+      if (!(await say(fill(step.ask)))) return;
+      input.value = "";
+      input.placeholder = t.ph[step.key];
+      input.setAttribute("autocomplete", { name: "name", function: "organization-title", venue: "organization", email: "email", message: "off" }[step.key]);
+      input.setAttribute("inputmode", step.key === "email" ? "email" : "text");
+      send.disabled = true;
+      setComposer("text");
+      skip.hidden = !step.optional;
       waiting = true;
     }
 
@@ -232,8 +212,9 @@ const data = { t, roles, accessKey, email: contact.email };
       answers[steps[i].key] = value;
       setComposer("none");
       bubble("out", shown);
+      const mine = run;
       await wait(250);
-      next();
+      if (mine === run) next();
     }
 
     async function submit() {
@@ -246,8 +227,7 @@ const data = { t, roles, accessKey, email: contact.email };
         input.value = "";
         send.disabled = true;
         waiting = false;
-        await say(t.badEmail);
-        waiting = true;
+        if (await say(t.badEmail)) waiting = true;
         return;
       }
       if (step.key === "message" && value.length < 4) {
@@ -255,20 +235,29 @@ const data = { t, roles, accessKey, email: contact.email };
         input.value = "";
         send.disabled = true;
         waiting = false;
-        await say(t.tooShort);
-        waiting = true;
+        if (await say(t.tooShort)) waiting = true;
         return;
       }
       answer(value);
     }
 
+    // the classic form has a fixed list of roles: pick the nearest one for a free-text function
+    const roleOf = (text: string) => {
+      const x = text.toLowerCase();
+      if (/eigenaar|owner|baas|oprichter|founder|directeur|ondernemer/.test(x)) return "owner";
+      if (/manager|leidinggevende|floor|chef|bedrijfsleider|supervisor|teamleider/.test(x)) return "manager";
+      if (/werkzoekend|sollicit|job ?seek|zoek.*(baan|werk)|looking for/.test(x)) return "jobseeker";
+      return "other";
+    };
+
     async function finish() {
-      const reply = await say(fill(t.sending));
-      void reply;
+      const mine = run;
+      if (!(await say(fill(t.sending)))) return;
       const fd = new FormData();
       fd.set("access_key", cfg.accessKey);
       fd.set("subject", t.subject);
-      fd.set("type", answers.type ?? "");
+      fd.set("type", roleOf(answers.function ?? ""));
+      fd.set("function", answers.function ?? "");
       fd.set("name", answers.name ?? "");
       fd.set("venue", answers.venue ?? "");
       fd.set("email", answers.email ?? "");
@@ -277,9 +266,11 @@ const data = { t, roles, accessKey, email: contact.email };
         const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: fd });
         const json = await res.json();
         if (!json.success) throw new Error("submission failed");
-        await say(t.ok);
+        if (mine === run) await say(t.ok);
       } catch {
+        if (mine !== run) return;
         const b = await say("");
+        if (!b) return;
         b.innerHTML = "";
         const [before, after] = t.fail.split("{email}");
         b.append(before);
@@ -312,6 +303,21 @@ const data = { t, roles, accessKey, email: contact.email };
       }
     });
     send.addEventListener("click", submit);
+    // start the conversation over: stop whatever is going on, forget the answers and ask the first question again
+    reset.addEventListener("click", () => {
+      run++;
+      waiting = false;
+      i = -1;
+      for (const k of Object.keys(answers)) delete answers[k];
+      body.textContent = "";
+      chips.textContent = "";
+      input.value = "";
+      input.style.height = "auto";
+      send.disabled = true;
+      setComposer("none");
+      reset.hidden = true;
+      next();
+    });
     skip.addEventListener("click", () => answer("", "—"));
 
     // start when the chat scrolls into view, so the conversation begins in front of the visitor
@@ -343,8 +349,8 @@ const data = { t, roles, accessKey, email: contact.email };
           const field = form.elements.namedItem(key) as HTMLInputElement | HTMLTextAreaElement | null;
           if (field && values[key]) field.value = values[key];
         }
-        if (values.type) {
-          const radio = form.querySelector<HTMLInputElement>(`input[name="type"][value="${values.type}"]`);
+        if (values.function) {
+          const radio = form.querySelector<HTMLInputElement>(`input[name="type"][value="${roleOf(values.function)}"]`);
           if (radio) radio.checked = true;
         }
       }
