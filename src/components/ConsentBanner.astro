@@ -8,14 +8,14 @@ const { lang = "en" } = Astro.props;
 
 const t = lang === "nl" ? {
   title: "Cookies",
-  body: "We gebruiken cookies van Google Ads om te meten hoe bezoekers ons vinden en om onze advertenties te verbeteren. Deze cookies plaatsen we alleen als je daar toestemming voor geeft. Je kunt je keuze altijd wijzigen via ‘Cookie-instellingen’ onderaan de pagina.",
+  body: "We gebruiken Google Ads-cookies om te meten hoe bezoekers ons vinden en onze advertenties te verbeteren, alleen met jouw toestemming. Je kunt je keuze altijd wijzigen via 'Cookie-instellingen' onderaan de pagina.",
   more: "Lees onze privacyverklaring",
   moreHref: "/privacy",
   accept: "Accepteren",
   decline: "Weigeren",
 } : {
   title: "Cookies",
-  body: "We use Google Ads cookies to measure how visitors find us and to improve our ads. We only set these cookies if you agree. You can change your choice at any time via ‘Cookie settings’ at the bottom of the page.",
+  body: "We use Google Ads cookies to measure how visitors find us and to improve our ads, only with your consent. You can change your choice at any time via 'Cookie settings' at the bottom of the page.",
   more: "Read our privacy statement",
   moreHref: "/en/privacy",
   accept: "Accept",
@@ -27,22 +27,22 @@ const t = lang === "nl" ? {
   role="dialog"
   aria-labelledby="consent-title"
   aria-describedby="consent-body"
-  class="hidden fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl rounded-2xl border border-gray-200 bg-white p-5 shadow-xl sm:p-6"
+  class="hidden fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-2xl border border-gray-200 bg-white p-3.5 shadow-xl sm:inset-x-4 sm:bottom-4 sm:flex sm:items-center sm:gap-5 sm:p-4"
 >
-  <h2 id="consent-title" class="font-display text-lg font-semibold text-[var(--color-charcoal)] mb-2">{t.title}</h2>
-  <p id="consent-body" class="text-sm leading-relaxed text-[var(--color-stone)] mb-4">
+  <h2 id="consent-title" class="sr-only">{t.title}</h2>
+  <p id="consent-body" class="mb-3 text-xs leading-relaxed text-[var(--color-stone)] sm:mb-0 sm:flex-1 sm:text-sm">
     {t.body} <a href={t.moreHref} class="text-[var(--color-forest)] underline underline-offset-2">{t.more}</a>
   </p>
-  <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+  <div class="flex gap-2 sm:shrink-0">
     <button
       type="button"
       data-consent="denied"
-      class="rounded-lg border border-[var(--color-forest)] px-5 py-2.5 text-sm font-semibold text-[var(--color-forest)] hover:bg-[var(--color-cream)] transition-colors"
+      class="flex-1 rounded-lg border border-[var(--color-forest)] px-4 py-2 text-sm font-semibold text-[var(--color-forest)] hover:bg-[var(--color-cream)] transition-colors sm:flex-none sm:px-5"
     >{t.decline}</button>
     <button
       type="button"
       data-consent="granted"
-      class="rounded-lg border border-[var(--color-forest)] bg-[var(--color-forest)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--color-forest-light)] transition-colors"
+      class="flex-1 rounded-lg border border-[var(--color-forest)] bg-[var(--color-forest)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--color-forest-light)] transition-colors sm:flex-none sm:px-5"
     >{t.accept}</button>
   </div>
 </div>
