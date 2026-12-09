@@ -228,6 +228,16 @@ const beats = [
     overflow: hidden;
     pointer-events: none;
   }
+  /* the bottom of the hero fades into the plain dark green the logo section below starts in (#10291f), so the two meet without a seam */
+  .hm-hero-bg::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 14rem;
+    background: linear-gradient(to bottom, rgba(16, 41, 31, 0), #10291f);
+  }
   .hm-blob {
     position: absolute;
     border-radius: 50%;

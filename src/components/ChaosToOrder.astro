@@ -39,7 +39,7 @@ const glyph: Record<Kind, string> = { whatsapp: "", excel: "X", swap: "⇄", hou
 
 <section data-cx class="cx" aria-label={t("Van chaos naar overzicht", "From chaos to overview")}>
   <div class="cx-stage">
-    <div data-cx-fill class="cx-fill" aria-hidden="true"></div>
+    <div class="cx-topfade" aria-hidden="true" data-cx-topfade></div>
     <div class="cx-count" data-cx-count aria-hidden="true"><span data-cx-num>0</span> {t("ongelezen", "unread")}</div>
 
     <div class="cx-cards" aria-hidden="true">
@@ -73,26 +73,28 @@ const glyph: Record<Kind, string> = { whatsapp: "", excel: "X", swap: "⇄", hou
 <style>
   .cx {
     position: relative;
-    height: 360svh;
-    background: var(--color-cream);
+    height: 324svh; /* 100svh stage + 224svh of scrolling: pile-up 100, logo rise and push 99, headline 25 */
+    /* the same green as the bottom of the home page hero above it, so the two run into each other without a seam */
+    background: #10291f;
   }
   .cx-stage {
     position: sticky;
     top: 0;
     height: 100svh;
     overflow: hidden;
+    background: #10291f; /* JS fades this to the logo green while the cards pile up */
   }
-  /* the logo green rises from the bottom, before the logo itself comes up, until it is the whole background */
-  .cx-fill {
+  /* once the stage has the logo green, its top edge fades into the hero green above it, so there is no step where the two meet */
+  .cx-topfade {
     position: absolute;
+    top: 0;
     left: 0;
     right: 0;
-    top: -50vh;
-    height: calc(100% + 50vh);
-    /* a soft hue that thickens downward, not a hard edge */
-    background: linear-gradient(to bottom, rgba(34, 52, 43, 0) 0, rgba(34, 52, 43, 0.35) 14vh, rgba(34, 52, 43, 0.8) 32vh, #22342b 50vh);
-    transform: translate3d(0, 130%, 0);
-    will-change: transform;
+    height: 14rem;
+    z-index: 6;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(to bottom, #10291f, rgba(16, 41, 31, 0));
   }
   .cx-count {
     position: absolute;
@@ -225,8 +227,8 @@ const glyph: Record<Kind, string> = { whatsapp: "", excel: "X", swap: "⇄", hou
     .cx-stage {
       background: #22342b;
     }
-    .cx-fill,
     .cx-cards,
+    .cx-topfade,
     .cx-count {
       display: none;
     }
@@ -255,7 +257,8 @@ const glyph: Record<Kind, string> = { whatsapp: "", excel: "X", swap: "⇄", hou
       s: +el.dataset.s!,
     }));
     const logo = root.querySelector<HTMLElement>("[data-cx-logo]")!;
-    const fill = root.querySelector<HTMLElement>("[data-cx-fill]")!;
+    const stage = root.querySelector<HTMLElement>(".cx-stage")!;
+    const topfade = root.querySelector<HTMLElement>("[data-cx-topfade]")!;
     const sun = root.querySelector<HTMLElement>("[data-cx-sun]")!;
     const text = root.querySelector<HTMLElement>("[data-cx-text]")!;
     const count = root.querySelector<HTMLElement>("[data-cx-count]")!;
@@ -267,15 +270,38 @@ const glyph: Record<Kind, string> = { whatsapp: "", excel: "X", swap: "⇄", hou
     const back = (t: number) => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);
 
     // Phases (scroll progress): pile-up 0 to 0.6, logo rises and pushes 0.6 to 0.82, headline 0.8 to 0.95
+    let best = 0; // furthest point of the animation reached so far
+    let collapsed = false; // the runway has been shrunk after the visitor scrolled past
     const render = () => {
       const rect = root.getBoundingClientRect();
       const W = innerWidth;
       const H = innerHeight;
-      const raw = clamp(-rect.top / (rect.height - H));
-      // The pile-up gets only the first 100svh of scrolling (it used to get about 220svh); the logo, the push
-      // and the headline keep their original pace. 260svh of scrolling in total.
-      const pile = 100 / 260;
-      const p = raw < pile ? (raw / pile) * 0.58 : 0.58 + (raw - pile) * (260 / 380);
+      // Scrolling distance of the animation in svh: the pile-up gets 100, the logo rise and the push of the
+      // cards 99, and what comes after the cards are gone (headline, settling) only 25. 224svh in all.
+      let scrolled = 1;
+      if (!collapsed) {
+        const s = clamp(-rect.top / (rect.height - H)) * 224;
+        scrolled = s < 100 ? (s / 100) * 0.58 : s < 199 ? 0.58 + ((s - 100) / 99) * 0.26 : 0.84 + ((s - 199) / 25) * 0.16;
+      }
+      // One way only: once the logo has pushed the noise away (best >= 0.82) it stays away. Scrolling back up
+      // shows the finished screen (logo and headline) instead of playing the pile-up in reverse.
+      if (scrolled > best) best = scrolled;
+      const p = best >= 0.82 && scrolled < best ? 1 : scrolled;
+      // Once it is finished and you have scrolled past it, the long runway is not needed any more: shrink the
+      // section to one screen (and move the scroll position by the same amount so nothing jumps), so scrolling
+      // back up passes the finished screen quickly.
+      if (!collapsed && best >= 0.95 && rect.bottom < -40) {
+        // measure the next section before and after, so whatever the browser does itself (scroll anchoring,
+        // clamping the position) is corrected and the page stays exactly where it was on screen
+        let next = root.nextElementSibling as HTMLElement | null;
+        while (next && /^(SCRIPT|STYLE|TEMPLATE)$/.test(next.tagName)) next = next.nextElementSibling as HTMLElement | null;
+        const was = next ? next.getBoundingClientRect().top : 0;
+        document.documentElement.style.overflowAnchor = "none";
+        root.style.height = "100svh";
+        if (next) scrollBy({ top: next.getBoundingClientRect().top - was, behavior: "instant" });
+        requestAnimationFrame(() => (document.documentElement.style.overflowAnchor = ""));
+        collapsed = true;
+      }
 
       for (const c of cards) {
         const born = easeOut(clamp((p - c.s) / 0.05));
@@ -301,8 +327,10 @@ const glyph: Record<Kind, string> = { whatsapp: "", excel: "X", swap: "⇄", hou
             const countOut = 1 - clamp((p - 0.58) / 0.04);
       count.style.opacity = String(countOut);
 
-      const tide = easeOut(clamp((p - 0.42) / 0.36));
-      fill.style.transform = `translate3d(0, ${((1 - tide) * 130).toFixed(2)}%, 0)`;
+      // hero green (#10291f) slowly becomes the logo green (#22342b) while the pile grows, so the logo rises on its own colour
+      topfade.style.opacity = String(clamp((p - 0.55) / 0.1));
+      const g = easeOut(clamp(p / 0.6));
+      stage.style.background = `rgb(${Math.round(16 + 18 * g)}, ${Math.round(41 + 11 * g)}, ${Math.round(31 + 12 * g)})`;
 
       const rise = clamp((p - 0.58) / 0.22);
       logo.style.opacity = rise > 0 ? "1" : "0";
