@@ -44,7 +44,7 @@ const beats = [
       <div class="hm-phone-glow" aria-hidden="true"></div>
       <div class="hm-phone" data-hm-phone>
         <!-- two stacked videos so one clip can fade into the next -->
-        <video data-hm-video class="is-front" muted playsinline preload="metadata" poster={`/videos/build-sluitdiensten-${lang}.jpg`} aria-label={t("Een aanvraag voor een eigen pagina wordt in de app getypt, gebouwd en staat even later in de app", "A request for your own page is typed in the app, built, and shortly after it is in the app")}></video>
+        <video data-hm-video class="is-front" muted playsinline preload="metadata" poster={`/videos/build-sluitdiensten-start-${lang}.jpg`} aria-label={t("Een aanvraag voor een eigen pagina wordt in de app getypt, gebouwd en staat even later in de app", "A request for your own page is typed in the app, built, and shortly after it is in the app")}></video>
         <video data-hm-video muted playsinline preload="auto" aria-hidden="true"></video>
       </div>
       <!-- one dash per text below -->
@@ -193,7 +193,8 @@ const beats = [
     });
 
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || saver) {
-      clip = FEAT; // no video: the poster and the full text
+      clip = FEAT; // no video: the finished screen as the poster, and the full text
+      vids[0].poster = `/videos/build-sluitdiensten-${lang}.jpg`;
       showText();
       setBeat(2);
     } else {
