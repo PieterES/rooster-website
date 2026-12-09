@@ -28,18 +28,18 @@ const beats = [
     <span class="hm-grid"></span>
   </div>
 
-  <div class="relative w-full max-w-6xl mx-auto px-6 lg:px-8 pt-28 pb-12 grid lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-[auto_auto] gap-x-12 gap-y-8 items-center">
-    <div class="text-center lg:text-left lg:self-end lg:col-start-1 lg:row-start-1">
-      <h1 class="font-display font-bold text-[min(2.7rem,7.7vw)] sm:text-5xl lg:text-[2.6rem] leading-[1.1] mb-5">
+  <div class="relative w-full max-w-6xl mx-auto px-6 md:px-8 pt-28 pb-12 grid md:grid-cols-[1.05fr_0.95fr] md:grid-rows-[auto_auto] gap-x-6 lg:gap-x-12 gap-y-8 items-center">
+    <div class="text-center md:text-left md:self-end md:col-start-1 md:row-start-1">
+      <h1 class="font-display font-bold text-[min(2.7rem,7.7vw)] sm:text-5xl md:text-[2.2rem] lg:text-[2.6rem] leading-[1.1] mb-5">
         {t("Simpel roosteren.", "Simple scheduling.")}<br /><span class="text-[#FBBF24]">{t("Precies zoals jij wil.", "Just how you want it.")}</span>
       </h1>
       <!-- above the phone: the three steps follow every clip -->
       <div class="hm-texts">
-        {beats.map((b, i) => <p class:list={["hm-beat font-display font-semibold whitespace-nowrap text-[clamp(0.95rem,4.5vw,1.35rem)] sm:text-3xl lg:text-[1.65rem]", i === 0 && "is-on"]} data-beat={i}>{b}</p>)}
+        {beats.map((b, i) => <p class:list={["hm-beat font-display font-semibold whitespace-nowrap text-[clamp(0.95rem,4.5vw,1.35rem)] sm:text-3xl md:text-[1.3rem] lg:text-[1.65rem]", i === 0 && "is-on"]} data-beat={i}>{b}</p>)}
       </div>
     </div>
 
-    <div class="relative flex flex-col items-center lg:col-start-2 lg:row-start-1 lg:row-span-2">
+    <div class="relative flex flex-col items-center md:col-start-2 md:row-start-1 md:row-span-2">
       <div class="hm-phone-glow" aria-hidden="true"></div>
       <div class="hm-phone" data-hm-phone>
         <!-- two stacked videos so one clip can fade into the next -->
@@ -53,11 +53,11 @@ const beats = [
     </div>
 
     <!-- below the phone: one text per clip. Swipe left/right to change clip. -->
-    <div class="text-center lg:text-left lg:self-start lg:col-start-1 lg:row-start-2">
+    <div class="text-center md:text-left md:self-start md:col-start-1 md:row-start-2">
       <div class="hm-texts" data-swipe>
         <div class="hm-low is-on" data-low="0">
-          <p class="font-display font-semibold text-[1.35rem] sm:text-3xl leading-snug">{t("Gemaakt voor jouw zaak.", "Built around your venue.")}</p>
-          <p class="mt-2 text-sm sm:text-lg text-white/85 leading-relaxed">
+          <p class="font-display font-semibold text-[1.35rem] sm:text-3xl md:text-2xl lg:text-3xl leading-snug">{t("Gemaakt voor jouw zaak.", "Built around your venue.")}</p>
+          <p class="mt-2 text-sm sm:text-lg md:text-base lg:text-lg text-white/85 leading-relaxed">
             {t(
             "Iedere zaak is anders, maar iedere roosterapp werkt hetzelfde. Gedekt is een complete roosterapp die zich aanpast aan jullie wensen. Maar €2 per medewerker per maand.",
             "Every venue is different, but every scheduling app works the same. Gedekt is a complete scheduling app that adapts to what you need. Only €2 per employee per month.",
@@ -65,8 +65,8 @@ const beats = [
           </p>
         </div>
         <div class="hm-low" data-low="1">
-          <p class="font-display font-semibold text-[1.35rem] sm:text-3xl leading-snug">{t("Alles inbegrepen in de prijs.", "Everything included in the price.")}</p>
-          <p class="mt-2 text-sm sm:text-lg text-white/85 leading-relaxed">
+          <p class="font-display font-semibold text-[1.35rem] sm:text-3xl md:text-2xl lg:text-3xl leading-snug">{t("Alles inbegrepen in de prijs.", "Everything included in the price.")}</p>
+          <p class="mt-2 text-sm sm:text-lg md:text-base lg:text-lg text-white/85 leading-relaxed">
             {t(
               "Roosters publiceren, beschikbaarheid, ruilen en vrij vragen, klokken, uren en loonkosten, checklists, chat, en je eigen pagina's en look.",
               "Publishing schedules, availability, swaps and time off, clocking, hours and labour cost, checklists, chat, and your own pages and look.",
