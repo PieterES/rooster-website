@@ -182,6 +182,11 @@ const ctaLabel = isNL ? "Start gratis" : "Start free";
         )}
       </div>
     ))}
+    <div>
+      <a href={isNL ? "/aanmelden" : "/en/sign-up"} class:list={["text-2xl font-display font-semibold hover:text-[var(--color-forest)]", isActive(isNL ? "/aanmelden" : "/en/sign-up") ? "text-[var(--color-forest)] border-l-4 border-[var(--color-forest)] pl-3" : "text-[var(--color-charcoal)]"]}>
+        {isNL ? "Aanmelden" : "Sign up"}
+      </a>
+    </div>
     <div class="flex items-center gap-3 pt-2">
       <a
         href={!isNL ? normalised : alternatePath}
