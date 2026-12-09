@@ -104,6 +104,9 @@ const legacy = Object.fromEntries(
 
 const popularIds = ["build-schedule", "swaps-claims", "kiosk", "add-employee", "engine", "leave"];
 const popular = popularIds.map((id) => manual.find((a) => a.id === id)!).filter(Boolean);
+const popularHrefs = new Set(popular.map((a) => manualHref(a)));
+cards.sort((a, b) => Number(!popularHrefs.has(a.href)) - Number(!popularHrefs.has(b.href))); // stable: popular first, rest keep their order
+const PAGE = 12; // cards shown before "Toon meer"
 
 const waUrl = `https://wa.me/${contact.phone.replace(/\D/g, "")}?text=${encodeURIComponent(t("Hoi! Ik heb een vraag over Gedekt.", "Hi! I have a question about Gedekt."))}`;
 
@@ -139,11 +142,11 @@ const jsonLd = [
       <div class="absolute -right-24 top-6 w-80 h-80 rounded-full bg-[#d97706] opacity-35 blur-[70px]"></div>
     </div>
     <div class="relative max-w-3xl mx-auto text-center">
-      <h1 class="font-display font-bold text-4xl md:text-6xl leading-tight mb-4">{t("Hoe kunnen we helpen?", "How can we help?")}</h1>
+      <h1 class="font-display font-bold text-4xl md:text-6xl leading-tight mb-4">{t("Waar loop je tegenaan?", "Where are you stuck?")}</h1>
       <p class="text-white/80 text-lg leading-relaxed max-w-2xl mx-auto mb-8">
         {t(
-          "Zoek in de handleiding en in onze gidsen, of kies hieronder wat bij je past.",
-          "Search the manual and our guides, or pick what fits you below.",
+          "Zoek het antwoord, of kies hieronder wat bij je past.",
+          "Search for the answer, or pick what fits you below.",
         )}
       </p>
       <ManualSearch lang={lang} size="hero" readQuery />
@@ -158,7 +161,7 @@ const jsonLd = [
     </div>
   </section>
 
-  <section data-help class="bg-[var(--color-cream)] px-6 lg:px-8 pt-8 pb-20" data-all={t("Alles tonen", "Show everything")}>
+  <section data-help class="bg-[var(--color-cream)] px-6 lg:px-8 pt-8 pb-20" data-all={t("Alles tonen", "Show everything")} data-page={PAGE}>
     <div class="max-w-6xl mx-auto">
       <!-- who are you: these filter the cards below -->
       <div class="grid sm:grid-cols-3 gap-3 sm:gap-4" role="group" aria-label={t("Kies wat bij je past", "Pick what fits you")}>
@@ -195,6 +198,11 @@ const jsonLd = [
             <span class="help-card-arrow" aria-hidden="true">→</span>
           </a>
         ))}
+      </div>
+      <div class="text-center mt-8">
+        <button type="button" data-more hidden class="rounded-xl border border-[var(--color-forest)] text-[var(--color-forest)] font-semibold px-6 py-3 hover:bg-white transition-colors">
+          {t("Toon meer", "Show more")} <span data-more-n class="text-[var(--color-amber)]"></span>
+        </button>
       </div>
     </div>
   </section>
@@ -234,6 +242,10 @@ const jsonLd = [
     const views: View[] = ["all", "admin", "employee", "guides"];
     let view: View = "all";
     let cat = "all";
+    const PAGE = Number(root.dataset.page) || 12;
+    let limit = PAGE; // cards shown; "Toon meer" adds another page
+    const more = root.querySelector<HTMLButtonElement>("[data-more]")!;
+    const moreN = root.querySelector<HTMLElement>("[data-more-n]")!;
 
     const visible = (c: HTMLElement) => {
       if (view === "all") return true;
@@ -244,8 +256,11 @@ const jsonLd = [
 
     const apply = (animate = true) => {
       let n = 0;
+      let total = 0;
       cards.forEach((c) => {
-        const show = visible(c);
+        const match = visible(c);
+        if (match) total++;
+        const show = match && total <= limit;
         const was = !c.hidden;
         c.hidden = !show;
         if (show) {
@@ -255,7 +270,9 @@ const jsonLd = [
           n++;
         }
       });
-      shown.textContent = String(n);
+      shown.textContent = String(total);
+      more.hidden = total <= limit;
+      moreN.textContent = `(${total - limit})`;
       tiles.forEach((t) => {
         const on = t.dataset.view === view;
         t.classList.toggle("is-on", on);
@@ -281,18 +298,25 @@ const jsonLd = [
         const next = t.dataset.view as View;
         view = view === next ? "all" : next; // press again to clear
         cat = "all";
+        limit = PAGE;
         apply();
       }),
     );
     chips.forEach((c) =>
       c.addEventListener("click", () => {
         cat = cat === c.dataset.cat ? "all" : c.dataset.cat!;
+        limit = PAGE;
         apply();
       }),
     );
     reset.addEventListener("click", () => {
       view = "all";
       cat = "all";
+      limit = PAGE;
+      apply();
+    });
+    more.addEventListener("click", () => {
+      limit += PAGE;
       apply();
     });
 
