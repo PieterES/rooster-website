@@ -52,7 +52,7 @@ const rest = visible ? features.slice(visible) : [];
   class:list={[
     "relative overflow-hidden rounded-2xl p-8 flex flex-col gap-6 transition-transform duration-200 hover:-translate-y-1",
     highlighted
-      ? "bg-[var(--color-forest)] text-white shadow-2xl shadow-[#1B4332]/30 ring-2 ring-[var(--color-forest)] scale-105 origin-top"
+      ? "bg-white border border-[#E8A317]/40 ring-2 ring-[#E8A317] shadow-[0_24px_60px_-12px_rgba(232,163,23,0.55)] md:scale-105 origin-top"
       : "bg-white border border-gray-100 shadow-sm hover:shadow-md",
     extra,
   ]}
@@ -66,29 +66,29 @@ const rest = visible ? features.slice(visible) : [];
   )}
 
   <div class:list={[badge && "pt-5"]}>
-    <p class:list={["text-sm font-semibold uppercase tracking-wider mb-2", highlighted ? "text-green-300" : "text-[var(--color-stone)]"]}>{tier}</p>
+    <p class:list={["inline-block rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider mb-3", highlighted ? "bg-[#FBBF24] text-[var(--color-forest)]" : "bg-[var(--color-forest)] text-white"]}>{tier}</p>
     <div class="flex items-end gap-1 mb-1">
-      <span class:list={["font-display font-bold text-5xl", highlighted ? "text-white" : "text-[var(--color-charcoal)]"]}>{priceMonthly}</span>
-      <span class:list={["text-sm mb-2", highlighted ? "text-green-300" : "text-[var(--color-stone)]"]}>{periodLabel}</span>
+      <span class:list={["font-display font-bold text-5xl", "text-[var(--color-charcoal)]"]}>{priceMonthly}</span>
+      <span class:list={["text-sm mb-2", "text-[var(--color-stone)]"]}>{periodLabel}</span>
     </div>
-    {note && <p class:list={["text-xs mt-1", highlighted ? "text-green-300" : "text-[var(--color-amber)]"]}>{note}</p>}
+    {note && <p class:list={["text-xs mt-1", "text-[var(--color-amber)]"]}>{note}</p>}
   </div>
 
   <div class="flex-1">
     <ul class="space-y-3">
-      {shown.map((f) => <PricingFeature {...f} highlighted={highlighted} />)}
+      {shown.map((f) => <PricingFeature {...f} />)}
     </ul>
     {rest.length > 0 && (
       <div class="plan-more" data-more>
         <div>
           <ul class="space-y-3 pt-3">
-            {rest.map((f) => <PricingFeature {...f} highlighted={highlighted} />)}
+            {rest.map((f) => <PricingFeature {...f} />)}
           </ul>
         </div>
       </div>
     )}
     {rest.length > 0 && (
-      <button type="button" class:list={["plan-toggle", highlighted && "is-light"]} data-more-toggle aria-expanded="false" data-more-label={moreLabel} data-less-label={lessLabel}>
+      <button type="button" class="plan-toggle" data-more-toggle aria-expanded="false" data-more-label={moreLabel} data-less-label={lessLabel}>
         <span data-toggle-text>{moreLabel}</span> <span class="plan-count">+{rest.length}</span>
       </button>
     )}

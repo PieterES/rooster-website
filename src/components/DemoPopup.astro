@@ -1,121 +1,69 @@
 ---
-// Homepage pop-up at the bottom: ask for a demo on WhatsApp (to the business number in
-// src/data/contact.ts) or start the free month. Shows after 1 second or some scrolling, waits while
-// the cookie banner is open, and stays closed for the rest of the tab session once dismissed.
-import { whatsappDemoUrl, whatsappDemoUrlEn } from "../data/contact";
+// Small WhatsApp button at the bottom right ("Stel een vraag", to the business number in
+// src/data/contact.ts). Slides in after 1 second or some scrolling, and waits while the cookie banner
+// is open so the two don't overlap. The file keeps its old name because the pages import it.
+import { whatsappUrl } from "../data/contact";
 import { whatsappPath } from "../data/whatsapp-icon";
 interface Props {
   lang?: "nl" | "en";
 }
 const { lang = "nl" } = Astro.props;
 const t = (nl: string, en: string) => (lang === "nl" ? nl : en);
-const wa = lang === "nl" ? whatsappDemoUrl : whatsappDemoUrlEn;
+const wa = whatsappUrl(t("Hoi! Ik heb een vraag over Gedekt.", "Hi! I have a question about Gedekt."));
 ---
 
-<aside class="hm-popup" data-hm-popup hidden aria-label={t("Demo aanvragen of gratis proberen", "Ask for a demo or try it free")}>
-  <button type="button" class="hm-popup-x" data-hm-popup-x aria-label={t("Sluiten", "Close")}>×</button>
-  <p class="hm-popup-t">{t("Benieuwd hoe Gedekt voor jouw zaak kan werken?", "Curious how Gedekt can work for your business?")}</p>
-  <div class="hm-popup-b">
-    <a class="hm-popup-wa" href={wa} target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={whatsappPath} /></svg>
-      {t("Vraag een demo", "Ask for a demo")}
-    </a>
-    <a class="hm-popup-try" href={lang === "nl" ? "/aanmelden" : "/en/sign-up"}>{t("Eerste maand gratis", "First month free")}</a>
-  </div>
-</aside>
+<a class="hm-wa" data-hm-popup href={wa} target="_blank" rel="noopener" hidden>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={whatsappPath} /></svg>
+  <span>{t("Stel een vraag", "Ask a question")}</span>
+</a>
 
 <script>
-  const pop = document.querySelector<HTMLElement>("[data-hm-popup]");
-  const KEY = "gedekt-demo-popup-closed";
-  let closed = false;
-  try { closed = sessionStorage.getItem(KEY) === "1"; } catch {}
-
-  if (pop && !closed) {
+  const btn = document.querySelector<HTMLElement>("[data-hm-popup]");
+  if (btn) {
     let shown = false;
     const show = () => {
       if (shown) return;
-      // Wait while the cookie banner is open so the two don't stack on top of each other.
+      // Wait while the cookie banner is open.
       if (!document.getElementById("consent-banner")?.classList.contains("hidden")) return void setTimeout(show, 1000);
       shown = true;
-      pop.hidden = false;
-      requestAnimationFrame(() => pop.classList.add("is-in"));
+      btn.hidden = false;
+      requestAnimationFrame(() => btn.classList.add("is-in"));
     };
     setTimeout(show, 1000);
     addEventListener("scroll", () => scrollY > innerHeight * 0.6 && show(), { passive: true });
-    pop.querySelector("[data-hm-popup-x]")!.addEventListener("click", () => {
-      pop.classList.remove("is-in");
-      try { sessionStorage.setItem(KEY, "1"); } catch {}
-      setTimeout(() => (pop.hidden = true), 400);
-    });
   }
 </script>
 
 <style>
-  .hm-popup {
+  .hm-wa {
     position: fixed;
     z-index: 40; /* under the cookie banner (z-50) */
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
-    max-width: 560px;
-    margin: 0 auto;
-    padding: 12px 14px;
-    border-radius: 18px;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(14px);
-    box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(27, 67, 50, 0.1);
-    display: grid;
-    gap: 8px;
-    transform: translate3d(0, calc(100% + 24px), 0); /* parked below the screen, slides straight up */
-    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .hm-popup[hidden] {
-    display: none;
-  }
-  .hm-popup.is-in {
-    transform: none;
-  }
-  .hm-popup-t {
-    padding-right: 26px;
-    font: 700 min(0.85rem, 2.9vw) var(--font-display);
-    white-space: nowrap;
-    color: var(--color-forest);
-  }
-  .hm-popup-x {
-    position: absolute;
-    top: 6px;
-    right: 10px;
-    font-size: 1.5rem;
-    line-height: 1;
-    color: var(--color-stone);
-    padding: 4px 6px;
-  }
-  .hm-popup-b {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  .hm-popup-b a {
-    display: flex;
+    right: 14px;
+    bottom: 14px;
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 0.6rem 0.4rem;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 0.85rem;
-    text-align: center;
-  }
-  .hm-popup-wa {
+    gap: 8px;
+    padding: 0.7rem 1.1rem 0.7rem 0.9rem;
+    border-radius: 9999px;
     background: #25d366;
     color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+    transform: translate3d(0, calc(100% + 28px), 0); /* parked below the screen, slides straight up */
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s;
   }
-  .hm-popup-try {
-    background: var(--color-amber);
-    color: #fff;
+  .hm-wa:hover {
+    background: #20bd5a;
+  }
+  .hm-wa[hidden] {
+    display: none;
+  }
+  .hm-wa.is-in {
+    transform: none;
   }
   @media (prefers-reduced-motion: reduce) {
-    .hm-popup {
+    .hm-wa {
       transition: opacity 0.2s;
       transform: none;
     }

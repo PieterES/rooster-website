@@ -86,6 +86,7 @@ const still = (id: string) => stills[`../assets/home-ring/${id}${ringSuffix(lang
   const visible = () => cards.filter((c) => !c.hidden);
   let front: HTMLElement | null = null;
   let settle = 0;
+  let inView = false; // clips only run while this section is on screen, and start from the first frame when it comes into view
 
   const centerOf = (el: HTMLElement) => el.offsetLeft + el.offsetWidth / 2 - deck.clientWidth / 2;
   const goTo = (el: HTMLElement, smooth = true) => deck.scrollTo({ left: centerOf(el), behavior: smooth && !reduce ? "smooth" : "instant" });
@@ -94,7 +95,7 @@ const still = (id: string) => stills[`../assets/home-ring/${id}${ringSuffix(lang
   const play = (el: HTMLElement | null) => {
     cards.forEach((c) => {
       const v = c.querySelector("video")!;
-      if (c === el && !reduce && !saver) {
+      if (c === el && inView && !reduce && !saver) {
         if (!v.getAttribute("src")) {
           v.src = `/videos/ring-${c.dataset.id}${ringSuffix(lang)}.${ext}`;
           v.addEventListener("playing", () => v.classList.add("is-playing"), { once: true });
@@ -193,6 +194,14 @@ const still = (id: string) => stills[`../assets/home-ring/${id}${ringSuffix(lang
     }
   });
   addEventListener("resize", draw);
+  new IntersectionObserver(
+    ([e]) => {
+      inView = e.isIntersecting;
+      clearTimeout(settle);
+      play(front);
+    },
+    { threshold: 0.35 },
+  ).observe(section);
 
   // Tap or click another screen to bring it to the front.
   let moved = false;

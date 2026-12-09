@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PricingFeatureCycle from "../components/PricingFeatureCycle.astro";
 import PricingCard from "../components/PricingCard.astro";
 import PricingFaq from "../components/PricingFaq.astro";
 import GedektAiDemo from "../components/GedektAiDemo.astro";
@@ -88,17 +89,19 @@ const faq = [
 >
 
   <!-- Hero (data-hm-hero is the anchor RevealScript uses: everything below floats up on scroll) -->
-  <section data-hm-hero class="relative overflow-hidden text-white pt-32 pb-20 px-6 lg:px-8" style="background: radial-gradient(120% 90% at 80% 0%, #2d6a4f 0%, #1b4332 45%, #10291f 100%)">
-    <div class="absolute -right-24 top-10 w-80 h-80 rounded-full bg-[#d97706] opacity-40 blur-[70px] pointer-events-none" aria-hidden="true"></div>
-    <div class="relative max-w-3xl mx-auto text-center">
-      <h1 class="font-display font-bold text-[1.9rem] sm:text-5xl md:text-6xl leading-tight">
-        Vanaf <span class="text-[#FBBF24]">€2</span> per medewerker.<br />Eerste maand <span class="text-[#FBBF24]">gratis</span>.
+  <div data-hm-hero class="relative overflow-hidden" style="background: radial-gradient(120% 70% at 80% 0%, #2d6a4f 0%, #1b4332 45%, #10291f 100%)">
+  <div class="absolute -right-24 top-10 w-80 h-80 rounded-full bg-[#d97706] opacity-40 blur-[70px] pointer-events-none" aria-hidden="true"></div>
+  <section class="relative text-white pt-32 pb-12 px-6 lg:px-8">
+    <div class="relative max-w-5xl mx-auto text-center">
+      <h1 class="font-display font-bold text-[1.9rem] sm:text-5xl lg:text-6xl leading-tight">
+        <span class="text-[#FBBF24]">Alles</span> om je zaak te managen,<br />voor een <span class="text-[#FBBF24]">vaste</span> prijs.
       </h1>
+      <PricingFeatureCycle items={starterFeatures.filter((f) => f.included).map((f) => f.text)} />
     </div>
   </section>
 
   <!-- Abonnementskaarten -->
-  <section class="bg-[var(--color-cream)] py-12 px-6 lg:px-8">
+  <section class="relative py-8 pb-20 px-6 lg:px-8">
     <div class="max-w-5xl mx-auto">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start" data-reveal-group="x">
 
@@ -137,6 +140,7 @@ const faq = [
 
     </div>
   </section>
+  </div>
 
   <!-- Gedekt AI: what the assistant does (the panel text is the app's own) -->
   <section id="gedekt-ai" class="bg-white py-20 px-6 lg:px-8">
@@ -148,9 +152,9 @@ const faq = [
           Een assistent in de app voor beheerders. Hij kent het rooster, de uren en de medewerkers van jouw zaak, en de handleiding van Gedekt.
         </p>
         <ul class="space-y-3 text-[var(--color-charcoal)]" data-reveal style="--d:160ms">
-          <li class="flex gap-3"><span class="text-[var(--color-forest)] font-bold">✓</span>Antwoorden over je eigen rooster, personeel, uren, beschikbaarheid en openstaande verzoeken</li>
-          <li class="flex gap-3"><span class="text-[var(--color-forest)] font-bold">✓</span>Hulp bij &ldquo;hoe doe ik...?&rdquo;, uit onze handleiding</li>
-          <li class="flex gap-3"><span class="text-[var(--color-forest)] font-bold">✓</span>Hij kan niets wijzigen: jij houdt zelf de controle</li>
+          <li class="flex gap-3"><span class="mt-2.5 w-1.5 h-1.5 shrink-0 rounded-full bg-[var(--color-amber)]" aria-hidden="true"></span>Antwoorden over je eigen rooster, personeel, uren, beschikbaarheid en openstaande verzoeken</li>
+          <li class="flex gap-3"><span class="mt-2.5 w-1.5 h-1.5 shrink-0 rounded-full bg-[var(--color-amber)]" aria-hidden="true"></span>Hulp bij &ldquo;hoe doe ik...?&rdquo;, uit onze handleiding</li>
+          <li class="flex gap-3"><span class="mt-2.5 w-1.5 h-1.5 shrink-0 rounded-full bg-[var(--color-amber)]" aria-hidden="true"></span>Hij kan niets wijzigen: jij houdt zelf de controle</li>
         </ul>
         <a href="/handleiding/gedekt-ai" class="inline-block mt-6 font-semibold text-[var(--color-forest)] underline underline-offset-4">Zo gebruik je Gedekt AI</a>
       </div>

@@ -1,0 +1,71 @@
+---
+// Pricing hero: the features every plan includes, one at a time (same float-up as the homepage hero
+// beats), so the whole list is visible without a long column of text.
+interface Props {
+  items: string[];
+}
+const { items } = Astro.props;
+---
+
+<div class="pf-cycle mt-6" data-pf-cycle aria-live="off">
+  <div class="pf-items">
+    {items.map((t, i) => (
+      <p class:list={["pf-item font-display font-semibold text-[clamp(1.05rem,4.6vw,1.6rem)] sm:text-3xl", i === 0 && "is-on"]} data-i={i}>
+        {t}
+      </p>
+    ))}
+  </div>
+  <ul class="sr-only">{items.map((t) => <li>{t}</li>)}</ul>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-pf-cycle]").forEach((root) => {
+    const items = [...root.querySelectorAll<HTMLElement>(".pf-item")];
+    let cur = 0;
+    let timer: number | undefined;
+    const show = (n: number) => {
+      const next = (n + items.length) % items.length;
+      items.forEach((el, i) => {
+        el.classList.toggle("is-on", i === next);
+        el.classList.toggle("is-past", i < next);
+      });
+      cur = next;
+    };
+    const start = () => {
+      window.clearInterval(timer);
+      timer = window.setInterval(() => show(cur + 1), 2000);
+    };
+    root.addEventListener("pointerenter", () => window.clearInterval(timer));
+    root.addEventListener("pointerleave", start);
+    start();
+  });
+</script>
+
+<style>
+  .pf-items {
+    display: grid;
+  }
+  .pf-items > * {
+    grid-area: 1 / 1;
+  }
+  .pf-item {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    filter: blur(6px);
+    transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.55s ease;
+  }
+  .pf-item.is-on {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .pf-item.is-past:not(.is-on) {
+    transform: translate3d(0, -22px, 0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pf-item {
+      transition: none;
+      filter: none;
+    }
+  }
+</style>

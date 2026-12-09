@@ -68,7 +68,59 @@ const iconCheck = '<svg class="w-5 h-5 shrink-0 text-[var(--color-forest)]" view
   )}
   lang={lang}
 >
-  <section id="bericht" data-ct-section class="bg-[var(--color-cream)] px-6 lg:px-8 pt-[7.5rem] pb-14 scroll-mt-28">
+<div data-hm-hero class="relative overflow-hidden" style="background: radial-gradient(120% 70% at 80% 0%, #2d6a4f 0%, #1b4332 45%, #10291f 100%)">
+  <div class="absolute -right-24 top-10 w-80 h-80 rounded-full bg-[#d97706] opacity-40 blur-[70px] pointer-events-none" aria-hidden="true"></div>
+  <section class="relative text-white pt-32 pb-12 px-6 lg:px-8">
+    <div class="relative max-w-4xl mx-auto text-center">
+      <h1 class="font-display font-bold text-[1.9rem] sm:text-5xl lg:text-6xl leading-tight">
+        {lang === "nl" ? (<Fragment>Omdat bedrijven planningtools verdienen die <span class="text-[#FBBF24]">echt bij ze passen</span>.</Fragment>) : (<Fragment>Because businesses deserve scheduling tools that <span class="text-[#FBBF24]">truly fit them</span>.</Fragment>)}
+      </h1>
+    </div>
+  </section>
+
+  <section id="verhaal" data-ct-section class="relative px-6 lg:px-8 pb-20 scroll-mt-28">
+    <div class="max-w-5xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-2xl shadow-black/25 p-7 md:p-12">
+        <div class="grid md:grid-cols-[18rem_1fr] gap-10 items-start">
+          <div data-reveal class="md:sticky md:top-36">
+            <p class="text-[var(--color-amber)] font-semibold text-sm uppercase tracking-widest mb-3">{t("Ons verhaal", "Our story")}</p>
+            <h2 class="font-display font-bold text-3xl text-[var(--color-forest)] leading-tight mb-4">
+              {t("Gebouwd met kennis van beide kanten.", "Built with knowledge of both sides.")}
+            </h2>
+            <div class="flex items-center gap-3">
+              <span class="w-12 h-12 rounded-full bg-[var(--color-forest)] text-white grid place-items-center font-display font-bold">PE</span>
+              <div class="leading-tight">
+                <p class="font-semibold text-[var(--color-charcoal)]">Pieter El Sharouni</p>
+                <p class="text-sm text-[var(--color-stone)]">{t("Oprichter van Gedekt", "Founder of Gedekt")}</p>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-5 text-[var(--color-charcoal)] leading-relaxed text-lg">
+            {story.map((p, i) => <p data-reveal style={`--d:${i * 80}ms`}>{p}</p>)}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <section data-ct-section class="bg-white px-6 lg:px-8 py-20">
+    <div class="max-w-5xl mx-auto">
+      <h3 data-reveal class="font-display font-bold text-2xl text-[var(--color-charcoal)] text-center mb-8">{t("Waar we in geloven", "What we believe")}</h3>
+      <div class="grid md:grid-cols-3 gap-5">
+        {values.map((v, i) => (
+          <div data-reveal style={`--d:${i * 100}ms`} class="ct-value">
+            <div class="w-12 h-12 rounded-xl bg-[#E8F5EE] text-[var(--color-forest)] flex items-center justify-center mb-4" set:html={v.icon} />
+            <h4 class="font-display font-semibold text-lg text-[var(--color-charcoal)] mb-2">{v.title}</h4>
+            <p class="text-sm text-[var(--color-stone)] leading-relaxed">{v.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="bericht" data-ct-section class="bg-[var(--color-cream)] px-6 lg:px-8 py-16 scroll-mt-28">
     <div class="max-w-5xl mx-auto grid md:grid-cols-[1fr_1.2fr] gap-10 lg:gap-14 items-start">
       <div class="space-y-6">
         <div data-reveal>
@@ -156,46 +208,6 @@ const iconCheck = '<svg class="w-5 h-5 shrink-0 text-[var(--color-forest)]" view
           <p class="font-display font-bold text-xl text-[var(--color-forest)] mb-1">{t("Bedankt!", "Thank you!")}</p>
           <p class="text-[var(--color-stone)]">{t("We nemen zo snel mogelijk contact met je op.", "We'll get back to you as soon as possible.")}</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="verhaal" data-ct-section class="bg-white px-6 lg:px-8 py-20 scroll-mt-28">
-    <div class="max-w-5xl mx-auto">
-      <div class="grid md:grid-cols-[18rem_1fr] gap-10 items-start">
-        <div data-reveal class="md:sticky md:top-36">
-          <p class="text-[var(--color-amber)] font-semibold text-sm uppercase tracking-widest mb-3">{t("Ons verhaal", "Our story")}</p>
-          <h2 class="font-display font-bold text-3xl text-[var(--color-forest)] leading-tight mb-4">
-            {t("Gebouwd door iemand die het van twee kanten kent.", "Built by people who've seen the chaos firsthand.")}
-          </h2>
-          <div class="flex items-center gap-3">
-            <span class="w-12 h-12 rounded-full bg-[var(--color-forest)] text-white grid place-items-center font-display font-bold">PE</span>
-            <div class="leading-tight">
-              <p class="font-semibold text-[var(--color-charcoal)]">Pieter El Sharouni</p>
-              <p class="text-sm text-[var(--color-stone)]">{t("Oprichter van Gedekt", "Founder of Gedekt")}</p>
-            </div>
-          </div>
-        </div>
-        <div class="space-y-5 text-[var(--color-charcoal)] leading-relaxed text-lg">
-          <p data-reveal class="font-display font-semibold text-xl md:text-2xl text-[var(--color-forest)] leading-snug">
-            {t(
-              "Gedekt bestaat omdat kleine Nederlandse horecabedrijven planningstools verdienen die echt passen bij hoe ze werken.",
-              "Gedekt exists because small Dutch hospitality venues deserve planning tools that actually fit how they work.",
-            )}
-          </p>
-          {story.map((p, i) => <p data-reveal style={`--d:${(i + 1) * 80}ms`}>{p}</p>)}
-        </div>
-      </div>
-
-      <h3 data-reveal class="font-display font-bold text-2xl text-[var(--color-charcoal)] text-center mt-20 mb-8">{t("Waar we in geloven", "What we believe")}</h3>
-      <div class="grid md:grid-cols-3 gap-5">
-        {values.map((v, i) => (
-          <div data-reveal style={`--d:${i * 100}ms`} class="ct-value">
-            <div class="w-12 h-12 rounded-xl bg-[#E8F5EE] text-[var(--color-forest)] flex items-center justify-center mb-4" set:html={v.icon} />
-            <h4 class="font-display font-semibold text-lg text-[var(--color-charcoal)] mb-2">{v.title}</h4>
-            <p class="text-sm text-[var(--color-stone)] leading-relaxed">{v.body}</p>
-          </div>
-        ))}
       </div>
     </div>
   </section>
