@@ -27,8 +27,10 @@ const t = lang === "nl" ? {
   role="dialog"
   aria-labelledby="consent-title"
   aria-describedby="consent-body"
-  class="hidden fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-2xl border border-gray-200 bg-white p-3.5 shadow-xl sm:inset-x-4 sm:bottom-4 sm:flex sm:items-center sm:gap-5 sm:p-4"
+  class="hidden fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-2xl border border-gray-200 bg-white p-3.5 shadow-xl sm:inset-x-4 sm:bottom-4 sm:p-4"
 >
+  <!-- the row layout lives on an inner element: "sm:flex" on the outer one would override "hidden" and the banner could never be closed -->
+  <div class="sm:flex sm:items-center sm:gap-5">
   <h2 id="consent-title" class="sr-only">{t.title}</h2>
   <p id="consent-body" class="mb-3 text-xs leading-relaxed text-[var(--color-stone)] sm:mb-0 sm:flex-1 sm:text-sm">
     {t.body} <a href={t.moreHref} class="text-[var(--color-forest)] underline underline-offset-2">{t.more}</a>
@@ -44,6 +46,7 @@ const t = lang === "nl" ? {
       data-consent="granted"
       class="flex-1 rounded-lg border border-[var(--color-forest)] bg-[var(--color-forest)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--color-forest-light)] transition-colors sm:flex-none sm:px-5"
     >{t.accept}</button>
+  </div>
   </div>
 </div>
 
