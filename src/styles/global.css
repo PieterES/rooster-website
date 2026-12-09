@@ -1,6 +1,8 @@
 @import "tailwindcss";
-@import "@fontsource-variable/sora";
-@import "@fontsource-variable/inter";
+/* the same fonts as the web app: Newsreader for headings, Libre Franklin for body text */
+@import "@fontsource-variable/newsreader/wght.css";
+@import "@fontsource-variable/newsreader/wght-italic.css";
+@import "@fontsource-variable/libre-franklin/wght.css";
 
 @theme {
   --color-forest: #1B4332;
@@ -12,8 +14,8 @@
   --color-stone: #6B7280;
   --color-dark: #111827;
 
-  --font-display: "Sora Variable", "Sora", sans-serif;
-  --font-body: "Inter Variable", "Inter", sans-serif;
+  --font-display: "Newsreader Variable", "Newsreader", Georgia, serif;
+  --font-body: "Libre Franklin Variable", "Libre Franklin", sans-serif;
 }
 
 html {
@@ -23,8 +25,17 @@ html {
   scroll-behavior: smooth;
 }
 
-h1, h2, h3, h4, h5 {
+/* Headings and .font-display share one weight (Newsreader reads best at a medium weight), whatever bold/semibold
+   utility is also on the element. Component CSS should use var(--weight-display) too. */
+:root {
+  --weight-display: 500;
+}
+h1, h2, h3, h4, h5, .font-display {
   font-family: var(--font-display);
+  font-weight: var(--weight-display);
+}
+.font-display {
+  letter-spacing: -0.01em;
 }
 
 *, *::before, *::after {
@@ -37,7 +48,7 @@ h1, h2, h3, h4, h5 {
 }
 .guide-body h2 {
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: var(--weight-display);
   line-height: 1.3;
   margin-bottom: 1rem;
 }
@@ -100,7 +111,7 @@ h1, h2, h3, h4, h5 {
 .guide-body thead th {
   background: var(--color-cream);
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: var(--weight-display);
 }
 .guide-body td:first-child {
   font-weight: 500;
@@ -187,3 +198,4 @@ h1, h2, h3, h4, h5 {
     transition: none;
   }
 }
+

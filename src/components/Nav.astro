@@ -19,7 +19,6 @@ const links = isNL
       { href: "/",              label: "Home" },
       { href: "/prijzen",       label: "Prijzen" },
       { href: "/contact",       label: "Contact" },
-      { href: "/handleiding",   label: "Handleidingen" },
     ]
   : [
       { href: "/en",               label: "Home" },
@@ -27,7 +26,6 @@ const links = isNL
       { href: "/en/how-it-works",  label: "How It Works" },
       { href: "/en/pricing",       label: "Pricing" },
       { href: "/en/contact",       label: "Contact" },
-      { href: "/en/manual",        label: "Guides" },
     ];
 
 // Demo pages shown in the dropdown under the "how it works" link
@@ -45,7 +43,7 @@ const linkClass = (href: string) => [
     : "text-[var(--color-charcoal)] hover:text-[var(--color-amber)]",
 ];
 
-const ctaLabel = isNL ? "Gratis demo" : "Free demo";
+const ctaLabel = isNL ? "Start gratis" : "Start free";
 ---
 
 <header
@@ -110,9 +108,15 @@ const ctaLabel = isNL ? "Gratis demo" : "Free demo";
       ) : (
         <a href={l.href} class:list={linkClass(l.href)}>{l.label}</a>
       ))}
+      <a
+        href={isNL ? "/aanmelden" : "/en/sign-up"}
+        class="ml-1 xl:ml-2 whitespace-nowrap rounded-full bg-[var(--color-amber)] px-4 py-1.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[var(--color-amber-light)]"
+      >
+        {ctaLabel}
+      </a>
     </nav>
 
-    <!-- Desktop CTA + Language switcher -->
+    <!-- Desktop language switcher -->
     <div class="hidden lg:flex items-center gap-3 xl:gap-4 whitespace-nowrap">
       <div class="flex items-center gap-1 text-xs font-medium">
         <a
@@ -129,12 +133,6 @@ const ctaLabel = isNL ? "Gratis demo" : "Free demo";
           class:list={["px-2 py-1 rounded transition-colors hover:text-[var(--color-forest)]", isNL ? "text-[var(--color-forest)] font-semibold" : "text-[var(--color-stone)]"]}
         >NL</a>
       </div>
-      <a
-        href={isNL ? "/aanmelden" : "/en/sign-up"}
-        class="bg-[var(--color-forest)] text-white text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-[var(--color-forest-light)] transition-colors duration-200"
-      >
-        {ctaLabel}
-      </a>
     </div>
 
 

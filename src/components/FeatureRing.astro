@@ -171,7 +171,7 @@ const still = (id: string) => stills[`../assets/home-ring/${id}${ringSuffix(lang
     setTimeout(() => {
       cards.forEach((c) => (c.hidden = c.dataset.side !== side));
       front = null;
-      goTo(visible()[0], false);
+      goTo(visible()[1] ?? visible()[0], false); // start on the second screen
       draw();
       track.classList.remove("is-swap");
     }, 160);
@@ -241,7 +241,7 @@ const still = (id: string) => stills[`../assets/home-ring/${id}${ringSuffix(lang
   addEventListener("pointercancel", endDrag);
   deck.addEventListener("dragstart", (e) => e.preventDefault());
 
-  goTo(visible()[0], false);
+  goTo(visible()[1] ?? visible()[0], false); // start on the second screen
   draw();
 
   // ---- PROTOTYPE: zoom on the admin screens (?zoom=lens | cam | off). A round magnifier, or a camera that

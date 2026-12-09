@@ -3,11 +3,12 @@ import "../styles/global.css";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import ConsentBanner from "../components/ConsentBanner.astro";
+import DemoPopup from "../components/DemoPopup.astro";
 import { absoluteUrl, isEnglishPath, normalisePath, translatedPath, SITE } from "../data/routes";
 import { organization, website } from "../data/seo";
 // Fonts are self-hosted (see global.css); preload the Latin subsets so text renders without waiting.
-import soraFont from "@fontsource-variable/sora/files/sora-latin-wght-normal.woff2?url";
-import interFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import headingFont from "@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url";
+import bodyFont from "@fontsource-variable/libre-franklin/files/libre-franklin-latin-wght-normal.woff2?url";
 
 interface Props {
   title: string;
@@ -21,6 +22,8 @@ interface Props {
   /** Extra schema.org nodes for this page; Organization and WebSite are always included. */
   jsonLd?: object[];
   noindex?: boolean;
+  /** Hide the WhatsApp question button (legal pages, 404). It is on every other page. */
+  noWhatsapp?: boolean;
 }
 
 const {
@@ -32,6 +35,7 @@ const {
   ogType = "website",
   jsonLd = [],
   noindex = false,
+  noWhatsapp = false,
 } = Astro.props;
 
 const pageTitle = fullTitle ? title : `${title} | Gedekt`;
@@ -85,8 +89,8 @@ const structuredData = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="preload" href={soraFont} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
 
     <!-- Google tag (container GTM-M2XBMTQV, holds the Google Ads tag AW-18594787794), with Consent Mode v2: denied until the visitor accepts (see ConsentBanner). The consent default must stay before the tag loads. -->
     <script is:inline>
@@ -115,6 +119,7 @@ const structuredData = {
       <slot />
     </main>
     <Footer lang={lang} />
+    {!noWhatsapp && <DemoPopup lang={lang} />}
     <ConsentBanner lang={lang} />
   </body>
 </html>

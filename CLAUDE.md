@@ -33,7 +33,7 @@ No test suite or linter is configured.
 
 **Design tokens** are defined as CSS custom properties in [src/styles/global.css](src/styles/global.css) using Tailwind v4's `@theme` block:
 - Colors: `--color-forest` (#1B4332), `--color-forest-light`, `--color-amber`, `--color-amber-light`, `--color-cream`, `--color-charcoal`, `--color-stone`, `--color-dark`
-- Fonts: `--font-display` (Sora), `--font-body` (Inter) — self-hosted via `@fontsource-variable/*` (imported in `global.css`, Latin subsets preloaded in `BaseLayout`)
+- Fonts: `--font-display` (Newsreader, a serif, used at weight 500), `--font-body` (Libre Franklin) — the same as the web app; self-hosted via `@fontsource-variable/*` (imported in `global.css`, Latin subsets preloaded in `BaseLayout`)
 
 **Images:** put images in `src/assets/` and render them with `<Image>` / `<Picture>` from `astro:assets` so they are converted to WebP/AVIF and sized per screen. `public/` is only for files that must keep a fixed URL (favicons, `og-image.png`, videos).
 

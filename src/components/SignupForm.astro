@@ -117,7 +117,7 @@ const label = "block text-sm font-medium text-[var(--color-charcoal)] mb-1.5";
   </div>
 
   <label class="flex items-start gap-2 text-sm text-[var(--color-charcoal)]" data-field="privacyAccepted">
-    <input type="checkbox" id="privacyAccepted" name="privacyAccepted" required class="mt-0.5" />
+    <input type="checkbox" id="privacyAccepted" name="privacyAccepted" required class="mt-0.5 size-4 accent-[var(--color-forest)]" />
     <span>{t.privacy} <a href={t.termsHref} class="underline" target="_blank">{t.termsLink}</a> {t.and} <a href={t.privacyHref} class="underline" target="_blank">{t.privacyLink}</a></span>
   </label>
 
@@ -147,7 +147,9 @@ const label = "block text-sm font-medium text-[var(--color-charcoal)] mb-1.5";
 
     // ?plan=starter|pro|business preselects a plan (links from the pricing page)
     const wanted = new URLSearchParams(location.search).get("plan");
-    form.querySelectorAll<HTMLInputElement>('input[name="plan"]').forEach((r) => { if (r.dataset.key === wanted) r.checked = true; });
+    const radios = [...form.querySelectorAll<HTMLInputElement>('input[name="plan"]')];
+    // no ?plan: start on Pro, the plan most people pick (the pricing page marks it "most popular")
+    (radios.find((r) => r.dataset.key === wanted) ?? radios.find((r) => r.dataset.key === "pro"))!.checked = true;
 
     source.addEventListener("change", () => {
       const other = source.value === "other";
