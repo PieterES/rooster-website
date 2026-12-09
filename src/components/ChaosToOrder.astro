@@ -1,0 +1,333 @@
+---
+// Homepage scroll story: while you scroll, the screen fills up with the noise of running a team
+// (Excel files, WhatsApp messages, swap requests, hour corrections ...). Then the Gedekt logo rises
+// from below and pushes all of it off the screen, and the headline appears. A tall wrapper holds a
+// sticky stage; the script maps the scroll position (0..1) onto the cards, the logo and the text.
+// With prefers-reduced-motion the end state is shown, without the runway.
+import { whatsappPath } from "../data/whatsapp-icon";
+
+interface Props {
+  lang?: "nl" | "en";
+}
+const { lang = "nl" } = Astro.props;
+const t = (nl: string, en: string) => (lang === "nl" ? nl : en);
+
+type Kind = "whatsapp" | "excel" | "swap" | "hours" | "leave" | "sick";
+// x / y: centre of the card in % of the stage, r: tilt in degrees, s: scroll progress where it appears
+const cards: { kind: Kind; x: number; y: number; r: number; s: number; nl: [string, string]; en: [string, string] }[] = [
+  { kind: "whatsapp", x: 22, y: 26, r: -5, s: -0.1, nl: ["Mo (WhatsApp)", "Kan iemand mijn dienst van zaterdag overnemen??"], en: ["Mo (WhatsApp)", "Can anyone take my Saturday shift??"] },
+  { kind: "excel", x: 74, y: 22, r: 4, s: -0.1, nl: ["rooster_week_47_DEFINITIEF_v3.xlsx", "Bewerkt door 3 mensen"], en: ["schedule_week_47_FINAL_v3.xlsx", "Edited by 3 people"] },
+  { kind: "swap", x: 50, y: 40, r: -3, s: -0.1, nl: ["Ruilverzoek", "Sanne ↔ Joris, vrijdag 18:00"], en: ["Swap request", "Sanne ↔ Joris, Friday 18:00"] },
+  { kind: "hours", x: 84, y: 52, r: 6, s: -0.1, nl: ["Urencorrectie", "Gewerkt tot 01:30 in plaats van 00:00"], en: ["Hour correction", "Worked until 01:30 instead of 00:00"] },
+  { kind: "whatsapp", x: 14, y: 58, r: 3, s: -0.1, nl: ["Lisa (WhatsApp)", "Sta ik zondag nou op het rooster of niet?"], en: ["Lisa (WhatsApp)", "Am I on the rota on Sunday or not?"] },
+  { kind: "leave", x: 38, y: 72, r: -6, s: 0.17, nl: ["Verlofaanvraag", "Ruben, 3 t/m 10 augustus"], en: ["Leave request", "Ruben, 3 to 10 August"] },
+  { kind: "sick", x: 66, y: 76, r: 5, s: 0.2, nl: ["Ziekmelding", "Emma kan vanavond niet komen"], en: ["Sick report", "Emma can't make it tonight"] },
+  { kind: "excel", x: 30, y: 44, r: 2, s: 0.23, nl: ["uren_oktober_KOPIE (2).xlsx", "Opgeslagen als conflict"], en: ["hours_october_COPY (2).xlsx", "Saved as conflict"] },
+  { kind: "whatsapp", x: 80, y: 80, r: -4, s: 0.26, nl: ["Groep: Bediening", "Wie kan er vrijdag extra?"], en: ["Group: Floor staff", "Who can do an extra shift on Friday?"] },
+  { kind: "swap", x: 10, y: 30, r: 7, s: 0.29, nl: ["Ruilverzoek", "Tim ↔ Nina, zondag 12:00"], en: ["Swap request", "Tim ↔ Nina, Sunday 12:00"] },
+  { kind: "hours", x: 58, y: 62, r: -2, s: 0.32, nl: ["Urencorrectie", "Pauze vergeten uit te klokken"], en: ["Hour correction", "Forgot to clock out for the break"] },
+  { kind: "whatsapp", x: 90, y: 34, r: 3, s: 0.35, nl: ["Daan (WhatsApp)", "Ik kan toch pas om 19:00?"], en: ["Daan (WhatsApp)", "I can only start at 19:00, right?"] },
+  { kind: "leave", x: 22, y: 84, r: 4, s: 0.38, nl: ["Beschikbaarheid", "Fleur is di en do niet beschikbaar"], en: ["Availability", "Fleur isn't available Tue and Thu"] },
+  { kind: "excel", x: 52, y: 20, r: -5, s: 0.41, nl: ["Rooster nieuw nieuw.xlsx", "Waar is de laatste versie?"], en: ["Schedule new new.xlsx", "Where is the latest version?"] },
+  { kind: "sick", x: 46, y: 88, r: 3, s: 0.44, nl: ["Ziekmelding", "Kees heeft koorts"], en: ["Sick report", "Kees has a fever"] },
+  { kind: "whatsapp", x: 70, y: 46, r: -7, s: 0.47, nl: ["Sanne (WhatsApp)", "Wie heeft mijn dienst gekregen?"], en: ["Sanne (WhatsApp)", "Who got my shift?"] },
+  { kind: "swap", x: 4, y: 74, r: -3, s: 0.5, nl: ["Ruilverzoek", "Lars ↔ Eva, zaterdag 17:00"], en: ["Swap request", "Lars ↔ Eva, Saturday 17:00"] },
+  { kind: "hours", x: 94, y: 70, r: 5, s: 0.53, nl: ["Urencorrectie", "Dienst van 8 in plaats van 6 uur"], en: ["Hour correction", "Shift was 8 hours instead of 6"] },
+];
+const glyph: Record<Kind, string> = { whatsapp: "", excel: "X", swap: "⇄", hours: "±", leave: "☼", sick: "!" };
+---
+
+<section data-cx class="cx" aria-label={t("Van chaos naar overzicht", "From chaos to overview")}>
+  <div class="cx-stage">
+    <div data-cx-fill class="cx-fill" aria-hidden="true"></div>
+    <div class="cx-count" data-cx-count aria-hidden="true"><span data-cx-num>0</span> {t("ongelezen", "unread")}</div>
+
+    <div class="cx-cards" aria-hidden="true">
+      {cards.map((c) => (
+        <div class="cx-card" data-cx-card data-x={c.x} data-y={c.y} data-r={c.r} data-s={c.s}>
+          <span class={`cx-ico cx-ico-${c.kind}`}>
+            {c.kind === "whatsapp" ? <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d={whatsappPath} /></svg> : glyph[c.kind]}
+          </span>
+          <span class="cx-txt">
+            <strong>{t(c.nl[0], c.en[0])}</strong>
+            <span>{t(c.nl[1], c.en[1])}</span>
+          </span>
+        </div>
+      ))}
+    </div>
+
+    <div class="cx-center">
+      <div data-cx-logo class="cx-rise">
+        <div data-cx-sun class="cx-sun" aria-hidden="true"></div>
+        <img class="cx-logo" src="/favicon.svg" alt="Gedekt" width="160" height="160" />
+      </div>
+      <div data-cx-text class="cx-text">
+        <p class="text-[#FBBF24] font-semibold text-xs sm:text-sm uppercase tracking-widest mb-3">{t("Alles op één plek", "Everything in one place")}</p>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl leading-tight text-[var(--color-cream)] mb-4">{t("Weg met de chaos. Ontwerp het zoals jij wilt.", "Goodbye chaos. Design it the way you want.")}</h2>
+        <p class="text-white/75 text-base sm:text-lg leading-relaxed">{t("Ruilverzoeken, urencorrecties en eindeloos appen komen samen in één app, en jij bepaalt hoe die eruitziet.", "Swap requests, hour corrections and endless messaging come together in one app, and you decide how it looks.")}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cx {
+    position: relative;
+    height: 360svh;
+    background: var(--color-cream);
+  }
+  .cx-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+  /* the logo green rises from the bottom, before the logo itself comes up, until it is the whole background */
+  .cx-fill {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -50vh;
+    height: calc(100% + 50vh);
+    /* a soft hue that thickens downward, not a hard edge */
+    background: linear-gradient(to bottom, rgba(34, 52, 43, 0) 0, rgba(34, 52, 43, 0.35) 14vh, rgba(34, 52, 43, 0.8) 32vh, #22342b 50vh);
+    transform: translate3d(0, 130%, 0);
+    will-change: transform;
+  }
+  .cx-count {
+    position: absolute;
+    top: 5.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    background: #dc2626;
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px -8px rgba(220, 38, 38, 0.6);
+    font-variant-numeric: tabular-nums;
+    opacity: 0;
+    white-space: nowrap;
+  }
+  .cx-cards {
+    position: absolute;
+    inset: 0;
+  }
+  .cx-card {
+    position: absolute;
+    width: clamp(172px, 22vw, 260px);
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    background: #fff;
+    border: 1px solid #ebebe6;
+    border-radius: 14px;
+    padding: 0.65rem 0.75rem;
+    box-shadow: 0 14px 34px -14px rgba(17, 24, 39, 0.35);
+    font-size: 0.78rem;
+    line-height: 1.3;
+    color: var(--color-charcoal);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .cx-txt {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+  .cx-txt strong {
+    font-weight: 600;
+    color: var(--color-dark);
+    overflow-wrap: anywhere;
+  }
+  .cx-txt span {
+    color: var(--color-stone);
+  }
+  .cx-ico {
+    flex: none;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .cx-ico-whatsapp { background: #25d366; }
+  .cx-ico-excel { background: #1d6f42; }
+  .cx-ico-swap { background: var(--color-amber); }
+  .cx-ico-hours { background: #2563eb; }
+  .cx-ico-leave { background: #7c3aed; }
+  .cx-ico-sick { background: #dc2626; }
+
+  .cx-center {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.75rem;
+    padding: 4.5rem 1.5rem 1.5rem;
+    text-align: center;
+    pointer-events: none;
+    /* the yellow glow fades out before the bottom edge, so the section ends in the plain logo green (the strip below has no glow) */
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 80%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0, #000 80%, transparent 100%);
+  }
+  .cx-rise {
+    position: relative;
+    opacity: 0;
+    will-change: transform;
+  }
+  /* the yellow sun that rises with the logo */
+  .cx-sun {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 130vmax;
+    height: 130vmax;
+    margin: -65vmax 0 0 -65vmax;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.75) 0%, rgba(245, 158, 11, 0.45) 9%, rgba(217, 119, 6, 0.2) 20%, rgba(217, 119, 6, 0.06) 34%, transparent 50%);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .cx-logo {
+    display: block;
+    width: clamp(110px, 20vh, 170px);
+    height: auto;
+    border-radius: 26%;
+    box-shadow: 0 0 0 2px rgba(241, 243, 230, 0.16), 0 30px 70px -20px rgba(0, 0, 0, 0.55);
+  }
+  .cx-text {
+    max-width: 40rem;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  /* No motion: skip the runway and show the end state */
+  @media (prefers-reduced-motion: reduce) {
+    .cx {
+      height: auto;
+    }
+    .cx-stage {
+      position: static;
+      height: auto;
+      padding: 5rem 0;
+    }
+    .cx-stage {
+      background: #22342b;
+    }
+    .cx-fill,
+    .cx-cards,
+    .cx-count {
+      display: none;
+    }
+    .cx-center {
+      position: static;
+      padding: 0 1.5rem;
+    }
+    .cx-sun {
+      display: none;
+    }
+    .cx-rise,
+    .cx-text {
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-cx]");
+  if (root && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const cards = [...root.querySelectorAll<HTMLElement>("[data-cx-card]")].map((el) => ({
+      el,
+      x: +el.dataset.x! / 100,
+      y: +el.dataset.y! / 100,
+      r: +el.dataset.r!,
+      s: +el.dataset.s!,
+    }));
+    const logo = root.querySelector<HTMLElement>("[data-cx-logo]")!;
+    const fill = root.querySelector<HTMLElement>("[data-cx-fill]")!;
+    const sun = root.querySelector<HTMLElement>("[data-cx-sun]")!;
+    const text = root.querySelector<HTMLElement>("[data-cx-text]")!;
+    const count = root.querySelector<HTMLElement>("[data-cx-count]")!;
+    const num = root.querySelector<HTMLElement>("[data-cx-num]")!;
+
+    const clamp = (v: number) => Math.min(1, Math.max(0, v));
+    const easeIn = (t: number) => t * t * t;
+    const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+    const back = (t: number) => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);
+
+    // Phases (scroll progress): pile-up 0 to 0.6, logo rises and pushes 0.6 to 0.82, headline 0.8 to 0.95
+    const render = () => {
+      const rect = root.getBoundingClientRect();
+      const W = innerWidth;
+      const H = innerHeight;
+      const raw = clamp(-rect.top / (rect.height - H));
+      // The pile-up gets only the first 100svh of scrolling (it used to get about 220svh); the logo, the push
+      // and the headline keep their original pace. 260svh of scrolling in total.
+      const pile = 100 / 260;
+      const p = raw < pile ? (raw / pile) * 0.58 : 0.58 + (raw - pile) * (260 / 380);
+
+      for (const c of cards) {
+        const born = easeOut(clamp((p - c.s) / 0.05));
+        // bottom cards are hit first by the rising logo, top cards last
+        const push = easeIn(clamp((p - (0.6 + 0.07 * (1 - c.y))) / 0.17));
+        const cx = c.x * W;
+        const cy = c.y * H;
+        // flung away from a point below the middle of the screen
+        const dx = cx - W / 2;
+        const dy = cy - H * 1.05;
+        const len = Math.hypot(dx, dy) || 1;
+        const dist = push * Math.max(W, H) * 1.5;
+        // a slow shiver while it gets too much
+        const shake = born * (1 - push) * clamp((p - 0.3) / 0.3) * Math.sin(p * 90 + c.s * 40) * 2.5;
+        const tx = cx + (dx / len) * dist;
+        const ty = cy + (dy / len) * dist + (1 - born) * 24;
+        c.el.style.opacity = String(born);
+        c.el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${(c.r * (1 + push * 3) + shake).toFixed(2)}deg) scale(${(0.75 + 0.25 * born).toFixed(3)})`;
+      }
+
+      const shown = 6 + Math.round(clamp(p / 0.58) * 122);
+      num.textContent = shown >= 99 ? "99+" : String(shown);
+            const countOut = 1 - clamp((p - 0.58) / 0.04);
+      count.style.opacity = String(countOut);
+
+      const tide = easeOut(clamp((p - 0.42) / 0.36));
+      fill.style.transform = `translate3d(0, ${((1 - tide) * 130).toFixed(2)}%, 0)`;
+
+      const rise = clamp((p - 0.58) / 0.22);
+      logo.style.opacity = rise > 0 ? "1" : "0";
+      logo.style.transform = `translate3d(0, ${((1 - back(rise)) * H * 0.9).toFixed(1)}px, 0) scale(${(0.85 + 0.15 * easeOut(rise)).toFixed(3)})`;
+
+      // the sun swells and brightens as it comes up behind the logo
+      sun.style.opacity = String(easeOut(clamp(rise * 1.3)));
+      sun.style.transform = `scale(${(0.25 + 0.75 * easeOut(rise)).toFixed(3)})`;
+
+      const show = easeOut(clamp((p - 0.8) / 0.12));
+      text.style.opacity = String(show);
+      text.style.transform = `translate3d(0, ${((1 - show) * 28).toFixed(1)}px, 0)`;
+    };
+
+    let queued = false;
+    const onScroll = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        render();
+      });
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    render();
+  }
+</script>

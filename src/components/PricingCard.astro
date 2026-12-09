@@ -43,6 +43,15 @@ const {
   class: extra = "",
 } = Astro.props;
 
+// "€2,50" -> prefix "€", number "2,50"; the number counts up when the card comes into view
+const priceMatch = priceMonthly.match(/^(\D*)(\d+)(?:([.,])(\d+))?(.*)$/);
+const pricePrefix = priceMatch?.[1] ?? "";
+const priceNumber = priceMatch ? priceMatch[2] + (priceMatch[3] ? priceMatch[3] + priceMatch[4] : "") : priceMonthly;
+const priceSep = priceMatch?.[3] ?? "";
+const priceDecimals = priceMatch?.[4]?.length ?? 0;
+const priceSuffix = priceMatch?.[5] ?? "";
+const priceValue = priceMatch ? parseFloat(priceMatch[2] + "." + (priceMatch[4] ?? "0")) : 0;
+
 const shown = visible ? features.slice(0, visible) : features;
 const rest = visible ? features.slice(visible) : [];
 ---
@@ -68,7 +77,7 @@ const rest = visible ? features.slice(visible) : [];
   <div class:list={[badge && "pt-5"]}>
     <p class:list={["inline-block rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider mb-3", highlighted ? "bg-[#FBBF24] text-[var(--color-forest)]" : "bg-[var(--color-forest)] text-white"]}>{tier}</p>
     <div class="flex items-end gap-1 mb-1">
-      <span class:list={["font-display font-bold text-5xl", "text-[var(--color-charcoal)]"]}>{priceMonthly}</span>
+      <span class:list={["font-display font-bold text-5xl", "text-[var(--color-charcoal)]"]}>{pricePrefix}<span class="tabular-nums" data-price data-to={priceValue} data-dec={priceDecimals} data-sep={priceSep}>{priceNumber}</span>{priceSuffix}</span>
       <span class:list={["text-sm mb-2", "text-[var(--color-stone)]"]}>{periodLabel}</span>
     </div>
     {note && <p class:list={["text-xs mt-1", "text-[var(--color-amber)]"]}>{note}</p>}
@@ -106,7 +115,26 @@ const rest = visible ? features.slice(visible) : [];
 </div>
 
 <script>
+  import { countUp } from "../scripts/countUp";
+  const tilt = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches;
   document.querySelectorAll<HTMLElement>("[data-plan-card]").forEach((card) => {
+    // the price counts up when the card scrolls into view
+    const price = card.querySelector<HTMLElement>("[data-price]");
+    if (price) {
+      const dec = +price.dataset.dec!;
+      const sep = price.dataset.sep || ".";
+      countUp(price, +price.dataset.to!, (n) => n.toFixed(dec).replace(".", sep));
+    }
+    // a slight tilt towards the cursor (desktop only)
+    if (tilt) {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg)`;
+      });
+      card.addEventListener("pointerleave", () => (card.style.transform = ""));
+    }
     const btn = card.querySelector<HTMLButtonElement>("[data-more-toggle]");
     if (!btn) return;
     btn.addEventListener("click", () => {

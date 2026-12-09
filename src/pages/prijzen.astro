@@ -2,12 +2,12 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PricingFeatureCycle from "../components/PricingFeatureCycle.astro";
 import PricingCard from "../components/PricingCard.astro";
-import PricingFaq from "../components/PricingFaq.astro";
-import GedektAiDemo from "../components/GedektAiDemo.astro";
+import PricingChat from "../components/PricingChat.astro";
 import RevealScript from "../components/RevealScript.astro";
 import { whatsappDemoUrl } from "../data/contact";
 import { whatsappPath } from "../data/whatsapp-icon";
 import { faqPage, softwareApplication } from "../data/seo";
+import { faq, faqCats } from "../data/pricing-faq";
 
 // Starter has everything except automatic scheduling (Pro) and the help assistant (Business).
 const starterFeatures = [
@@ -36,48 +36,6 @@ const businessFeatures = [
   { text: "Gedekt AI: de hulpassistent voor beheerders", included: true },
 ];
 
-const faq = [
-  {
-    q: "Hoe werkt de gratis maand?",
-    cat: "start",
-    a: "Elk plan begint met een maand gratis. Je hoeft geen betaalgegevens in te vullen. Na die maand kies je zelf of je doorgaat; er wordt niets automatisch afgeschreven. Ga je niet door, dan blijven je gegevens bewaard, maar kun je niets meer wijzigen totdat je een abonnement afsluit.",
-  },
-  {
-    q: "Kunnen we eigen functies of een eigen look laten maken?",
-    cat: "aanpassen",
-    a: "Ja. Naast de instellingen beschrijf je in de app welke functie, pagina of look je wilt. Die wordt meteen voor jullie zaak gebouwd en staat even later in jullie app.",
-  },
-  {
-    q: "Kan ik halverwege de maand van abonnement wisselen?",
-    cat: "prijs",
-    a: "Ja. Wisselen gaat direct en wordt naar ratio berekend — je betaalt alleen voor de dagen dat je elk plan gebruikte.",
-  },
-  {
-    q: "Hoe tellen jullie medewerkers?",
-    cat: "prijs",
-    a: "Op de eerste dag van de maand tellen we je actieve medewerkers. Dat aantal bepaalt je prijs voor die maand. Voeg je halverwege de maand iemand toe, dan telt die pas vanaf de volgende maand mee.",
-  },
-  {
-    q: "Is er een prijs voor grote teams of meerdere vestigingen?",
-    cat: "prijs",
-    a: "Ja. Met een groot team of meerdere vestigingen kijken we samen wat past. Neem contact op, dan regelen we het.",
-  },
-  {
-    q: "Wat is Gedekt AI?",
-    cat: "ai",
-    a: "Een assistent in de app voor beheerders, alleen in Business. Je vraagt bijvoorbeeld wie er morgen werkt, of er iemand is ingeklokt of hoe je een ruilverzoek goedkeurt. Hij beantwoordt vragen over je eigen rooster, personeel, uren en verzoeken, maar kan niets voor je wijzigen.",
-  },
-  {
-    q: "Is er een korting voor seizoensbedrijven?",
-    cat: "prijs",
-    a: "Ja. Neem direct contact op en we regelen iets passends. We houden je liever op een eerlijk tarief dan je 4 maanden kwijt te zijn.",
-  },
-  {
-    q: "Bieden jullie kortingen aan voor non-profits of buurtverenigingen?",
-    cat: "prijs",
-    a: "Ja. Neem contact op en we denken mee.",
-  },
-];
 ---
 
 <BaseLayout
@@ -92,8 +50,8 @@ const faq = [
   <div class="absolute -right-24 top-10 w-80 h-80 rounded-full bg-[#d97706] opacity-40 blur-[70px] pointer-events-none" aria-hidden="true"></div>
   <section class="relative text-white pt-32 pb-12 px-6 lg:px-8">
     <div class="relative max-w-5xl mx-auto text-center">
-      <h1 class="font-display font-bold text-[1.9rem] sm:text-5xl lg:text-6xl leading-tight">
-        <span class="text-[#FBBF24]">Alles</span> om je zaak te managen,<br />voor een <span class="text-[#FBBF24]">vaste</span> prijs.
+      <h1 class="font-display font-bold text-[clamp(1.2rem,6.4vw,1.9rem)] sm:text-5xl lg:text-6xl leading-tight">
+        <span class="whitespace-nowrap"><span class="text-[#FBBF24]">Alles</span> om je zaak te managen,</span><br />voor een <span class="text-[#FBBF24]">vaste</span> prijs.
       </h1>
       <PricingFeatureCycle items={starterFeatures.filter((f) => f.included).map((f) => f.text)} />
     </div>
@@ -109,7 +67,7 @@ const faq = [
           visible={1}
           moreLabel="Andere functies tonen"
           lessLabel="Minder tonen"
-          priceMonthly="\u20ac2"
+          priceMonthly="\u20ac2,00"
           periodLabel=" per medewerker / maand"
           features={starterFeatures}
           cta="Start gratis"
@@ -129,7 +87,7 @@ const faq = [
 
         <PricingCard
           tier="Business"
-          priceMonthly="\u20ac3"
+          priceMonthly="\u20ac3,00"
           periodLabel=" per medewerker / maand"
           features={businessFeatures}
           cta="Probeer Business gratis"
@@ -141,36 +99,12 @@ const faq = [
   </section>
   </div>
 
-  <!-- Gedekt AI: what the assistant does (the panel text is the app's own) -->
-  <section id="gedekt-ai" class="bg-white py-20 px-6 lg:px-8">
-    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 lg:gap-16 items-start">
-      <div>
-        <p data-reveal class="text-[var(--color-amber)] font-semibold text-sm uppercase tracking-widest mb-3">Alleen in Business</p>
-        <h2 data-reveal style="--d:80ms" class="font-display font-bold text-3xl md:text-4xl text-[var(--color-forest)] leading-tight mb-4">Gedekt AI: vraag het gewoon.</h2>
-        <p data-reveal style="--d:120ms" class="text-[var(--color-stone)] text-lg leading-relaxed mb-6">
-          Een assistent in de app voor beheerders. Hij kent het rooster, de uren en de medewerkers van jouw zaak, en de handleiding van Gedekt.
-        </p>
-        <ul class="space-y-3 text-[var(--color-charcoal)]" data-reveal style="--d:160ms">
-          <li class="flex gap-3"><span class="mt-2.5 w-1.5 h-1.5 shrink-0 rounded-full bg-[var(--color-amber)]" aria-hidden="true"></span>Antwoorden over je eigen rooster, personeel, uren, beschikbaarheid en openstaande verzoeken</li>
-          <li class="flex gap-3"><span class="mt-2.5 w-1.5 h-1.5 shrink-0 rounded-full bg-[var(--color-amber)]" aria-hidden="true"></span>Hulp bij &ldquo;hoe doe ik...?&rdquo;, uit onze handleiding</li>
-          <li class="flex gap-3"><span class="mt-2.5 w-1.5 h-1.5 shrink-0 rounded-full bg-[var(--color-amber)]" aria-hidden="true"></span>Hij kan niets wijzigen: jij houdt zelf de controle</li>
-        </ul>
-        <a href="/handleiding/gedekt-ai" class="inline-block mt-6 font-semibold text-[var(--color-forest)] underline underline-offset-4">Zo gebruik je Gedekt AI</a>
-      </div>
-      <div><GedektAiDemo lang="nl" /></div>
-    </div>
-  </section>
 
-  <!-- FAQ: search, categories and a one-at-a-time accordion -->
-  <PricingFaq
+  <!-- FAQ and Gedekt AI example in one chat with topic tabs -->
+  <PricingChat
     lang="nl"
     items={faq}
-    cats={[
-      { key: "prijs", label: "Prijs" },
-      { key: "start", label: "Gratis maand" },
-      { key: "aanpassen", label: "Aanpassen" },
-      { key: "ai", label: "Gedekt AI" },
-    ]}
+    cats={faqCats}
   />
 
   <!-- Afsluiting CTA: the same ways to start as on the homepage -->

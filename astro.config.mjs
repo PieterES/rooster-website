@@ -23,7 +23,7 @@ export default defineConfig({
   redirects,
   integrations: [
     sitemap({
-      filter: (page) => !Object.keys(redirects).some((from) => page === `https://gedekt.com${from}/`),
+      filter: (page) => !page.includes('/proto/') && !Object.keys(redirects).some((from) => page === `https://gedekt.com${from}/`),
     }),
   ],
   vite: {

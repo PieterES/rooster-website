@@ -8,7 +8,7 @@
 ---
 
 <script>
-  const sections = [...document.querySelectorAll<HTMLElement>("[data-hm-hero] ~ section:not([data-hm-ring])")];
+  const sections = [...document.querySelectorAll<HTMLElement>("[data-hm-hero] ~ section:not([data-hm-ring]):not([data-cx])")];
   const targets = new Set<HTMLElement>(document.querySelectorAll<HTMLElement>("[data-reveal]"));
   sections.forEach((s) => s.querySelectorAll<HTMLElement>(":scope > div > *, :scope > div > .grid > *, :scope ol > li, :scope h2, :scope h3").forEach((el) => targets.add(el)));
 

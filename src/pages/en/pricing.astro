@@ -2,8 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PricingFeatureCycle from "../../components/PricingFeatureCycle.astro";
 import PricingCard from "../../components/PricingCard.astro";
-import PricingFaq from "../../components/PricingFaq.astro";
-import GedektAiDemo from "../../components/GedektAiDemo.astro";
+import PricingChat from "../../components/PricingChat.astro";
 import RevealScript from "../../components/RevealScript.astro";
 import { whatsappDemoUrlEn } from "../../data/contact";
 import { whatsappPath } from "../../data/whatsapp-icon";
@@ -112,7 +111,7 @@ const faq = [
           visible={1}
           moreLabel="Show other features"
           lessLabel="Show less"
-          priceMonthly="\u20ac2"
+          priceMonthly="\u20ac2.00"
           periodLabel=" per employee / month"
           features={starterFeatures}
           cta="Start free"
@@ -132,7 +131,7 @@ const faq = [
 
         <PricingCard
           tier="Business"
-          priceMonthly="\u20ac3"
+          priceMonthly="\u20ac3.00"
           periodLabel=" per employee / month"
           features={businessFeatures}
           cta="Try Business free"
@@ -144,28 +143,9 @@ const faq = [
   </section>
   </div>
 
-  <!-- Gedekt AI: what the assistant does (the panel text is the app's own) -->
-  <section id="gedekt-ai" class="bg-white py-20 px-6 lg:px-8">
-    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 lg:gap-16 items-start">
-      <div>
-        <p data-reveal class="text-[var(--color-amber)] font-semibold text-sm uppercase tracking-widest mb-3">Business only</p>
-        <h2 data-reveal style="--d:80ms" class="font-display font-bold text-3xl md:text-4xl text-[var(--color-forest)] leading-tight mb-4">Gedekt AI: just ask.</h2>
-        <p data-reveal style="--d:120ms" class="text-[var(--color-stone)] text-lg leading-relaxed mb-6">
-          An assistant in the app for admins. It knows your business's schedule, hours and employees, and the Gedekt manual.
-        </p>
-        <ul class="space-y-3 text-[var(--color-charcoal)]" data-reveal style="--d:160ms">
-          <li class="flex gap-3"><span class="mt-2.5 w-1.5 h-1.5 shrink-0 rounded-full bg-[var(--color-amber)]" aria-hidden="true"></span>Answers about your own schedule, staff, hours, availability and open requests</li>
-          <li class="flex gap-3"><span class="mt-2.5 w-1.5 h-1.5 shrink-0 rounded-full bg-[var(--color-amber)]" aria-hidden="true"></span>Help with &ldquo;how do I...?&rdquo;, from our manual</li>
-          <li class="flex gap-3"><span class="mt-2.5 w-1.5 h-1.5 shrink-0 rounded-full bg-[var(--color-amber)]" aria-hidden="true"></span>It can't change anything: you stay in control</li>
-        </ul>
-        <a href="/en/manual/gedekt-ai" class="inline-block mt-6 font-semibold text-[var(--color-forest)] underline underline-offset-4">How to use Gedekt AI</a>
-      </div>
-      <div><GedektAiDemo lang="en" /></div>
-    </div>
-  </section>
 
-  <!-- FAQ: search, categories and a one-at-a-time accordion -->
-  <PricingFaq
+  <!-- FAQ and Gedekt AI example in one chat with topic tabs -->
+  <PricingChat
     lang="en"
     items={faq}
     cats={[

@@ -1,0 +1,303 @@
+---
+// One chat for the pricing pages: the FAQ and the Gedekt AI example together, one question at a time.
+// Tabs pick a topic. The next question of that topic types itself into the input bar; when it is
+// finished the send arrow lights up, pressing it sends the question, Gedekt types the answer and the
+// next question is loaded. When a topic has no questions left, the input bar turns into a WhatsApp
+// link. In the "Gedekt AI" tab the example questions with demo data (src/data/gedekt-ai-demo.ts) sit
+// next to the FAQ entries about Gedekt AI. The answers are only added by the script, so a <noscript>
+// list keeps them in the HTML.
+import { contact } from "../data/contact";
+import { aiDemo } from "../data/gedekt-ai-demo";
+import { whatsappPath } from "../data/whatsapp-icon";
+
+interface Item {
+  q: string;
+  a: string;
+  cat: string;
+}
+interface Props {
+  items: Item[];
+  cats: { key: string; label: string }[];
+  lang: "nl" | "en";
+}
+const { items, cats, lang } = Astro.props;
+const ai = aiDemo[lang];
+
+const t = {
+  nl: {
+    eyebrow: "Veelgestelde vragen",
+    title: "Vraag het gewoon",
+    text: "Kies een onderwerp en druk op de pijl om de vraag te versturen. Staat jouw vraag er niet bij?",
+    textLink: "Stuur ons een berichtje.",
+    hello: "Hoi! Waar ben je benieuwd naar? Kies een onderwerp en druk op de pijl.",
+    clear: "Gesprek wissen",
+    thinking: "Aan het typen…",
+    empty: "Dat waren alle vragen over dit onderwerp. Staat jouw vraag er niet bij? Stel hem gerust via WhatsApp.",
+    send: "Verstuur",
+    askCta: "Stel je eigen vraag via WhatsApp",
+    wa: "Hoi! Ik heb een vraag over de prijzen van Gedekt.",
+    tabs: "Onderwerpen",
+  },
+  en: {
+    eyebrow: "FAQ",
+    title: "Just ask",
+    text: "Pick a topic and press the arrow to send the question. Not on the list?",
+    textLink: "Send us a message.",
+    hello: "Hi! What are you curious about? Pick a topic and press the arrow.",
+    clear: "Clear chat",
+    thinking: "Typing…",
+    empty: "That was every question on this topic. Not on the list? Feel free to ask us on WhatsApp.",
+    send: "Send",
+    askCta: "Ask your own question on WhatsApp",
+    wa: "Hi! I have a question about Gedekt's pricing.",
+    tabs: "Topics",
+  },
+}[lang];
+
+const waUrl = `https://wa.me/${contact.phone.replace(/\D/g, "")}?text=${encodeURIComponent(t.wa)}`;
+// the Gedekt AI tab comes first (its example questions are always there), then the page's order
+const tabs = [...cats.filter((c) => c.key === "ai"), ...cats.filter((c) => c.key !== "ai" && items.some((i) => i.cat === c.key))];
+
+// every question in the chat; in the "ai" tab the example questions (demo answers) come first, then the FAQ entries about Gedekt AI
+const all = [
+  ...ai.qa.map((i) => ({ cat: "ai", q: i.q, lines: i.a, demo: true })),
+  ...items.map((i) => ({ cat: i.cat, q: i.q, lines: [i.a], demo: false })),
+];
+const data = { all, thinking: t.thinking, empty: t.empty, hello: t.hello };
+---
+
+<section id="gedekt-ai" class="bg-[var(--color-cream)] py-20 px-6 lg:px-8" data-pchat>
+  <div class="max-w-6xl mx-auto grid lg:grid-cols-[22rem_1fr] gap-10 lg:gap-16 items-start">
+    <div class="lg:sticky lg:top-28 text-center lg:text-left">
+      <p data-reveal class="text-[var(--color-amber)] font-semibold text-sm uppercase tracking-widest mb-3">{t.eyebrow}</p>
+      <h2 data-reveal style="--d:80ms" class="font-display font-bold text-3xl md:text-4xl text-[var(--color-forest)] leading-tight mb-4">{t.title}</h2>
+      <p data-reveal style="--d:120ms" class="text-[var(--color-stone)] leading-relaxed">{t.text} <a href={waUrl} target="_blank" rel="noopener" class="pchat-link">{t.textLink}</a></p>
+    </div>
+
+    <div class="pchat" data-reveal style="--d:120ms">
+      <div class="pchat-head">
+        <span class="pchat-av">G</span>
+        <span class="pchat-who"><b>Gedekt AI</b></span>
+        <button type="button" class="pchat-clear" data-clear hidden>{t.clear}</button>
+      </div>
+      <div class="pchat-tabs" role="tablist" aria-label={t.tabs}>
+        {tabs.map((c, n) => <button type="button" role="tab" data-cat={c.key} class:list={["pchat-tab", n === 0 && "is-on"]} aria-selected={n === 0}>{c.label}</button>)}
+      </div>
+      <div class="pchat-body" data-body role="log" aria-live="polite">
+        <div class="bub in">{t.hello}</div>
+      </div>
+
+      <!-- WhatsApp-style input bar: the question types itself, the arrow sends it -->
+      <div class="pchat-bar" data-composer>
+        <div class="pchat-input" data-input role="textbox" aria-readonly="true" tabindex="0"><span data-typed></span><i class="pchat-caret"></i></div>
+        <a href={waUrl} target="_blank" rel="noopener" class="pchat-wa" data-wa hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={whatsappPath} /></svg>
+        {t.askCta}
+      </a>
+        <button type="button" class="pchat-send" data-send disabled aria-label={t.send}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 22 12 3.4 3.6 3.3 10.1 16 12 3.3 13.9z" /></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline type="application/json" data-pchat-data set:html={JSON.stringify(data)} />
+  <noscript>
+    <dl class="max-w-3xl mx-auto mt-10 text-[var(--color-charcoal)]">
+      {items.map((i) => (
+        <>
+          <dt class="font-bold mt-4">{i.q}</dt>
+          <dd>{i.a}</dd>
+        </>
+      ))}
+    </dl>
+  </noscript>
+</section>
+
+<style>
+  .pchat-link { color: var(--color-amber); font-weight: 600; text-decoration: underline; text-decoration-color: #fbbf24; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: color 0.2s; }
+  .pchat-link:hover { color: #b45309; }
+  .pchat { max-width: 32rem; width: 100%; margin-inline: auto; background: #efe9dd; border-radius: 22px; overflow: hidden; border: 1px solid #e3dccd; box-shadow: 0 30px 60px -30px rgba(17, 24, 39, 0.5); }
+  .pchat-head { display: flex; gap: 0.7rem; align-items: center; padding: 0.8rem 1rem; background: var(--color-forest); color: #fff; }
+  .pchat-av { width: 2.2rem; height: 2.2rem; flex: none; border-radius: 50%; background: #22342b; border: 2px solid #a9ae63; display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; }
+  .pchat-clear { margin-left: auto; font-size: 0.75rem; font-weight: 600; color: rgba(255, 255, 255, 0.85); text-decoration: underline; text-underline-offset: 3px; }
+  .pchat-tabs { display: flex; flex-wrap: wrap; gap: 0.3rem; padding: 0.6rem 0.8rem; background: #e6dfcf; }
+  .pchat-tab { font-size: 0.8rem; font-weight: 600; padding: 0.35rem 0.85rem; border-radius: 999px; color: var(--color-forest); transition: background 0.2s, color 0.2s; }
+  .pchat-tab:hover { background: rgba(27, 67, 50, 0.1); }
+  .pchat-tab.is-on { background: var(--color-forest); color: #fff; }
+  .pchat-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; height: 22rem; overflow-y: auto; }
+  .pchat :global(.bub) { max-width: 88%; padding: 0.6rem 0.85rem; border-radius: 14px; font-size: 0.92rem; line-height: 1.5; animation: pc-in 0.3s ease both; }
+  .pchat :global(.bub.in) { background: #fff; align-self: flex-start; border-top-left-radius: 4px; color: var(--color-charcoal); }
+  .pchat :global(.bub.out) { background: #d9fdd3; align-self: flex-end; border-top-right-radius: 4px; color: #1f2937; }
+  .pchat :global(.bub.typing) { color: var(--color-stone); font-style: italic; animation: pc-in 0.3s ease both, pc-pulse 1.2s ease-in-out infinite; }
+  .pchat :global(.bub p + p) { margin-top: 0.3rem; animation: pc-in 0.3s ease both; }
+  .pchat :global(.bub p.item) { padding-left: 0.4rem; }
+
+  /* the input bar */
+  .pchat-bar { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.7rem 0.7rem; background: #f7f3ea; border-top: 1px solid #e3dccd; }
+  .pchat-input { flex: 1; min-height: 2.6rem; max-height: 6.5rem; overflow-y: auto; display: flex; align-items: center; flex-wrap: wrap; padding: 0.55rem 1rem; border-radius: 1.4rem; background: #fff; font-size: 0.92rem; line-height: 1.4; color: var(--color-charcoal); cursor: default; }
+  .pchat-input [data-typed] { white-space: pre-wrap; }
+  .pchat-caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 1px; background: #25d366; animation: pc-blink 1s steps(1) infinite; }
+  .pchat-send { flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; padding-left: 2px; background: #cfd5d0; color: #fff; transition: background 0.2s, transform 0.2s; }
+  .pchat-send:not(:disabled) { background: #25d366; cursor: pointer; animation: pc-ready 1.4s ease-in-out infinite; }
+  .pchat-send:not(:disabled):hover { background: #20bd5a; transform: scale(1.06); }
+  .pchat-wa { flex: 1; min-height: 2.6rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.55rem 1rem; border-radius: 1.4rem; background: #25d366; color: #fff; font-weight: 600; font-size: 0.88rem; line-height: 1.3; text-align: center; transition: background 0.2s; }
+  .pchat-wa:hover { background: #20bd5a; }
+  .pchat-wa[hidden], .pchat-input[hidden] { display: none; }
+  @keyframes pc-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+  @keyframes pc-pulse { 50% { opacity: 0.55; } }
+  @keyframes pc-blink { 50% { opacity: 0; } }
+  @keyframes pc-ready { 50% { box-shadow: 0 0 0 6px rgba(37, 211, 102, 0.25); } }
+  @media (prefers-reduced-motion: reduce) {
+    .pchat :global(.bub), .pchat :global(.bub p), .pchat-send, .pchat-caret { animation: none !important; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-pchat]").forEach((root) => {
+    const data = JSON.parse(root.querySelector("[data-pchat-data]")!.textContent!) as {
+      all: { cat: string; q: string; lines: string[]; demo: boolean }[];
+      thinking: string;
+      empty: string;
+      hello: string;
+    };
+    const body = root.querySelector<HTMLElement>("[data-body]")!;
+    const input = root.querySelector<HTMLElement>("[data-input]")!;
+    const typed = root.querySelector<HTMLElement>("[data-typed]")!;
+    const send = root.querySelector<HTMLButtonElement>("[data-send]")!;
+    const wa = root.querySelector<HTMLElement>("[data-wa]")!;
+    const clear = root.querySelector<HTMLButtonElement>("[data-clear]")!;
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>(".pchat-tab")];
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
+    const done = new Set<number>();
+    const announced = new Set<string>(); // topics whose "that was every question" bubble is already in the chat
+    let cat = tabs[0]?.dataset.cat ?? "";
+    let current = -1; // the question in the input bar
+    let ready = false; // typing finished, the arrow is live
+    let busy = false; // an answer is being written
+    let run = 0; // bumps on "clear" so an answer in progress stops
+    let typing = 0; // bumps whenever the input bar is reloaded so an old typing run stops
+
+    const toBottom = () => body.scrollTo({ top: body.scrollHeight, behavior: reduce ? "instant" : "smooth" });
+    const bubble = (cls: string, text = "") => {
+      const el = document.createElement("div");
+      el.className = `bub ${cls}`;
+      el.textContent = text;
+      body.appendChild(el);
+      toBottom();
+      return el;
+    };
+
+    // put the topic's next unanswered question into the input bar, typed out letter by letter
+    async function loadNext() {
+      const mine = ++typing;
+      current = -1;
+      ready = false;
+      send.disabled = true;
+      typed.textContent = "";
+      const i = data.all.findIndex((item, k) => item.cat === cat && !done.has(k));
+      if (i === -1) {
+        input.hidden = true;
+        wa.hidden = false;
+        if (!announced.has(cat)) {
+          announced.add(cat);
+          bubble("in", data.empty);
+        }
+        return;
+      }
+      input.hidden = false;
+      wa.hidden = true;
+      current = i;
+      await wait(500);
+      for (const ch of data.all[i].q) {
+        if (mine !== typing) return;
+        typed.textContent += ch;
+        await wait(26);
+      }
+      if (mine !== typing) return;
+      ready = true;
+      send.disabled = false;
+    }
+
+    function pick(next: string) {
+      cat = next;
+      tabs.forEach((t) => {
+        t.classList.toggle("is-on", t.dataset.cat === cat);
+        t.setAttribute("aria-selected", String(t.dataset.cat === cat));
+      });
+      if (!busy) loadNext();
+    }
+
+    async function sendQuestion() {
+      if (!ready || busy) return;
+      const i = current;
+      const item = data.all[i];
+      busy = true;
+      ready = false;
+      send.disabled = true;
+      typing++; // stops any typing still going
+      done.add(i);
+      typed.textContent = "";
+      clear.hidden = false;
+      const mine = run;
+      bubble("out", item.q);
+      await wait(350);
+      const answer = bubble("in typing", data.thinking);
+      await wait(item.demo ? 1000 : 700);
+      if (mine !== run) return;
+      answer.classList.remove("typing");
+      answer.textContent = "";
+      for (const line of item.lines) {
+        if (mine !== run) return;
+        const p = document.createElement("p");
+        p.textContent = line;
+        if (/^(•|\d\.)/.test(line)) p.className = "item";
+        answer.appendChild(p);
+        toBottom();
+        if (item.lines.length > 1) await wait(260);
+      }
+      busy = false;
+      await wait(500);
+      if (mine === run) loadNext();
+    }
+
+    // tapping the bar while it is still typing shows the whole question at once
+    input.addEventListener("click", () => {
+      if (current === -1 || ready || busy) return;
+      typing++;
+      typed.textContent = data.all[current].q;
+      ready = true;
+      send.disabled = false;
+    });
+    send.addEventListener("click", sendQuestion);
+    tabs.forEach((t) => t.addEventListener("click", () => pick(t.dataset.cat!)));
+    clear.addEventListener("click", () => {
+      run++;
+      busy = false;
+      done.clear();
+      announced.clear();
+      body.textContent = "";
+      bubble("in", data.hello);
+      clear.hidden = true;
+      loadNext();
+    });
+
+    // start when the chat comes into view, so the first question types out in front of the visitor
+    // (a link to #gedekt-ai opens the Gedekt AI tab)
+    if (location.hash === "#gedekt-ai" && tabs.some((t) => t.dataset.cat === "ai")) cat = "ai";
+    tabs.forEach((t) => {
+      t.classList.toggle("is-on", t.dataset.cat === cat);
+      t.setAttribute("aria-selected", String(t.dataset.cat === cat));
+    });
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        loadNext();
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(root.querySelector(".pchat")!);
+  });
+</script>

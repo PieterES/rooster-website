@@ -1,0 +1,51 @@
+---
+// A strip of counters with real totals from the app. It stays hidden until the numbers have loaded
+// and is never shown with made-up values: if the request fails, the strip simply doesn't appear.
+import { stats, STATS_API } from "../data/stats";
+interface Props {
+  lang?: "nl" | "en";
+}
+const { lang = "nl" } = Astro.props;
+const locale = lang === "nl" ? "nl-NL" : "en-GB";
+---
+
+<section class="bg-[#22342B] py-14 px-6 lg:px-8" data-stats data-api={STATS_API} data-locale={locale} hidden>
+  <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
+    {stats.map((s) => (
+      <div>
+        <p class="font-display font-bold text-4xl md:text-5xl text-[#FBBF24] tabular-nums" data-count data-key={s.key}>0</p>
+        <p class="mt-2 text-sm md:text-base text-white/80">{lang === "nl" ? s.nl : s.en}</p>
+      </div>
+    ))}
+  </div>
+  <p class="mt-8 text-center text-xs text-white/40" data-fake hidden>Voorbeeldcijfers, alleen zichtbaar in de dev-server</p>
+</section>
+
+<script>
+  import { countUp } from "../scripts/countUp";
+  document.querySelectorAll<HTMLElement>("[data-stats]").forEach(async (box) => {
+    try {
+      // `npm run dev` shows made-up numbers so the strip can be looked at; a build always fetches the real ones
+      const fake = import.meta.env.DEV;
+      let data: Record<string, number> = { roosters: 1240, shifts: 58300, hours: 3150, swaps: 4720 };
+      if (!fake) {
+        const res = await fetch(box.dataset.api!);
+        if (!res.ok) return;
+        data = (await res.json()) as Record<string, number>;
+      } else {
+        box.querySelector<HTMLElement>("[data-fake]")!.hidden = false;
+      }
+      const els = [...box.querySelectorAll<HTMLElement>("[data-count]")];
+      if (!els.every((el) => Number.isFinite(data[el.dataset.key!]))) return;
+      const fmt = new Intl.NumberFormat(box.dataset.locale);
+      box.hidden = false;
+      els.forEach((el) => {
+        const value = data[el.dataset.key!];
+        el.textContent = fmt.format(value);
+        countUp(el, value, (n) => fmt.format(Math.round(n)));
+      });
+    } catch {
+      // the app can't be reached: leave the strip hidden
+    }
+  });
+</script>
