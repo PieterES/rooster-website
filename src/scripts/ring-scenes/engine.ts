@@ -10,6 +10,11 @@ const loaders: Record<string, () => Promise<{ default: SceneDef }>> = {
   "e-beschikbaar": () => import("./employee-beschikbaar"),
   "e-ruilen": () => import("./employee-ruilen"),
   "e-klokken": () => import("./employee-klokken"),
+  "a-vandaag": () => import("./admin-overzicht"),
+  "a-verzoeken": () => import("./admin-verzoeken"),
+  "a-medewerkers": () => import("./admin-medewerkers"),
+  "a-uren": () => import("./admin-uren"),
+  "a-instellingen": () => import("./admin-instellingen"),
 };
 
 export const hasScene = (id: string) => id in loaders;

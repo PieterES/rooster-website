@@ -96,6 +96,8 @@ const def: SceneDef = {
     const ctr = (el: HTMLElement, root: HTMLElement) => { const p = topIn(el, root); return { x: p.x + el.offsetWidth / 2, y: p.y + el.offsetHeight / 2 }; };
     // measure with the growing blocks open: the today row (height, position) and the page's scroll range
     const view = scroll.clientHeight;
+    noteTxt.textContent = `${nl ? "Uitgeklokt om" : "Clocked out at"} 23:04.`; // measured with its text in, or it comes out too short
+    delete (noteTxt as HTMLElement & { _v?: string })._v;
     const grows = [today, pend, note];
     grows.forEach((g) => (g.style.height = "auto"));
     const todayH = today.offsetHeight, pendH = pend.offsetHeight, noteH = note.offsetHeight;
