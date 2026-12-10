@@ -43,9 +43,10 @@ const beats = [
     <div class="relative flex flex-col items-center md:col-start-2 md:row-start-1 md:row-span-2">
       <div class="hm-phone-glow" aria-hidden="true"></div>
       <div class="hm-phone" data-hm-phone>
-        <!-- two stacked videos so one clip can fade into the next -->
-        <video data-hm-video class="is-front" muted playsinline preload="metadata" poster={`/videos/build-sluitdiensten-start-${lang}.jpg`} aria-label={t("Een aanvraag voor een eigen pagina wordt in de app getypt, gebouwd en staat even later in de app", "A request for your own page is typed in the app, built, and shortly after it is in the app")}></video>
-        <video data-hm-video muted playsinline preload="auto" aria-hidden="true"></video>
+        <!-- the story is a live screen drawn by the browser (src/scripts/hero-phone); the still under it is its first frame -->
+        <div class="hm-screen" data-hm-screen role="img" aria-label={t("Een aanvraag voor een eigen pagina wordt in de app getypt, gebouwd en staat even later in de app", "A request for your own page is typed in the app, built, and shortly after it is in the app")}>
+          <img class="hm-poster" src={`/videos/build-sluitdiensten-start-${lang}.jpg`} alt="" width="852" height="1902" fetchpriority="high" decoding="async" />
+        </div>
       </div>
       <!-- one dash per text below -->
       <div class="mt-5 flex gap-2" data-dashes>
@@ -87,135 +88,8 @@ const beats = [
 </section>
 
 <script>
-  const hero = document.querySelector<HTMLElement>("[data-hm-hero]");
-  const lang = hero?.dataset.lang ?? "nl";
-  const vids = [...(hero?.querySelectorAll<HTMLVideoElement>("[data-hm-video]") ?? [])];
-  if (hero && vids.length === 2) {
-    const names = ["build-sluitdiensten", "build-weer", "build-look"];
-    const FEAT = 2; // last shift (reduced motion shows this one)
-    const cuts = [[0, 5.2, 9.6], [0, 6.3, 10.3], [0, 5.8, 10.4]]; // per clip: seconds where typing, building and "ready" start
-    const starts = [0, 1.25, 1.25]; // seconds to skip at the start of each clip
-    const FADE = 700; // ms, crossfade between clips
-    const beatEls = hero.querySelectorAll<HTMLElement>("[data-beat]");
-    const lows = hero.querySelectorAll<HTMLElement>("[data-low]");
-    const dashes = hero.querySelectorAll<HTMLElement>("[data-dashes] [data-i]");
-    const phone = hero.querySelector<HTMLElement>("[data-hm-phone]")!;
-    const ext = vids[0].canPlayType("video/webm") ? "webm" : "mp4";
-    const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
-    const loaded = [0, 1]; // which clip each video element holds
-    let clip = 0; // the shift on screen
-    let front = 0; // index of the front video
-    let beat = -1;
-    let fading = false;
-
-    const load = (v: number, i: number) => {
-      loaded[v] = i;
-      vids[v].src = `/videos/${names[i]}-${lang}.${ext}`;
-      vids[v].load();
-    };
-    const setBeat = (b: number) => {
-      if (b === beat) return;
-      beat = b;
-      phone.classList.toggle("is-ready", b === 2); // glow once the app is "ready"
-      beatEls.forEach((el, i) => {
-        el.classList.toggle("is-on", i === b);
-        el.classList.toggle("is-past", i < b);
-      });
-    };
-    // Text for the shift that just started: the text below follows the clip and the steps above start again at the first one.
-    const showText = () => {
-      beat = -1;
-      lows.forEach((el, i) => el.classList.toggle("is-on", i === clip));
-      dashes.forEach((d) => d.classList.toggle("is-on", Number(d.dataset.i) === clip));
-      setBeat(0);
-    };
-
-    // Fade the target clip in over the current one, then preload the clip after it on the old video.
-    const crossfade = (target = (clip + 1) % names.length) => {
-      if (fading) return;
-      fading = true;
-      const old = front;
-      const next = 1 - front;
-      let seeked = false;
-      const go = () => {
-        // These clips open on the roster page for a second; start on the "Hulp" page instead.
-        const start = starts[target];
-        if (start > 0 && !seeked) {
-          const again = () => { if (seeked) return; seeked = true; go(); };
-          vids[next].currentTime = start;
-          vids[next].addEventListener("seeked", again, { once: true });
-          setTimeout(again, 500); // in case "seeked" never fires
-          return;
-        }
-        if (start === 0) vids[next].currentTime = 0;
-        vids[next].play().catch(() => {});
-        vids[next].classList.add("is-front");
-        vids[old].classList.remove("is-front");
-        front = next;
-        clip = target;
-        showText();
-        setTimeout(() => {
-          vids[old].pause();
-          load(old, (clip + 1) % names.length);
-          fading = false;
-        }, FADE + 100);
-      };
-      if (loaded[next] === target) go();
-      else {
-        load(next, target);
-        vids[next].addEventListener("loadeddata", go, { once: true });
-      }
-    };
-
-    vids.forEach((v, idx) => {
-      v.addEventListener("timeupdate", () => {
-        if (idx !== front) return;
-        const t = v.currentTime;
-        const c = cuts[clip];
-        setBeat(t >= c[2] ? 2 : t >= c[1] ? 1 : 0);
-        if (v.duration && v.duration - t < 0.8) crossfade(); // start fading before the clip ends
-      });
-      v.addEventListener("ended", () => idx === front && crossfade());
-    });
-
-    dashes.forEach((d) => d.addEventListener("click", () => Number(d.dataset.i) !== clip && crossfade(Number(d.dataset.i))));
-
-    // Swipe the text (or the phone) left/right to change shift.
-    let sx = 0;
-    let sy = 0;
-    [hero.querySelector<HTMLElement>("[data-swipe]")!, phone].forEach((el) => {
-      el.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-      el.addEventListener("touchend", (e) => {
-        const dx = e.changedTouches[0].clientX - sx;
-        if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(e.changedTouches[0].clientY - sy)) return;
-        crossfade((clip + (dx < 0 ? 1 : names.length - 1)) % names.length);
-      }, { passive: true });
-    });
-
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || saver) {
-      clip = FEAT; // no video: the finished screen as the poster, and the full text
-      vids[0].poster = `/videos/build-sluitdiensten-${lang}.jpg`;
-      showText();
-      setBeat(2);
-    } else {
-      load(0, 0);
-      load(1, 1);
-      // Hold the first frame for a second so the first screen can be seen before the typing starts.
-      let held = true;
-      let visible = false;
-      setTimeout(() => {
-        held = false;
-        if (visible) vids[front].play().catch(() => {});
-      }, 1000);
-      new IntersectionObserver(([e]) => {
-        visible = e.isIntersecting;
-        const v = vids[front];
-        if (visible) {
-          if (!held) v.play().catch(() => {});
-        } else v.pause();
-      }, { threshold: 0.2 }).observe(hero);
-    }
-  }
+  import { initHeroPhone } from "../scripts/hero-phone";
+  initHeroPhone();
 </script>
 
 <style>
@@ -334,18 +208,25 @@ const beats = [
     box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.6), 0 0 0 1.5px rgba(255, 255, 255, 0.14) inset, 0 0 0 1px #000;
     transition: box-shadow 0.8s ease;
   }
-  .hm-phone video {
+  .hm-screen {
     position: absolute;
     inset: 8px;
-    width: calc(100% - 16px);
-    height: calc(100% - 16px);
-    object-fit: cover;
     border-radius: 27px;
+    overflow: hidden;
     background: #fafaf7;
+  }
+  .hm-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hm-screen :global(.hp-scr) {
     opacity: 0;
     transition: opacity 0.7s ease;
   }
-  .hm-phone video.is-front {
+  .hm-screen :global(.hp-scr.is-front) {
     opacity: 1;
   }
   .hm-phone.is-ready {
