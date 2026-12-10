@@ -3,10 +3,11 @@
 import { adminNav, camKeys } from "./admin-kit";
 import { ease, pointerLayer, prog, setText, type Lang, type SceneDef, type SceneRuntime } from "./kit";
 
-const DUR = 12.6; // scene time
+const DUR = 14.0; // scene time
 const S = 1.4;
 const K = 1.15;
-const T = { lapse0: 1.0, lapse1: 6.0, week: 7.0, panel: 8.8, clickWeek: 7.6, clickPanel: 10.4 };
+const T = { lapse0: 1.0, lapse1: 6.0, panel: 5.0, week: 6.4, clickDay: 8.4, scroll0: 8.7, scroll1: 9.7, detail0: 8.7 };
+const SCROLL = 300; // the page scrolls down so the day under the week is in view
 const START = 10 * 60; // the time-lapse runs from 10:00 ...
 const END = 21 * 60 + 30; // ... to 21:30
 
@@ -40,6 +41,7 @@ function html(lang: Lang) {
   const t = (a: string, b: string) => (nl ? a : b);
   const days = nl ? ["ma", "di", "wo", "do", "vr", "za", "zo"] : ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
   let h = adminNav(lang, "today", 10);
+  let cards = "";
 
   // main card
   let c = `<div class="abs p-kick" style="left:22px;top:19px">◆ ${t("Op de vloer", "On the floor")}</div>
@@ -65,22 +67,34 @@ function html(lang: Lang) {
     });
   });
   c += `<div class="abs o-now" data-nowline style="left:${xOf(START)}px;top:125px;height:365px"></div><div class="abs o-nowlab" data-nowlab style="left:${xOf(START)}px;top:126px">${t("nu", "now")} 10:00</div>`;
-  h += `<div class="abs p-card" style="left:24px;top:74px;width:1030px;height:512px">${c}</div>`;
+  cards += `<div class="abs p-card" style="left:24px;top:74px;width:1030px;height:512px">${c}</div>`;
 
   // the week
   let w = `<div class="abs p-caps" style="left:22px;top:24px">${t("Deze week", "This week")}</div>
     <div class="abs" style="right:22px;top:23px;font-size:12.5px;color:var(--ink2)">${t("week 47, 16 t/m 22 november", "week 47, 16 to 22 November")}</div>
     <div class="abs" style="left:22px;top:43px;width:988px;height:2px;background:var(--ink)"></div>`;
   days.forEach((d, i) => {
-    w += `<div class="abs o-day" style="left:${22 + i * 141}px;top:52px;width:141px;height:100px"><b>${i === 3 ? '<i style="display:inline-block;width:7px;height:7px;background:#c9a227;transform:rotate(45deg);margin-right:7px;vertical-align:2px"></i>' : ""}${d} <span>${16 + i}</span></b>
+    w += `<div class="abs o-day o-dcol" data-dcol="${i}" style="left:${22 + i * 141}px;top:52px;width:141px;height:100px"><b>${i === 3 ? '<i style="display:inline-block;width:7px;height:7px;background:#c9a227;transform:rotate(45deg);margin-right:7px;vertical-align:2px"></i>' : ""}${d} <span>${16 + i}</span></b>
       ${[0, 1, 2].map((dp) => `<div class="o-seg" style="--dc:${DC[dp]};margin-top:${dp === 0 ? 9 : 0}px"><i></i><div>${Array.from({ length: WEEK[dp][i][0] }, (_, sgi) => `<u data-seg="${i}-${dp}-${sgi}"></u>`).join("")}${WEEK[dp][i][1] ? `<u class="open" data-seg="${i}-${dp}-o" style="transform:none;opacity:0"></u>` : ""}</div></div>`).join("")}
       <div class="o-cov${i === 4 || i === 6 ? " r" : ""}" data-cov="${i}" style="margin-top:14px;opacity:0">${i === 4 || i === 6 ? t("1 open", "1 open") : t("gedekt", "covered")}</div></div>`;
   });
-  h += `<div class="abs p-card" style="left:24px;top:607px;width:1030px;height:181px">${w}</div>`;
+  // the day that opens under the week: the shifts per department with who is on them, and who is free or cannot
+  const F: [string, string, string, string][][] = [
+    [["12:00–18:00", "Middag", "Bartender", "Mila Pietersen"], ["17:00–23:30", "Avond", "Barchef", "Thomas Bakker"], ["21:30–01:00", "Sluit", "Bartender", "Lisa Kuiper"]],
+    [["11:00–15:30", "Lunch", "Ober", "Anna Visser"], ["14:30–20:00", "Middag", "Ober", ""], ["17:00–23:00", "Diner", "Hoofdober", "Sophie Janssen"]],
+    [["08:00–14:00", "Prep", "Kok", "Joost Hendriks"], ["10:30–16:00", "Lunch", "Sous-Chef", "Daan Smits"], ["17:00–22:30", "Diner", "Chef de Cuisine", "Emma de Wit"]],
+  ];
+  const det = `<div class="abs" data-detail style="left:22px;top:186px;width:988px;opacity:0">
+    <div style="display:flex;align-items:baseline;gap:16px"><span class="o-det-h">${t("Vrijdag 20 november", "Friday 20 November")}</span><span style="font-size:14.5px">${t("8 mensen werken. 1 dienst is nog open.", "8 people work. 1 shift is still open.")}</span><span style="margin-left:auto;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:2px">${t("Naar het rooster", "To schedule")}</span></div>
+    <div class="o-det-grid">${F.map((g, gi) => `<div style="--dc:${DC[gi]}"><div class="o-det-dept"><i></i>${DEPT[gi]}<em>${g.filter((r) => r[3]).length} ${t("van", "of")} ${g.length}</em></div>${g.map((r, ri) => `<div class="o-det-row" data-drow="${gi * 3 + ri}"><div><small>${r[0]}</small><span>${r[1]}, ${r[2]}</span></div>${r[3] ? `<b>${r[3]}</b>` : `<b class="open">open</b>`}</div>`).join("")}</div>`).join("")}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:14px;border-top:1px solid var(--ink2);padding-top:10px">
+      <div><div class="p-caps" style="color:var(--ink2)">${t("Vrij en beschikbaar", "Free and available")}</div><p style="font-size:14.5px;margin-top:4px">Vera Hoekstra, Milan Peters</p></div>
+      <div><div class="p-caps" style="color:var(--ink2)">${t("Kan niet deze dag", "Cannot this day")}</div><p style="font-size:14.5px;margin-top:4px">Jesse Bos, Roos Vermeer</p></div></div></div>`;
+  cards += `<div class="abs p-card" data-weekcard style="left:24px;top:607px;width:1030px;height:181px">${w}${det}</div>`;
 
   // the panel on the right
   const q = (label: string, sub: string, n: number, i: number) => `<div class="o-q">${sub ? `<div>${label}<span>${sub}</span></div>` : label}<i data-q="${i}" data-n="${n}">0</i></div>`;
-  h += `<div class="abs p-card" style="left:1069px;top:74px;width:307px;height:596px;padding:19px 20px"><div data-panel>
+  cards += `<div class="abs p-card" style="left:1069px;top:74px;width:307px;height:596px;padding:19px 20px"><div data-panel>
     <div class="o-sec" style="padding-top:0">${t("Wacht op jou", "Waiting on you")}<u>${t("Alle 10", "All 10")}</u></div>
     ${q(t("Claims op open diensten", "Claims on open shifts"), t("wachten op je goedkeuring", "waiting for your approval"), 4, 0)}${q(t("Ruilverzoeken", "Swap requests"), t("collega's zijn het eens, jij beslist", "colleagues agreed, you decide"), 4, 1)}${q(t("Vakantieverzoeken", "Leave requests"), "", 1, 2)}${q(t("Urencorrecties", "Hours corrections"), "", 1, 3)}
     <div class="o-sec" style="margin-top:34px">${t("Open deze week", "Open this week")}<u>${t("Naar rooster", "To schedule")}</u></div>
@@ -92,6 +106,7 @@ function html(lang: Lang) {
     <div class="o-sec" style="margin-top:34px">${t("Jarig", "Birthday")}</div>
     <div class="o-open" style="border-bottom:0"><b style="font-weight:600">Bram Willems</b><span>${t("za 21 nov", "Sat 21 Nov")}</span></div>
   </div></div>`;
+  h += `<div class="abs" style="left:0;top:62px;width:1400px;height:813px;overflow:hidden"><div class="abs" data-page style="left:0;top:-62px;width:1400px;height:1300px">${cards}</div></div>`;
   return h;
 }
 
@@ -105,11 +120,13 @@ const def: SceneDef = {
     [-9, 700, 437, 0],
     [-1.0, 700, 437, 0], // the start is the still: the whole screen
     [1.0, 640, 330, 1], // the timeline
-    [6.2, 640, 330, 1],
-    [7.4, 540, 690, 1], // this week's cover
-    [8.8, 540, 690, 1],
-    [9.9, 1180, 330, 1], // what waits for the manager
-    [11.8, 1180, 330, 1],
+    [6.0, 640, 330, 1],
+    [7.2, 540, 690, 1], // this week's cover
+    [8.5, 540, 690, 1],
+    [9.7, 330, 560, 1], // the day that opens under the week: Bar, then Bediening, then Keuken
+    [10.9, 700, 560, 1],
+    [12.0, 880, 560, 1],
+    [DUR - 0.2, 880, 560, 1],
     [DUR, 700, 437, 0],
   ]),
   create(stage, lang): SceneRuntime {
@@ -120,12 +137,13 @@ const def: SceneDef = {
     const time = q("[data-time]"), n0 = q("[data-n0]"), n1 = q("[data-n1]"), nowLine = q("[data-nowline]"), nowLab = q("[data-nowlab]");
     const bars = SHIFTS.map((_, k) => q(`[data-bar="${k}"]`));
     const segs = qa("[data-seg]"), covs = qa("[data-cov]"), badges = qa("[data-q]"), panel = q("[data-panel]");
+    const page = q("[data-page]"), weekCard = q("[data-weekcard]"), detail = q("[data-detail]"), dcols = qa("[data-dcol]"), drows = qa("[data-drow]");
+    const detH = detail.offsetHeight;
 
     const pointer = pointerLayer(stage, [760, 300], [
       { t0: 0.6, t1: 1.4, x: 700, y: 262 },
-      { t0: 6.4, t1: 7.5, x: 24 + 22 + 4 * 141 + 40, y: 607 + 52 + 100 },
-      { t0: 9.2, t1: 10.3, x: 1069 + 120, y: 74 + 19 + 48 },
-    ], [T.clickWeek, T.clickPanel]);
+      { t0: 7.0, t1: 8.3, x: 24 + 22 + 4 * 141 + 60, y: 607 + 52 + 40 }, // Friday in the week
+    ], [T.clickDay]);
     // a bar's text: scheduled, clocked in, or done
     const barState = (s: Sh, now: number) => (s.outAt !== undefined && now >= s.outAt ? "done" : now >= s.inAt ? "act" : "plan");
 
@@ -162,6 +180,14 @@ const def: SceneDef = {
           else u.style.transform = `scaleX(${k})`;
         });
         covs.forEach((e) => (e.style.opacity = String(ease(prog(t, T.week + Number(e.dataset.cov) * 0.14 + 0.35, T.week + Number(e.dataset.cov) * 0.14 + 0.7)))));
+
+        // a click on a day: the page scrolls down and the day opens under the week, the shifts per department with who is on them
+        page.style.transform = `translate3d(0,${-SCROLL * ease(prog(t, T.scroll0, T.scroll1))}px,0)`;
+        const dk = ease(prog(t, T.detail0, T.detail0 + 0.7));
+        weekCard.style.height = `${181 + (detH + 36) * dk}px`;
+        detail.style.opacity = String(ease(prog(t, T.detail0 + 0.2, T.detail0 + 0.7)));
+        dcols.forEach((e) => e.classList.toggle("sel", e.dataset.dcol === "4" && t >= T.clickDay));
+        drows.forEach((e, i) => { const k = ease(prog(t, T.detail0 + 0.5 + i * 0.1, T.detail0 + 1.0 + i * 0.1)); e.style.opacity = String(k); e.style.transform = `translateY(${(1 - k) * 8}px)`; });
 
         // what waits for the manager
         const pk = ease(prog(t, T.panel, T.panel + 0.6));

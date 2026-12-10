@@ -82,7 +82,7 @@ function html(lang: Lang) {
   // the panel on the right
   const det = (d: (typeof DETAIL)[number], k: number) => `<div class="abs a-layer" data-det="${k}" style="padding:20px;opacity:0;--dc:${DC[d.dept]}">
     <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><span class="p-caps" style="color:var(--dc)">${DEPT_NAME(d.dept)}</span><h2 class="rs-disp" style="font-size:26px;line-height:1.1;margin-top:2px">${d.name}</h2></div><span class="m-edit">${t("Bewerken", "Edit")}</span></div>
-    <div style="margin-top:16px">${[[t("Functie", "Function"), d.fn], ["Contract", nl ? d.contract[1] : d.contract[2]], [t("Max dagen", "Max days"), nl ? d.maxDays : "none"], ["E-mail", d.email]].map(([l, v]) => `<div class="v-line"><span>${l}</span><b style="font-weight:500">${v}</b></div>`).join("")}</div>
+    <div style="margin-top:16px">${[[t("Functie", "Function"), d.fn], ["Contract", nl ? d.contract[1] : d.contract[2]], [t("Max dagen", "Max days"), nl ? d.maxDays : "none"], ["E-mail", d.email]].map(([l, v], i) => `<div class="v-line${i > 1 ? " opt" : ""}"><span>${l}</span><b style="font-weight:500">${v}</b></div>`).join("")}</div>
     <div class="o-sec" style="margin-top:22px;padding-bottom:5px">${t("Kan meestal", "Usually can")}<u style="font-weight:400">${t("vaste week", "usual week")}</u></div>
     <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px">${d.usual.map((c, i) => `<div class="m-day ${c ? "ok" : "no"}">${days[i]}</div>`).join("")}</div>
     <div class="opt"><div class="o-sec" style="margin-top:22px;padding-bottom:5px">${t("Deze week", "This week")}<u style="font-weight:400">${nl ? d.hours : d.hoursEn}</u></div>
