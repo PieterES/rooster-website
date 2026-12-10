@@ -22,8 +22,11 @@ export function track(keys: number[][], t: number): number[] {
   const u = (t - k1[0]) / h, u2 = u * u, u3 = u2 * u;
   const h00 = 2 * u3 - 3 * u2 + 1, h10 = u3 - 2 * u2 + u, h01 = -2 * u3 + 3 * u2, h11 = u3 - u2;
   return k1.slice(1).map((_, j) => {
-    const m1 = ((k2[j + 1] - k0[j + 1]) / Math.max(1e-6, k2[0] - k0[0])) * h;
-    const m2 = ((k3[j + 1] - k1[j + 1]) / Math.max(1e-6, k3[0] - k1[0])) * h;
+    // flat tangents at holds and at turning points: no overshoot (a long hold must stay where it is)
+    const up = (k1[j + 1] - k0[j + 1]) * (k2[j + 1] - k1[j + 1]) > 0;
+    const down = (k2[j + 1] - k1[j + 1]) * (k3[j + 1] - k2[j + 1]) > 0;
+    const m1 = up ? ((k2[j + 1] - k0[j + 1]) / Math.max(1e-6, k2[0] - k0[0])) * h : 0;
+    const m2 = down ? ((k3[j + 1] - k1[j + 1]) / Math.max(1e-6, k3[0] - k1[0])) * h : 0;
     return h00 * k1[j + 1] + h10 * m1 + h01 * k2[j + 1] + h11 * m2;
   });
 }

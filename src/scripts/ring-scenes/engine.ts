@@ -38,13 +38,25 @@ export function mountScene(frame: HTMLElement, id: string, lang: Lang): { destro
     stage.style.height = `${def.h}px`;
     host.appendChild(stage);
     frame.appendChild(host);
-    const scene = def.create(stage, lang);
+    // Narrow cards zoom in with a camera; scenes with a side panel show it as a pop-up over the list there (stage.dataset.cam).
+    const narrow = () => host!.clientWidth > 0 && host!.clientWidth < 700;
+    let mode = narrow();
+    const make = () => {
+      stage.dataset.cam = mode ? "1" : "0";
+      stage.innerHTML = "";
+      return def.create(stage, lang);
+    };
+    let scene = make();
 
     let W = 0;
     let H = 0;
     ro = new ResizeObserver(() => {
       W = host!.clientWidth;
       H = host!.clientHeight;
+      if (W && narrow() !== mode) {
+        mode = narrow();
+        scene = make(); // the pop-up and the pointer's targets differ between the two layouts
+      }
     });
     ro.observe(host);
 

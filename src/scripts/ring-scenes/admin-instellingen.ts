@@ -1,12 +1,12 @@
-// Live scene "Instellingen": the admin's settings page (labels and layout from the app). Switches flip, a choice is
-// made in the "how much do you approve yourself" blocks and the input method is changed; everything is live at once.
+// Live scene "Instellingen": the admin's settings page (labels and layout from the app). The page scrolls slowly from the
+// top to the bottom past the sections; then one setting, the input method, is changed (it is live at once).
 import { adminNav, camKeys } from "./admin-kit";
 import { ease, pointerLayer, prog, type Lang, type SceneDef, type SceneRuntime } from "./kit";
 
-const DUR = 12.4;
+const DUR = 13.2;
 const S = 1.4;
 const K = 1.15;
-const T = { toggle: 2.4, seg1: 4.2, seg2: 6.0, scroll0: 6.5, scroll1: 7.5, select: 8.4, option: 9.6 };
+const T = { scroll0: 1.0, scroll1: 6.4, select: 8.6, option: 9.8 };
 
 type Ctl = { k: "tog"; on: boolean } | { k: "seg"; opts: string[]; sel: number } | { k: "sel"; val: string };
 interface Row { id: string; title: string; desc: string; y: number; h: number; ctl?: Ctl }
@@ -75,9 +75,10 @@ const def: SceneDef = {
   camera: camKeys(S, K, [
     [-9, 700, 437, 0],
     [-1.0, 700, 437, 0], // the start is the still: the whole screen
-    [1.0, 1060, 540, 1], // the switches and choices on the right
-    [8.0, 1060, 540, 1],
-    [10.8, 1060, 540, 1], // the input method comes up into view
+    [1.0, 640, 470, 1], // the settings' text, while the page scrolls
+    [6.4, 640, 470, 1],
+    [7.8, 1060, 700, 1], // over to the right: the input method
+    [11.0, 1060, 700, 1],
     [DUR, 700, 437, 0],
   ]),
   create(stage, lang): SceneRuntime {
@@ -101,30 +102,31 @@ const def: SceneDef = {
     menu.style.top = `${selBox.y - colY + sel.offsetHeight + 2}px`;
     menu.style.width = `${sel.offsetWidth}px`;
     // the page scrolls so that the input method comes up into view (never past the end of the content)
-    const S1 = Math.max(0, Math.min(pSel.y - 600, 70 + col.offsetHeight - 875 + 30));
+    const S1 = Math.max(0, 70 + col.offsetHeight - 875 + 30); // all the way down, to the end of the content
     const pOpt = { x: selBox.x + sel.offsetWidth / 2, y: selBox.y + sel.offsetHeight + 2 + 20 - S1 };
 
+    void pTog; void pSeg1; void pSeg2;
     const pointer = pointerLayer(stage, [760, 300], [
-      { t0: 1.4, t1: 2.3, x: pTog.x, y: pTog.y },
-      { t0: 3.2, t1: 4.1, x: pSeg1.x, y: pSeg1.y },
-      { t0: 5.0, t1: 5.9, x: pSeg2.x, y: pSeg2.y },
-      { t0: 7.4, t1: 8.3, x: pSel.x, y: pSel.y - S1 },
-      { t0: 8.9, t1: 9.5, x: pOpt.x, y: pOpt.y },
-    ], [T.toggle, T.seg1, T.seg2, T.select, T.option]);
+      { t0: 0.7, t1: 1.6, x: 700, y: 380 },
+      { t0: 3.0, t1: 4.2, x: 860, y: 520 },
+      { t0: 5.2, t1: 6.2, x: 640, y: 600 },
+      { t0: 7.8, t1: 8.5, x: pSel.x, y: pSel.y - S1 },
+      { t0: 9.2, t1: 9.7, x: pOpt.x, y: pOpt.y },
+    ], [T.select, T.option]);
 
     return {
       update(rt) {
         const t = Math.max(0, (rt - S) / K);
         col.style.transform = `translate3d(0,${-S1 * ease(prog(t, T.scroll0, T.scroll1))}px,0)`;
         togIds.forEach((id) => {
-          const on = id === "autovac" ? t >= T.toggle : initOn.has(id);
+          const on = initOn.has(id);
           const el = tog(id);
           el.classList.toggle("on", on);
           el.lastElementChild!.textContent = on ? (nl ? "Aan" : "On") : nl ? "Uit" : "Off";
           rowEl(id).classList.toggle("dim", !on);
         });
-        segs.claim.forEach((e, i) => e.classList.toggle("on", i === (t >= T.seg1 ? 1 : 0)));
-        segs.swap.forEach((e, i) => e.classList.toggle("on", i === (t >= T.seg2 ? 2 : 0)));
+        segs.claim.forEach((e, i) => e.classList.toggle("on", i === 0));
+        segs.swap.forEach((e, i) => e.classList.toggle("on", i === 0));
         const menuOn = t >= T.select && t < T.option + 0.2;
         menu.style.opacity = String(menuOn ? ease(prog(t, T.select, T.select + 0.2)) : 0);
         (sel.firstElementChild as HTMLElement).textContent = t >= T.option ? (nl ? "Tijdvak" : "Time window") : nl ? "Per dienst" : "Per shift";

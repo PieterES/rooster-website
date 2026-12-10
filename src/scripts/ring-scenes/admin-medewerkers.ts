@@ -82,13 +82,13 @@ function html(lang: Lang) {
   // the panel on the right
   const det = (d: (typeof DETAIL)[number], k: number) => `<div class="abs a-layer" data-det="${k}" style="padding:20px;opacity:0;--dc:${DC[d.dept]}">
     <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><span class="p-caps" style="color:var(--dc)">${DEPT_NAME(d.dept)}</span><h2 class="rs-disp" style="font-size:26px;line-height:1.1;margin-top:2px">${d.name}</h2></div><span class="m-edit">${t("Bewerken", "Edit")}</span></div>
-    <div style="margin-top:16px">${[[t("Functie", "Function"), d.fn], ["Contract", nl ? d.contract[1] : d.contract[2]], [t("Max dagen", "Max days"), nl ? d.maxDays : "none"], ["E-mail", d.email], ["Account", t("actief", "active")]].map(([l, v]) => `<div class="v-line"><span>${l}</span><b style="font-weight:500">${v}</b></div>`).join("")}</div>
+    <div style="margin-top:16px">${[[t("Functie", "Function"), d.fn], ["Contract", nl ? d.contract[1] : d.contract[2]], [t("Max dagen", "Max days"), nl ? d.maxDays : "none"], ["E-mail", d.email]].map(([l, v]) => `<div class="v-line"><span>${l}</span><b style="font-weight:500">${v}</b></div>`).join("")}</div>
     <div class="o-sec" style="margin-top:22px;padding-bottom:5px">${t("Kan meestal", "Usually can")}<u style="font-weight:400">${t("vaste week", "usual week")}</u></div>
     <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px">${d.usual.map((c, i) => `<div class="m-day ${c ? "ok" : "no"}">${days[i]}</div>`).join("")}</div>
-    <div class="o-sec" style="margin-top:22px;padding-bottom:5px">${t("Deze week", "This week")}<u style="font-weight:400">${nl ? d.hours : d.hoursEn}</u></div>
-    ${d.shifts.map(([a, b]) => `<div class="v-line" style="border-bottom-width:2px"><b style="font-weight:500">${a}</b><span style="color:var(--ink)">${b}</span></div>`).join("")}
+    <div class="opt"><div class="o-sec" style="margin-top:22px;padding-bottom:5px">${t("Deze week", "This week")}<u style="font-weight:400">${nl ? d.hours : d.hoursEn}</u></div>
+    ${d.shifts.map(([a, b]) => `<div class="v-line" style="border-bottom-width:2px"><b style="font-weight:500">${a}</b><span style="color:var(--ink)">${b}</span></div>`).join("")}</div>
   </div>`;
-  h += `<div class="abs p-card" style="left:1069px;top:74px;width:307px;height:700px"><p class="abs" data-none style="left:20px;top:20px;font-size:13px;color:var(--ink2)">${t("Geen medewerker gekozen.", "No employee selected.")}</p>${DETAIL.map(det).join("")}</div>`;
+  h += `<div class="abs p-card pn-m" data-pn style="left:1069px;top:74px;width:307px;height:700px"><p class="abs" data-none style="left:20px;top:20px;font-size:13px;color:var(--ink2)">${t("Geen medewerker gekozen.", "No employee selected.")}</p>${DETAIL.map(det).join("")}</div>`;
   return { html: h, tops };
 }
 const DEPT_NAME = (i: number) => TEAM[i].dept;
@@ -99,17 +99,12 @@ const def: SceneDef = {
   duration: S + DUR * K,
   zoomTarget: 0.6,
   maxZoom: 3,
+  // The camera stays on the list: on a narrow card the details pop up over it (see the .pn-m rule).
   camera: camKeys(S, K, [
     [-9, 700, 437, 0],
     [-1.0, 700, 437, 0], // the start is the still: the whole screen
-    [1.0, 560, 390, 1], // the list
-    [4.4, 560, 390, 1],
-    [5.4, 1150, 390, 1], // the panel with the person's details
-    [6.8, 1150, 390, 1],
-    [7.6, 560, 390, 1], // the next person
-    [8.4, 560, 390, 1],
-    [9.4, 1150, 390, 1],
-    [12.0, 1150, 390, 1],
+    [1.0, 360, 390, 1],
+    [DUR - 1.8, 360, 390, 1],
     [DUR, 700, 437, 0],
   ]),
   create(stage, lang): SceneRuntime {
@@ -117,6 +112,8 @@ const def: SceneDef = {
     stage.innerHTML = markup;
     const q = <E extends HTMLElement>(s: string) => stage.querySelector<E>(s)!;
     const qa = <E extends HTMLElement>(s: string) => [...stage.querySelectorAll<E>(s)];
+    const cam = stage.dataset.cam === "1";
+    const pn = q("[data-pn]");
     const col = q("[data-col]"), none = q("[data-none]");
     const dets = qa("[data-det]");
     const meters = qa("[data-meter]");
@@ -141,7 +138,8 @@ const def: SceneDef = {
           const at = k === 0 ? T.pick1 : T.pick2;
           d.style.opacity = String(on ? ease(prog(t, at, at + 0.35)) : 0);
         });
-        none.style.opacity = String(sel < 0 ? 1 : 0);
+        none.style.opacity = String(sel < 0 && !cam ? 1 : 0);
+        if (cam) { const pp = sel >= 0 ? ease(prog(t, sel === 0 ? T.pick1 : T.pick2, (sel === 0 ? T.pick1 : T.pick2) + 0.35)) : 0; pn.style.opacity = String(pp); pn.style.transform = `translateY(${(1 - pp) * 10}px) scale(${0.97 + 0.03 * pp})`; }
         pointer(t);
       },
     };

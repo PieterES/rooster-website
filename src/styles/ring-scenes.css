@@ -2620,3 +2620,37 @@
   background: #eef0dc;
   font-weight: 600;
 }
+
+
+/* ------------------------------------------------------------------ narrow cards: the side panel pops up over the list */
+.rs-stage[data-cam="1"] [data-pn] {
+  z-index: 60;
+  box-shadow: 8px 10px 0 rgba(27, 36, 48, 0.22), 0 0 0 1.5px var(--ink);
+  transform-origin: 50% 0;
+}
+.rs-stage[data-cam="1"] .opt {
+  display: none !important;
+}
+.rs-stage[data-cam="1"] .pn-v {
+  left: 400px !important;
+  top: 214px !important;
+  width: 270px !important;
+  height: 360px !important;
+}
+.rs-stage[data-cam="1"] .pn-m {
+  left: 390px !important;
+  top: 175px !important;
+  width: 250px !important;
+  height: 340px !important;
+}
+.rs-stage[data-cam="1"] .pn-u {
+  left: 410px !important;
+  top: 170px !important;
+  width: 260px !important;
+  height: 330px !important;
+}
+.rs-stage[data-cam="1"] .pn-v .a-layer,
+.rs-stage[data-cam="1"] .pn-m .a-layer,
+.rs-stage[data-cam="1"] .pn-u .a-layer {
+  padding: 16px !important;
+}

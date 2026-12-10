@@ -47,14 +47,14 @@ function html(lang: Lang, R: Row[]) {
 
   // right: the hours of the people involved, or the picked request
   const hoursHtml = HOURS.map(([n, v, lim, u], i) => `<div class="v-hr"><b>${n}</b><span data-hv="${i}" class="${v > lim ? "r" : ""}">${nl ? String(v).replace(".", ",") : v} / ${lim} ${u === "u" ? (nl ? "u" : "h") : nl ? "dagen" : "days"}</span><div class="v-tr"><i style="width:${Math.min(100, (v / lim) * 100)}%" class="${v > lim ? "r" : ""}"></i></div></div>`).join("");
-  h += `<div class="abs p-card" style="left:1069px;top:74px;width:307px;height:640px"><div class="abs a-layer" data-hours style="padding:22px 20px">
+  h += `<div class="abs p-card pn-v" data-pn style="left:1069px;top:74px;width:307px;height:640px"><div class="abs a-layer" data-hours style="padding:22px 20px">
       <div class="o-sec" style="padding-top:0">${t("Uren deze week", "Hours this week")}</div>${hoursHtml}</div>
     <div class="abs a-layer" data-detail style="padding:20px 20px;opacity:0">
       <div style="display:flex;justify-content:space-between;align-items:center"><span class="p-caps" data-dcap>Claim</span><span style="font-size:13px;font-weight:600;color:var(--ink2)">${t("Sluiten", "Close")} ×</span></div>
-      <p class="p-caps" style="margin-top:16px;color:var(--ink2)">${t("Dienst", "Shift")}</p>
+      <p class="p-caps opt" style="margin-top:16px;color:var(--ink2)">${t("Dienst", "Shift")}</p>
       <div class="v-shift"><b data-dname>Diner</b><span data-dtime>17:00–23:00</span></div>
       <div class="v-line"><span>${t("Medewerker", "Employee")}</span><b data-demp>Jesse Bos</b></div>
-      <div class="v-line"><span>${t("Aangevraagd", "Requested")}</span><b>19 ${t("nov", "Nov")} 09:12</b></div>
+      <div class="v-line opt"><span>${t("Aangevraagd", "Requested")}</span><b>19 ${t("nov", "Nov")} 09:12</b></div>
       <div class="v-line" data-dwarn style="display:block"><span style="color:var(--red)">${t("Jesse is niet ingeschreven bij deze afdeling.", "Jesse is not enrolled in this department.")}</span></div>
       <p class="p-caps" style="margin-top:16px;color:var(--ink2)">${t("Opmerking voor de medewerker(s)", "Note for the employee(s)")}</p>
       <div class="v-ta"><span class="ph" data-ph>${t("Opmerking voor medewerkers (optioneel)", "Note for employees (optional)")}</span><span data-note></span><i data-ncaret></i></div>
@@ -69,13 +69,12 @@ const def: SceneDef = {
   duration: S + DUR * K,
   zoomTarget: 0.6,
   maxZoom: 3,
+  // The camera stays on the list: on a narrow card the request's details pop up over it (see the .pn-v rule).
   camera: camKeys(S, K, [
     [-9, 700, 437, 0],
     [-1.0, 700, 437, 0], // the start is the still: the whole screen
-    [1.0, 600, 330, 1], // the chips and the list
-    [4.2, 600, 330, 1],
-    [5.2, 960, 330, 1], // the request's details beside the list
-    [12.2, 960, 330, 1],
+    [1.0, 380, 390, 1],
+    [DUR - 1.8, 380, 390, 1],
     [DUR, 700, 437, 0],
   ]),
   create(stage, lang): SceneRuntime {
@@ -83,6 +82,8 @@ const def: SceneDef = {
     stage.innerHTML = html(lang, R);
     const nl = lang === "nl";
     const q = <E extends HTMLElement>(s: string) => stage.querySelector<E>(s)!;
+    const cam = stage.dataset.cam === "1";
+    const pn = q("[data-pn]");
     const rowEls = R.map((_, i) => q(`[data-row="${i}"]`));
     const acts = R.map((_, i) => q(`[data-act="${i}"]`));
     const chips = [...stage.querySelectorAll<HTMLElement>("[data-chip]")];
@@ -148,8 +149,9 @@ const def: SceneDef = {
         const showDet = sel >= 0;
         const dp = ease(prog(t, showDet ? (sel === 1 ? T.pick1 : T.pick2) : 0, (showDet ? (sel === 1 ? T.pick1 : T.pick2) : 0) + 0.35));
         const dd = showDet ? dp : 0;
-        detail.style.opacity = String(dd);
-        hoursEl.style.opacity = String(1 - dd);
+        detail.style.opacity = String(cam ? 1 : dd);
+        hoursEl.style.opacity = String(cam ? 0 : 1 - dd);
+        if (cam) { pn.style.opacity = String(dd); pn.style.transform = `translateY(${(1 - dd) * 10}px) scale(${0.97 + 0.03 * dd})`; }
         if (sel === 1) { setText(dname, "Diner"); setText(dtime, "17:00–23:00"); setText(demp, "Jesse Bos"); dwarn.style.display = "block"; }
         if (sel === 0) { setText(dname, "Lunch"); setText(dtime, "11:00–15:30"); setText(demp, "Anna Visser"); dwarn.style.display = "none"; }
         setText(dcap, "Claim");

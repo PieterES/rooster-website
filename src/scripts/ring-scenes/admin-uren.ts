@@ -56,13 +56,13 @@ function html(lang: Lang, R: R[]) {
   });
   h += `<div class="abs p-card" style="left:24px;top:74px;width:1030px;height:614px">${c}</div>`;
 
-  h += `<div class="abs p-card" data-panel style="left:1069px;top:74px;width:307px;height:108px;padding:18px 20px">
+  h += `<div class="abs p-card pn-u" data-panel data-pn style="left:1069px;top:74px;width:307px;height:108px;padding:18px 20px">
     <div data-help><div style="display:flex;align-items:center;gap:10px"><i style="width:9px;height:9px;background:#c9a227;transform:rotate(45deg)"></i><span class="rs-disp" style="font-size:19px;font-weight:600">Uren</span></div>
       <div style="height:1.5px;background:#8a6d12;margin:8px 0 12px"></div><p style="font-size:13px;line-height:1.45;color:var(--ink2)">${t("Klik op een dienst om de geklokte tijden te bekijken of aan te passen, of om uren in te vullen voor iemand die niet heeft geklokt.", "Click a shift to see or change the clocked times, or to fill in hours for someone who didn't clock.")}</p></div>
     <div class="abs a-layer" data-form style="padding:20px;opacity:0">
       <h3 class="rs-disp" style="font-size:22px;line-height:1.1">Daan, Lunch</h3>
-      <p class="k-field" style="margin-top:16px">${t("Medewerker", "Employee")}</p><div class="k-sel">Daan Smits</div>
-      <p class="k-field" style="margin-top:12px">${t("Datum", "Date")}</p><div class="k-sel">18-11-2026</div>
+      <p class="k-field opt" style="margin-top:16px">${t("Medewerker", "Employee")}</p><div class="k-sel opt">Daan Smits</div>
+      <p class="k-field opt" style="margin-top:12px">${t("Datum", "Date")}</p><div class="k-sel opt">18-11-2026</div>
       <div style="display:flex;gap:10px;margin-top:12px"><div style="flex:1"><p class="k-field">${t("Inchecken", "Clock in")}</p><div class="k-sel" data-tin>--:--</div></div><div style="flex:1"><p class="k-field">${t("Uitchecken", "Clock out")}</p><div class="k-sel" data-tout>--:--</div></div></div>
       <p class="k-field" style="margin-top:12px">${t("Notitie (optioneel - zichtbaar voor medewerker)", "Note (optional - shown to employee)")}</p>
       <div class="k-ta" style="min-height:64px"><span class="ph" data-ph>${t("bijv. Extra dienst gewerkt ter vervanging van zieke collega", "e.g. Worked extra shift covering for sick colleague")}</span><span data-note></span><i data-ncaret style="opacity:0"></i></div>
@@ -77,15 +77,14 @@ const def: SceneDef = {
   duration: S + DUR * K,
   zoomTarget: 0.6,
   maxZoom: 3,
+  // The camera stays on the table: on a narrow card the form pops up over it (see the .pn-u rule).
   camera: camKeys(S, K, [
     [-9, 700, 437, 0],
     [-1.0, 700, 437, 0], // the start is the still: the whole screen
-    [1.0, 560, 330, 1], // the table
-    [2.8, 560, 330, 1],
-    [3.8, 1060, 300, 1], // the form beside it
-    [9.8, 1060, 300, 1],
-    [10.8, 560, 330, 1], // the row, updated
-    [11.8, 560, 330, 1],
+    [1.0, 400, 330, 1],
+    [9.6, 400, 330, 1],
+    [10.8, 600, 330, 1], // the saved row, with its new status
+    [DUR - 1.8, 600, 330, 1],
     [DUR, 700, 437, 0],
   ]),
   create(stage, lang): SceneRuntime {
@@ -94,6 +93,7 @@ const def: SceneDef = {
     const nl = lang === "nl";
     const q = <E extends HTMLElement>(s: string) => stage.querySelector<E>(s)!;
     const rowEls = R.map((_, i) => q(`[data-u="${i}"]`));
+    const cam = stage.dataset.cam === "1";
     const panel = q("[data-panel]"), help = q("[data-help]"), form = q("[data-form]"), tin = q("[data-tin]"), tout = q("[data-tout]");
     const ph = q("[data-ph]"), noteEl = q("[data-note]"), caret = q("[data-ncaret]"), save = q("[data-save]"), clocked = q("[data-clocked]");
     const cell = (i: number, k: number) => q(`[data-cell="${i}-${k}"]`);
@@ -115,9 +115,10 @@ const def: SceneDef = {
         const saved = t >= T.save;
         // the panel: help text, or the form of the picked shift
         const fp = open ? ease(prog(t, T.pick, T.pick + 0.35)) : saved ? 1 - ease(prog(t, T.save + 0.1, T.save + 0.45)) : 0;
-        form.style.opacity = String(fp);
-        help.style.opacity = String(1 - fp);
+        form.style.opacity = String(cam ? 1 : fp);
+        help.style.opacity = String(cam ? 0 : 1 - fp);
         panel.style.height = `${108 + fp * 420}px`;
+        if (cam) { panel.style.opacity = String(fp); panel.style.transform = `translateY(${(1 - fp) * 10}px) scale(${0.97 + 0.03 * fp})`; }
         rowEls.forEach((r, i) => r.classList.toggle("sel", i === 1 && open));
         // the times are filled in, then a note
         setText(tin, t >= T.inClick ? "10:30" : "--:--");
