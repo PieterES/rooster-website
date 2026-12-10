@@ -12,15 +12,35 @@ const t = (nl: string, en: string) => (lang === "nl" ? nl : en);
 const wa = whatsappUrl(t("Hoi! Ik heb een vraag over Gedekt.", "Hi! I have a question about Gedekt."));
 ---
 
-<a class="hm-wa" data-hm-popup href={wa} target="_blank" rel="noopener" hidden>
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={whatsappPath} /></svg>
-  <span>{t("Stel een vraag", "Ask a question")}</span>
-</a>
+<div class="hm-wa" data-hm-popup hidden>
+  <a class="hm-wa-link" href={wa} target="_blank" rel="noopener">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={whatsappPath} /></svg>
+    <span>{t("Stel een vraag", "Ask a question")}</span>
+  </a>
+  <button type="button" class="hm-wa-x" data-hm-popup-x aria-label={t("Verberg deze knop", "Hide this button")}>
+    <svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" /></svg>
+  </button>
+</div>
 
 <script>
   const btn = document.querySelector<HTMLElement>("[data-hm-popup]");
-  if (btn) {
+  // the x hides the button for the rest of this visit (until the tab is closed)
+  const gone = () => {
+    try {
+      return sessionStorage.getItem("hm-wa-closed") === "1";
+    } catch {
+      return false;
+    }
+  };
+  if (btn && !gone()) {
     let shown = false;
+    btn.querySelector("[data-hm-popup-x]")!.addEventListener("click", () => {
+      btn.hidden = true;
+      shown = true; // never show it again on this page
+      try {
+        sessionStorage.setItem("hm-wa-closed", "1");
+      } catch {}
+    });
     const show = () => {
       if (shown) return;
       // Wait while the cookie banner is open.
@@ -40,6 +60,10 @@ const wa = whatsappUrl(t("Hoi! Ik heb een vraag over Gedekt.", "Hi! I have a que
     z-index: 40; /* under the cookie banner (z-50) */
     right: 14px;
     bottom: 14px;
+    transform: translate3d(0, calc(100% + 28px), 0); /* parked below the screen, slides straight up */
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hm-wa-link {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -50,11 +74,29 @@ const wa = whatsappUrl(t("Hoi! Ik heb een vraag over Gedekt.", "Hi! I have a que
     font-weight: 600;
     font-size: 0.9rem;
     box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.15) inset;
-    transform: translate3d(0, calc(100% + 28px), 0); /* parked below the screen, slides straight up */
-    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s;
+    transition: background 0.2s;
   }
-  .hm-wa:hover {
+  .hm-wa-link:hover {
     background: #20bd5a;
+  }
+  /* small x on the top left corner of the button */
+  .hm-wa-x {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    border-radius: 9999px;
+    border: 0;
+    background: #1f2937;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  }
+  .hm-wa-x:hover {
+    background: #000;
   }
   .hm-wa[hidden] {
     display: none;

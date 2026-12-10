@@ -2,7 +2,7 @@
 export const faq = [
   {
     q: "Hoe werkt de gratis maand?",
-    cat: "start",
+    cat: "prijs",
     a: "Elk plan begint met een maand gratis. Je hoeft geen betaalgegevens in te vullen. Na die maand kies je zelf of je doorgaat; er wordt niets automatisch afgeschreven. Ga je niet door, dan blijven je gegevens bewaard, maar kun je niets meer wijzigen totdat je een abonnement afsluit.",
   },
   {
@@ -44,7 +44,6 @@ export const faq = [
 
 export const faqCats = [
   { key: "prijs", label: "Prijs" },
-  { key: "start", label: "Gratis maand" },
-  { key: "aanpassen", label: "Aanpassen" },
+  { key: "aanpassen", label: "Functie aanvragen" },
   { key: "ai", label: "Gedekt AI" },
 ];

@@ -427,6 +427,12 @@ const still = (id: string) => stills[`../assets/home-ring/${id}${ringSuffix(lang
   .hm-phone-card {
     width: clamp(150px, 44vw, 270px);
   }
+  /* on a phone the employee screens used to overlap (negative margin); give them some air */
+  @media (max-width: 639px) {
+    .hm-phone-card {
+      margin: 0 3.5vw;
+    }
+  }
   .hm-laptop-card {
     width: clamp(300px, 94vw, 840px);
   }

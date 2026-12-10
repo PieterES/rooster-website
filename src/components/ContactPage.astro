@@ -6,7 +6,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import RevealScript from "./RevealScript.astro";
 import ContactChat from "./ContactChat.astro";
 import ContactStory from "./ContactStory.astro";
-import ContactHeroCard from "./ContactHeroCard.astro";
 import { contact } from "../data/contact";
 import { whatsappPath } from "../data/whatsapp-icon";
 
@@ -44,17 +43,14 @@ const roles = [
 <div data-hm-hero class="relative overflow-hidden" style="background: radial-gradient(120% 70% at 80% 0%, #2d6a4f 0%, #1b4332 45%, #10291f 100%)">
   <div class="absolute -right-24 top-10 w-80 h-80 rounded-full bg-[#d97706] opacity-40 blur-[70px] pointer-events-none" aria-hidden="true"></div>
   <section class="relative text-white min-h-[100svh] flex items-center pt-28 pb-16 px-6 lg:px-8">
-    <div class="relative max-w-6xl mx-auto w-full grid md:grid-cols-[1fr_1.05fr] gap-12 lg:gap-20 items-center">
-      <!-- left: a business card that writes itself, with a "Gereserveerd voor jou" table card behind it -->
-      <ContactHeroCard lang={lang} />
-
-      <!-- right: why get in touch -->
-      <div class="text-center md:text-left">
+    <div class="relative max-w-3xl mx-auto w-full">
+      <!-- why get in touch -->
+      <div class="text-center">
         <h1 class="font-display font-bold text-[1.9rem] sm:text-4xl lg:text-5xl leading-tight">
           {lang === "nl" ? (<Fragment>Omdat bedrijven planningtools verdienen die <span class="text-[#FBBF24]">echt bij ze passen</span>.</Fragment>) : (<Fragment>Because businesses deserve scheduling tools that <span class="text-[#FBBF24]">truly fit them</span>.</Fragment>)}
         </h1>
         <p class="mt-5 text-white/80 text-lg leading-relaxed">{t("Je spreekt met degenen die het gebouwd hebben. Vraag een demo, stel een vraag of vertel welke functie je mist.", "You'll talk to the people who built it. Ask for a demo, ask a question or tell us which feature you're missing.")}</p>
-        <div class="mt-8 flex flex-wrap gap-x-8 gap-y-3 justify-center md:justify-start text-lg">
+        <div class="mt-8 flex flex-wrap gap-x-8 gap-y-3 justify-center text-lg">
           <a href="#bericht" class="font-semibold text-[#FBBF24] underline decoration-2 underline-offset-8 hover:text-white transition-colors">{t("Neem contact op", "Get in touch")}</a>
           <a href="#verhaal" class="font-semibold text-white/90 underline decoration-2 decoration-white/40 underline-offset-8 hover:text-white hover:decoration-white transition-colors">{t("Lees ons verhaal", "Read our story")}</a>
         </div>
@@ -122,7 +118,7 @@ const roles = [
           </div>
           <div>
             <label for="venue" class="ct-label">{t("Naam locatie", "Venue name")}</label>
-            <input type="text" id="venue" name="venue" placeholder="Café De Kroon" class="ct-input" />
+            <input type="text" id="venue" name="venue" placeholder="De Gouden Lepel" class="ct-input" />
           </div>
           <div>
             <label for="message" class="ct-label">{t("Bericht", "Message")}</label>

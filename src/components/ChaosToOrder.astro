@@ -73,7 +73,7 @@ const glyph: Record<Kind, string> = { whatsapp: "", excel: "X", swap: "⇄", hou
 <style>
   .cx {
     position: relative;
-    height: 324svh; /* 100svh stage + 224svh of scrolling: pile-up 100, logo rise and push 99, headline 25 */
+    height: 394svh; /* 100svh stage + 294svh of scrolling: pile-up 100, logo rise and push 99, headline 25, hold 70 (the landed logo stays on screen) */
     /* the same green as the bottom of the home page hero above it, so the two run into each other without a seam */
     background: #10291f;
   }
@@ -271,17 +271,20 @@ const glyph: Record<Kind, string> = { whatsapp: "", excel: "X", swap: "⇄", hou
 
     // Phases (scroll progress): pile-up 0 to 0.6, logo rises and pushes 0.6 to 0.82, headline 0.8 to 0.95
     let best = 0; // furthest point of the animation reached so far
+    const touch = matchMedia("(pointer: coarse)").matches;
     let collapsed = false; // the runway has been shrunk after the visitor scrolled past
     const render = () => {
       const rect = root.getBoundingClientRect();
       const W = innerWidth;
-      const H = innerHeight;
+      // the stage is 100svh, which does not change when the mobile address bar slides away (innerHeight does)
+      const H = stage.clientHeight || innerHeight;
       // Scrolling distance of the animation in svh: the pile-up gets 100, the logo rise and the push of the
-      // cards 99, and what comes after the cards are gone (headline, settling) only 25. 224svh in all.
+      // cards 99, what comes after the cards are gone (headline, settling) 25, and then a hold of 70 where
+      // nothing moves, so a fast scroll does not carry you straight past the landed logo. 294svh in all.
       let scrolled = 1;
       if (!collapsed) {
-        const s = clamp(-rect.top / (rect.height - H)) * 224;
-        scrolled = s < 100 ? (s / 100) * 0.58 : s < 199 ? 0.58 + ((s - 100) / 99) * 0.26 : 0.84 + ((s - 199) / 25) * 0.16;
+        const s = clamp(-rect.top / (rect.height - H)) * 294;
+        scrolled = s < 100 ? (s / 100) * 0.58 : s < 199 ? 0.58 + ((s - 100) / 99) * 0.26 : 0.84 + (Math.min(s - 199, 25) / 25) * 0.16;
       }
       // One way only: once the logo has pushed the noise away (best >= 0.82) it stays away. Scrolling back up
       // shows the finished screen (logo and headline) instead of playing the pile-up in reverse.
@@ -290,7 +293,8 @@ const glyph: Record<Kind, string> = { whatsapp: "", excel: "X", swap: "⇄", hou
       // Once it is finished and you have scrolled past it, the long runway is not needed any more: shrink the
       // section to one screen (and move the scroll position by the same amount so nothing jumps), so scrolling
       // back up passes the finished screen quickly.
-      if (!collapsed && best >= 0.95 && rect.bottom < -40) {
+      // Not on touch screens: moving the scroll position while a finger-fling is still going makes the page skip.
+      if (!touch && !collapsed && best >= 0.95 && rect.bottom < -40) {
         // measure the next section before and after, so whatever the browser does itself (scroll anchoring,
         // clamping the position) is corrected and the page stays exactly where it was on screen
         let next = root.nextElementSibling as HTMLElement | null;

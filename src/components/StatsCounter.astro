@@ -1,7 +1,7 @@
 ---
 // A strip of counters with real totals from the app. It stays hidden until the numbers have loaded
 // and is never shown with made-up values: if the request fails, the strip simply doesn't appear.
-import { stats, STATS_API, STATS_MIN } from "../data/stats";
+import { stats, STATS_API, STATS_MIN, FEATURES_BUILT } from "../data/stats";
 interface Props {
   lang?: "nl" | "en";
 }
@@ -9,7 +9,7 @@ const { lang = "nl" } = Astro.props;
 const locale = lang === "nl" ? "nl-NL" : "en-GB";
 ---
 
-<section class="bg-[#22342B] py-14 px-6 lg:px-8" data-stats data-api={STATS_API} data-min={STATS_MIN} data-locale={locale} hidden>
+<section class="bg-[#22342B] py-14 px-6 lg:px-8" data-stats data-api={STATS_API} data-min={STATS_MIN} data-features={FEATURES_BUILT} data-locale={locale} hidden>
   <div class="max-w-5xl mx-auto flex flex-wrap justify-center gap-x-8 gap-y-10 md:gap-x-20 text-center text-white">
     {stats.map((s) => (
       <div data-stat class="min-w-[9rem]">
@@ -27,11 +27,12 @@ const locale = lang === "nl" ? "nl-NL" : "en-GB";
     try {
       // `npm run dev` shows made-up numbers so the strip can be looked at; a build always fetches the real ones
       const fake = import.meta.env.DEV;
-      let data: Record<string, number> = { roosters: 1240, shifts: 58300, hours: 3150, swaps: 4720 };
+      let data: Record<string, number> = { roosters: 1240, shifts: 58300, hours: 3150, swaps: 4720, features: 478 };
       if (!fake) {
         const res = await fetch(box.dataset.api!);
         if (!res.ok) return;
         data = (await res.json()) as Record<string, number>;
+        data.features = +box.dataset.features!;
       } else {
         box.querySelector<HTMLElement>("[data-fake]")!.hidden = false;
       }

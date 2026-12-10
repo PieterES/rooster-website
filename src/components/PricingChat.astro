@@ -71,7 +71,7 @@ const data = { all, thinking: t.thinking, empty: t.empty, hello: t.hello };
     <div class="text-center lg:text-left">
       <p data-reveal class="text-[var(--color-amber)] font-semibold text-sm uppercase tracking-widest mb-3">{t.eyebrow}</p>
       <h2 data-reveal style="--d:80ms" class="font-display font-bold text-3xl md:text-4xl text-[var(--color-forest)] leading-tight mb-4">{t.title}</h2>
-      <p data-reveal style="--d:120ms" class="text-[var(--color-stone)] leading-relaxed">{t.text} <a href={waUrl} target="_blank" rel="noopener" class="pchat-link">{t.textLink}</a></p>
+      <p data-reveal style="--d:120ms" class="text-[var(--color-stone)] leading-relaxed">{t.text} <br class="sm:hidden" /><a href={waUrl} target="_blank" rel="noopener" class="pchat-link">{t.textLink}</a></p>
     </div>
 
     <div class="pchat" data-reveal style="--d:120ms">
@@ -135,9 +135,9 @@ const data = { all, thinking: t.thinking, empty: t.empty, hello: t.hello };
 
   /* the input bar */
   .pchat-bar { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.7rem 0.7rem; background: #f7f3ea; border-top: 1px solid #e3dccd; }
-  .pchat-input { flex: 1; min-height: 2.6rem; max-height: 6.5rem; overflow-y: auto; display: flex; align-items: center; flex-wrap: wrap; padding: 0.55rem 1rem; border-radius: 1.4rem; background: #fff; font-size: 0.92rem; line-height: 1.4; color: var(--color-charcoal); cursor: default; }
+  .pchat-input { flex: 1; min-height: 2.6rem; max-height: 6.5rem; overflow-y: auto; display: block; padding: 0.55rem 1rem; border-radius: 1.4rem; background: #fff; font-size: 0.92rem; line-height: 1.4; color: var(--color-charcoal); cursor: default; }
   .pchat-input [data-typed] { white-space: pre-wrap; }
-  .pchat-caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 1px; background: #25d366; animation: pc-blink 1s steps(1) infinite; }
+  .pchat-caret { display: inline-block; vertical-align: text-bottom; width: 2px; height: 1.1em; margin-left: 1px; background: #25d366; animation: pc-blink 1s steps(1) infinite; }
   .pchat-send { flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; padding-left: 2px; background: #cfd5d0; color: #fff; transition: background 0.2s, transform 0.2s; }
   .pchat-send:not(:disabled) { background: #25d366; cursor: pointer; animation: pc-ready 1.4s ease-in-out infinite; }
   .pchat-send:not(:disabled):hover { background: #20bd5a; transform: scale(1.06); }
