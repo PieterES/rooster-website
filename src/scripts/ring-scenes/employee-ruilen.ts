@@ -1,6 +1,6 @@
 // Live scene "Ruilen": the employee's swap page (labels from the app). The Open tab, a shift requested, back to Mijn
 // verzoeken, "Dienst ruilen of weggeven", an own shift's sheet and a swap with a colleague.
-import { clamp, ease, easeOut, pointerLayer, prog, setText, type Lang, type SceneDef, type SceneRuntime } from "./kit";
+import { ease, easeOut, pointerLayer, prog, scrollTable, setText, type Lang, type SceneDef, type SceneRuntime } from "./kit";
 
 const DUR = 17;
 const TOP = 58;
@@ -19,7 +19,7 @@ function html(lang: Lang) {
   const nav = [t("Rooster", "Schedule"), t("Beschikbaar", "Available"), t("Ruilen", "Swap"), t("Klokken", "Clock"), t("Meer", "More")];
   return `
   <div class="abs e-top"><span class="logo">Gedekt</span><span class="venue">De Gouden Lepel</span>${icon('<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/>')}</div>
-  <div class="abs e-scroll"><div class="e-page" data-page style="padding-bottom:520px">
+  <div class="abs e-scroll"><div class="e-page" data-page style="padding-bottom:24px">
     <div class="e-card" style="padding-bottom:6px">
       <div class="e-kick">◆ ${t("Diensten overnemen", "Take over shifts")}</div>
       <h1 class="e-h1 rs-disp" style="font-size:40px;margin-bottom:12px">${t("Ruilen", "Swap")}</h1>
@@ -103,10 +103,9 @@ const def: SceneDef = {
       return { x, y };
     };
     // measure with every growing block open, then put them back
+    const view = scroll.clientHeight;
     const grows = [new1, new2, accwrap];
     grows.forEach((g) => (g.style.height = "auto"));
-    const pageH = page.offsetHeight;
-    const maxScroll = Math.max(0, pageH - scroll.clientHeight);
     const accBtn = topIn(q("[data-accbtn]"), page);
     const ownRow = topIn(q("[data-own]"), page);
     const ownH = q("[data-own]").offsetHeight;
@@ -115,7 +114,7 @@ const def: SceneDef = {
     // measured with both new rows open: when the accordion is used the swap request (new2) is not there yet
     const accY = accBtn.y - n2H;
     const ownY = ownRow.y - n2H;
-    const S1 = clamp(accY - 150, 0, maxScroll);
+    const S1 = Math.max(0, accY - 150);
     const tabC = tabs.map((e) => { const p = topIn(e, page); return { x: p.x + e.offsetWidth / 2, y: TOP + p.y + e.offsetHeight / 2 }; });
     const req = topIn(req1, page);
     // the sheet has one fixed height (the tallest view), so positions in it stay put
@@ -124,12 +123,19 @@ const def: SceneDef = {
     const ctr = (el: HTMLElement) => { const p = topIn(el, stage); return { x: p.x + el.offsetWidth / 2, y: p.y + el.offsetHeight / 2 }; };
     const bSwap = ctr(q("[data-bswap]")), bWith = ctr(q("[data-withcoll]")), bColl = ctr(colls[0]), bTheir = ctr(their0), bConf = ctr(q("[data-confirm]"));
 
+    // the lists grow as they open: the scroll follows them, but never runs past the end of the content
+    const applyHeights = (t: number) => {
+      new1.style.height = `${ease(prog(t, T.mineTab + 0.2, T.mineTab + 0.7)) * n1H}px`;
+      accwrap.style.height = `${ease(prog(t, T.acc, T.acc + 0.5)) * accH}px`;
+      new2.style.height = `${ease(prog(t, T.confirm + 0.5, T.confirm + 1.0)) * n2H}px`;
+    };
+    const sAt = scrollTable(DUR, page, view, applyHeights, (t) => S1 * ease(prog(t, T.acc, T.acc + 0.8)) * (1 - ease(prog(t, T.confirm + 0.7, T.confirm + 1.5))));
     const pointer = pointerLayer(stage, [300, 720], [
       { t0: 1.1, t1: 1.8, x: tabC[1].x, y: tabC[1].y },
       { t0: 2.6, t1: 3.3, x: req.x + 40, y: TOP + req.y + 17 - 0 },
       { t0: 4.2, t1: 4.9, x: tabC[0].x, y: tabC[0].y },
-      { t0: 5.6, t1: 6.4, x: 200, y: TOP + accY + 27 },
-      { t0: 7.2, t1: 7.9, x: 200, y: TOP + ownY + ownH / 2 - S1 },
+      { t0: 5.6, t1: 6.4, x: 200, y: TOP + accY + 27 - sAt(6.4) },
+      { t0: 7.2, t1: 7.9, x: 200, y: TOP + ownY + ownH / 2 - sAt(7.9) },
       { t0: 8.9, t1: 9.5, x: bSwap.x, y: bSwap.y },
       { t0: 10.2, t1: 10.9, x: bWith.x, y: bWith.y },
       { t0: 11.5, t1: 12.1, x: bColl.x, y: bColl.y },
@@ -137,13 +143,12 @@ const def: SceneDef = {
       { t0: 13.4, t1: 14.1, x: bConf.x, y: bConf.y },
     ], [T.openTab, T.claim, T.mineTab, T.acc, T.pickShift, T.swap, T.withColl, T.colleague, T.theirs, T.confirm]);
     void c0;
-
     const sh = (p: number) => `translateY(${(1 - p) * 105}%)`;
+
     return {
       update(t) {
         // scroll: down to the opened list of own shifts, back up to the new request at the end
-        const s = S1 * ease(prog(t, T.acc, T.acc + 0.8)) * (1 - ease(prog(t, T.confirm + 0.7, T.confirm + 1.5)));
-        page.style.transform = `translate3d(0,${-s}px,0)`;
+        page.style.transform = `translate3d(0,${-sAt(t)}px,0)`;
 
         // tabs
         const tab = t >= T.openTab && t < T.mineTab ? 1 : 0;
@@ -160,9 +165,7 @@ const def: SceneDef = {
         req1b.style.display = claimed ? "" : "none";
 
         // mine tab: the new request, the list of own shifts, the swap request
-        new1.style.height = `${ease(prog(t, T.mineTab + 0.2, T.mineTab + 0.7)) * n1H}px`;
-        accwrap.style.height = `${ease(prog(t, T.acc, T.acc + 0.5)) * accH}px`;
-        new2.style.height = `${ease(prog(t, T.confirm + 0.5, T.confirm + 1.0)) * n2H}px`;
+        applyHeights(t);
 
         // the sheet of an own shift: main -> swap options -> colleague and their shift -> confirm
         const sp = easeOut(prog(t, T.pickShift, T.pickShift + 0.5)) - ease(prog(t, T.confirm + 0.1, T.confirm + 0.5));

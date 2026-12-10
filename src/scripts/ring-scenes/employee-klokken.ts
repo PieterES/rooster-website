@@ -1,6 +1,6 @@
 // Live scene "Klokken": the employee's clock page (labels from the app). Clock in, the shift runs (time-lapse), clock out
 // with the break and meal form, then a correction is asked on the shift's row.
-import { clamp, ease, easeOut, fmtH, pointerLayer, prog, setText, type Lang, type SceneDef, type SceneRuntime } from "./kit";
+import { clamp, ease, easeOut, pointerLayer, prog, scrollTable, setText, type Lang, type SceneDef, type SceneRuntime } from "./kit";
 
 const DUR = 19;
 const TOP = 58;
@@ -24,7 +24,7 @@ function html(lang: Lang) {
   const pause = (m: number) => t(`${m} min pauze`, `${m} min break`);
   return `
   <div class="abs e-top"><span class="logo">Gedekt</span><span class="venue">De Gouden Lepel</span>${icon('<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/>')}</div>
-  <div class="abs e-scroll"><div class="e-page" data-page style="padding-bottom:420px">
+  <div class="abs e-scroll"><div class="e-page" data-page style="padding-bottom:24px">
     <div class="e-card" style="padding-bottom:12px">
       <div class="e-kick">◆ ${t("Donderdag 19 november", "Thursday 19 November")}</div>
       <h1 class="e-h1 rs-disp" style="font-size:40px;margin-bottom:12px">${t("Klokken", "Clock")}</h1>
@@ -95,16 +95,29 @@ const def: SceneDef = {
     };
     const ctr = (el: HTMLElement, root: HTMLElement) => { const p = topIn(el, root); return { x: p.x + el.offsetWidth / 2, y: p.y + el.offsetHeight / 2 }; };
     // measure with the growing blocks open: the today row (height, position) and the page's scroll range
-    const grows = [today, pend];
+    const view = scroll.clientHeight;
+    const grows = [today, pend, note];
     grows.forEach((g) => (g.style.height = "auto"));
-    const todayH = today.offsetHeight, pendH = pend.offsetHeight;
-    const maxScroll = Math.max(0, page.offsetHeight - scroll.clientHeight);
+    const todayH = today.offsetHeight, pendH = pend.offsetHeight, noteH = note.offsetHeight;
     const rowPos = topIn(q("[data-todayrow]"), page);
     const rowH = q("[data-todayrow]").offsetHeight;
     grows.forEach((g) => (g.style.height = ""));
-    const S1 = clamp(rowPos.y - 250, 0, maxScroll);
+    const S1 = Math.max(0, rowPos.y - 250 - noteH * 0);
     const btnC = ctr(btn, page);
-    const noteH = 40; // the note under the state, while it shows
+    // what grows and when: the notice under the state, the shift's row, the pending-correction note
+    const outStart = T.confirm + 0.3;
+    const noteAt = (t: number) => {
+      const on = (t >= T.inClick && t < T.inClick + 1.6) || (t >= outStart && t < T.confirm + 2.0);
+      if (!on) return 0;
+      const a = t >= T.confirm ? outStart : T.inClick;
+      return ease(prog(t, a, a + 0.3)) * noteH;
+    };
+    const applyHeights = (t: number) => {
+      note.style.height = `${noteAt(t)}px`;
+      today.style.height = `${t >= T.inClick ? ease(prog(t, T.inClick + 0.2, T.inClick + 0.6)) * todayH : 0}px`;
+      pend.style.height = `${ease(prog(t, T.submit + 0.4, T.submit + 0.9)) * pendH}px`;
+    };
+    const sAt = scrollTable(DUR, page, view, applyHeights, (t) => S1 * ease(prog(t, T.confirm + 0.9, T.confirm + 1.8)));
     const cd = ctr(q("[data-confirm]"), stage), c0 = ctr(brks[2], stage), cYes = ctr(yes, stage), cSubmit = ctr(q("[data-submit]"), stage);
 
     const pointer = pointerLayer(stage, [300, 720], [
@@ -113,7 +126,7 @@ const def: SceneDef = {
       { t0: 6.7, t1: 7.3, x: c0.x, y: c0.y },
       { t0: 7.7, t1: 8.2, x: cYes.x, y: cYes.y },
       { t0: 8.6, t1: 9.2, x: cd.x, y: cd.y },
-      { t0: 11.6, t1: 12.5, x: 200, y: TOP + rowPos.y + rowH / 2 - S1 },
+      { t0: 11.6, t1: 12.5, x: 200, y: TOP + rowPos.y + rowH / 2 - sAt(12.5) },
       { t0: 15.4, t1: 16.1, x: cSubmit.x, y: cSubmit.y },
     ], [T.inClick, T.outClick, T.brk, T.meal, T.confirm, T.rowTap, T.submit]);
 
@@ -122,8 +135,7 @@ const def: SceneDef = {
     return {
       update(t) {
         // scroll: to the week's rows after clocking out, back at the end for the notice
-        const s = S1 * ease(prog(t, T.confirm + 0.9, T.confirm + 1.8));
-        page.style.transform = `translate3d(0,${-s}px,0)`;
+        page.style.transform = `translate3d(0,${-sAt(t)}px,0)`;
 
         // clock in
         const clockedIn = t >= T.inClick && t < T.confirm;
@@ -137,15 +149,12 @@ const def: SceneDef = {
         btn.classList.toggle("out", clockedIn);
 
         // the notice under the state: "Ingeklokt om 17:02." / "Uitgeklokt om 23:04."
-        const noteOn = (t >= T.inClick && t < T.inClick + 1.6) || (t >= T.confirm + 0.3 && t < T.confirm + 2.0);
         const noteText = t >= T.confirm ? `${nl ? "Uitgeklokt om" : "Clocked out at"} 23:04.` : `${nl ? "Ingeklokt om" : "Clocked in at"} 17:02.`;
         setText(noteTxt, noteText);
-        const nk = noteOn ? Math.min(ease(prog(t, t >= T.confirm ? T.confirm + 0.3 : T.inClick, (t >= T.confirm ? T.confirm + 0.3 : T.inClick) + 0.3)), 1) : 0;
-        note.style.height = `${nk * noteH}px`;
+        applyHeights(t);
 
         // the shift's row: running while clocked in, with its hours, then final with the break
         const rowOn = t >= T.inClick;
-        today.style.height = `${rowOn ? ease(prog(t, T.inClick + 0.2, T.inClick + 0.6)) * todayH : 0}px`;
         const run = clamp((m - IN) / 60, 0, 99) * 60;
         const rowEl = q("[data-todayrow]");
         const sl = rowEl.querySelector<HTMLElement>(".sl")!, hh = rowEl.querySelector<HTMLElement>(".hh")!;
@@ -175,7 +184,6 @@ const def: SceneDef = {
         if (reasonEl.textContent !== txt) reasonEl.textContent = txt;
         ph.style.opacity = n ? "0" : "1";
         rcaret.style.opacity = t >= T.rowTap + 0.4 && t < T.submit ? (t % 1 < 0.55 ? "1" : "0") : "0";
-        pend.style.height = `${ease(prog(t, T.submit + 0.4, T.submit + 0.9)) * pendH}px`;
 
         pointer(t);
       },

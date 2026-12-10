@@ -1,6 +1,6 @@
 // Live scene "Beschikbaarheid": the employee's usual week (labels from the app). The max-days slider is dragged from 5
 // to 4, a day is opened, shifts are ticked (one tap: kan, two taps: liever) and the change is saved.
-import { clamp, ease, easeOut, pointerLayer, prog, setText, type Lang, type SceneDef, type SceneRuntime } from "./kit";
+import { ease, easeOut, pointerLayer, prog, scrollTable, setText, type Lang, type SceneDef, type SceneRuntime } from "./kit";
 
 const DUR = 13;
 const TOP = 58;
@@ -23,7 +23,7 @@ function html(lang: Lang) {
   const nav = [t("Rooster", "Schedule"), t("Beschikbaar", "Available"), t("Ruilen", "Swap"), t("Klokken", "Clock"), t("Meer", "More")];
   return `
   <div class="abs e-top"><span class="logo">Gedekt</span><span class="venue">De Gouden Lepel</span>${icon('<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/>')}</div>
-  <div class="abs e-scroll"><div class="e-page" data-page style="padding-bottom:380px">
+  <div class="abs e-scroll"><div class="e-page" data-page style="padding-bottom:24px">
     <div class="e-card" style="padding-bottom:0">
       <div class="e-kick">◆ ${t("Wanneer kun je?", "When can you?")}</div>
       <h1 class="e-h1 rs-disp" style="font-size:34px;margin-bottom:12px">${t("Beschikbaarheid", "Availability")}</h1>
@@ -69,24 +69,24 @@ const def: SceneDef = {
       return { x, y };
     };
     const view = scroll.clientHeight;
-    const maxScroll = Math.max(0, page.offsetHeight - view);
-    const S1 = clamp(topIn(q("[data-slider]"), page).y - 70, 0, maxScroll);
-    const S2 = clamp(topIn(q("[data-frirow]"), page).y - 110, 0, maxScroll);
+    const S1 = Math.max(0, topIn(q("[data-slider]"), page).y - 70);
+    const S2 = Math.max(0, topIn(q("[data-frirow]"), page).y - 110);
     const H = inner.offsetHeight;
+    // the day grows when it opens: the scroll follows it, but never runs past the end of the content
+    const applyHeights = (t: number) => { wrap.style.height = `${ease(prog(t, T.open, T.open + 0.45)) * H}px`; };
+    const sAt = scrollTable(DUR, page, view, applyHeights, (t) => S1 * ease(prog(t, 0.8, 1.8)) + (S2 - S1) * ease(prog(t, 4.2, 5.2)));
     const trk = topIn(track, page);
     const trackW = track.offsetWidth;
-    const thumbX = (v: number) => trk.x + 10 + ((v - 1) / 6) * (trackW - 0); // the track sits 10px inside the card padding
-    void thumbX;
     const sy = (y: number, s: number) => TOP + y - s;
     const trackScreenX = (v: number) => { const r = topIn(track, page); return r.x + ((v - 1) / 6) * trackW; };
     const frirow = topIn(q("[data-frirow]"), page);
-    const cardY = cards.map((c) => { const p = topIn(c, page); return sy(p.y + c.offsetHeight / 2, S2); });
+    const cardY = cards.map((c) => { const p = topIn(c, page); return sy(p.y + c.offsetHeight / 2, sAt(7.0)); });
     const sb = topIn(saveBtn, stage);
 
     const pointer = pointerLayer(stage, [300, 720], [
-      { t0: 1.9, t1: 2.6, x: trackScreenX(5), y: sy(trk.y + 2, S1) },
-      { t0: T.drag0, t1: T.drag1, x: trackScreenX(4), y: sy(trk.y + 2, S1) },
-      { t0: 5.0, t1: 5.8, x: 200, y: sy(frirow.y + 27, S2) },
+      { t0: 1.9, t1: 2.6, x: trackScreenX(5), y: sy(trk.y + 2, sAt(2.6)) },
+      { t0: T.drag0, t1: T.drag1, x: trackScreenX(4), y: sy(trk.y + 2, sAt(3.4)) },
+      { t0: 5.0, t1: 5.8, x: 200, y: sy(frirow.y + 27, sAt(5.8)) },
       { t0: 6.5, t1: 6.9, x: 200, y: cardY[1] },
       { t0: 7.4, t1: 7.8, x: 200, y: cardY[2] },
       { t0: 9.6, t1: 10.3, x: sb.x + saveBtn.offsetWidth / 2, y: sb.y + saveBtn.offsetHeight / 2 },
@@ -97,8 +97,7 @@ const def: SceneDef = {
 
     return {
       update(t) {
-        const s = S1 * ease(prog(t, 0.8, 1.8)) + (S2 - S1) * ease(prog(t, 4.2, 5.2));
-        page.style.transform = `translate3d(0,${-s}px,0)`;
+        page.style.transform = `translate3d(0,${-sAt(t)}px,0)`;
 
         // the max-days slider goes from 5 to 4
         const v = 5 - ease(prog(t, T.drag0, T.drag1));
@@ -109,7 +108,7 @@ const def: SceneDef = {
 
         // the day opens, shifts get ticked
         const oh = ease(prog(t, T.open, T.open + 0.45));
-        wrap.style.height = `${oh * H}px`;
+        applyHeights(t);
         inner.style.opacity = String(oh);
         let kan = 0, pref = 0;
         cards.forEach((c, j) => {

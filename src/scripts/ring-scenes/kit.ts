@@ -87,6 +87,27 @@ export function pointerLayer(stage: HTMLElement, start: [number, number], moves:
   };
 }
 
+/**
+ * How far a page may scroll at each moment, so the view never runs past the end of the content into empty space:
+ * the wanted scroll, capped by the page's height at that moment (measured from the real layout, with the growing
+ * blocks set to their height at that time by applyHeights). Returns scroll(t).
+ */
+export function scrollTable(duration: number, page: HTMLElement, view: number, applyHeights: (t: number) => void, target: (t: number) => number, step = 0.05) {
+  const n = Math.ceil(duration / step) + 1;
+  const tab = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const t = i * step;
+    applyHeights(t);
+    tab[i] = Math.min(target(t), Math.max(0, page.offsetHeight - view));
+  }
+  applyHeights(0);
+  return (t: number) => {
+    const f = clamp(t / step, 0, n - 1);
+    const i = Math.floor(f);
+    return tab[i] + (tab[Math.min(n - 1, i + 1)] - tab[i]) * (f - i);
+  };
+}
+
 /** Sets textContent only when it changed (a scene calls this every frame). */
 export function setText(el: HTMLElement, v: string) {
   if ((el as HTMLElement & { _v?: string })._v !== v) {
