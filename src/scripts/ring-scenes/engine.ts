@@ -7,6 +7,9 @@ import { clamp, trackSmooth, type Lang, type SceneDef } from "./kit";
 const loaders: Record<string, () => Promise<{ default: SceneDef }>> = {
   "a-rooster": () => import("./admin-rooster"),
   "e-rooster": () => import("./employee-rooster"),
+  "e-beschikbaar": () => import("./employee-beschikbaar"),
+  "e-ruilen": () => import("./employee-ruilen"),
+  "e-klokken": () => import("./employee-klokken"),
 };
 
 export const hasScene = (id: string) => id in loaders;
