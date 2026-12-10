@@ -73,7 +73,7 @@ const glyph: Record<Kind, string> = { whatsapp: "", excel: "X", swap: "⇄", hou
 <style>
   .cx {
     position: relative;
-    height: 394svh; /* 100svh stage + 294svh of scrolling: pile-up 100, logo rise and push 99, headline 25, hold 70 (the landed logo stays on screen) */
+    height: 349svh; /* 100svh stage + 249svh of scrolling: pile-up 100, logo rise and push 99, headline 25, hold 25 (the landed logo stays on screen) */
     /* the same green as the bottom of the home page hero above it, so the two run into each other without a seam */
     background: #10291f;
   }
@@ -280,11 +280,11 @@ const glyph: Record<Kind, string> = { whatsapp: "", excel: "X", swap: "⇄", hou
       // the stage is 100svh, which does not change when the mobile address bar slides away (innerHeight does)
       const H = stage.clientHeight || innerHeight;
       // Scrolling distance of the animation in svh: the pile-up gets 100, the logo rise and the push of the
-      // cards 99, what comes after the cards are gone (headline, settling) 25, and then a hold of 70 where
-      // nothing moves, so a fast scroll does not carry you straight past the landed logo. 294svh in all.
+      // cards 99, what comes after the cards are gone (headline, settling) 25, and then a short hold of 25 where
+      // nothing moves, so a fast scroll does not carry you straight past the landed logo. 249svh in all.
       let scrolled = 1;
       if (!collapsed) {
-        const s = clamp(-rect.top / (rect.height - H)) * 294;
+        const s = clamp(-rect.top / (rect.height - H)) * 249;
         scrolled = s < 100 ? (s / 100) * 0.58 : s < 199 ? 0.58 + ((s - 100) / 99) * 0.26 : 0.84 + (Math.min(s - 199, 25) / 25) * 0.16;
       }
       // One way only: once the logo has pushed the noise away (best >= 0.82) it stays away. Scrolling back up
