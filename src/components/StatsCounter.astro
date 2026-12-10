@@ -1,7 +1,7 @@
 ---
 // A strip of counters with real totals from the app. It stays hidden until the numbers have loaded
 // and is never shown with made-up values: if the request fails, the strip simply doesn't appear.
-import { stats, STATS_API } from "../data/stats";
+import { stats, STATS_API, STATS_MIN } from "../data/stats";
 interface Props {
   lang?: "nl" | "en";
 }
@@ -9,10 +9,10 @@ const { lang = "nl" } = Astro.props;
 const locale = lang === "nl" ? "nl-NL" : "en-GB";
 ---
 
-<section class="bg-[#22342B] py-14 px-6 lg:px-8" data-stats data-api={STATS_API} data-locale={locale} hidden>
-  <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
+<section class="bg-[#22342B] py-14 px-6 lg:px-8" data-stats data-api={STATS_API} data-min={STATS_MIN} data-locale={locale} hidden>
+  <div class="max-w-5xl mx-auto flex flex-wrap justify-center gap-x-8 gap-y-10 md:gap-x-20 text-center text-white">
     {stats.map((s) => (
-      <div>
+      <div data-stat class="min-w-[9rem]">
         <p class="font-display font-bold text-4xl md:text-5xl text-[#FBBF24] tabular-nums" data-count data-key={s.key}>0</p>
         <p class="mt-2 text-sm md:text-base text-white/80">{lang === "nl" ? s.nl : s.en}</p>
       </div>
@@ -35,8 +35,12 @@ const locale = lang === "nl" ? "nl-NL" : "en-GB";
       } else {
         box.querySelector<HTMLElement>("[data-fake]")!.hidden = false;
       }
-      const els = [...box.querySelectorAll<HTMLElement>("[data-count]")];
-      if (!els.every((el) => Number.isFinite(data[el.dataset.key!]))) return;
+      const all = [...box.querySelectorAll<HTMLElement>("[data-count]")];
+      // only counters with a real, finite number that is big enough to be worth showing
+      const min = +box.dataset.min!;
+      const els = all.filter((el) => Number.isFinite(data[el.dataset.key!]) && data[el.dataset.key!] >= min);
+      all.forEach((el) => ((el.closest("[data-stat]") as HTMLElement).hidden = !els.includes(el)));
+      if (els.length === 0) return; // nothing worth showing yet: the whole strip stays hidden
       const fmt = new Intl.NumberFormat(box.dataset.locale);
       box.hidden = false;
       els.forEach((el) => {
