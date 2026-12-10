@@ -2,10 +2,14 @@
 // Homepage hero: headline and, beside/above a static phone, text that follows the phone's clips (the
 // three "build" demo clips play one after another and can be pressed): shift 1 request typed -> built
 // -> in the app, shift 2 the subtitle, shift 3 everything that is included. Dutch and English.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 interface Props {
   lang?: "nl" | "en";
 }
 const { lang = "nl" } = Astro.props;
+const starts = import.meta.glob<{ default: ImageMetadata }>("../assets/hero/hero-start-*.jpg", { eager: true });
+const start = starts[`../assets/hero/hero-start-${lang}.jpg`].default; // a hashed file: a cached copy of an older still can never show first
 const t = (nl: string, en: string) => (lang === "nl" ? nl : en);
 
 const clips = [
@@ -45,7 +49,7 @@ const beats = [
       <div class="hm-phone" data-hm-phone>
         <!-- the story is a live screen drawn by the browser (src/scripts/hero-phone); the still under it is its first frame -->
         <div class="hm-screen" data-hm-screen role="img" aria-label={t("Een aanvraag voor een eigen pagina wordt in de app getypt, gebouwd en staat even later in de app", "A request for your own page is typed in the app, built, and shortly after it is in the app")}>
-          <img class="hm-poster" src={`/videos/build-sluitdiensten-start-${lang}.jpg`} alt="" width="852" height="1902" fetchpriority="high" decoding="async" />
+          <Image class="hm-poster" src={start} alt="" widths={[284, 568]} sizes="284px" loading="eager" fetchpriority="high" decoding="async" />
         </div>
       </div>
       <!-- one dash per text below -->
