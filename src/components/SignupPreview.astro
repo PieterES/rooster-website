@@ -1,0 +1,185 @@
+---
+// Live preview next to the sign-up form: a small version of the visitor's own Gedekt that fills in as
+// they type. The business name appears in the top bar, the first name in the greeting, the chosen plan
+// as a badge, a week roster fills up with shifts while the five required steps get ticked off, and when
+// everything is filled in it says "ready to start". After a successful sign-up it says the account is ready.
+// It only reads the form (src/components/SignupForm.astro) and never sends anything.
+interface Props {
+  lang: "nl" | "en";
+}
+const { lang } = Astro.props;
+const t = {
+  nl: {
+    place: "Jouw zaak",
+    hi: "Welkom",
+    steps: ["Zaak benoemd", "Naam ingevuld", "E-mail ingevuld", "Plan gekozen", "Akkoord gegeven"],
+    ready: "Klaar om te starten",
+    done: "Je account staat klaar. Check je mail.",
+    days: ["Ma", "Di", "Wo", "Do", "Vr", "Za", "Zo"],
+    shifts: ["Lunch", "Diner", "Bar", "Keuken"],
+    open: "Open",
+  },
+  en: {
+    place: "Your venue",
+    hi: "Welcome",
+    steps: ["Business named", "Name filled in", "E-mail filled in", "Plan chosen", "Terms accepted"],
+    ready: "Ready to start",
+    done: "Your account is ready. Check your e-mail.",
+    days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    shifts: ["Lunch", "Diner", "Bar", "Keuken"],
+    open: "Open",
+  },
+}[lang];
+const people = ["Noor", "Lars", "Sanne", "Joris", "Emma", "Ruben"];
+// every slot of the week; `order` is the sequence in which they get filled: shuffled (with a fixed seed, so
+// the page is the same on every load) so the shifts fill in all over the roster, not from left to right
+const n = t.shifts.length * t.days.length;
+const order = Array.from({ length: n }, (_, k) => k);
+let seed = 7;
+for (let k = n - 1; k > 0; k--) {
+  seed = (seed * 1103515245 + 12345) % 2147483648;
+  const r = seed % (k + 1);
+  [order[k], order[r]] = [order[r], order[k]];
+}
+const cells = t.shifts.map((_, i) => t.days.map((_, j) => ({ name: people[(i * 3 + j) % people.length], order: order[i * t.days.length + j] })));
+---
+
+<div class="sp" data-sp data-total={n}>
+  <div class="sp-win">
+    <div class="sp-bar">
+      <img src="/favicon.svg" alt="" width="26" height="26" />
+      <b data-company data-empty={t.place}>{t.place}</b>
+      <span class="sp-plan" data-plan hidden></span>
+    </div>
+    <p class="sp-hi" data-welcome={t.hi}><i data-welcome-text>{t.hi}!</i><span data-hi></span></p>
+    <div class="sp-sched">
+    <div class="sp-grid">
+      <span></span>{t.days.map((d) => <b class="sp-day">{d}</b>)}
+      {t.shifts.map((s, i) => (
+        <>
+          <b class="sp-who">{s}</b>
+          {cells[i].map((c) => (
+            <span class="sp-cell"><i class="sp-open">{t.open}</i><em class="sp-chip" data-order={c.order}>{c.name}</em></span>
+          ))}
+        </>
+      ))}
+    </div>
+    <!-- the Gedekt AI button, only with the Business plan; like in the app: a small square with a speech bubble, bottom right -->
+    <span class="sp-ai" data-ai hidden role="img" aria-label="Gedekt AI" title="Gedekt AI">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>
+    </span>
+    </div>
+    <ul class="sp-steps">
+      {t.steps.map((s) => (
+        <li data-step><i></i>{s}</li>
+      ))}
+    </ul>
+    <p class="sp-ready" data-ready data-ready-text={t.ready} data-done-text={t.done}>{t.ready}</p>
+  </div>
+</div>
+
+<style>
+  .sp { max-width: 30rem; text-align: left; }
+  .sp-win { background: #fff; color: var(--color-charcoal); border-radius: 18px; padding: 0.9rem; box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.7); transition: box-shadow 0.5s; }
+  .sp.is-ready .sp-win { box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.7), 0 0 0 3px rgba(251, 191, 36, 0.8), 0 0 50px 8px rgba(251, 191, 36, 0.35); }
+  .sp-bar { display: flex; align-items: center; gap: 0.55rem; padding-bottom: 0.6rem; border-bottom: 1px solid #ebebe6; font-family: var(--font-display); font-size: 1.05rem; color: var(--color-forest); }
+  .sp-bar img { border-radius: 7px; flex: none; }
+  .sp-bar b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sp-bar b[data-empty].empty { color: #b3b6ad; font-weight: 500; }
+  .sp-plan { margin-left: auto; flex: none; font: 700 0.68rem var(--font-body); letter-spacing: 0.04em; padding: 0.25rem 0.65rem; border-radius: 999px; background: #fef3c7; color: #92400e; animation: sp-pop 0.4s ease; }
+  .sp-plan[hidden] { display: none; }
+  .sp-hi { margin: 0.6rem 0 0.5rem; font-size: 0.9rem; color: var(--color-stone); }
+  .sp-hi i { font-style: normal; }
+  .sp-hi span { color: var(--color-charcoal); font-weight: 600; }
+  .sp-grid { display: grid; grid-template-columns: 3.1rem repeat(7, 1fr); gap: 0.22rem; align-items: center; }
+  .sp-sched { position: relative; }
+  .sp-ai { position: absolute; right: 0; bottom: -0.7rem; width: 2.3rem; height: 2.3rem; display: grid; place-items: center; border: 1px solid #cfd2c9; border-radius: 8px; background: #fff; color: var(--color-forest); box-shadow: 0 10px 22px -10px rgba(17, 24, 39, 0.55); animation: sp-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1); }
+  .sp-ai[hidden] { display: none; }
+  .sp-day { font-size: 0.62rem; font-weight: 600; text-align: center; color: var(--color-stone); }
+  .sp-who { font-size: 0.66rem; font-weight: 600; }
+  .sp-cell { position: relative; height: 1.55rem; }
+  .sp-open { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 6px; border: 1.5px dashed #f3a3a3; background: #fee2e2; color: #b91c1c; font-style: normal; font-size: 0.6rem; font-weight: 700; }
+  .sp-chip { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 6px; background: #e8f5ee; color: var(--color-forest); font-style: normal; font-size: 0.6rem; font-weight: 700; opacity: 0; transform: scale(0.5); transition: opacity 0.35s, transform 0.35s; }
+  .sp-chip.show { opacity: 1; transform: none; }
+  .sp-steps { list-style: none; margin: 0.8rem 0 0; padding: 0.7rem 0 0; border-top: 1px solid #ebebe6; display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem 0.8rem; font-size: 0.78rem; color: var(--color-stone); }
+  .sp-steps li { display: flex; align-items: center; gap: 0.45rem; transition: color 0.3s; }
+  .sp-steps i { flex: none; width: 1rem; height: 1rem; border-radius: 50%; border: 1.5px solid #cfd2c9; transition: all 0.3s; position: relative; }
+  .sp-steps li.on { color: var(--color-charcoal); }
+  .sp-steps li.on i { background: #16a34a; border-color: #16a34a; }
+  .sp-steps li.on i::after { content: ""; position: absolute; left: 0.28rem; top: 0.1rem; width: 0.28rem; height: 0.5rem; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .sp-ready { margin: 0.8rem 0 0; padding: 0.55rem 0.9rem; border-radius: 10px; background: #f1f3ef; color: #9aa095; font-size: 0.82rem; font-weight: 700; text-align: center; transition: all 0.4s; }
+  .sp.is-ready .sp-ready { background: var(--color-amber); color: #fff; }
+  .sp.is-done .sp-ready { background: #16a34a; color: #fff; }
+  @keyframes sp-pop { from { opacity: 0; transform: scale(0.6); } }
+  @media (prefers-reduced-motion: reduce) { .sp-chip, .sp-plan, .sp-win, .sp-ready, .sp-ai { transition: none; animation: none; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-sp]").forEach((root) => {
+    const form = document.getElementById("signup-form") as HTMLFormElement | null;
+    if (!form) return;
+    const total = +root.dataset.total!;
+    const chips = [...root.querySelectorAll<HTMLElement>(".sp-chip")].sort((a, b) => +a.dataset.order! - +b.dataset.order!);
+    const company = root.querySelector<HTMLElement>("[data-company]")!;
+    const hi = root.querySelector<HTMLElement>("[data-hi]")!;
+    const welcome = root.querySelector<HTMLElement>("[data-welcome-text]")!;
+    const welcomeWord = root.querySelector<HTMLElement>("[data-welcome]")!.dataset.welcome!;
+    const planBadge = root.querySelector<HTMLElement>("[data-plan]")!;
+    const ai = root.querySelector<HTMLElement>("[data-ai]")!;
+    const steps = [...root.querySelectorAll<HTMLElement>("[data-step]")];
+    const ready = root.querySelector<HTMLElement>("[data-ready]")!;
+    const val = (id: string) => ((document.getElementById(id) as HTMLInputElement | null)?.value ?? "").trim();
+    const BASE = 6; // a few shifts are already there when the page opens, so the preview is not empty
+    let finished = false;
+
+    const update = () => {
+      const c = val("companyName");
+      const nm = val("contactName");
+      const em = val("email");
+      const planRadio = form.querySelector<HTMLInputElement>('input[name="plan"]:checked');
+      const terms = (document.getElementById("privacyAccepted") as HTMLInputElement | null)?.checked ?? false;
+
+      company.textContent = c.length > 0 ? c : company.dataset.empty!;
+      company.classList.toggle("empty", c.length === 0);
+      const first = nm.split(/\s+/)[0];
+      welcome.textContent = first ? `${welcomeWord}, ` : `${welcomeWord}!`;
+      hi.textContent = first ?? "";
+
+      if (planRadio) {
+        const label = planRadio.closest("label")!;
+        planBadge.textContent = label.querySelector(".font-display")?.textContent ?? "";
+        planBadge.hidden = false;
+      } else planBadge.hidden = true;
+      ai.hidden = planRadio?.dataset.key !== "business"; // Gedekt AI belongs to the Business plan
+
+      const ok = [c.length >= 2, nm.length >= 2, /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em), !!planRadio, terms];
+      steps.forEach((s, k) => s.classList.toggle("on", ok[k]));
+      const done = ok.filter(Boolean).length;
+      const target = finished ? total : Math.min(total, BASE + Math.round(((total - BASE) * done) / ok.length));
+      chips.forEach((chip, k) => {
+        chip.style.transitionDelay = `${(k * 97) % 280}ms`; // uneven, so they do not pop in as a wave
+        chip.classList.toggle("show", k < target);
+      });
+      const all = done === ok.length;
+      root.classList.toggle("is-ready", all && !finished);
+      root.classList.toggle("is-done", finished);
+      ready.textContent = finished ? ready.dataset.doneText! : ready.dataset.readyText!;
+    };
+
+    form.addEventListener("input", update);
+    form.addEventListener("change", update);
+    // a successful sign-up shows the success message: the preview becomes "your account is ready"
+    const success = document.getElementById("signup-success");
+    if (success) {
+      new MutationObserver(() => {
+        if (!success.classList.contains("hidden")) {
+          finished = true;
+          update();
+        }
+      }).observe(success, { attributes: true, attributeFilter: ["class"] });
+    }
+    // the first shifts drop in one by one when the page opens
+    chips.forEach((chip) => chip.classList.remove("show"));
+    requestAnimationFrame(() => setTimeout(update, 400));
+  });
+</script>

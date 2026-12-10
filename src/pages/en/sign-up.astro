@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SignupForm from "../../components/SignupForm.astro";
+import SignupPreview from "../../components/SignupPreview.astro";
 ---
 
 <BaseLayout
@@ -12,14 +13,19 @@ import SignupForm from "../../components/SignupForm.astro";
   <section class="relative overflow-hidden text-white pt-32 pb-20 px-6 lg:px-8" style="background: radial-gradient(120% 60% at 80% 0%, #2d6a4f 0%, #1b4332 45%, #10291f 100%)">
     <div class="absolute -right-24 top-10 w-80 h-80 rounded-full bg-[#d97706] opacity-40 blur-[70px] pointer-events-none" aria-hidden="true"></div>
     <div class="absolute -left-28 bottom-24 w-72 h-72 rounded-full bg-[#52b788] opacity-25 blur-[70px] pointer-events-none" aria-hidden="true"></div>
-    <div class="relative max-w-2xl mx-auto text-center mb-12">
-      <h1 class="font-display font-bold text-[1.9rem] sm:text-5xl lg:text-6xl leading-tight mb-3 text-balance">
+    <div class="relative max-w-6xl mx-auto grid lg:grid-cols-[1fr_36rem] gap-12 lg:gap-16 items-start">
+      <!-- left: the promise and a preview of the visitor's own Gedekt that fills in while they type -->
+      <div class="text-center lg:text-left lg:pt-6">
+      <h1 class="font-display font-bold text-[1.9rem] sm:text-5xl leading-tight mb-3 text-balance">
         Try Gedekt <span class="text-[#FBBF24]">free</span> for a month
       </h1>
-      <p class="text-white/80 text-lg">Creating an account takes a minute. Your first schedule can be live today.</p>
-    </div>
-    <div class="relative max-w-2xl mx-auto bg-white text-[var(--color-charcoal)] rounded-3xl border border-gray-100 shadow-2xl shadow-black/25 p-6 md:p-10">
-      <SignupForm lang="en" />
+      <p class="text-white/80 text-lg max-w-xl mx-auto lg:mx-0">Creating an account takes a minute. Your first schedule can be live today.</p>
+        <div class="hidden lg:block mt-10"><SignupPreview lang="en" /></div>
+      </div>
+      <!-- right: the form -->
+      <div class="bg-white text-[var(--color-charcoal)] rounded-3xl border border-gray-100 shadow-2xl shadow-black/25 p-6 md:p-10">
+        <SignupForm lang="en" />
+      </div>
     </div>
   </section>
 </BaseLayout>
