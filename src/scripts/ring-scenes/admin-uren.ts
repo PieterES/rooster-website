@@ -75,7 +75,7 @@ const def: SceneDef = {
   w: 1400,
   h: 875,
   duration: S + DUR * K,
-  zoomTarget: 0.6,
+  zoomTarget: 0.45,
   maxZoom: 3,
   // The camera stays on the table: on a narrow card the form pops up over it (see the .pn-u rule).
   camera: camKeys(S, K, [

@@ -114,7 +114,7 @@ const def: SceneDef = {
   w: 1400,
   h: 875,
   duration: S + DUR * K,
-  zoomTarget: 0.6,
+  zoomTarget: 0.45,
   maxZoom: 3,
   camera: camKeys(S, K, [
     [-9, 700, 437, 0],

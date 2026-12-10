@@ -260,7 +260,7 @@ const def: SceneDef = {
   w: 1400,
   h: 875,
   duration: S + DUR * K,
-  zoomTarget: 0.6,
+  zoomTarget: 0.45,
   maxZoom: 3,
   // Few, slow moves with long holds; the zoom level stays put once zoomed in (the engine smooths the path again).
   // Keys are written in scene time and converted to the clip's time.
