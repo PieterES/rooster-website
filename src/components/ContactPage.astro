@@ -65,16 +65,16 @@ const roles = [
   <section id="bericht" data-ct-section class="bg-[var(--color-cream)] px-6 lg:px-8 py-16 scroll-mt-28">
     <div class="max-w-5xl mx-auto grid md:grid-cols-[1fr_1.2fr] gap-10 lg:gap-14 items-start">
       <div class="space-y-6">
-        <div data-reveal>
+        <div data-reveal="x">
           <h2 class="font-display font-bold text-3xl text-[var(--color-forest)] mb-3">{t("Stuur een bericht", "Send a message")}</h2>
           <p class="text-[var(--color-stone)] leading-relaxed">
             {t("Vertel ons over je locatie en wat je nodig hebt, dan komen we bij je terug.", "Tell us about your venue and what you need, and we'll get back to you.")}
           </p>
         </div>
-        <ul class="space-y-3" data-reveal style="--d:80ms">
+        <ul class="space-y-3" data-reveal="x" style="--d:80ms">
           {expect.map((e) => <li class="flex items-center gap-3 text-[var(--color-charcoal)]"><span class="w-1.5 h-1.5 shrink-0 rounded-full bg-[var(--color-amber)]" aria-hidden="true"></span>{e}</li>)}
         </ul>
-        <div class="grid gap-3" data-reveal style="--d:120ms">
+        <div class="grid gap-3" data-reveal="x" style="--d:120ms">
           <a href={waGeneral} target="_blank" rel="noopener" class="ct-row ct-wa">
             <span class="ct-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={whatsappPath} /></svg></span>
             <span class="ct-rt"><b>WhatsApp</b><small>{t("Sneller dan mail. Stuur gerust een bericht.", "Faster than email. Send us a message.")}</small></span>
@@ -86,7 +86,7 @@ const roles = [
         </div>
       </div>
 
-      <div data-reveal style="--d:120ms">
+      <div data-reveal="xr" style="--d:80ms">
         <ContactChat lang={lang} accessKey="959378dc-1635-4f42-9948-927920b5d150" subject={t("Nieuw contactbericht via Gedekt", "New contact message via Gedekt")} />
         <!-- the classic form: the only form without JavaScript, otherwise behind "Liever een formulier?" -->
         <div id="classic-form" class="classic bg-white rounded-2xl border border-gray-100 shadow-sm p-6 md:p-8">

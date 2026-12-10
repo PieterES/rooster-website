@@ -181,17 +181,23 @@ h1, h2, h3, h4, h5, .font-display {
 .reveal-init {
   transition: none !important;
 }
-.reveal-x {
+.reveal-x,
+.reveal-xr {
   opacity: 0;
   transform: translate3d(-56px, 0, 0);
   transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
 }
-.reveal-x.in {
+.reveal-xr {
+  transform: translate3d(56px, 0, 0);
+}
+.reveal-x.in,
+.reveal-xr.in {
   opacity: 1;
   transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal-x,
+  .reveal-xr,
   .reveal {
     opacity: 1;
     transform: none;
