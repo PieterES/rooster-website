@@ -71,6 +71,7 @@ const still = (id: string) => stills[`../assets/home-ring/${id}${ringSuffix(lang
 <script>
   import { ringCardsFor, ringSuffix } from "../data/home-ring";
   import { pointerPaths } from "../data/home-ring-paths";
+  import { hasScene, mountScene } from "../scripts/ring-scenes/engine";
 
   const section = document.querySelector<HTMLElement>("[data-hm-ring]")!;
   const lang = (section.dataset.lang ?? "nl") as "nl" | "en";
@@ -89,11 +90,22 @@ const still = (id: string) => stills[`../assets/home-ring/${id}${ringSuffix(lang
   const centerOf = (el: HTMLElement) => el.offsetLeft + el.offsetWidth / 2 - deck.clientWidth / 2;
   const goTo = (el: HTMLElement, smooth = true) => deck.scrollTo({ left: centerOf(el), behavior: smooth && !reduce ? "smooth" : "instant" });
 
-  // The front card plays its clip; every other card goes back to its still and frees its video.
+  // The front card plays: a live scene (drawn by the browser at full frame rate) where one exists, else its
+  // clip. Every other card goes back to its still and frees its video or scene.
+  const live = new Map<HTMLElement, { destroy(): void }>();
   const play = (el: HTMLElement | null) => {
     cards.forEach((c) => {
       const v = c.querySelector("video")!;
-      if (c === el && inView && !reduce && !saver) {
+      const on = c === el && inView && !reduce && !saver;
+      if (hasScene(c.dataset.id!)) {
+        if (on && !live.has(c)) live.set(c, mountScene(c.querySelector<HTMLElement>(".hm-frame")!, c.dataset.id!, lang));
+        else if (!on && live.has(c)) {
+          live.get(c)!.destroy();
+          live.delete(c);
+        }
+        return;
+      }
+      if (on) {
         if (!v.getAttribute("src")) {
           v.src = `/videos/ring-${c.dataset.id}${ringSuffix(lang)}.${ext}`;
           v.addEventListener("playing", () => v.classList.add("is-playing"), { once: true });
