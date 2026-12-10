@@ -106,8 +106,8 @@ const rest = visible ? features.slice(visible) : [];
   <a
     href={ctaHref}
     class:list={[
-      "w-full text-center font-semibold py-3 px-6 rounded-xl transition-all duration-200",
-      highlighted ? "bg-[var(--color-amber)] hover:bg-[var(--color-amber-light)] text-white" : "bg-[var(--color-forest)] hover:bg-[var(--color-forest-light)] text-white",
+      "block w-full text-center font-semibold text-lg py-2 underline decoration-2 underline-offset-8 transition-colors duration-200",
+      highlighted ? "text-[var(--color-amber)] hover:text-[#b45309]" : "text-[var(--color-forest)] hover:text-[var(--color-forest-light)]",
     ]}
   >
     {cta}
