@@ -273,6 +273,7 @@ const glyph: Record<Kind, string> = { whatsapp: "", excel: "X", swap: "⇄", hou
     let best = 0; // furthest point of the animation reached so far
     const touch = matchMedia("(pointer: coarse)").matches;
     let collapsed = false; // the runway has been shrunk after the visitor scrolled past
+    let idle = false; // no scroll event for a moment (a finger-fling has come to rest)
     const render = () => {
       const rect = root.getBoundingClientRect();
       const W = innerWidth;
@@ -293,8 +294,9 @@ const glyph: Record<Kind, string> = { whatsapp: "", excel: "X", swap: "⇄", hou
       // Once it is finished and you have scrolled past it, the long runway is not needed any more: shrink the
       // section to one screen (and move the scroll position by the same amount so nothing jumps), so scrolling
       // back up passes the finished screen quickly.
-      // Not on touch screens: moving the scroll position while a finger-fling is still going makes the page skip.
-      if (!touch && !collapsed && best >= 0.95 && rect.bottom < -40) {
+      // On touch screens only once the scrolling has come to rest: moving the scroll position while a finger-fling
+      // is still going makes the page skip.
+      if ((!touch || idle) && !collapsed && best >= 0.95 && rect.bottom < -40) {
         // measure the next section before and after, so whatever the browser does itself (scroll anchoring,
         // clamping the position) is corrected and the page stays exactly where it was on screen
         let next = root.nextElementSibling as HTMLElement | null;
@@ -350,7 +352,16 @@ const glyph: Record<Kind, string> = { whatsapp: "", excel: "X", swap: "⇄", hou
     };
 
     let queued = false;
+    let idleTimer = 0;
     const onScroll = () => {
+      if (touch && !collapsed) {
+        clearTimeout(idleTimer);
+        idleTimer = window.setTimeout(() => {
+          idle = true;
+          render();
+          idle = false;
+        }, 180);
+      }
       if (queued) return;
       queued = true;
       requestAnimationFrame(() => {
