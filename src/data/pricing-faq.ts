@@ -6,6 +6,11 @@ export const faq = [
     a: "Elk plan begint met een maand gratis. Je hoeft geen betaalgegevens in te vullen. Na die maand kies je zelf of je doorgaat; er wordt niets automatisch afgeschreven. Ga je niet door, dan blijven je gegevens bewaard, maar kun je niets meer wijzigen totdat je een abonnement afsluit.",
   },
   {
+    q: "Wat kan ik allemaal met Gedekt?",
+    cat: "aanpassen",
+    a: "Alles wat je voor het roosteren nodig hebt, in één app. Je maakt het rooster zelf of laat het automatisch vullen (Pro) en publiceert het: je team krijgt een melding. Medewerkers geven hun beschikbaarheid door, vragen vrij of vakantie aan, ruilen diensten of nemen open diensten over, en klokken in en uit met pauze en maaltijd. Jij ziet in één overzicht wie er werkt, handelt alle verzoeken af in één inbox en houdt uren en loonkosten bij, met export naar PDF, Excel of je salarisadministratie. Daarnaast zijn er checklists en chat, en laat je eigen functies, pagina's of een eigen look bouwen.",
+  },
+  {
     q: "Kunnen we eigen functies of een eigen look laten maken?",
     cat: "aanpassen",
     a: "Ja. Naast de instellingen beschrijf je in de app welke functie, pagina of look je wilt. Die wordt meteen voor jullie zaak gebouwd en staat even later in jullie app.",
@@ -44,6 +49,6 @@ export const faq = [
 
 export const faqCats = [
   { key: "prijs", label: "Prijs" },
-  { key: "aanpassen", label: "Functie aanvragen" },
+  { key: "aanpassen", label: "Functie" },
   { key: "ai", label: "Gedekt AI" },
 ];
