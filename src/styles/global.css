@@ -216,7 +216,8 @@ h1, h2, h3, h4, h5, .font-display {
   background-size: 48px 48px;
   mask-image: radial-gradient(70% 60% at 60% 40%, #000, transparent);
 }
-/* two straight lines between a green hero and the next section (HeroEdge) */
+/* three straight lines between a green hero and the next section (HeroEdge) */
 .hero-edge i { display: block; height: 16px; }
-.hero-edge i:first-child { background: #1b4332; }
-.hero-edge i:last-child { background: #2d6a4f; }
+.hero-edge i:first-child { background: #2d6a4f; }
+.hero-edge i:nth-child(2) { background: #52b788; }
+.hero-edge i:last-child { background: #95d5b2; }
