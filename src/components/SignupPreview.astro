@@ -1,192 +1,100 @@
 ---
-// Live preview next to the sign-up form: a small version of the visitor's own Gedekt that fills in as
-// they type. The business name appears in the top bar, the first name in the greeting, the chosen plan
-// as a badge, a week roster fills up with shifts while the five required steps get ticked off, and when
-// everything is filled in it says "ready to start". After a successful sign-up it says the account is ready.
+// Preview next to the sign-up form: a paper ticket with a tear-off stub for the visitor's own venue. The venue name, the name it
+// is reserved under, the plan and the e-mail address the confirmation goes to fill in while they type; the other rows are what the
+// page already promises (start today, no payment details). The stub carries the other promise (first month free) so nothing is
+// said twice. When everything is filled in a faded ink stamp (capital G and "Gedekt") lands inside the top right corner of the
+// ticket; after a successful sign-up the ticket says it is confirmed.
 // It only reads the form (src/components/SignupForm.astro) and never sends anything.
 interface Props {
   lang: "nl" | "en";
 }
 const { lang } = Astro.props;
 const t = {
-  nl: {
-    place: "Jouw zaak",
-    hi: "Welkom",
-    steps: ["Zaak benoemd", "Naam ingevuld", "E-mail ingevuld", "Plan gekozen", "Akkoord gegeven"],
-    ready: "Klaar om te starten",
-    done: "Je account staat klaar. Check je mail.",
-    days: ["Ma", "Di", "Wo", "Do", "Vr", "Za", "Zo"],
-    shifts: ["Lunch", "Diner", "Bar", "Keuken"],
-    open: "Open",
-  },
-  en: {
-    place: "Your venue",
-    hi: "Welcome",
-    steps: ["Business named", "Name filled in", "E-mail filled in", "Plan chosen", "Terms accepted"],
-    ready: "Ready to start",
-    done: "Your account is ready. Check your e-mail.",
-    days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-    shifts: ["Lunch", "Diner", "Bar", "Keuken"],
-    open: "Open",
-  },
+  nl: { kicker: "Tafelreservering", done: "Bevestigd", place: "Jouw zaak", name: "op naam van", nameEmpty: "op naam van …", plan: "Pakket", planEmpty: "nog te kiezen", start: "Start", pay: "Betaalgegevens", none: "Niet nodig", mail: "Bevestiging naar", mailEmpty: "je e-mailadres", stub: "Eerste maand gratis", locale: "nl-NL" },
+  en: { kicker: "Table reservation", done: "Confirmed", place: "Your venue", name: "in the name of", nameEmpty: "in the name of …", plan: "Plan", planEmpty: "to be chosen", start: "Start", pay: "Payment details", none: "Not needed", mail: "Confirmation to", mailEmpty: "your e-mail address", stub: "First month free", locale: "en-GB" },
 }[lang];
-const people = ["Noor", "Lars", "Sanne", "Joris", "Emma", "Ruben"];
-// every slot of the week; `order` is the sequence in which they get filled: shuffled (with a fixed seed, so
-// the page is the same on every load) so the shifts fill in all over the roster, not from left to right
-const n = t.shifts.length * t.days.length;
-const order = Array.from({ length: n }, (_, k) => k);
-let seed = 7;
-for (let k = n - 1; k > 0; k--) {
-  seed = (seed * 1103515245 + 12345) % 2147483648;
-  const r = seed % (k + 1);
-  [order[k], order[r]] = [order[r], order[k]];
-}
-const cells = t.shifts.map((_, i) => t.days.map((_, j) => ({ name: people[(i * 3 + j) % people.length], order: order[i * t.days.length + j] })));
 ---
 
-<div class="sp" data-sp data-total={n}>
-  <div class="sp-win">
-    <!-- browser frame: this is the visitor's own Gedekt, open in a browser -->
-    <div class="sp-chrome" aria-hidden="true">
-      <span class="sp-dots"><i></i><i></i><i></i></span>
-      <span class="sp-url">
-        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
-        app.gedekt.com
-      </span>
-    </div>
-    <div class="sp-page">
-    <div class="sp-bar">
-      <img src="/favicon.svg" alt="" width="26" height="26" />
-      <b data-company data-empty={t.place}>{t.place}</b>
-      <span class="sp-plan" data-plan hidden></span>
-    </div>
-    <p class="sp-hi" data-welcome={t.hi}><i data-welcome-text>{t.hi}!</i><span data-hi></span></p>
-    <div class="sp-sched">
-    <div class="sp-grid">
-      <span></span>{t.days.map((d) => <b class="sp-day">{d}</b>)}
-      {t.shifts.map((s, i) => (
-        <>
-          <b class="sp-who">{s}</b>
-          {cells[i].map((c) => (
-            <span class="sp-cell"><i class="sp-open">{t.open}</i><em class="sp-chip" data-order={c.order}>{c.name}</em></span>
-          ))}
-        </>
-      ))}
-    </div>
-    <!-- the Gedekt AI button, only with the Business plan; like in the app: a small square with a speech bubble, bottom right -->
-    <span class="sp-ai" data-ai hidden role="img" aria-label="Gedekt AI" title="Gedekt AI">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>
-    </span>
-    </div>
-    <ul class="sp-steps">
-      {t.steps.map((s) => (
-        <li data-step><i></i>{s}</li>
-      ))}
-    </ul>
-    <p class="sp-ready" data-ready data-ready-text={t.ready} data-done-text={t.done}>{t.ready}</p>
-    </div>
+<div class="tk" data-tk data-kicker={t.kicker} data-done={t.done} data-place={t.place} data-name={t.name} data-name-empty={t.nameEmpty} data-plan-empty={t.planEmpty} data-mail-empty={t.mailEmpty} data-locale={t.locale}>
+  <div class="main">
+    <p class="kick" data-kicker-el>{t.kicker}</p>
+    <h2 class="empty" data-company>{t.place}</h2>
+    <p class="who empty" data-who>{t.nameEmpty}</p>
+    <dl>
+      <div><dt>{t.plan}</dt><dd class="empty" data-plan>{t.planEmpty}</dd></div>
+      <div><dt>{t.start}</dt><dd data-date></dd></div>
+      <div><dt>{t.pay}</dt><dd>{t.none}</dd></div>
+      <div><dt>{t.mail}</dt><dd class="empty mail" data-mail>{t.mailEmpty}</dd></div>
+    </dl>
+    <span class="seal" aria-hidden="true"><b>G</b><i>Gedekt</i></span>
   </div>
+  <div class="stub"><b>G</b><span>Gedekt</span><em>{t.stub}</em></div>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="tk-ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n" /><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.85" result="m" /><feComposite in="SourceGraphic" in2="m" operator="in" /></filter></svg>
 </div>
 
 <style>
-  .sp { max-width: 30rem; text-align: left; }
-  .sp-win { background: #fff; color: var(--color-charcoal); border-radius: 14px; overflow: hidden; box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.7); transition: box-shadow 0.5s; }
-  .sp.is-ready .sp-win { box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.7), 0 0 0 3px rgba(251, 191, 36, 0.8), 0 0 50px 8px rgba(251, 191, 36, 0.35); }
-  .sp-chrome { display: flex; align-items: center; gap: 0.8rem; padding: 0.55rem 0.8rem; background: #eceee9; border-bottom: 1px solid #dcdfd6; }
-  .sp-dots { display: flex; gap: 0.35rem; flex: none; }
-  .sp-dots i { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: #ff5f57; }
-  .sp-dots i:nth-child(2) { background: #febc2e; }
-  .sp-dots i:nth-child(3) { background: #28c840; }
-  .sp-url { display: flex; align-items: center; gap: 0.35rem; flex: 1; max-width: 17rem; margin: 0 auto; padding: 0.22rem 0.7rem; border-radius: 999px; background: #fff; color: #6b7280; font-size: 0.72rem; font-weight: 500; }
-  .sp-url svg { flex: none; color: #16a34a; }
-  .sp-page { padding: 0.9rem; }
-  .sp-bar { display: flex; align-items: center; gap: 0.55rem; padding-bottom: 0.6rem; border-bottom: 1px solid #ebebe6; font-family: var(--font-display); font-size: 1.05rem; color: var(--color-forest); }
-  .sp-bar img { border-radius: 7px; flex: none; }
-  .sp-bar b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .sp-bar b[data-empty].empty { color: #b3b6ad; font-weight: 500; }
-  .sp-plan { margin-left: auto; flex: none; font: 700 0.68rem var(--font-body); letter-spacing: 0.04em; padding: 0.25rem 0.65rem; border-radius: 999px; background: #fef3c7; color: #92400e; animation: sp-pop 0.4s ease; }
-  .sp-plan[hidden] { display: none; }
-  .sp-hi { margin: 0.6rem 0 0.5rem; font-size: 0.9rem; color: var(--color-stone); }
-  .sp-hi i { font-style: normal; }
-  .sp-hi span { color: var(--color-charcoal); font-weight: 600; }
-  .sp-grid { display: grid; grid-template-columns: 3.1rem repeat(7, 1fr); gap: 0.22rem; align-items: center; }
-  .sp-sched { position: relative; }
-  .sp-ai { position: absolute; right: 0; bottom: -0.7rem; width: 2.3rem; height: 2.3rem; display: grid; place-items: center; border: 1px solid #cfd2c9; border-radius: 8px; background: #fff; color: var(--color-forest); box-shadow: 0 10px 22px -10px rgba(17, 24, 39, 0.55); animation: sp-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1); }
-  .sp-ai[hidden] { display: none; }
-  .sp-day { font-size: 0.62rem; font-weight: 600; text-align: center; color: var(--color-stone); }
-  .sp-who { font-size: 0.66rem; font-weight: 600; }
-  .sp-cell { position: relative; height: 1.55rem; }
-  .sp-open { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 6px; border: 1.5px dashed #f3a3a3; background: #fee2e2; color: #b91c1c; font-style: normal; font-size: 0.6rem; font-weight: 700; }
-  .sp-chip { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 6px; background: #e8f5ee; color: var(--color-forest); font-style: normal; font-size: 0.6rem; font-weight: 700; opacity: 0; transform: scale(0.5); transition: opacity 0.35s, transform 0.35s; }
-  .sp-chip.show { opacity: 1; transform: none; }
-  .sp-steps { list-style: none; margin: 0.8rem 0 0; padding: 0.7rem 0 0; border-top: 1px solid #ebebe6; display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem 0.8rem; font-size: 0.78rem; color: var(--color-stone); }
-  .sp-steps li { display: flex; align-items: center; gap: 0.45rem; transition: color 0.3s; }
-  .sp-steps i { flex: none; width: 1rem; height: 1rem; border-radius: 50%; border: 1.5px solid #cfd2c9; transition: all 0.3s; position: relative; }
-  .sp-steps li.on { color: var(--color-charcoal); }
-  .sp-steps li.on i { background: #16a34a; border-color: #16a34a; }
-  .sp-steps li.on i::after { content: ""; position: absolute; left: 0.28rem; top: 0.1rem; width: 0.28rem; height: 0.5rem; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-  .sp-ready { margin: 0.8rem 0 0; padding: 0.55rem 0.9rem; border-radius: 10px; background: #f1f3ef; color: #9aa095; font-size: 0.82rem; font-weight: 700; text-align: center; transition: all 0.4s; }
-  .sp.is-ready .sp-ready { background: var(--color-amber); color: #fff; }
-  .sp.is-done .sp-ready { background: #16a34a; color: #fff; }
-  @keyframes sp-pop { from { opacity: 0; transform: scale(0.6); } }
-  @media (prefers-reduced-motion: reduce) { .sp-chip, .sp-plan, .sp-win, .sp-ready, .sp-ai { transition: none; animation: none; } }
+  .tk { position: relative; display: flex; max-width: 32rem; text-align: left; filter: drop-shadow(0 40px 40px rgba(0, 0, 0, 0.45)); }
+  /* round notches where the stub tears off */
+  .main { position: relative; flex: 1; min-width: 0; padding: 1.5rem 1.6rem 1.3rem; background: #f6f1e5; color: #1c2a24; border-radius: 12px 0 0 12px;
+    -webkit-mask: radial-gradient(circle 11px at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 11px at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+    mask: radial-gradient(circle 11px at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 11px at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; }
+  .kick { margin: 0; font: 600 0.66rem var(--font-body); letter-spacing: 0.26em; text-transform: uppercase; color: #6b705f; }
+  h2 { margin: 0.4rem 0 0; padding-right: 4.6rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 1.6rem var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; }
+  .who { margin: 0.15rem 0 1rem; font: italic 400 0.92rem var(--font-display); color: #6b705f; }
+  .empty { color: #b3ae9c; }
+  dl { margin: 0; border-top: 1px solid rgba(28, 42, 36, 0.35); }
+  dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px solid rgba(28, 42, 36, 0.12); }
+  dt { flex: none; font: 600 0.66rem var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: #6b705f; align-self: center; }
+  dd { margin: 0; font: 500 0.95rem var(--font-display); text-align: right; }
+  dd.mail { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.88rem; }
+  .stub { position: relative; width: 6.5rem; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem; padding: 1rem 0.4rem; background: #1b4332; color: #f6f1e5; border-radius: 0 12px 12px 0; border-left: 2px dashed rgba(246, 241, 229, 0.45); text-align: center;
+    -webkit-mask: radial-gradient(circle 11px at 0 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 11px at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+    mask: radial-gradient(circle 11px at 0 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 11px at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; }
+  .stub b { font: 500 3rem/1 var(--font-display); }
+  .stub span { font: italic 500 0.8rem var(--font-display); letter-spacing: 0.14em; color: #fbbf24; }
+  .stub em { margin-top: 0.7rem; font: 600 0.54rem var(--font-body); font-style: normal; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+  /* the stamp: faded ink, no fill and no colour, inside the top right corner; a speckled edge like real ink */
+  .seal { position: absolute; top: 1rem; right: 1.1rem; width: 4.4rem; height: 4.4rem; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #1c2a24; border: 2px solid currentColor; filter: url(#tk-ink); mix-blend-mode: multiply; transform: rotate(-12deg) scale(1.5); opacity: 0; transition: opacity 0.25s, transform 0.35s cubic-bezier(0.3, 0.6, 0.3, 1); }
+  .seal::before { content: ""; position: absolute; inset: 3px; border-radius: 50%; border: 1px solid currentColor; }
+  .seal b { font: 500 1.9rem/1 var(--font-display); }
+  .seal i { margin-top: 0.1rem; font: italic 500 0.58rem var(--font-display); letter-spacing: 0.14em; }
+  .tk.ready .seal { opacity: 0.55; transform: rotate(-12deg); }
+  @media (prefers-reduced-motion: reduce) { .seal { transition: none; } }
 </style>
 
 <script>
-  document.querySelectorAll<HTMLElement>("[data-sp]").forEach((root) => {
+  document.querySelectorAll<HTMLElement>("[data-tk]").forEach((root) => {
     const form = document.getElementById("signup-form") as HTMLFormElement | null;
     if (!form) return;
-    const total = +root.dataset.total!;
-    const chips = [...root.querySelectorAll<HTMLElement>(".sp-chip")].sort((a, b) => +a.dataset.order! - +b.dataset.order!);
-    const company = root.querySelector<HTMLElement>("[data-company]")!;
-    const hi = root.querySelector<HTMLElement>("[data-hi]")!;
-    const welcome = root.querySelector<HTMLElement>("[data-welcome-text]")!;
-    const welcomeWord = root.querySelector<HTMLElement>("[data-welcome]")!.dataset.welcome!;
-    const planBadge = root.querySelector<HTMLElement>("[data-plan]")!;
-    const ai = root.querySelector<HTMLElement>("[data-ai]")!;
-    const steps = [...root.querySelectorAll<HTMLElement>("[data-step]")];
-    const ready = root.querySelector<HTMLElement>("[data-ready]")!;
+    const q = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const kicker = q("[data-kicker-el]"), company = q("[data-company]"), who = q("[data-who]"), plan = q("[data-plan]"), mail = q("[data-mail]");
+    q("[data-date]").textContent = new Date().toLocaleDateString(root.dataset.locale, { day: "numeric", month: "long" });
     const val = (id: string) => ((document.getElementById(id) as HTMLInputElement | null)?.value ?? "").trim();
-    const BASE = 6; // a few shifts are already there when the page opens, so the preview is not empty
+    const set = (el: HTMLElement, text: string, empty: string) => {
+      el.textContent = text || empty;
+      el.classList.toggle("empty", !text);
+    };
     let finished = false;
 
     const update = () => {
       const c = val("companyName");
       const nm = val("contactName");
       const em = val("email");
-      const planRadio = form.querySelector<HTMLInputElement>('input[name="plan"]:checked');
+      const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em);
+      const radio = form.querySelector<HTMLInputElement>('input[name="plan"]:checked');
       const terms = (document.getElementById("privacyAccepted") as HTMLInputElement | null)?.checked ?? false;
-
-      company.textContent = c.length > 0 ? c : company.dataset.empty!;
-      company.classList.toggle("empty", c.length === 0);
-      const first = nm.split(/\s+/)[0];
-      welcome.textContent = first ? `${welcomeWord}, ` : `${welcomeWord}!`;
-      hi.textContent = first ?? "";
-
-      if (planRadio) {
-        const label = planRadio.closest("label")!;
-        planBadge.textContent = label.querySelector(".font-display")?.textContent ?? "";
-        planBadge.hidden = false;
-      } else planBadge.hidden = true;
-      ai.hidden = planRadio?.dataset.key !== "business"; // Gedekt AI belongs to the Business plan
-
-      const ok = [c.length >= 2, nm.length >= 2, /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em), !!planRadio, terms];
-      steps.forEach((s, k) => s.classList.toggle("on", ok[k]));
-      const done = ok.filter(Boolean).length;
-      const target = finished ? total : Math.min(total, BASE + Math.round(((total - BASE) * done) / ok.length));
-      chips.forEach((chip, k) => {
-        chip.style.transitionDelay = `${(k * 97) % 280}ms`; // uneven, so they do not pop in as a wave
-        chip.classList.toggle("show", k < target);
-      });
-      const all = done === ok.length;
-      root.classList.toggle("is-ready", all && !finished);
-      root.classList.toggle("is-done", finished);
-      ready.textContent = finished ? ready.dataset.doneText! : ready.dataset.readyText!;
+      const ok = c.length >= 2 && nm.length >= 2 && emailOk && !!radio && terms;
+      set(company, c.length > 22 ? c.slice(0, 21) + "…" : c, root.dataset.place!);
+      set(who, nm && `${root.dataset.name} ${nm}`, root.dataset.nameEmpty!);
+      set(plan, radio?.closest("label")?.querySelector(".font-display")?.textContent ?? "", root.dataset.planEmpty!);
+      set(mail, emailOk ? em : "", root.dataset.mailEmpty!);
+      root.classList.toggle("ready", ok || finished);
+      kicker.textContent = finished ? root.dataset.done! : root.dataset.kicker!;
     };
 
     form.addEventListener("input", update);
     form.addEventListener("change", update);
-    // a successful sign-up shows the success message: the preview becomes "your account is ready"
+    // a successful sign-up shows the success message: the reservation is confirmed
     const success = document.getElementById("signup-success");
     if (success) {
       new MutationObserver(() => {
@@ -196,8 +104,8 @@ const cells = t.shifts.map((_, i) => t.days.map((_, j) => ({ name: people[(i * 3
         }
       }).observe(success, { attributes: true, attributeFilter: ["class"] });
     }
-    // the first shifts drop in one by one when the page opens
-    chips.forEach((chip) => chip.classList.remove("show"));
-    requestAnimationFrame(() => setTimeout(update, 400));
+    update();
+    // the form preselects the plan from ?plan= in its own script, which runs after this one: read it again once it has
+    requestAnimationFrame(() => setTimeout(update, 0));
   });
 </script>
