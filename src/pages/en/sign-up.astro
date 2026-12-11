@@ -10,16 +10,17 @@ import SignupPreview from "../../components/SignupPreview.astro";
   lang="en"
 >
   <!-- one green block: the title and the form card both sit on it, down to the bottom of the card -->
-  <section class="relative overflow-hidden text-white pt-32 pb-20 px-6 lg:px-8" style="background: radial-gradient(120% 60% at 80% 0%, #2d6a4f 0%, #1b4332 45%, #10291f 100%)">
+  <section class="relative overflow-hidden text-white pt-28 pb-20 px-6 lg:px-8" style="background: radial-gradient(120% 60% at 80% 0%, #2d6a4f 0%, #1b4332 45%, #10291f 100%)">
     <div class="absolute -right-24 top-10 w-80 h-80 rounded-full bg-[#d97706] opacity-40 blur-[70px] pointer-events-none" aria-hidden="true"></div>
+    <span class="hero-grid" aria-hidden="true"></span>
     <div class="absolute -left-28 bottom-24 w-72 h-72 rounded-full bg-[#52b788] opacity-25 blur-[70px] pointer-events-none" aria-hidden="true"></div>
     <div class="relative max-w-6xl mx-auto grid lg:grid-cols-[1fr_36rem] gap-12 lg:gap-16 items-start">
       <!-- left: the promise and a preview of the visitor's own Gedekt that fills in while they type -->
       <div class="text-center lg:text-left lg:pt-6">
-      <h1 class="font-display font-bold text-[1.9rem] sm:text-5xl leading-tight mb-3 text-balance">
+      <h1 class="font-display font-bold text-[1.9rem] sm:text-5xl leading-tight mb-5 text-balance">
         Try Gedekt <span class="text-[#FBBF24]">free</span> for a month.
       </h1>
-      <p class="text-white/80 text-lg max-w-xl mx-auto lg:mx-0">Creating an account takes a minute. Your first schedule can be live today.</p>
+      <p class="font-display font-semibold text-[clamp(1.05rem,4.6vw,1.35rem)] sm:text-2xl lg:text-[1.65rem] leading-snug max-w-xl mx-auto lg:mx-0">Your first schedule can be live today.</p>
         <div class="hidden lg:block mt-10"><SignupPreview lang="en" /></div>
       </div>
       <!-- right: the form -->

@@ -53,8 +53,9 @@ const nodes =
 </section>
 
 <style>
-  .tl { background: var(--color-cream); padding: 5rem 1.25rem 4rem; }
-  .tl-wrap { max-width: 44rem; margin: 0 auto; }
+  .tl { position: relative; padding: 1rem 1.5rem 5rem; overflow-x: clip; }
+  .tl-wrap { max-width: 48rem; margin: 0 auto; background: var(--color-cream); border-radius: 1.5rem; padding: 2.25rem 1.25rem 2.5rem; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+  @media (min-width: 768px) { .tl-wrap { padding: 3.5rem 3rem 3.5rem; } }
   .tl-kicker { color: var(--color-amber); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.5rem; }
   .tl-title { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.12; color: var(--color-forest); margin-bottom: 1.2rem; }
   .tl-by { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 3rem; }

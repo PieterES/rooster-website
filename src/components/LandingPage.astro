@@ -1,5 +1,6 @@
 ---
 // A Dutch keyword landing page (see src/data/landing-pages.ts), rendered by src/pages/[slug].astro.
+import HeroEdge from "./HeroEdge.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "./Button.astro";
 import DemoVideo from "./DemoVideo.astro";
@@ -32,8 +33,9 @@ const jsonLd = [
 <BaseLayout title={page.title} description={page.description} lang="nl" jsonLd={jsonLd}>
 
   <!-- Hero -->
-  <section class="bg-[var(--color-forest)] pt-32 pb-20 px-6 lg:px-8 text-white">
-    <div class="max-w-3xl mx-auto text-center">
+  <section class="relative overflow-hidden bg-[var(--color-forest)] pt-32 pb-20 px-6 lg:px-8 text-white">
+    <span class="hero-grid" aria-hidden="true"></span>
+    <div class="relative max-w-3xl mx-auto text-center">
       <p class="text-[var(--color-amber)] font-semibold text-sm uppercase tracking-widest mb-3">{page.eyebrow}</p>
       <h1 class="font-display font-bold text-4xl md:text-5xl leading-tight mb-6">{page.h1}</h1>
       <p class="text-white/80 text-lg leading-relaxed mb-8">{page.intro}</p>
@@ -43,6 +45,7 @@ const jsonLd = [
       </div>
     </div>
   </section>
+  <HeroEdge />
 
   <!-- Sections, each with a demo clip -->
   <section class="bg-white py-20 px-6 lg:px-8">

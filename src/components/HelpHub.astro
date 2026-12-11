@@ -122,6 +122,7 @@ const jsonLd = [
     { name: t("Handleidingen", "Guides"), url: absoluteUrl(hubHref) },
   ]),
 ];
+import HeroEdge from "./HeroEdge.astro";
 ---
 
 <BaseLayout
@@ -139,6 +140,7 @@ const jsonLd = [
 
   <section data-hm-hero class="relative z-20 text-white pt-32 pb-14 px-6 lg:px-8" style="background: radial-gradient(120% 90% at 80% 0%, #2d6a4f 0%, #1b4332 45%, #10291f 100%)">
     <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      <span class="hero-grid"></span>
       <div class="absolute -right-24 top-6 w-80 h-80 rounded-full bg-[#d97706] opacity-35 blur-[70px]"></div>
     </div>
     <div class="relative max-w-3xl mx-auto text-center">
@@ -160,6 +162,7 @@ const jsonLd = [
       </p>
     </div>
   </section>
+  <HeroEdge />
 
   <section data-help class="bg-[var(--color-cream)] px-6 lg:px-8 pt-8 pb-20" data-all={t("Alles tonen", "Show everything")} data-page={PAGE}>
     <div class="max-w-6xl mx-auto">

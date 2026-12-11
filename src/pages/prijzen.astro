@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PricingFeatureCycle from "../components/PricingFeatureCycle.astro";
 import PricingCard from "../components/PricingCard.astro";
 import PricingChat from "../components/PricingChat.astro";
+import HeroEdge from "../components/HeroEdge.astro";
 import RevealScript from "../components/RevealScript.astro";
 import { whatsappDemoUrl } from "../data/contact";
 import { whatsappPath } from "../data/whatsapp-icon";
@@ -28,7 +29,6 @@ const starterFeatures = [
 const proFeatures = [
   { text: "Alles in Starter", included: true },
   { text: "Automatisch rooster genereren, de best mogelijke week", included: true },
-  { text: "Gedekt AI: de hulpassistent voor beheerders", included: false, tag: "Business" },
 ];
 
 const businessFeatures = [
@@ -48,7 +48,8 @@ const businessFeatures = [
   <!-- Hero (data-hm-hero is the anchor RevealScript uses: everything below floats up on scroll) -->
   <div data-hm-hero class="relative overflow-hidden" style="background: radial-gradient(120% 70% at 80% 0%, #2d6a4f 0%, #1b4332 45%, #10291f 100%)">
   <div class="absolute -right-24 top-10 w-80 h-80 rounded-full bg-[#d97706] opacity-40 blur-[70px] pointer-events-none" aria-hidden="true"></div>
-  <section class="relative text-white pt-32 pb-12 px-6 lg:px-8">
+  <span class="hero-grid" aria-hidden="true"></span>
+  <section class="relative text-white pt-28 pb-2 px-6 lg:px-8">
     <div class="relative max-w-5xl mx-auto text-center">
       <h1 class="font-display font-bold text-[clamp(1.2rem,6.4vw,1.9rem)] sm:text-5xl lg:text-6xl leading-tight">
         <span class="whitespace-nowrap"><span class="text-[#FBBF24]">Alles</span> om je zaak te managen,</span><br />voor een <span class="text-[#FBBF24]">eerlijke</span> prijs.
@@ -58,7 +59,7 @@ const businessFeatures = [
   </section>
 
   <!-- Abonnementskaarten -->
-  <section class="relative py-8 pb-20 px-6 lg:px-8">
+  <section class="relative pt-4 pb-20 px-6 lg:px-8">
     <div class="max-w-5xl mx-auto">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start" data-reveal-group="x">
 
@@ -77,6 +78,7 @@ const businessFeatures = [
         <PricingCard
           tier="Pro"
           priceMonthly="\u20ac2,50"
+          countFrom={2}
           periodLabel=" per medewerker / maand"
           features={proFeatures}
           cta="Probeer Pro gratis"
@@ -88,6 +90,7 @@ const businessFeatures = [
         <PricingCard
           tier="Business"
           priceMonthly="\u20ac3,00"
+          countFrom={2.5}
           periodLabel=" per medewerker / maand"
           features={businessFeatures}
           cta="Probeer Business gratis"
@@ -98,7 +101,7 @@ const businessFeatures = [
     </div>
   </section>
   </div>
-
+  <HeroEdge />
 
   <!-- FAQ and Gedekt AI example in one chat with topic tabs -->
   <PricingChat

@@ -19,6 +19,7 @@
 }
 
 html {
+  overflow-x: clip;
   font-family: var(--font-body);
   color: var(--color-charcoal);
   background-color: var(--color-cream);
@@ -205,3 +206,17 @@ h1, h2, h3, h4, h5, .font-display {
   }
 }
 
+
+/* the faint square grid on the green heroes (as on the homepage hero) */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(70% 60% at 60% 40%, #000, transparent);
+}
+/* two straight lines between a green hero and the next section (HeroEdge) */
+.hero-edge i { display: block; height: 16px; }
+.hero-edge i:first-child { background: #1b4332; }
+.hero-edge i:last-child { background: #2d6a4f; }

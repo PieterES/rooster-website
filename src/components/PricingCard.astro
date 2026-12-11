@@ -12,6 +12,8 @@ interface Feature {
 interface Props {
   tier: string;
   priceMonthly: string;
+  /** The price counts up from this value (default 0), e.g. the price of the plan below. */
+  countFrom?: number;
   periodLabel?: string;
   features: Feature[];
   cta: string;
@@ -30,6 +32,7 @@ interface Props {
 const {
   tier,
   priceMonthly,
+  countFrom = 0,
   periodLabel = "/maand",
   features,
   cta,
@@ -77,7 +80,7 @@ const rest = visible ? features.slice(visible) : [];
   <div class:list={[badge && "pt-5"]}>
     <p class:list={["inline-block rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider mb-3", highlighted ? "bg-[#FBBF24] text-[var(--color-forest)]" : "bg-[var(--color-forest)] text-white"]}>{tier}</p>
     <div class="flex items-end gap-1 mb-1">
-      <span class:list={["font-display font-bold text-5xl", "text-[var(--color-charcoal)]"]}>{pricePrefix}<span class="tabular-nums" data-price data-to={priceValue} data-dec={priceDecimals} data-sep={priceSep}>{priceNumber}</span>{priceSuffix}</span>
+      <span class:list={["font-display font-bold text-5xl", "text-[var(--color-charcoal)]"]}>{pricePrefix}<span class="tabular-nums" data-price data-to={priceValue} data-from={countFrom} data-dec={priceDecimals} data-sep={priceSep}>{priceNumber}</span>{priceSuffix}</span>
       <span class:list={["text-sm mb-2", "text-[var(--color-stone)]"]}>{periodLabel}</span>
     </div>
     {note && <p class:list={["text-xs mt-1", "text-[var(--color-amber)]"]}>{note}</p>}
@@ -123,7 +126,7 @@ const rest = visible ? features.slice(visible) : [];
     if (price) {
       const dec = +price.dataset.dec!;
       const sep = price.dataset.sep || ".";
-      countUp(price, +price.dataset.to!, (n) => n.toFixed(dec).replace(".", sep));
+      countUp(price, +price.dataset.to!, (n) => n.toFixed(dec).replace(".", sep), 1400, +(price.dataset.from ?? 0));
     }
     // a slight tilt towards the cursor (desktop only)
     if (tilt) {

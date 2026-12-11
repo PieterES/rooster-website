@@ -7,10 +7,10 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<div class="pf-cycle mt-6" data-pf-cycle aria-live="off">
+<div class="pf-cycle mt-5" data-pf-cycle aria-live="off">
   <div class="pf-items">
     {items.map((t, i) => (
-      <p class:list={["pf-item font-display font-semibold text-[clamp(1.05rem,4.6vw,1.6rem)] sm:text-3xl", i === 0 && "is-on"]} data-i={i}>
+      <p class:list={["pf-item font-display font-semibold text-[clamp(1.05rem,4.6vw,1.35rem)] sm:text-2xl lg:text-[1.65rem] leading-snug", i === 0 && "is-on"]} data-i={i}>
         {t}
       </p>
     ))}
