@@ -42,9 +42,9 @@ export const website = {
 };
 
 const plans = [
-  { name: "Starter", price: "2" },
-  { name: "Pro", price: "2.5" },
-  { name: "Business", price: "3" },
+  { nl: "Gedekt", en: "Gedekt", price: "2" },
+  { nl: "Automatisch", en: "Automatic", price: "2.5" },
+  { nl: "AI assistent", en: "AI assistant", price: "3" },
 ];
 
 /** The app itself, with its plans — used on the home and pricing pages. */
@@ -64,7 +64,7 @@ export const softwareApplication = (lang: "nl" | "en") => ({
   publisher: { "@id": `${SITE}/#organization` },
   offers: plans.map((p) => ({
     "@type": "Offer",
-    name: p.name,
+    name: p[lang],
     price: p.price,
     priceCurrency: "EUR",
     url: `${SITE}${lang === "nl" ? "/prijzen/" : "/en/pricing/"}`,

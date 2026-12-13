@@ -15,22 +15,29 @@ const starterFeatures = [
   { text: "Availability from your team", included: true },
   { text: "Swaps, open shifts and claims", included: true },
   { text: "Clocking in and out and hours tracking", included: true },
-  { text: "Open shifts offered automatically", included: true },
   { text: "Leave and sick reports, with approval", included: true },
   { text: "Hours, labour cost and payroll export", included: true },
   { text: "Departments, functions and multiple locations", included: true },
   { text: "Announcements, team chat and checklists", included: true },
-  { text: "Automatic scheduling", included: false, tag: "Pro" },
-  { text: "Gedekt AI: the help assistant for admins", included: false, tag: "Business" },
+  { text: "Automatic scheduling", included: false, tag: "Automatic" },
+  { text: "Open shifts offered automatically", included: false, tag: "Automatic" },
+  { text: "Gedekt AI: the help assistant for admins", included: false, tag: "AI assistant" },
 ];
 
 const proFeatures = [
-  { text: "Everything in Starter", included: true },
+  { text: "Everything in Gedekt", included: true },
   { text: "Auto-generate the schedule, the best possible week", included: true },
+  { text: "Generate automatically on a set day", included: true },
+  { text: "Reminders to hand in availability", included: true },
+  { text: "Automatic shift reminders for your team", included: true },
+  { text: "Open shifts offered automatically", included: true },
+  { text: "Automatic approval of swaps and claims", included: true },
+  { text: "Automatic approval of leave and hour corrections", included: true },
+  { text: "Advanced scheduling settings", included: true },
 ];
 
 const businessFeatures = [
-  { text: "Everything in Pro", included: true },
+  { text: "Everything in Automatic", included: true },
   { text: "Gedekt AI: the help assistant for admins", included: true },
 ];
 
@@ -43,7 +50,7 @@ const faq = [
   {
     q: "What can I do with Gedekt?",
     cat: "custom",
-    a: "Everything you need for scheduling, in one app. You make the schedule yourself or let it fill automatically (Pro) and publish it: your team gets a notification. Employees give their availability, ask for time off or vacation, swap shifts or pick up open ones, and clock in and out with break and meal. You see in one overview who is working, handle every request in one inbox and keep track of hours and labour cost, with export to PDF, Excel or your payroll. On top of that there are checklists and chat, and you can have your own features, pages or look built.",
+    a: "Everything you need for scheduling, in one app. You make the schedule yourself or let it fill automatically (Automatic plan) and publish it: your team gets a notification. Employees give their availability, ask for time off or vacation, swap shifts or pick up open ones, and clock in and out with break and meal. You see in one overview who is working, handle every request in one inbox and keep track of hours and labour cost, with export to PDF, Excel or your payroll. On top of that there are checklists and chat, and you can have your own features, pages or look built.",
   },
   {
     q: "Can we get our own features or our own look?",
@@ -68,7 +75,7 @@ const faq = [
   {
     q: "What is Gedekt AI?",
     cat: "ai",
-    a: "An assistant in the app for admins, Business only. You ask, for example, who is working tomorrow, whether anyone is clocked in, or how to approve a shift swap. It answers questions about your own schedule, staff, hours and requests, but can't change anything for you.",
+    a: "An assistant in the app for admins, only in the AI assistant plan. You ask, for example, who is working tomorrow, whether anyone is clocked in, or how to approve a shift swap. It answers questions about your own schedule, staff, hours and requests, but can't change anything for you.",
   },
   {
     q: "Is there a discount for seasonal businesses?",
@@ -113,36 +120,39 @@ const faq = [
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start" data-reveal-group="x">
 
         <PricingCard
-          tier="Starter"
+          tier="Gedekt"
           visible={1}
           moreLabel="Show other features"
           lessLabel="Show less"
           priceMonthly="\u20ac2.00"
           periodLabel=" per employee / month"
           features={starterFeatures}
-          cta="Try Starter free"
+          cta="Try Gedekt free"
           ctaHref="/en/sign-up?plan=starter"
         />
 
         <PricingCard
-          tier="Pro"
+          tier="Automatic"
+          visible={2}
+          moreLabel="Show other features"
+          lessLabel="Show less"
           priceMonthly="\u20ac2.50"
           countFrom={2}
           periodLabel=" per employee / month"
           features={proFeatures}
-          cta="Try Pro free"
+          cta="Try Automatic free"
           ctaHref="/en/sign-up?plan=pro"
           highlighted={true}
           badge="Most popular"
         />
 
         <PricingCard
-          tier="Business"
+          tier="AI assistant"
           priceMonthly="\u20ac3.00"
           countFrom={2.5}
           periodLabel=" per employee / month"
           features={businessFeatures}
-          cta="Try Business free"
+          cta="Try AI assistant free"
           ctaHref="/en/sign-up?plan=business"
         />
       </div>

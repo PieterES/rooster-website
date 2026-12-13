@@ -8,7 +8,7 @@ export const faq = [
   {
     q: "Wat kan ik allemaal met Gedekt?",
     cat: "aanpassen",
-    a: "Alles wat je voor het roosteren nodig hebt, in één app. Je maakt het rooster zelf of laat het automatisch vullen (Pro) en publiceert het: je team krijgt een melding. Medewerkers geven hun beschikbaarheid door, vragen vrij of vakantie aan, ruilen diensten of nemen open diensten over, en klokken in en uit met pauze en maaltijd. Jij ziet in één overzicht wie er werkt, handelt alle verzoeken af in één inbox en houdt uren en loonkosten bij, met export naar PDF, Excel of je salarisadministratie. Daarnaast zijn er checklists en chat, en laat je eigen functies, pagina's of een eigen look bouwen.",
+    a: "Alles wat je voor het roosteren nodig hebt, in één app. Je maakt het rooster zelf of laat het automatisch vullen (plan Automatisch) en publiceert het: je team krijgt een melding. Medewerkers geven hun beschikbaarheid door, vragen vrij of vakantie aan, ruilen diensten of nemen open diensten over, en klokken in en uit met pauze en maaltijd. Jij ziet in één overzicht wie er werkt, handelt alle verzoeken af in één inbox en houdt uren en loonkosten bij, met export naar PDF, Excel of je salarisadministratie. Daarnaast zijn er checklists en chat, en laat je eigen functies, pagina's of een eigen look bouwen.",
   },
   {
     q: "Kunnen we eigen functies of een eigen look laten maken?",
@@ -33,7 +33,7 @@ export const faq = [
   {
     q: "Wat is Gedekt AI?",
     cat: "ai",
-    a: "Een assistent in de app voor beheerders, alleen in Business. Je vraagt bijvoorbeeld wie er morgen werkt, of er iemand is ingeklokt of hoe je een ruilverzoek goedkeurt. Hij beantwoordt vragen over je eigen rooster, personeel, uren en verzoeken, maar kan niets voor je wijzigen.",
+    a: "Een assistent in de app voor beheerders, alleen in het plan AI assistent. Je vraagt bijvoorbeeld wie er morgen werkt, of er iemand is ingeklokt of hoe je een ruilverzoek goedkeurt. Hij beantwoordt vragen over je eigen rooster, personeel, uren en verzoeken, maar kan niets voor je wijzigen.",
   },
   {
     q: "Is er een korting voor seizoensbedrijven?",

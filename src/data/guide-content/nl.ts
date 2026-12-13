@@ -801,7 +801,7 @@ export const nlGuides: Guide[] = [
       },
       {
         heading: "Urenregistratie in Gedekt",
-        html: `<p>In- en uitklokken en urenregistratie zitten in elk Gedekt-abonnement, ook in Starter. Je ziet per maand de uren, pauzes, loonkosten en no-shows per medewerker, en exporteert naar Excel, PDF of je salarisadministratie. <a href="/hoe-het-werkt/uren-en-loonkosten">Bekijk hoe het werkt</a>.</p>`,
+        html: `<p>In- en uitklokken en urenregistratie zitten in elk Gedekt-abonnement, ook in het plan Gedekt. Je ziet per maand de uren, pauzes, loonkosten en no-shows per medewerker, en exporteert naar Excel, PDF of je salarisadministratie. <a href="/hoe-het-werkt/uren-en-loonkosten">Bekijk hoe het werkt</a>.</p>`,
       },
     ],
     faq: [
@@ -897,7 +897,7 @@ export const nlGuides: Guide[] = [
       },
       {
         heading: "Verlof in hetzelfde systeem als het rooster",
-        html: `<p>Een verlofaanvraag op een briefje is snel vergeten. In Gedekt vragen medewerkers verlof aan in de app, en zie je bij het roosteren meteen wie er weg is. In Pro zit een volledige verlofgoedkeuringsworkflow. <a href="/prijzen">Bekijk de abonnementen</a>.</p>`,
+        html: `<p>Een verlofaanvraag op een briefje is snel vergeten. In Gedekt vragen medewerkers verlof aan in de app, en zie je bij het roosteren meteen wie er weg is. Verlof goedkeuren zit in elk abonnement. <a href="/prijzen">Bekijk de abonnementen</a>.</p>`,
       },
     ],
     faq: [

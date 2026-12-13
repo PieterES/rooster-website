@@ -134,7 +134,7 @@ export const landingPages: LandingPage[] = [
     faq: [
       {
         q: "Is Gedekt geschikt voor kleine horecazaken?",
-        a: "Ja. Gedekt is juist gemaakt voor cafés, restaurants en bars. Je probeert het eerst een maand gratis; daarna kost het Starter-plan €2 per medewerker per maand.",
+        a: "Ja. Gedekt is juist gemaakt voor cafés, restaurants en bars. Je probeert het eerst een maand gratis; daarna kost het plan Gedekt €2 per medewerker per maand.",
       },
       {
         q: "Houdt Gedekt rekening met rusttijden?",
@@ -164,7 +164,7 @@ export const landingPages: LandingPage[] = [
         bullets: [
           "Waarschuwingen bij dubbele boekingen en verkeerde afdeling",
           "Vergrendelde diensten blijven staan als je opnieuw genereert",
-          "Automatisch genereren op een vaste dag in de week (Pro)",
+          "Automatisch genereren op een vaste dag in de week (Automatisch)",
         ],
         demo: "rooster-maken",
       },
@@ -172,8 +172,8 @@ export const landingPages: LandingPage[] = [
         title: "Publiceren zonder rond te sturen",
         body: "Zodra je publiceert krijgt je team een pushmelding. Iedereen ziet zijn eigen diensten in de app, en wijzigingen komen direct door.",
         bullets: [
-          "Dagelijkse dienstherinnering op een tijd naar keuze",
-          "Onbezette diensten automatisch aanbieden aan geschikte medewerkers (Pro)",
+          "Dagelijkse dienstherinnering op een tijd naar keuze (Automatisch)",
+          "Onbezette diensten automatisch aanbieden aan geschikte medewerkers (Automatisch)",
           "Geen losse screenshots of groepsappjes meer",
         ],
         demo: "medewerkers-app",
@@ -193,7 +193,7 @@ export const landingPages: LandingPage[] = [
     faq: [
       {
         q: "Kan ik ook zelf een rooster maken zonder de automatische motor?",
-        a: "Ja. Het Starter-plan bevat een volledige roosterbouwer. Automatisch genereren zit in Pro.",
+        a: "Ja. Het plan Gedekt bevat een volledige roosterbouwer. Automatisch genereren zit in het plan Automatisch.",
       },
       {
         q: "Hoe lang duurt het voordat ik mijn eerste rooster heb?",

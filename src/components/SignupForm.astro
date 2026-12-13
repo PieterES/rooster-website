@@ -55,9 +55,9 @@ const t = {
 
 // Site names → the app's PlanTier
 const plans = [
-  { key: "starter", value: "BASIC", name: "Starter", price: "€2", limit: lang === "nl" ? "Rooster, uren, ruilen en klokken" : "Scheduling, hours, swaps and clocking" },
-  { key: "pro", value: "PREMIUM", name: "Pro", price: "€2,50", limit: lang === "nl" ? "Plus automatisch roosteren" : "Plus automatic scheduling" },
-  { key: "business", value: "ENTERPRISE", name: "Business", price: "€3", limit: lang === "nl" ? "Plus Gedekt AI, de hulpassistent" : "Plus Gedekt AI, the help assistant" },
+  { key: "starter", value: "BASIC", name: "Gedekt", price: "€2", limit: lang === "nl" ? "Rooster, uren, ruilen en klokken" : "Scheduling, hours, swaps and clocking" },
+  { key: "pro", value: "PREMIUM", name: lang === "nl" ? "Automatisch" : "Automatic", price: "€2,50", limit: lang === "nl" ? "Plus automatisch roosteren, herinneren en goedkeuren" : "Plus automatic scheduling, reminders and approvals" },
+  { key: "business", value: "ENTERPRISE", name: lang === "nl" ? "AI assistent" : "AI assistant", price: "€3", limit: lang === "nl" ? "Plus Gedekt AI, de hulpassistent" : "Plus Gedekt AI, the help assistant" },
 ];
 
 const input = "w-full bg-transparent border-0 border-b border-[#1c2a24]/40 rounded-none px-0 py-2 font-display text-[1.05rem] text-[#1c2a24] placeholder:italic placeholder:text-[#b3ae9c] focus:outline-none focus:border-b-2 focus:border-[var(--color-forest)] transition-colors";
