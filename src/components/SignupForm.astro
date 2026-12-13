@@ -64,6 +64,14 @@ const input = "w-full bg-transparent border-0 border-b border-[#1c2a24]/40 round
 const label = "block mb-1 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-[#6b705f]";
 ---
 
+<!-- the house name on top, like the restaurant's name on a menu; outside the form so it stays when the success message replaces it -->
+<div class="mb-7 text-center">
+  <p class="font-display text-[2.4rem] font-medium leading-none text-[#1c2a24]">Gedekt.</p>
+  <div class="mx-auto mt-3 flex max-w-[12rem] items-center gap-3 text-[#1c2a24]/40" aria-hidden="true">
+    <span class="h-px flex-1 bg-current"></span><span class="text-[0.5rem]">◆</span><span class="h-px flex-1 bg-current"></span>
+  </div>
+</div>
+
 <form id="signup-form" class="flex flex-col gap-5" novalidate data-api={api} data-errors={JSON.stringify(t.errors)} data-sending={t.sending}>
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
     <div>
