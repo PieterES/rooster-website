@@ -3,7 +3,8 @@
 // is reserved under, the plan and the e-mail address the confirmation goes to fill in while they type; the other rows are what the
 // page already promises (start today, no payment details). The stub carries the other promise (first month free) so nothing is
 // said twice. When everything is filled in a faded ink stamp (capital G and "Gedekt") lands inside the top right corner of the
-// ticket; after a successful sign-up the ticket says it is confirmed.
+// ticket; after a successful sign-up the ticket says it is confirmed and its stub is torn off. On a phone the ticket is only shown
+// then, in the place of the form.
 // It only reads the form (src/components/SignupForm.astro) and never sends anything.
 interface Props {
   lang: "nl" | "en";
@@ -60,6 +61,33 @@ const t = {
   .seal i { margin-top: 0.1rem; font: italic 500 0.58rem var(--font-display); letter-spacing: 0.14em; }
   .tk.ready .seal { opacity: 0.55; transform: rotate(-12deg); }
   @media (prefers-reduced-motion: reduce) { .seal { transition: none; } }
+  /* after signing up the stub is torn off: a tug that opens the perforation at the top, then it comes loose */
+  .stub { transform-origin: 0 100%; }
+  .tk.torn .stub { animation: tk-tear 1.1s 0.45s cubic-bezier(0.4, 0, 0.2, 1) both; }
+  @keyframes tk-tear {
+    25% { transform: rotate(3.5deg); }
+    40% { transform: rotate(2.5deg); }
+    100% { transform: translate(var(--tear-x, 0.6rem), 1.1rem) rotate(var(--tear-r, 7deg)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .tk.torn .stub { animation: none; transform: translate(var(--tear-x, 0.6rem), 1.1rem) rotate(var(--tear-r, 7deg)); } }
+  /* a phone: narrower, and the venue name may run onto a second line */
+  @media (max-width: 639px) {
+    /* room on the right for the stub once it is off */
+    .tk { margin: 0 2rem 1rem 0; --tear-x: 0.35rem; --tear-r: 5.5deg; }
+    .main { padding: 1.2rem 1rem 1.1rem; }
+    h2 { padding-right: 3rem; white-space: normal; overflow-wrap: anywhere; font-size: 1.15rem; letter-spacing: 0.04em; }
+    dl > div { gap: 0.5rem; }
+    /* the address gets the full width under its label, so a typo can be spotted */
+    dl > div:last-child { flex-direction: column; gap: 0.1rem; }
+    dl > div:last-child dt { align-self: flex-start; }
+    dd.mail { text-align: left; white-space: normal; overflow-wrap: anywhere; }
+    dt { letter-spacing: 0.06em; }
+    .stub { width: 4.6rem; }
+    .seal { top: 0.6rem; right: 0.6rem; width: 3.2rem; height: 3.2rem; }
+    .seal b { font-size: 1.35rem; }
+    .seal i { font-size: 0.45rem; }
+  }
+  @media (max-width: 1023px) { .tk { margin-inline: auto; } }
 </style>
 
 <script>
@@ -94,16 +122,18 @@ const t = {
 
     form.addEventListener("input", update);
     form.addEventListener("change", update);
-    // a successful sign-up shows the success message: the reservation is confirmed
-    const success = document.getElementById("signup-success");
-    if (success) {
-      new MutationObserver(() => {
-        if (!success.classList.contains("hidden")) {
-          finished = true;
-          update();
-        }
-      }).observe(success, { attributes: true, attributeFilter: ["class"] });
-    }
+    // a successful sign-up: the reservation is confirmed and the stub comes off
+    document.addEventListener("signup:done", () => {
+      finished = true;
+      update();
+      if (matchMedia("(max-width: 1023px)").matches) {
+        // the ticket takes the place of the form
+        root.closest("[data-tk-wrap]")!.classList.remove("hidden");
+        document.querySelector("[data-signup-card]")!.classList.add("hidden");
+        root.scrollIntoView({ block: "center" });
+      }
+      root.classList.add("torn");
+    });
     update();
     // the form preselects the plan from ?plan= in its own script, which runs after this one: read it again once it has
     requestAnimationFrame(() => setTimeout(update, 0));

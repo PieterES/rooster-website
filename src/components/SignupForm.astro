@@ -19,7 +19,7 @@ const t = {
     sources: { google: "Google zoeken", ads: "Advertentie (Google / social)", word_of_mouth: "Mond-tot-mond", flyer: "Flyer", email: "E-mail van ons", other: "Anders" },
     otherPh: "Vertel kort hoe",
     privacy: "Ik ga akkoord met de", termsLink: "algemene voorwaarden", termsHref: "/voorwaarden", and: "en de", privacyLink: "privacyverklaring", privacyHref: "/privacy",
-    submit: "Start mijn gratis maand →", sending: "Bezig…",
+    submit: "Start mijn gratis maand →", sending: "Bezig…", sent: "Aangemeld ✓", close: "Sluiten",
     success: "Gelukt! Check je mail: we hebben je een link en een tijdelijk wachtwoord gestuurd om je account te activeren.",
     successNoMail: "Je account is aangemaakt, maar we konden de e-mail met je inloggegevens niet versturen. Geen zorgen: we nemen vandaag nog contact met je op.",
     errors: {
@@ -40,7 +40,7 @@ const t = {
     sources: { google: "Google search", ads: "Advert (Google / social)", word_of_mouth: "Word of mouth", flyer: "Flyer", email: "E-mail from us", other: "Other" },
     otherPh: "Tell us briefly how",
     privacy: "I agree to the", termsLink: "terms and conditions", termsHref: "/en/terms", and: "and the", privacyLink: "privacy policy", privacyHref: "/en/privacy",
-    submit: "Start my free month →", sending: "Sending…",
+    submit: "Start my free month →", sending: "Sending…", sent: "Signed up ✓", close: "Close",
     success: "Done! Check your e-mail: we've sent you a link and a temporary password to activate your account.",
     successNoMail: "Your account has been created, but we couldn't send the e-mail with your login details. Don't worry: we'll get in touch with you today.",
     errors: {
@@ -64,7 +64,7 @@ const input = "w-full bg-transparent border-0 border-b border-[#1c2a24]/40 round
 const label = "block mb-1 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-[#6b705f]";
 ---
 
-<!-- the house name on top, like the restaurant's name on a menu; outside the form so it stays when the success message replaces it -->
+<!-- the house name on top, like the restaurant's name on a menu -->
 <div class="mb-7 text-center">
   <p class="font-display text-[2.4rem] font-medium leading-none text-[#1c2a24]">Gedekt.</p>
   <div class="mx-auto mt-3 flex max-w-[12rem] items-center gap-3 text-[#1c2a24]/40" aria-hidden="true">
@@ -72,7 +72,7 @@ const label = "block mb-1 text-[0.66rem] font-semibold uppercase tracking-[0.14e
   </div>
 </div>
 
-<form id="signup-form" class="flex flex-col gap-5" novalidate data-api={api} data-errors={JSON.stringify(t.errors)} data-sending={t.sending}>
+<form id="signup-form" class="flex flex-col gap-5" novalidate data-api={api} data-lang={lang} data-errors={JSON.stringify(t.errors)} data-sending={t.sending} data-sent={t.sent}>
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
     <div>
       <label for="companyName" class={label}>{t.company}</label>
@@ -150,9 +150,15 @@ const label = "block mb-1 text-[0.66rem] font-semibold uppercase tracking-[0.14e
   <div id="signup-error" class="hidden text-sm text-red-700 border-l-2 border-red-500 pl-3 py-1" role="alert"></div>
 </form>
 
-<div id="signup-success" class="hidden font-display text-lg text-[var(--color-forest)] border-l-2 border-[var(--color-forest)] pl-4 py-1" role="status" data-no-mail={t.successNoMail}>
-  {t.success}
-</div>
+<!-- the confirmation pops up once the ticket's stub is torn off (SignupPreview.astro) -->
+<dialog id="signup-success" aria-labelledby="signup-success-text" data-no-mail={t.successNoMail}
+  class="m-auto w-[min(26rem,calc(100%-3rem))] rounded-[14px] bg-[#f6f1e5] p-7 text-center text-[#1c2a24] shadow-2xl shadow-black/30 backdrop:bg-[#0b1d15]/60">
+  <p class="font-display text-[2rem] font-medium leading-none">Gedekt.</p>
+  <p id="signup-success-text" class="mt-5 font-display text-lg text-[var(--color-forest)]">{t.success}</p>
+  <form method="dialog" class="mt-6">
+    <button class="w-full rounded-md bg-[var(--color-forest)] px-6 py-3 font-display text-[1.05rem] font-medium text-[#f6f1e5] hover:bg-[#143528]">{t.close}</button>
+  </form>
+</dialog>
 
 <script>
   import { localiseValidity } from "../scripts/validity";
@@ -162,7 +168,7 @@ const label = "block mb-1 text-[0.66rem] font-semibold uppercase tracking-[0.14e
     localiseValidity(form, document.documentElement.lang === "en" ? "en" : "nl");
     const btn = document.getElementById("signup-submit") as HTMLButtonElement;
     const errorBox = document.getElementById("signup-error")!;
-    const success = document.getElementById("signup-success")!;
+    const success = document.getElementById("signup-success") as HTMLDialogElement;
     const source = form.elements.namedItem("source") as HTMLSelectElement;
     const sourceOther = form.elements.namedItem("sourceOther") as HTMLInputElement;
     const errors = JSON.parse(form.dataset.errors!) as Record<string, string>;
@@ -214,6 +220,7 @@ const label = "block mb-1 text-[0.66rem] font-semibold uppercase tracking-[0.14e
         sourceOther: data.get("sourceOther") || undefined,
         privacyAccepted: data.get("privacyAccepted") === "on",
         website: data.get("website") || "",
+        lang: form.dataset.lang,
       };
 
       btn.disabled = true;
@@ -227,12 +234,16 @@ const label = "block mb-1 text-[0.66rem] font-semibold uppercase tracking-[0.14e
         const json = await res.json().catch(() => ({}));
         if (res.ok) {
           // Account created but the welcome e-mail failed: Pieter is notified and gets in touch
-          if (json.emailSent === false) success.textContent = success.dataset.noMail!;
+          if (json.emailSent === false) document.getElementById("signup-success-text")!.textContent = success.dataset.noMail!;
           // Tell Google Ads a trial was created (only after the app accepted it; Consent Mode decides about cookies)
           (window as any).gtag?.("event", "sign_up", { method: "trial", plan: body.plan });
-          form.classList.add("hidden");
-          success.classList.remove("hidden");
-          success.scrollIntoView({ behavior: "smooth", block: "center" });
+          // The form stays, with its button off so it can't be sent twice
+          btn.textContent = form.dataset.sent!;
+          document.dispatchEvent(new CustomEvent("signup:done"));
+          // on a phone the card with the form makes way for the ticket, which would take the popup with it
+          document.body.append(success);
+          const tearing = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1700;
+          setTimeout(() => success.showModal(), tearing);
           return;
         }
         if (json.fields) Object.keys(json.fields).forEach((f) => markField(f, true));
