@@ -141,6 +141,7 @@ const roles = [
           </div>
           <p class="font-display font-bold text-xl text-[var(--color-forest)] mb-1">{t("Bedankt!", "Thank you!")}</p>
           <p class="text-[var(--color-stone)]">{t("We nemen zo snel mogelijk contact met je op.", "We'll get back to you as soon as possible.")}</p>
+          <p class="hidden mt-1 text-sm text-[var(--color-stone)]" data-confirmed>{t("We hebben je een bevestiging gemaild.", "We've e-mailed you a confirmation.")}</p>
         </div>
         <button type="button" id="to-chat" class="mt-5 block mx-auto text-sm font-semibold text-[var(--color-forest)] underline underline-offset-4">{t("Liever chatten?", "Prefer chatting?")}</button>
         </div>
@@ -171,9 +172,13 @@ const roles = [
 </BaseLayout>
 
 <script>
-  // contact form (same Web3Forms flow as before)
+  // contact form: to the app (which confirms by e-mail), with Web3Forms behind it (src/scripts/send-contact.ts)
+  import { sendContact } from "../scripts/send-contact";
+  import { localiseValidity } from "../scripts/validity";
+  const lang = document.documentElement.lang === "en" ? "en" : "nl";
   const form = document.getElementById("contact-form") as HTMLFormElement | null;
   const btn = document.getElementById("submit-btn") as HTMLButtonElement | null;
+  if (form) localiseValidity(form, lang);
   form?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const success = document.getElementById("form-success");
@@ -181,9 +186,8 @@ const roles = [
     if (btn) { btn.disabled = true; btn.textContent = btn.dataset.sending!; }
     error?.classList.add("hidden");
     try {
-      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: new FormData(form) });
-      const json = await res.json();
-      if (!json.success) throw new Error("submission failed");
+      const { confirmed } = await sendContact(new FormData(form), lang);
+      if (confirmed) success?.querySelector("[data-confirmed]")?.classList.remove("hidden");
       form.classList.add("hidden");
       success?.classList.remove("hidden");
     } catch {

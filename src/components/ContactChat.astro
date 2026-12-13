@@ -27,6 +27,7 @@ const t = {
     noName: "Ik heb je naam nodig om je te kunnen aanspreken.",
     sending: "Dank je wel, {name}! Even versturen…",
     ok: "Gelukt! We komen binnen 1 werkdag bij je terug.",
+    confirmed: "We hebben je ook een bevestiging gemaild.",
     fail: "Dat is niet gelukt. Probeer het opnieuw, of stuur een WhatsApp of mail naar {email}.",
     skip: "Overslaan",
     retry: "Opnieuw proberen",
@@ -51,6 +52,7 @@ const t = {
     noName: "I need your name so I know what to call you.",
     sending: "Thank you, {name}! Sending…",
     ok: "Done! We'll get back to you within 1 business day.",
+    confirmed: "We've e-mailed you a confirmation too.",
     fail: "That didn't work. Try again, or send a WhatsApp or e-mail to {email}.",
     skip: "Skip",
     retry: "Try again",
@@ -131,6 +133,8 @@ const data = { t, accessKey, email: contact.email };
 </style>
 
 <script>
+  import { sendContact } from "../scripts/send-contact";
+
   type Step = { key: "name" | "function" | "venue" | "email" | "message"; ask: string; kind: "text"; optional?: boolean };
 
   document.querySelectorAll<HTMLElement>("[data-cchat-wrap]").forEach((wrap) => {
@@ -263,10 +267,8 @@ const data = { t, accessKey, email: contact.email };
       fd.set("email", answers.email ?? "");
       fd.set("message", answers.message ?? "");
       try {
-        const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: fd });
-        const json = await res.json();
-        if (!json.success) throw new Error("submission failed");
-        if (mine === run) await say(t.ok);
+        const { confirmed } = await sendContact(fd, document.documentElement.lang === "en" ? "en" : "nl");
+        if (mine === run) await say(confirmed ? `${t.ok} ${t.confirmed}` : t.ok);
       } catch {
         if (mine !== run) return;
         const b = await say("");
