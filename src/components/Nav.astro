@@ -108,7 +108,7 @@ const ctaLabel = isNL ? "Start gratis" : "Start free";
       ))}
       <a
         href={isNL ? "/aanmelden" : "/en/sign-up"}
-        class="ml-1 xl:ml-2 whitespace-nowrap rounded-full bg-[var(--color-amber)] px-4 py-1.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[var(--color-amber-light)]"
+        class:list={linkClass(isNL ? "/aanmelden" : "/en/sign-up")}
       >
         {ctaLabel}
       </a>
@@ -160,6 +160,41 @@ const ctaLabel = isNL ? "Start gratis" : "Start free";
     </div>
   </div>
 </header>
+
+<!-- marks the header while the page is at the very top; inline, so there is no flash of the solid bar -->
+<script is:inline>
+  (() => {
+    const nav = document.getElementById("site-nav");
+    const mark = () => nav.toggleAttribute("data-top", window.scrollY < 8);
+    addEventListener("scroll", mark, { passive: true });
+    mark();
+  })();
+</script>
+
+<style is:global>
+  /* at the top of a page with a green hero the nav has no bar of its own: it sits in the hero, so the page reads as one.
+     After scrolling (or with the mobile menu open) it is the solid cream bar again, so it stays readable. */
+  #site-nav { transition: background-color 0.25s, border-color 0.25s, box-shadow 0.25s; }
+  body:has(.hero-grid, .hm-hero) #site-nav[data-top]:not(:has([aria-expanded="true"]#mobile-menu-btn)) {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+
+    & a[aria-label="Gedekt home"] span,
+    & #mobile-menu-btn,
+    & nav > a,
+    & nav > .group > :first-child,
+    & a[hreflang] { color: #f6f1e5; }
+    & nav > a:hover,
+    & nav > .group > :first-child:hover { color: #fbbf24; }
+    & a[hreflang] { opacity: 0.65; }
+    & a[hreflang].font-semibold { opacity: 1; }
+    /* the page you are on, and the mobile sign-up button: a cream pill instead of a green one */
+    & nav > a[class*="bg-[var(--color-forest)]"],
+    & nav > .group > :first-child[class*="bg-[var(--color-forest)]"],
+    & div.lg\:hidden > a:not([hreflang]) { background: #f6f1e5; color: #1b4332; }
+  }
+</style>
 
 <!-- Mobile drawer -->
 <div
