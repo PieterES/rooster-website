@@ -7,8 +7,6 @@ import ChaosToOrder from "../../components/ChaosToOrder.astro";
 import StatsCounter from "../../components/StatsCounter.astro";
 import RevealScript from "../../components/RevealScript.astro";
 import { softwareApplication } from "../../data/seo";
-import { whatsappDemoUrlEn } from "../../data/contact";
-import { whatsappPath } from "../../data/whatsapp-icon";
 ---
 
 <BaseLayout
@@ -19,31 +17,11 @@ import { whatsappPath } from "../../data/whatsapp-icon";
 >
 
   <HomeHero lang="en" />
-  <ChaosToOrder lang="en" />
   <StatsCounter lang="en" />
   <HeroEdge />
   <FeatureRing lang="en" />
+  <ChaosToOrder lang="en" />
 
-
-  <!-- PRICE + DEMO: one closing block with every way to get started -->
-  <section class="bg-[var(--color-dark)] py-24 px-6 lg:px-8">
-    <div class="max-w-3xl mx-auto text-center text-white">
-      <h2 class="font-display font-bold text-3xl md:text-5xl mb-4 leading-tight">
-        From €2 per employee. <span class="block text-[#FBBF24]">First month free<span class="text-white">.</span></span>
-      </h2>
-      <p class="text-white/80 text-lg leading-relaxed mb-10">
-        No contracts, cancel any time. Everything included in the price, and shaped entirely around you.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-6">
-        <a href="/en/sign-up" class="w-full sm:w-auto bg-[var(--color-amber)] hover:bg-[var(--color-amber-light)] text-white font-semibold text-base px-8 py-4 rounded-xl transition-colors shadow-[0_10px_40px_-8px_rgba(217,119,6,0.7)]">Try a month free</a>
-        <a href={whatsappDemoUrlEn} target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold text-base px-8 py-4 rounded-xl transition-colors">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={whatsappPath} /></svg>
-          Ask for a demo on WhatsApp
-        </a>
-      </div>
-      <a href="/en/pricing" class="text-white/85 underline underline-offset-4 font-medium hover:text-white transition-colors">See all prices</a>
-    </div>
-  </section>
 
   <RevealScript />
 

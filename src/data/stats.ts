@@ -16,7 +16,6 @@ export const FEATURES_BUILT: number = featureCount.features;
 export const stats = [
   { key: "roosters", nl: "roosters gemaakt", en: "schedules made" },
   { key: "shifts", nl: "diensten gepland", en: "shifts planned" },
-  { key: "hours", nl: "uren gecorrigeerd", en: "hours corrected" },
   { key: "swaps", nl: "diensten geruild", en: "shifts swapped" },
   { key: "features", nl: "functies gebouwd", en: "features created" },
 ] as const;
