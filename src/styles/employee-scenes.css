@@ -222,3 +222,18 @@
 .pa-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 7px 0 14px; }
 .pa-chips div { display: grid; place-items: center; min-height: 40px; border: 1px solid var(--rule2); font-size: 14px; font-weight: 600; }
 .pa-chips div.on { border: 2px solid var(--green); }
+
+/* The faint square grid on the green (the app's .soul-me::after): laid over the screen with "screen", so it shows on the
+   green and not on the cream. */
+.rs-stage .pa-app::after,
+.rs-stage:has(.a-bg)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(90% 60% at 60% 15%, #000, transparent);
+}

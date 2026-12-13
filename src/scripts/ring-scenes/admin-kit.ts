@@ -1,5 +1,6 @@
 // Shared pieces of the admin scenes (desktop, 1400x875): the top bar and the camera timing.
 import "../../styles/admin-scenes.css";
+import "../../styles/employee-scenes.css";
 import type { Lang } from "./kit";
 
 export type AdminPage = "today" | "schedule" | "requests" | "employees" | "hours" | "settings";
