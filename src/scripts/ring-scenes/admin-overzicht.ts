@@ -67,7 +67,7 @@ function html(lang: Lang) {
     });
   });
   c += `<div class="abs o-now" data-nowline style="left:${xOf(START)}px;top:125px;height:365px"></div><div class="abs o-nowlab" data-nowlab style="left:${xOf(START)}px;top:126px">${t("nu", "now")} 10:00</div>`;
-  cards += `<div class="abs p-card" style="left:24px;top:74px;width:1030px;height:512px">${c}</div>`;
+  cards += `<div class="abs p-card a-head" style="left:24px;top:74px;width:1030px;height:512px">${c}</div>`;
 
   // the week
   let w = `<div class="abs p-caps" style="left:22px;top:24px">${t("Deze week", "This week")}</div>
@@ -94,7 +94,7 @@ function html(lang: Lang) {
 
   // the panel on the right
   const q = (label: string, sub: string, n: number, i: number) => `<div class="o-q">${sub ? `<div>${label}<span>${sub}</span></div>` : label}<i data-q="${i}" data-n="${n}">0</i></div>`;
-  cards += `<div class="abs p-card" style="left:1069px;top:74px;width:307px;height:596px;padding:19px 20px"><div data-panel>
+  cards += `<div class="abs p-card" style="left:1069px;top:74px;width:307px;height:760px;padding:19px 20px"><div data-panel>
     <div class="o-sec" style="padding-top:0">${t("Wacht op jou", "Waiting on you")}<u>${t("Alle 10", "All 10")}</u></div>
     ${q(t("Claims op open diensten", "Claims on open shifts"), t("wachten op je goedkeuring", "waiting for your approval"), 4, 0)}${q(t("Ruilverzoeken", "Swap requests"), t("collega's zijn het eens, jij beslist", "colleagues agreed, you decide"), 4, 1)}${q(t("Vakantieverzoeken", "Leave requests"), "", 1, 2)}${q(t("Urencorrecties", "Hours corrections"), "", 1, 3)}
     <div class="o-sec" style="margin-top:34px">${t("Open deze week", "Open this week")}<u>${t("Naar rooster", "To schedule")}</u></div>

@@ -35,7 +35,7 @@ function html(lang: Lang, R: R[]) {
   const t = (a: string, b: string) => (nl ? a : b);
   let h = adminNav(lang, "hours", 10);
   let c = `<div class="abs p-kick" style="left:22px;top:19px">◆ ${t("Geklokt", "Clocked")}</div>
-    <div class="abs p-h1 rs-disp" style="left:22px;top:30px;font-size:36px">Uren</div>
+    <div class="abs p-h1 rs-disp" style="left:22px;top:30px;font-size:36px">${t("Uren", "Hours")}</div>
     <div class="abs u-day" style="left:123px;top:30px"><b>${t("Dag", "Day")}</b><div class="u-nav">‹</div><div class="u-date">▢ ${t("Woensdag 18 november", "Wednesday 18 November")}</div><div class="u-nav">›</div></div>
     <div class="abs o-stat" style="left:390px;top:32px;width:96px"><b>${t("Gepland", "Scheduled")}</b><span>48:00 u</span></div>
     <div class="abs o-stat" style="left:502px;top:32px;width:96px"><b>${t("Geklokt", "Clocked")}</b><span data-clocked>${t("6 van 8", "6 of 8")}</span></div>
@@ -54,10 +54,10 @@ function html(lang: Lang, R: R[]) {
       <span class="u-c" data-cell="${i}-2" style="left:${COLS[3] - 22}px">${r.worked}</span><span class="u-c" data-cell="${i}-3" style="left:${COLS[4] - 22}px">${r.diff}</span>
       <span class="u-c u-st ${r.ok ? "ok" : "bad"}" data-cell="${i}-4" style="left:${COLS[5] - 22}px">${r.status}</span><span class="u-c" style="left:976px;color:var(--ink2)">›</span></div>`;
   });
-  h += `<div class="abs p-card" style="left:24px;top:74px;width:1030px;height:614px">${c}</div>`;
+  h += `<div class="abs p-card a-head" style="left:24px;top:74px;width:1030px;height:614px">${c}</div>`;
 
-  h += `<div class="abs p-card pn-u" data-panel data-pn style="left:1069px;top:74px;width:307px;height:108px;padding:18px 20px">
-    <div data-help><div style="display:flex;align-items:center;gap:10px"><i style="width:9px;height:9px;background:#c9a227;transform:rotate(45deg)"></i><span class="rs-disp" style="font-size:19px;font-weight:600">Uren</span></div>
+  h += `<div class="abs p-card pn-u" data-panel data-pn style="left:1069px;top:74px;width:307px;height:132px;padding:18px 20px">
+    <div data-help><div style="display:flex;align-items:center;gap:10px"><i style="width:9px;height:9px;background:#c9a227;transform:rotate(45deg)"></i><span class="rs-disp" style="font-size:19px;font-weight:600">${nl ? "Uren" : "Hours"}</span></div>
       <div style="height:1.5px;background:#8a6d12;margin:8px 0 12px"></div><p style="font-size:13px;line-height:1.45;color:var(--ink2)">${t("Klik op een dienst om de geklokte tijden te bekijken of aan te passen, of om uren in te vullen voor iemand die niet heeft geklokt.", "Click a shift to see or change the clocked times, or to fill in hours for someone who didn't clock.")}</p></div>
     <div class="abs a-layer" data-form style="padding:20px;opacity:0">
       <h3 class="rs-disp" style="font-size:22px;line-height:1.1">Daan, Lunch</h3>
@@ -117,7 +117,7 @@ const def: SceneDef = {
         const fp = open ? ease(prog(t, T.pick, T.pick + 0.35)) : saved ? 1 - ease(prog(t, T.save + 0.1, T.save + 0.45)) : 0;
         form.style.opacity = String(cam ? 1 : fp);
         help.style.opacity = String(cam ? 0 : 1 - fp);
-        panel.style.height = `${108 + fp * 420}px`;
+        panel.style.height = `${132 + fp * 396}px`;
         if (cam) { panel.style.opacity = String(fp); panel.style.transform = `translateY(${(1 - fp) * 10}px) scale(${0.97 + 0.03 * fp})`; }
         rowEls.forEach((r, i) => r.classList.toggle("sel", i === 1 && open));
         // the times are filled in, then a note

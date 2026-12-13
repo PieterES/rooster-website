@@ -2,6 +2,7 @@
 // Click an employee and the shifts they can take turn green, place them on one, open Acties, generate the
 // schedule (roostermotor), look at the week "Op tijd", pick a planned shift (the Dienst tab opens) and publish.
 // Everything is a pure function of t, drawn at the screen's refresh rate.
+import { adminNav } from "./admin-kit";
 import { ease, easeOut, fmtH, pointerLayer, prog, setText, type Lang, type SceneDef, type SceneRuntime } from "./kit";
 
 const DUR = 18.6; // length of the story in scene time
@@ -82,14 +83,7 @@ function build(lang: Lang) {
   let html = "";
 
   // top bar
-  html += `<div class="abs a-nav"><span class="logo">Gedekt</span><span class="venue">De Gouden Lepel</span>
-    <span>${t("Vandaag", "Today")}</span><span class="on">${t("Rooster", "Schedule")} ⌄</span>
-    <span>${t("Verzoeken", "Requests")}<span class="badge">6</span></span><span>${t("Medewerkers", "Employees")} ⌄</span>
-    <span>${t("Uren", "Hours")} ⌄</span><span>${t("Communicatie", "Communication")} ⌄</span>
-    <span class="sel">${t("Alle locaties", "All locations")}</span>
-    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg>
-    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div>`;
+  html += adminNav(lang, "schedule");
 
   // sheet
   let s = `<div class="abs a-kicker">◆ ${t("Het rooster", "The schedule")}</div><div class="abs a-h1 rs-disp">${t("Week 50", "Week 50")}</div>
@@ -182,7 +176,7 @@ function build(lang: Lang) {
   }
   ts += `</div>`;
   s += ts;
-  html += `<div class="abs a-sheet">${s}</div>`;
+  html += `<div class="abs a-sheet a-head">${s}</div>`;
 
   // employees panel
   let p = `<div class="abs a-tabs"><span class="on" data-tab="0">${t("Medewerkers", "Employees")}</span><span data-tab="1">${t("Dienst", "Shift")}</span></div><div class="abs a-layer" data-medl>`;

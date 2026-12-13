@@ -48,7 +48,7 @@ function html(lang: Lang) {
   const nl = lang === "nl";
   const t = (a: string, b: string) => (nl ? a : b);
   const days = nl ? ["ma", "di", "wo", "do", "vr", "za", "zo"] : ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
-  let col = `<div class="abs p-card" style="left:0;top:0;width:1030px;height:188px">
+  let col = `<div class="abs p-card a-head bare" style="left:0;top:0;width:1030px;height:90px">
     <div class="abs p-kick" style="left:26px;top:22px">◆ ${t("Het team", "The team")}</div>
     <div class="abs p-h1 rs-disp" style="left:26px;top:34px;font-size:36px">${t("Medewerkers", "Employees")}</div>
     <div class="abs o-stat" style="left:330px;top:40px;width:96px"><b>${t("Actief", "Active")}</b><span>16</span></div>
@@ -56,7 +56,7 @@ function html(lang: Lang) {
     <div class="abs m-search" style="left:760px;top:42px">🔍︎ ${t("Zoek op naam", "Search by name")}</div>
     <div class="abs p-dbl" style="left:26px;top:86px;width:978px"><i></i></div>
     <p class="abs" style="left:26px;top:104px;font-size:13.5px;color:var(--ink2)">${t("Iedereen die je kunt inroosteren, per afdeling. Klik op iemand voor de details.", "Everyone you can schedule, per department. Click someone for the details.")}</p></div>`;
-  let y = 204;
+  let y = 104;
   const tops: number[][] = [];
   TEAM.forEach((d, di) => {
     const h = 18 + 40 + 32 + d.people.length * ROW_H + 14;

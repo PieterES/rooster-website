@@ -1,4 +1,5 @@
 // Shared pieces of the admin scenes (desktop, 1400x875): the top bar and the camera timing.
+import "../../styles/admin-scenes.css";
 import type { Lang } from "./kit";
 
 export type AdminPage = "today" | "schedule" | "requests" | "employees" | "hours" | "settings";
@@ -14,11 +15,11 @@ export function adminNav(lang: Lang, active: AdminPage, badge = 6) {
   const nl = lang === "nl";
   const t = (a: string, b: string) => (nl ? a : b);
   const item = (key: AdminPage, label: string, extra = "") => `<span class="${key === active ? "on" : ""}">${label}${extra}</span>`;
-  return `<div class="abs a-nav"><span class="logo">Gedekt</span><span class="venue">De Gouden Lepel</span>
+  return `<div class="abs a-bg"></div><div class="abs a-nav"><span class="logo">Gedekt</span><span class="venue">De Gouden Lepel</span>
     ${item("today", t("Vandaag", "Today"))}${item("schedule", t("Rooster", "Schedule"), " ⌄")}
     ${item("requests", t("Verzoeken", "Requests"), `<span class="badge">${badge}</span>`)}${item("employees", t("Medewerkers", "Employees"), " ⌄")}
     ${item("hours", t("Uren", "Hours"), " ⌄")}<span>${t("Communicatie", "Communication")} ⌄</span>
-    <span class="sel">${t("Alle locaties", "All locations")}</span>${ICON.search}${ICON.bell}<span class="${active === "settings" ? "on" : ""}" style="display:flex">${ICON.gear}</span></div>`;
+    <span class="sel">${t("Alle locaties", "All locations")}</span>${ICON.search}<span class="bell">${ICON.bell}</span><span class="${active === "settings" ? "on" : ""}" style="display:flex">${ICON.gear}</span></div>`;
 }
 
 /** Camera keys written in scene time -> the clip's time (the scene waits S seconds and then runs K times slower). */

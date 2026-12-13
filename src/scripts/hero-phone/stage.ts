@@ -21,24 +21,26 @@ const NAV_ICONS = [
 ];
 const nav = (on: number, labels: string[]) => `<div class="nav">${labels.map((n, i) => `<div class="${i === on ? "on" : ""}">${icon(NAV_ICONS[i])}${n}</div>`).join("")}</div>`;
 
-// The employee dashboard. With weather, each upcoming shift has a (hidden) weather line under its time.
+// A page of the app: the title in white on the green, the rest on the cream sheet.
+const page = (title: string, body: string) => `<p class="title ttl">${title}</p><div class="sheet">${body}</div>`;
+
+// The employee's Rooster page. With weather, each upcoming shift has a (hidden) weather line under its time.
 const dashboard = (weather: boolean) => {
   const row = (day: string, num: string, slot: string, sub: string, time: string, wx: [string, string], i: number) => `
-    <div class="row"><div class="day">${day}<b${num === "bezig" ? ' style="font-size:17px"' : ""}>${num}</b></div>
-      <div class="slot">${slot}<span>${sub}</span></div>
-      <div style="text-align:right"><div class="time">${time}</div>${weather ? `<div class="wx" data-i="${i}">${WX[wx[0]]}<span>${wx[1]}</span></div>` : ""}</div></div>`;
-  return `
-    <div class="body">
-      <div style="text-align:center;height:22px"><span class="lbl" data-k="lbl">Jouw rooster</span>${weather ? `<span data-k="wxtag" class="wxtag">Nieuw: weer bij elke dienst</span>` : ""}</div>
-      <p class="ttl" style="font-size:40px;text-align:center;line-height:1.05;margin:4px 0 16px">Donderdag<br>19 november</p>
-      ${row("NU", "bezig", "Bediening", "Diner", "17:00–23:00", ["sun", "21°, zon"], 0)}
-      ${row("VR", "20", "Bediening", "Terras", "12:00–18:00", ["sun", "24°, zon"], 1)}
-      ${row("ZA", "21", "Bar", "Avond", "17:00–23:30", ["cloud", "17°, bewolkt"], 2)}
-      ${row("MA", "23", "Bediening", "Terras", "12:00–18:00", ["rain", "13°, regen"], 3)}
-      <div style="text-align:center;padding:18px 0 14px"><p class="ttl" style="font-size:28px">Week 47</p><p class="muted" style="font-size:15px">16 t/m 22 november</p></div>
-      <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.1em"><span>DEZE WEEK GEWERKT</span><span style="letter-spacing:0;font-weight:500">22,5 / 38 u</span></div>
-      <div style="height:6px;background:var(--rule);margin-top:8px"><div style="width:59%;height:100%;background:var(--ink)"></div></div>
-    </div>`;
+    <div class="row"><div class="day">${day}<b>${num}</b></div>
+      <div class="slot">${slot}, ${sub}<span>${time}</span></div>
+      ${weather ? `<div class="wx" data-i="${i}">${WX[wx[0]]}<span>${wx[1]}</span></div>` : ""}</div>`;
+  const week = ["in", "in", "in", "in today", "in", "", ""];
+  return page("Donderdag 19 november", `
+    <div style="text-align:center;height:28px"><p class="ttl h2" data-k="lbl">Deze week</p>${weather ? `<span data-k="wxtag" class="wxtag">Nieuw: weer bij elke dienst</span>` : ""}</div>
+    <div class="week7">${["MA", "DI", "WO", "DO", "VR", "ZA", "ZO"].map((d, i) => `<div class="${week[i]}">${d}<i></i></div>`).join("")}</div>
+    <p class="ttl h2" style="border-top:1px solid var(--rule2);padding-top:14px;margin-top:16px;text-align:center">Komende diensten</p>
+    ${row("VR", "20", "Bediening", "Terras", "12:00–18:00", ["sun", "24°, zon"], 0)}
+    ${row("ZA", "21", "Bar", "Avond", "17:00–23:30", ["cloud", "17°, bewolkt"], 1)}
+    ${row("MA", "23", "Bediening", "Terras", "12:00–18:00", ["rain", "13°, regen"], 2)}
+    <div style="text-align:center;padding:16px 0 18px"><p class="ttl" style="font-size:25px">Week 47</p><p class="muted" style="font-size:14px">16 t/m 22 november</p></div>
+    <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.12em"><span>DEZE WEEK GEWERKT</span><span style="letter-spacing:0;font-weight:500;font-size:13px">22,5 / 38 u</span></div>
+    <div style="height:4px;background:var(--rule);margin-top:8px"><div style="width:59%;height:100%;background:var(--accent)"></div></div>`);
 };
 
 const bell = `<svg class="bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>`;
@@ -50,9 +52,9 @@ const screenHtml = (S: Story, lang: Lang) => `
     ${bell}
   </div>
   ${S.fromDashboard ? `<div class="layer" data-k="dash">${dashboard(!!S.weather)}</div>` : ""}
-  <div class="layer wall" data-k="form">
-    <div class="help">
-      <h1 class="ttl">Hulp</h1>
+  <div class="layer" data-k="form">
+    <p class="title ttl">Hulp</p>
+    <div class="sheet help">
       <p class="sub">Zoek in de handleiding, stel een vraag, meld een probleem of vraag een eigen functie aan.</p>
       <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Waar heb je hulp bij? Bijv. ruil goedkeuren</span></div>
       <h2 class="ttl">Vraag of eigen functie</h2>
@@ -68,7 +70,8 @@ const screenHtml = (S: Story, lang: Lang) => `
       <div class="btn" data-k="send">Versturen<i class="tap" data-k="tap"></i></div>
     </div>
   </div>
-  <div class="layer" data-k="loading" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 40px 120px;text-align:center">
+  <div class="layer" data-k="loading">
+    <div class="sheet full" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 30px 80px;text-align:center">
     <div class="spin" data-k="spin"></div>
     <p class="ttl" style="font-size:26px;margin-top:28px;line-height:1.15">${S.building}</p>
     <div style="width:100%;height:6px;background:var(--rule);margin-top:26px"><div data-k="prog" style="height:100%;width:0;background:var(--accent)"></div></div>
@@ -77,12 +80,13 @@ const screenHtml = (S: Story, lang: Lang) => `
       <p class="st" data-d="0.9"><b>✓</b> ${S.built}</p>
       <p class="st" data-d="2.0"><b>✓</b> Klaar voor ${S.venue}</p>
     </div>
+    </div>
   </div>
   ${S.result === "page" ? `<div class="layer" data-k="page">
-    <div class="body">
+    <p class="title ttl">Sluitdiensten</p>
+    <div class="sheet">
       <span style="display:inline-block;background:${YELLOW};color:#1b2430;font-size:12px;font-weight:700;padding:3px 8px">Nieuw, door jullie gevraagd</span>
-      <p class="ttl" style="font-size:32px;margin-top:10px">Sluitdiensten</p>
-      <p class="muted" style="font-size:14.5px;margin:4px 0 14px">Wie sloot het vaakst, laatste 8 weken.</p>
+      <p class="muted" style="font-size:14.5px;margin:12px 0 8px">Wie sloot het vaakst, laatste 8 weken.</p>
       ${ROWS.map(([n, f, c], i) => `<div class="row" style="display:block"><div style="display:flex;justify-content:space-between;align-items:baseline"><p style="font-weight:600;font-size:15.5px">${n} <span class="muted" style="font-weight:400;font-size:13px">${f}</span></p><p class="ttl num" style="font-size:20px" data-n="${c}" data-i="${i}">0</p></div><div style="height:6px;background:var(--rule);margin-top:7px"><div class="fill" data-w="${c * 11}" data-i="${i}" style="width:0;height:100%;background:var(--accent)"></div></div></div>`).join("")}
       <p class="muted" style="font-size:13px;margin-top:14px">Gemiddeld 4,8 per persoon. Thomas en Mila sluiten het vaakst.</p>
     </div>

@@ -2,9 +2,11 @@
 // still renders the same stories to video for the ads and the demo page). Every story is a pure function of time.
 export type Lang = "nl" | "en";
 
+// The app's green-and-cream look (soul.css), and the burgundy-and-gold one the third story turns it into. deep is the
+// page behind the sheet, glow1 / glow2 the two lights on it, accent the buttons, lines and diamonds.
 export const THEMES = {
-  standaard: { wall: "#e9e6dd", bar: "#22342B", barInk: "#f3efe4", accent2: "#a3a83e", sheet: "#fbf8f1", ink: "#1d2620", ink2: "#5d655f", rule: "#ddd8cb", rule2: "#9aa097", accent: "#55652a", tint: "#eef0dc" },
-  bordeaux: { wall: "#efe3da", bar: "#6e1f2b", barInk: "#fff4ec", accent2: "#e9b44c", sheet: "#fff8f2", ink: "#2a1a1c", ink2: "#6f5d5f", rule: "#eadbd2", rule2: "#a89490", accent: "#8c2f39", tint: "#f8e6e2" },
+  standaard: { deep: "#1b4332", glow1: "#fbbf24", glow2: "#52b788", sheet: "#faf6ec", ink: "#18201b", ink2: "#58645b", rule: "#dfe3d6", rule2: "#a7af9b", accent: "#2d6a4f", accent2: "#c9a227", tint: "#e1ebd9" },
+  bordeaux: { deep: "#561521", glow1: "#e9b44c", glow2: "#c4566a", sheet: "#fff8f2", ink: "#2a1a1c", ink2: "#6f5d5f", rule: "#eadbd2", rule2: "#bba8a2", accent: "#8c2f39", accent2: "#e9b44c", tint: "#f8e6e2" },
 } as const;
 export type Theme = Record<keyof (typeof THEMES)["standaard"], string>;
 
@@ -41,15 +43,16 @@ const EN: [string, string][] = [
   ["Wie sloot het vaakst, laatste 8 weken.", "Who closed most often, last 8 weeks."],
   ["Gemiddeld 4,8 per persoon. Thomas en Mila sluiten het vaakst.", "On average 4.8 per person. Thomas and Mila close most often."],
   ["Nieuw: weer bij elke dienst", "New: weather on every shift"],
-  [">Jouw rooster<", ">Your schedule<"],
-  ["Donderdag<br>19 november", "Thursday<br>19 November"],
+  ["Donderdag 19 november", "Thursday 19 November"],
+  [">Deze week<", ">This week<"], [">Komende diensten<", ">Upcoming shifts<"],
+  [">DI<", ">TUE<"], [">WO<", ">WED<"], [">DO<", ">THU<"], [">ZO<", ">SUN<"],
   ["Week 47", "Week 47"], ["16 t/m 22 november", "16 to 22 November"], ["DEZE WEEK GEWERKT", "WORKED THIS WEEK"], ["22,5 / 38 u", "22.5 / 38 h"],
   ["21°, zon", "21°, sun"], ["24°, zon", "24°, sun"], ["17°, bewolkt", "17°, cloudy"], ["13°, regen", "13°, rain"],
   [">NU<", ">NOW<"], [">VR<", ">FRI<"], [">ZA<", ">SAT<"], [">MA<", ">MON<"], [">bezig<", ">on<"],
   ["Bediening</span>", "Floor</span>"], ["Bediening<span>", "Floor<span>"], ["Diner<", "Dinner<"], ["Avond<", "Evening<"], ["Terras<", "Terrace<"],
   ["Barchef", "Head bartender"], ["Barista", "Barista"],
 ];
-export const NAV_EN = ["Schedule", "Availability", "Swaps", "Clock", "More"];
+export const NAV_EN = ["Schedule", "Availability", "Swap", "Clock", "More"];
 export const tr = (html: string, lang: Lang) => (lang === "en" ? EN.reduce((h, [nl, en]) => h.split(nl).join(en), html) : html);
 
 // Typing times with a little human unevenness, the same on every run.

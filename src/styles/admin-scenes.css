@@ -1,0 +1,76 @@
+/* The admin screens in the app's green-and-cream look, laid over the scene styles (ring-scenes.css): the page is green,
+   the top bar has no bar of its own, a page's header sits in white on the green and its content on rounded cream
+   sheets. Values from the app's soul.css (.soul-admin). Every admin scene draws .a-bg first (admin-kit.ts). */
+.rs-stage:has(.a-bg) {
+  background: #1b4332;
+  color: #18201b;
+  --ink: #18201b;
+  --ink2: #58645b;
+  --rule: #dfe3d6;
+  --rule2: #a7af9b;
+  --sheet: #faf6ec;
+  --wall: #1b4332;
+  --fit: #2d6a4f;
+  --fitbg: #e1ebd9;
+  --green: #2d6a4f;
+  --on: #f1f3e6;
+  --on2: #b4c2b5;
+}
+.rs-stage .a-bg {
+  inset: 0;
+  background:
+    radial-gradient(circle 330px at 250px 0, rgba(251, 191, 36, 0.3), rgba(245, 158, 11, 0.11) 55%, transparent),
+    radial-gradient(circle 380px at 100% 150px, rgba(82, 183, 136, 0.34), rgba(82, 183, 136, 0.11) 55%, transparent),
+    #1b4332;
+}
+
+/* top bar */
+.rs-stage:has(.a-bg) .a-nav { background: transparent; border: 0; color: var(--on2); }
+.rs-stage:has(.a-bg) .a-nav .logo { color: var(--on); }
+.rs-stage:has(.a-bg) .a-nav .venue { color: var(--on); border-color: #7d9885; }
+.rs-stage:has(.a-bg) .a-nav > span.on { position: relative; color: #e3b341; }
+.rs-stage:has(.a-bg) .a-nav > span.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 2px; background: #c9a227; }
+.rs-stage:has(.a-bg) .a-nav > span[style].on::after { display: none; }
+.rs-stage:has(.a-bg) .a-nav .badge { background: #a9ae63; color: #18201b; }
+.rs-stage:has(.a-bg) .a-nav .sel { border: 1px solid var(--on2); color: var(--on); font-weight: 500; }
+
+/* the sheets */
+.rs-stage:has(.a-bg) .p-card { border: 0; box-shadow: none; border-radius: 14px; background: var(--sheet); }
+
+/* a sheet with a page header: the header is on the green, the cream starts under it */
+.rs-stage:has(.a-bg) .a-head { background: transparent; border: 0; box-shadow: none; overflow: visible; }
+.rs-stage:has(.a-bg) .a-head::before { content: ""; position: absolute; left: 0; right: 0; top: 86px; bottom: 0; background: var(--sheet); border-radius: 14px; }
+.rs-stage:has(.a-bg) .a-head :is(.p-kick, .a-kicker, .p-dbl, .a-rule) { display: none; }
+.rs-stage:has(.a-bg) .a-head :is(.p-h1, .a-h1) { color: #fff; }
+.rs-stage:has(.a-bg) .a-head .p-h1 span { color: #fff; }
+.rs-stage:has(.a-bg) .a-head :is(.o-stat, .o-stat b, .o-stat span, .u-day b, .u-date) { color: var(--on); border-color: rgba(241, 243, 230, 0.4); }
+.rs-stage:has(.a-bg) .a-head .o-stat span { color: var(--on); border-color: rgba(241, 243, 230, 0.4); }
+/* buttons on the green: light outline; the chosen or main one is cream */
+.rs-stage:has(.a-bg) .a-head :is(.a-btn, .u-btn, .u-nav) { background: transparent; color: var(--on); border-color: rgba(241, 243, 230, 0.55); }
+.rs-stage:has(.a-bg) .a-head :is(.a-btn.dark, .u-btn.dk) { background: var(--sheet); color: var(--ink); border-color: var(--sheet); }
+.rs-stage:has(.a-bg) .a-head .u-btn i { background: var(--green); color: #fff; }
+
+/* shared accents */
+.rs-stage:has(.a-bg) :is(.v-chip i) { background: var(--green); color: #fff; }
+.rs-stage:has(.a-bg) .v-bt.dk { background: var(--green); border-color: var(--green); }
+.rs-stage:has(.a-bg) .s-tog.on i { background: var(--green); border-color: var(--green); }
+.rs-stage:has(.a-bg) .s-seg span.on { border-color: var(--green); background: var(--fitbg); }
+
+.rs-stage:has(.a-bg) .a-head .o-stat { margin-top: -11px; }
+.rs-stage:has(.a-bg) .o-sec u { background: none; color: var(--ink); }
+.rs-stage:has(.a-bg) .a-nav .bell { position: relative; display: flex; }
+.rs-stage:has(.a-bg) .a-nav .bell::after { content: ""; position: absolute; right: -4px; top: -4px; width: 7px; height: 7px; background: #c9a227; transform: rotate(45deg); }
+/* the schedule's side panel */
+.rs-stage:has(.a-bg) .a-panel { border: 0; box-shadow: none; border-radius: 14px; background: var(--sheet); overflow: hidden; }
+/* Employees: the header has no sheet of its own, the department sheets follow it */
+.rs-stage:has(.a-bg) .a-head.bare::before, .rs-stage:has(.a-bg) .a-head.bare p { display: none; }
+/* Settings: the title on the green, the column on a sheet */
+.rs-stage .a-title { position: absolute; color: #fff; font-size: 36px; line-height: 40px; }
+.rs-stage .a-column { position: absolute; background: var(--sheet); border-radius: 14px; overflow: hidden; }
+
+/* the confirmation banner (same parts as the employee scenes' banner), centred at the bottom */
+.rs-stage:has(.a-bg) .pa-banner { left: 476px; width: 448px; bottom: 24px; z-index: 45; display: grid; grid-template-columns: 38px minmax(0, 1fr) 38px; align-items: center; column-gap: 8px; padding: 10px 12px; background: #fff; border: 2px solid var(--green); border-radius: 14px; box-shadow: 0 10px 24px rgba(12, 30, 22, 0.18); opacity: 0; }
+.rs-stage .a-overview .s-nav { left: 16px; right: 12px; width: auto; height: 38px; line-height: 38px; font-size: 14px; white-space: nowrap; }
+.rs-stage .a-stat { position: absolute; width: 150px; padding-bottom: 3px; border-bottom: 1px solid rgba(241, 243, 230, 0.4); color: var(--on); }
+.rs-stage .a-stat b { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.rs-stage .a-stat span { font-size: 14px; }

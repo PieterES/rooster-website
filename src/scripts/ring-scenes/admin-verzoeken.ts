@@ -1,6 +1,7 @@
 // Live scene "Verzoeken": the admin's one inbox (labels and layout from the app). Filter on Claims, open a claim that
 // doesn't fit (the warning and the person's hours show up beside it), add a note and approve; then approve the next one.
 import { adminNav, camKeys } from "./admin-kit";
+import { banner, ICON, showBanner } from "./employee-shell";
 import { ease, pointerLayer, prog, setText, type Lang, type SceneDef, type SceneRuntime } from "./kit";
 
 const DUR = 14.4;
@@ -43,7 +44,7 @@ function html(lang: Lang, R: Row[]) {
       <div class="v-body"><div class="v-t">${r.title}</div><div class="v-s">${r.sub}</div>${r.note ? `<div class="v-n">${r.note}</div>` : ""}</div>
       <div class="v-act" data-act="${i}">›</div></div>`;
   });
-  h += `<div class="abs p-card" style="left:24px;top:74px;width:1030px;height:780px">${c}</div>`;
+  h += `<div class="abs p-card a-head" style="left:24px;top:74px;width:1030px;height:780px">${c}</div>`;
 
   // right: the hours of the people involved, or the picked request
   const hoursHtml = HOURS.map(([n, v, lim, u], i) => `<div class="v-hr"><b>${n}</b><span data-hv="${i}" class="${v > lim ? "r" : ""}">${nl ? String(v).replace(".", ",") : v} / ${lim} ${u === "u" ? (nl ? "u" : "h") : nl ? "dagen" : "days"}</span><div class="v-tr"><i style="width:${Math.min(100, (v / lim) * 100)}%" class="${v > lim ? "r" : ""}"></i></div></div>`).join("");
@@ -60,6 +61,9 @@ function html(lang: Lang, R: Row[]) {
       <div class="v-ta"><span class="ph" data-ph>${t("Opmerking voor medewerkers (optioneel)", "Note for employees (optional)")}</span><span data-note></span><i data-ncaret></i></div>
       <div style="display:flex;gap:8px;margin-top:16px"><div class="v-bt dk" data-approve>${t("Goedkeuren", "Approve")}</div><div class="v-bt">${t("Afwijzen", "Deny")}</div></div>
     </div></div>`;
+  // the confirmation after each decision
+  const approved = () => banner(ICON.check, t("Claim goedgekeurd", "Claim approved"), [t("Aangevraagd", "Requested"), t("Akkoord", "Agreed")], 2);
+  h += approved() + approved();
   return h;
 }
 
@@ -90,6 +94,7 @@ const def: SceneDef = {
     const cc0 = q("[data-cc='0']"), open = q("[data-open]"), done = q("[data-done]");
     const hoursEl = q("[data-hours]"), detail = q("[data-detail]"), dcap = q("[data-dcap]"), dname = q("[data-dname]"), dtime = q("[data-dtime]"), demp = q("[data-demp]"), dwarn = q("[data-dwarn]");
     const ph = q("[data-ph]"), noteEl = q("[data-note]"), caret = q("[data-ncaret]"), approve = q("[data-approve]");
+    const [said1, said2] = [...stage.querySelectorAll<HTMLElement>("[data-banner]")];
     const NOTE = nl ? "Alleen deze keer, bedankt!" : "Just this once, thanks!";
     // where the Goedkeuren button sits, with and without the warning line in the details
     const btnPos = (warn: boolean) => {
@@ -161,6 +166,10 @@ const def: SceneDef = {
         ph.style.opacity = txt ? "0" : "1";
         caret.style.opacity = sel === 1 && t >= T.type0 - 0.3 ? (t % 1 < 0.55 ? "1" : "0") : "0";
         approve.style.transform = (t >= T.ok1 && t < T.ok1 + 0.15) || (t >= T.ok2 && t < T.ok2 + 0.15) ? "scale(.96)" : "none";
+        showBanner(said1, t, T.ok1 + 0.15);
+        showBanner(said2, t, T.ok2 + 0.15);
+        // the second takes over from the first
+        if (t >= T.ok2 + 0.15) said1.style.opacity = "0";
         pointer(t);
       },
     };

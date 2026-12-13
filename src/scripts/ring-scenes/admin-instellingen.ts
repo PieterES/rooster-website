@@ -40,14 +40,14 @@ function data(lang: Lang) {
   return { secs, rows, nav, seg };
 }
 
-const CX = 242; // the main column
-const CW = 1112;
+const CX = 54; // the main column, left; the overview of sections is on the right
+const CW = 906;
 
 function html(lang: Lang) {
   const nl = lang === "nl";
   const { secs, rows, nav, seg } = data(lang);
   let h = adminNav(lang, "settings", 6);
-  h += `<div class="abs p-card" style="left:24px;top:80px;width:183px;height:337px;box-shadow:3px 4px 0 rgba(27,36,48,.1)">${nav.map((n, i) => `<div class="abs s-nav" style="top:${14 + i * 31.8}px">${n}</div>`).join("")}</div>`;
+  h += `<div class="abs p-card a-overview" style="left:1002px;top:96px;width:370px;height:403px">${nav.map((n, i) => `<div class="abs s-nav" style="top:${12 + i * 38}px">${n}</div>`).join("")}</div>`;
   // the settings are one column of sections and rows: they take the height their text needs
   let col = "";
   const order = ["dark", "vac", "hours", "phone", "own", "claim", "swap", "autovac", "autohrs", "method", "tmpl"];
@@ -62,7 +62,9 @@ function html(lang: Lang) {
     col += `<div class="s-row" data-row="${r.id}"><div class="s-t"><b>${r.title}</b><span>${r.desc}</span></div>
       ${c.k === "tog" ? `<div class="s-tog" data-tog="${r.id}"><i></i><em>${nl ? "Uit" : "Off"}</em></div>` : c.k === "seg" ? `<div class="s-seg" data-seg="${r.id}">${seg.map((o, k) => `<span data-o="${k}">${o}</span>`).join("")}</div>` : `<div class="s-sel" data-sel="${r.id}"><span>${c.val}</span>⌄</div>`}</div>`;
   });
-  h += `<div class="abs" style="left:${CX}px;top:62px;width:${CW}px;height:813px;overflow:hidden"><div class="abs" style="left:0;top:8px;width:${CW}px">${col}<div class="abs s-menu" data-menu><div>${nl ? "Tijdvak" : "Time window"}</div><div class="on">${nl ? "Per dienst" : "Per shift"}</div></div></div></div>`;
+  h += `<div class="abs a-title rs-disp" style="left:${CX}px;top:107px">${nl ? "Instellingen" : "Settings"}</div>`;
+  h += `<div class="abs a-stat" style="left:${nl ? 290 : 230}px;top:106px"><b>${nl ? "Abonnement" : "Subscription"}</b><span>Business, ${nl ? "maandelijks" : "monthly"}</span></div>`;
+  h += `<div class="a-column" style="left:${CX - 26}px;top:165px;width:${CW + 52}px;height:730px"><div class="abs" style="left:26px;top:20px;width:${CW}px">${col}<div class="abs s-menu" data-menu><div>${nl ? "Tijdvak" : "Time window"}</div><div class="on">${nl ? "Per dienst" : "Per shift"}</div></div></div></div>`;
   return h;
 }
 
@@ -75,10 +77,10 @@ const def: SceneDef = {
   camera: camKeys(S, K, [
     [-9, 700, 437, 0],
     [-1.0, 700, 437, 0], // the start is the still: the whole screen
-    [1.0, 640, 470, 1], // the settings' text, while the page scrolls
-    [6.4, 640, 470, 1],
-    [7.8, 1060, 700, 1], // over to the right: the input method
-    [11.0, 1060, 700, 1],
+    [1.0, 420, 470, 1], // the settings' text, while the page scrolls
+    [6.4, 420, 470, 1],
+    [7.8, 690, 700, 1], // over to the right of the column: the input method
+    [11.0, 690, 700, 1],
     [DUR, 700, 437, 0],
   ]),
   create(stage, lang): SceneRuntime {
@@ -102,14 +104,14 @@ const def: SceneDef = {
     menu.style.top = `${selBox.y - colY + sel.offsetHeight + 2}px`;
     menu.style.width = `${sel.offsetWidth}px`;
     // the page scrolls so that the input method comes up into view (never past the end of the content)
-    const S1 = Math.max(0, 70 + col.offsetHeight - 875 + 30); // all the way down, to the end of the content
+    const S1 = Math.max(0, 185 + col.offsetHeight - 875 + 30); // all the way down, to the end of the content
     const pOpt = { x: selBox.x + sel.offsetWidth / 2, y: selBox.y + sel.offsetHeight + 2 + 20 - S1 };
 
     void pTog; void pSeg1; void pSeg2;
     const pointer = pointerLayer(stage, [760, 300], [
-      { t0: 0.7, t1: 1.6, x: 700, y: 380 },
-      { t0: 3.0, t1: 4.2, x: 860, y: 520 },
-      { t0: 5.2, t1: 6.2, x: 640, y: 600 },
+      { t0: 0.7, t1: 1.6, x: 480, y: 380 },
+      { t0: 3.0, t1: 4.2, x: 640, y: 520 },
+      { t0: 5.2, t1: 6.2, x: 420, y: 600 },
       { t0: 7.8, t1: 8.5, x: pSel.x, y: pSel.y - S1 },
       { t0: 9.2, t1: 9.7, x: pOpt.x, y: pOpt.y },
     ], [T.select, T.option]);
