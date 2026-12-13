@@ -46,7 +46,7 @@ const ctaLabel = isNL ? "Start gratis" : "Start free";
 
 <header
   id="site-nav"
-  class="fixed top-0 left-0 right-0 z-50 bg-[#FAFAF7] border-b-[3px] border-[#FBBF24] shadow-sm"
+  class="fixed top-0 left-0 right-0 z-50"
 >
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
     <!-- Hamburger (mobile, left) + logo -->
@@ -161,24 +161,65 @@ const ctaLabel = isNL ? "Start gratis" : "Start free";
   </div>
 </header>
 
-<!-- marks the header while the page is at the very top; inline, so there is no flash of the solid bar -->
+<!-- The header takes the colour of the section under it. data-top: the page is at the very top (no bar of its own);
+     data-dark: what is under it is dark, so the text turns light. Inline, so it is in place as soon as the page is. -->
 <script is:inline>
   (() => {
     const nav = document.getElementById("site-nav");
-    const mark = () => nav.toggleAttribute("data-top", window.scrollY < 8);
-    addEventListener("scroll", mark, { passive: true });
-    mark();
+    const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    // any CSS colour (rgb, oklch, …) as [r, g, b, a]
+    const rgba = (css) => {
+      ctx.clearRect(0, 0, 1, 1);
+      ctx.fillStyle = css;
+      ctx.fillRect(0, 0, 1, 1);
+      return ctx.getImageData(0, 0, 1, 1).data;
+    };
+    // the solid colour an element paints: its background colour, or for a gradient its middle solid stop
+    const paint = (el) => {
+      const style = getComputedStyle(el);
+      const stops = (style.backgroundImage.match(/(?:rgba?|oklab|oklch|lab|lch|color)\([^)]*\)/g) ?? []).map(rgba).filter((c) => c[3] > 230);
+      if (stops.length) return stops[Math.floor(stops.length / 2)];
+      const c = rgba(style.backgroundColor);
+      return c[3] > 230 ? c : null;
+    };
+    const update = () => {
+      nav.toggleAttribute("data-top", window.scrollY < 8);
+      // the left edge, level with the middle of the bar: the section itself, not the cards on it
+      const under = document.elementsFromPoint(2, 32).filter((el) => !nav.contains(el) && !el.closest("dialog"));
+      let colour = null;
+      for (const el of under) if ((colour = paint(el))) break;
+      if (!colour) return;
+      const [r, g, b] = colour;
+      nav.style.setProperty("--nav-bg", `${r} ${g} ${b}`);
+      nav.toggleAttribute("data-dark", 0.299 * r + 0.587 * g + 0.114 * b < 140);
+      nav.setAttribute("data-ready", "");
+    };
+    let queued = false;
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; update(); });
+    };
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    addEventListener("DOMContentLoaded", update);
+    addEventListener("load", update);
   })();
 </script>
 
 <style is:global>
-  /* at the top of a page with a green hero the nav has no bar of its own: it sits in the hero, so the page reads as one.
-     After scrolling (or with the mobile menu open) it is the solid cream bar again, so it stays readable. */
-  #site-nav { transition: background-color 0.25s, border-color 0.25s, box-shadow 0.25s; }
-  body:has(.hero-grid, .hm-hero) #site-nav[data-top]:not(:has([aria-expanded="true"]#mobile-menu-btn)) {
-    background: transparent;
-    border-color: transparent;
-    box-shadow: none;
+  /* Slightly see-through with a strong blur, so gradients and glows behind the bar carry on through it.
+     With the mobile menu open it is the cream bar, like the drawer. */
+  #site-nav { transition: background-color 0.25s; }
+  #site-nav:not(:has([aria-expanded="true"]#mobile-menu-btn)) {
+    background: rgb(var(--nav-bg, 250 250 247) / 0.92);
+    backdrop-filter: blur(16px);
+
+    &[data-top] { background: transparent; backdrop-filter: none; }
+  }
+  /* light text on a dark section; before the script has looked, a page with a green hero counts as dark */
+  :is(#site-nav[data-dark], body:has(.hero-grid, .hm-hero) #site-nav:not([data-ready])):not(:has([aria-expanded="true"]#mobile-menu-btn)) {
+    &:not([data-ready]) { background: transparent; }
 
     & a[aria-label="Gedekt home"] span,
     & #mobile-menu-btn,
