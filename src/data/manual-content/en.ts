@@ -80,7 +80,7 @@ const articles: Entry[] = [
 <ul>
 <li><span class="ui">Team chat</span> on or off.</li>
 <li><span class="ui">Scheduling cadence</span>: whether you schedule per week, month or quarter. This sets how many weeks one scheduling action and the reminders handle at once.</li>
-<li>The scheduling engine and <span class="ui">Auto-schedule</span> (Pro and Business). <span class="ui">Auto-offer</span> is in every plan.</li>
+<li>The scheduling engine and <span class="ui">Auto-schedule</span> (Automatic and AI assistant). <span class="ui">Auto-offer</span> is in every plan.</li>
 <li><span class="ui">Availability reminder</span>.</li>
 <li><span class="ui">Clock kiosk</span>. See <a href="/en/manual/clock-kiosk">Setting up the clock kiosk</a>.</li>
 </ul>
@@ -377,8 +377,8 @@ const articles: Entry[] = [
         heading: "Publishing",
         html: `<p>Employees only see their shifts once you publish. To publish a week:</p>
 <ul>
-<li>With Pro or Business: open <span class="ui">Generate & publish</span> and choose <span class="ui">Publish</span>.</li>
-<li>With Starter: click <span class="ui">Publish</span>.</li>
+<li>With Automatic or AI assistant: open <span class="ui">Generate & publish</span> and choose <span class="ui">Publish</span>.</li>
+<li>With Gedekt: click <span class="ui">Publish</span>.</li>
 </ul>
 <p>Everyone with a shift gets a notification. The week is labelled <span class="ui">Published</span>.</p>`,
       },
@@ -803,7 +803,7 @@ const articles: Entry[] = [
     sections: [
       {
         heading: "Paying",
-        html: `<p>The first month is free and nothing is charged automatically. To continue, go to <span class="ui">Admin → Billing</span>, choose Starter, Pro or Business under <span class="ui">Choose your plan</span> and click <span class="ui">Pay</span>.</p>
+        html: `<p>The first month is free and nothing is charged automatically. To continue, go to <span class="ui">Admin → Billing</span>, choose Gedekt, Automatic or AI assistant under <span class="ui">Choose your plan</span> and click <span class="ui">Pay</span>.</p>
 <p>You pay the first month, for example with iDEAL. After that the amount is charged automatically every month. If you pay during the trial, the paid month only starts when the trial ends. You'll receive the invoice by email.</p>`,
       },
       {
@@ -1099,7 +1099,7 @@ const articles: Entry[] = [
       },
       {
         heading: "Don't see the button?",
-        html: `<p>Gedekt AI is only in the Business plan and is switched on per business. If you don't see the button, it isn't on for your business yet. <a href="/en/contact">Get in touch</a> and we'll look into it.</p>`,
+        html: `<p>Gedekt AI is only in the AI assistant plan and is switched on per business. If you don't see the button, it isn't on for your business yet. <a href="/en/contact">Get in touch</a> and we'll look into it.</p>`,
       },
     ],
     related: ["swaps-claims", "view-schedule"],

@@ -80,7 +80,7 @@ const articles: Entry[] = [
 <ul>
 <li><span class="ui">Teamchat</span> aan of uit.</li>
 <li><span class="ui">Roosterritme</span>: of je per week, maand of kwartaal roostert. Dit bepaalt hoeveel weken één rooster-actie en de herinneringen tegelijk afhandelen.</li>
-<li><span class="ui">Roostermotor</span> en <span class="ui">Automatisch rooster</span> (Pro en Business). <span class="ui">Automatisch aanbieden</span> zit in elk plan.</li>
+<li><span class="ui">Roostermotor</span> en <span class="ui">Automatisch rooster</span> (Automatisch en AI-assistent). <span class="ui">Automatisch aanbieden</span> zit in elk plan.</li>
 <li><span class="ui">Beschikbaarheidsherinnering</span>.</li>
 <li><span class="ui">Klokpaal (kiosk)</span>. Zie <a href="/handleiding/klokpaal-instellen">De klokpaal instellen</a>.</li>
 </ul>
@@ -377,8 +377,8 @@ const articles: Entry[] = [
         heading: "Publiceren",
         html: `<p>Medewerkers zien hun diensten pas na het publiceren. Zo publiceer je een week:</p>
 <ul>
-<li>Met Pro of Business: open <span class="ui">Genereren & publiceren</span> en kies <span class="ui">Publiceren</span>.</li>
-<li>Met Starter: klik op <span class="ui">Publiceren</span>.</li>
+<li>Met Automatisch of AI-assistent: open <span class="ui">Genereren & publiceren</span> en kies <span class="ui">Publiceren</span>.</li>
+<li>Met Gedekt: klik op <span class="ui">Publiceren</span>.</li>
 </ul>
 <p>Iedereen met een dienst krijgt een melding. De week krijgt het label <span class="ui">Gepubliceerd</span>.</p>`,
       },
@@ -803,7 +803,7 @@ const articles: Entry[] = [
     sections: [
       {
         heading: "Betalen",
-        html: `<p>De eerste maand is gratis en er wordt niets automatisch afgeschreven. Wil je doorgaan, ga dan naar <span class="ui">Beheer → Abonnement</span>, kies bij <span class="ui">Kies je plan</span> Starter, Pro of Business en klik op <span class="ui">Betalen</span>.</p>
+        html: `<p>De eerste maand is gratis en er wordt niets automatisch afgeschreven. Wil je doorgaan, ga dan naar <span class="ui">Beheer → Abonnement</span>, kies bij <span class="ui">Kies je plan</span> Gedekt, Automatisch of AI-assistent en klik op <span class="ui">Betalen</span>.</p>
 <p>Je betaalt de eerste maand bijvoorbeeld met iDEAL. Daarna wordt het bedrag elke maand automatisch afgeschreven. Betaal je tijdens de proefperiode, dan begint de betaalde maand pas als de proefperiode voorbij is. De factuur krijg je per e-mail.</p>`,
       },
       {
@@ -1099,7 +1099,7 @@ const articles: Entry[] = [
       },
       {
         heading: "Zie je de knop niet?",
-        html: `<p>Gedekt AI zit alleen in het Business-abonnement en wordt per zaak aangezet. Zie je de knop niet, dan is hij voor jullie zaak nog niet aan. <a href="/contact">Neem contact met ons op</a>, dan kijken we ernaar.</p>`,
+        html: `<p>Gedekt AI zit alleen in het AI-assistent-abonnement en wordt per zaak aangezet. Zie je de knop niet, dan is hij voor jullie zaak nog niet aan. <a href="/contact">Neem contact met ons op</a>, dan kijken we ernaar.</p>`,
       },
     ],
     related: ["swaps-claims", "view-schedule"],

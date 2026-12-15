@@ -76,8 +76,8 @@ export const relatedManual = (a: ManualArticle) =>
 
 export const planLabel = (plan: "pro" | "business", lang: ManualLang) =>
   plan === "pro"
-    ? lang === "nl" ? "Pro en Business" : "Pro and Business"
-    : lang === "nl" ? "Alleen Business" : "Business only";
+    ? lang === "nl" ? "Automatisch en AI-assistent" : "Automatic and AI assistant"
+    : lang === "nl" ? "Alleen AI-assistent" : "AI assistant only";
 
 /** Stable anchor for a section heading, so search results can jump to it. */
 export const sectionId = (heading: string) =>
