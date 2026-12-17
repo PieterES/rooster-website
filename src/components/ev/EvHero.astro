@@ -1,6 +1,6 @@
 ---
-// Home, the evening: the admin dashboard as it looks the hour before service. "Zet in" fills the open shift
-// (three radio buttons and CSS :has(), see .live in evening.css), so it works without script.
+// Home, the evening: the admin dashboard as it looks the hour before service. "Zet in" fills the open shift and the ticket goes
+// (a radio button and CSS :has(), see .live in evening.css), so it works without script.
 import { dial, dialBig, type DialRow } from "../../lib/dial";
 
 interface Props {
@@ -19,8 +19,8 @@ const dialSvg = dial({
   rows,
   now: "17:40",
   label: t(
-    "Vrijdag 18 december, 17:40. Acht van de negen diensten zijn gedekt. Elk streepje is één mens: groen is gewerkt, licht komt nog, oranje ontbreekt.",
-    "Friday 18 December, 17:40. Eight of nine shifts are covered. Every dash is one person: green has worked, light is still to come, orange is missing.",
+    "Acht van de negen diensten zijn gedekt. Elk streepje is één mens: groen is gewerkt, licht komt nog, oranje ontbreekt.",
+    "Eight of nine shifts are covered. Every dash is one person: green has worked, light is still to come, orange is missing.",
   ),
   mid: dialBig(8, 9, "before") + dialBig(9, 9, "after"),
   caption: t("diensten gedekt", "shifts covered"),
@@ -31,6 +31,8 @@ const mins = (s: string) => {
   return (h < 6 ? h + 24 : h) * 60 + m;
 };
 const x = (a: string, b: string) => `left:${(((mins(a) - 840) / 660) * 100).toFixed(2)}%;width:${(((mins(b) - mins(a)) / 660) * 100).toFixed(2)}%`;
+const first = (n: string) => n.split(" ")[0];
+const rest = (n: string) => n.slice(first(n).length);
 const ini = (n: string) => n.split(" ")[0][0] + n.split(" ").at(-1)![0];
 
 const lanes: [string, string, string, string, boolean][] = [
@@ -40,7 +42,7 @@ const lanes: [string, string, string, string, boolean][] = [
   ["Vera Hoekstra", t("Diner", "Dinner"), "18:00", "23:00", false],
 ];
 const close = t("Sluit", "Close");
-const fit: [string, string][] = [["Sanne de Graaf", "9,5"], ["Milan Peters", "16"], ["Jesse Bos", "18"]];
+const fit: [string, string][] = [["Sanne de Graaf", "9,5"]]; // one person to put on it: less noise
 const hrs = (h: string) => (nl ? `${h} uur deze week` : `${h.replace(",", ".")} hours this week`);
 const week: [string, number, number, string][] = [
   [t("ma 14", "mon 14"), 8, 8, "past"], [t("di 15", "tue 15"), 8, 8, "past"], [t("wo 16", "wed 16"), 8, 8, "past"], [t("do 17", "thu 17"), 8, 8, "past"],
@@ -76,11 +78,11 @@ const week: [string, number, number, string][] = [
       </div>
       <ul>
         {lanes.map(([name, shift, a, b, on], i) => (
-          <li class="lane"><span><span class:list={["av", on && "on"]} aria-hidden="true">{ini(name)}</span>{name}</span><span class="track"><span class:list={["bar", on && "on"]} style={`${x(a, b)};--d:${i * 70}ms`}>{shift}</span></span></li>
+          <li class="lane"><span><span class:list={["av", on && "on"]} aria-hidden="true">{ini(name)}</span><span>{first(name)}<span class="wide">{rest(name)}</span></span></span><span class="track"><span class:list={["bar", on && "on"]} style={`${x(a, b)};--d:${i * 70}ms`}>{shift}</span></span></li>
         ))}
-        <li class="lane before"><span><span class="av open" aria-hidden="true">+</span><b style="font-weight:600;color:var(--amber)">{t("Nog niemand", "Nobody yet")}</b></span><span class="track"><span class="bar hatch" style={`${x("21:30", "01:00")};--d:280ms`}>{close}</span></span></li>
+        <li class="lane before"><span><span class="av open" aria-hidden="true">+</span><b style="font-weight:600;color:var(--amber)"><span class="wide">{t("Nog niemand", "Nobody yet")}</span><span class="narrow">{t("Niemand", "Nobody")}</span></b></span><span class="track"><span class="bar hatch" style={`${x("21:30", "01:00")};--d:280ms`}>{close}</span></span></li>
         {fit.map(([name], i) => (
-          <li class={`lane who w${i + 1}`}><span style="display:flex"><span class="av" aria-hidden="true">{ini(name)}</span>{name}</span><span class="track"><span class="bar" style={x("21:30", "01:00")}>{close}</span></span></li>
+          <li class={`lane who w${i + 1}`}><span style="display:flex"><span class="av" aria-hidden="true">{ini(name)}</span><span>{first(name)}<span class="wide">{rest(name)}</span></span></span><span class="track"><span class="bar" style={x("21:30", "01:00")}>{close}</span></span></li>
         ))}
       </ul>
     </div>
@@ -88,7 +90,7 @@ const week: [string, number, number, string][] = [
 
   <div class="side" style="display:grid;gap:14px">
     <section class="ticket t-dark rv" style="--d:200ms" aria-label={t("Open dienst", "Open shift")}>
-      <div class="t-head"><span class="before">{t("Open dienst, vanavond", "Open shift, tonight")}</span><span class="after">{t("Gedekt", "Covered")}</span><span style="font-weight:550">Bar</span></div>
+      <div class="t-head"><span>{t("Open dienst, vanavond", "Open shift, tonight")}</span><span style="font-weight:550">Bar</span></div>
       <div class="t-top">
         <div class="t-times num"><span>21:30</span><span class="t-way"><b>{t("3,5 uur", "3.5 hours")}</b></span><span>01:00</span></div>
         <p class="t-sub"><b>{close}</b><span>Bartender</span></p>
@@ -99,9 +101,6 @@ const week: [string, number, number, string][] = [
             <p class="give"><span class="av" style="background:rgb(255 255 255/.15);color:#f5f6ec" aria-hidden="true">{ini(name)}</span><span><b>{name}</b><small>{hrs(h)}</small></span><label class="put" for={`w${i + 1}`}>{t("Zet in", "Assign")}</label></p>
           ))}
         </div>
-        {fit.map(([name], i) => (
-          <div class={`who w${i + 1}`} style="padding:12px 0 4px"><p><b style="font-weight:600">{name}</b> {t("staat erop. Het team ziet het zodra je publiceert.", "is on it. Your team sees it as soon as you publish.")}</p></div>
-        ))}
       </div>
     </section>
     <section class="card rv" style="padding:22px 24px 20px;--d:280ms" aria-label={t("Deze week", "This week")}>
@@ -117,3 +116,14 @@ const week: [string, number, number, string][] = [
     </section>
   </div>
 </section>
+
+<script>
+  // the dial runs on the visitor's own clock
+  import { dialClock } from "../../lib/dial";
+  const svg = document.querySelector<SVGSVGElement>(".stage-dial .dial");
+  if (svg) {
+    const set = () => dialClock(svg, new Date());
+    set();
+    setInterval(set, 15000);
+  }
+</script>

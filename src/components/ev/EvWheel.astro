@@ -67,8 +67,11 @@ const still = (id: string) => stills[`../../assets/home-ring/${id}${ringSuffix(l
   const dots = root.querySelector<HTMLElement>("[data-dots]")!;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
-  const visible = () => cards.filter((c) => !c.hidden);
+  // the chosen side's cards as they stand in the track now; `cards` keeps the order they came in
+  const visible = () => [...track.querySelectorAll<HTMLElement>("[data-card]:not([hidden])")];
+  let touching = false;
 
+  const compact = matchMedia("(max-width: 860px)");
   let front: HTMLElement | null = null;
   let inView = false;
   let settle = 0;
@@ -76,6 +79,21 @@ const still = (id: string) => stills[`../../assets/home-ring/${id}${ringSuffix(l
 
   const centerOf = (el: HTMLElement) => el.offsetLeft + el.offsetWidth / 2 - deck.clientWidth / 2;
   const goTo = (el: HTMLElement, smooth = true) => deck.scrollTo({ left: centerOf(el), behavior: smooth && !reduce ? "smooth" : "instant" });
+
+  // The wheel is round: cards move from one end to the other so the front one always has screens on both sides.
+  // The scroll position moves along, so nothing is seen to move.
+  const balance = () => {
+    if (!front) return false;
+    const v = visible();
+    const shift = v.indexOf(front) - Math.floor((v.length - 1) / 2);
+    if (!shift) return false;
+    // read before moving: the browser re-snaps on its own as soon as cards move
+    const left = deck.scrollLeft, before = front.offsetLeft;
+    if (shift > 0) v.slice(0, shift).forEach((c) => track.insertBefore(c, track.lastElementChild));
+    else v.slice(shift).reverse().forEach((c) => track.insertBefore(c, track.firstElementChild!.nextSibling));
+    deck.scrollLeft = left + front.offsetLeft - before;
+    return true;
+  };
 
   // The middle card plays its live scene; the others go back to their still and free the scene.
   const live = new Map<HTMLElement, { destroy(): void }>();
@@ -101,8 +119,8 @@ const still = (id: string) => stills[`../../assets/home-ring/${id}${ringSuffix(l
   const showFront = () => {
     const c = info.get(front!.dataset.id!)!;
     fill("[data-cap-title]", c.title);
-    fill("[data-cap-text]", c.detail);
-    [...dots.children].forEach((d, i) => d.classList.toggle("on", visible()[i] === front));
+    fill("[data-cap-text]", compact.matches ? c.caption : c.detail); // a phone gets the one-liner
+    [...dots.children].forEach((d, i) => d.classList.toggle("on", cards.filter((c) => !c.hidden)[i] === front));
   };
 
   // Turn, shrink and fade each card by its distance from the middle; the nearest one is the front.
@@ -129,7 +147,15 @@ const still = (id: string) => stills[`../../assets/home-ring/${id}${ringSuffix(l
       showFront();
     }
     clearTimeout(settle);
-    settle = window.setTimeout(play, 240); // start the scene once the wheel stops
+    // once the wheel stops: close the circle again and start the scene
+    settle = window.setTimeout(() => {
+      if (!drag && !touching) {
+        if (balance()) requestAnimationFrame(draw);
+        // fast clicks can leave it short of the middle: finish the move
+        if (front && Math.abs(centerOf(front) - deck.scrollLeft) > 2) goTo(front);
+      }
+      play();
+    }, 240);
   };
 
   const buildDots = () => {
@@ -142,14 +168,21 @@ const still = (id: string) => stills[`../../assets/home-ring/${id}${ringSuffix(l
       root.dataset.side = side;
       cards.forEach((c) => (c.hidden = c.dataset.side !== side));
       root.querySelectorAll<HTMLElement>(".seg [data-side]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.side === side)));
-      front = null;
       buildDots();
-      goTo(visible()[0], false);
+      start();
       draw();
       track.classList.remove("is-swap");
     }, 200);
   };
+  const start = () => {
+    front = cards.find((c) => !c.hidden)!;
+    cards.forEach((c) => c.classList.toggle("is-front", c === front));
+    balance();
+    goTo(front, false);
+    showFront();
+  };
   const step = (delta: number) => {
+    balance();
     const v = visible();
     const at = Math.max(0, v.indexOf(front!));
     goTo(v[(at + delta + v.length) % v.length]);
@@ -180,6 +213,7 @@ const still = (id: string) => stills[`../../assets/home-ring/${id}${ringSuffix(l
   let drag: { x: number; left: number; t: number; v: number; from: HTMLElement | null } | null = null;
   deck.addEventListener("pointerdown", (e) => {
     if (e.pointerType !== "mouse" || e.button !== 0) return;
+    balance();
     drag = { x: e.clientX, left: deck.scrollLeft, t: e.timeStamp, v: 0, from: front };
     moved = false;
   });
@@ -208,9 +242,16 @@ const still = (id: string) => stills[`../../assets/home-ring/${id}${ringSuffix(l
   };
   addEventListener("pointerup", endDrag);
   addEventListener("pointercancel", endDrag);
+  deck.addEventListener("touchstart", () => (touching = true), { passive: true });
+  ["touchend", "touchcancel"].forEach((type) =>
+    deck.addEventListener(type, () => {
+      touching = false;
+      draw();
+    }),
+  );
   deck.addEventListener("dragstart", (e) => e.preventDefault());
 
   buildDots();
-  goTo(visible()[0], false);
+  start();
   draw();
 </script>

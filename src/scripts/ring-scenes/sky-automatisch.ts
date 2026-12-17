@@ -16,7 +16,7 @@ const SLOTS = WEEK.flatMap((s, r) => s.cells.map((_, d) => ({ r, d, who: who(r, 
 const ORDER = SLOTS.map((s, i) => ({ ...s, o: s.r * 0.75 + s.d * 1.1 + ((i * 7) % 5) * 0.35 })).sort((a, b) => a.o - b.o);
 
 const def: SceneDef = {
-  w: W, h: H, duration: DUR, zoomTarget: 0.42, maxZoom: 2.2,
+  w: W, h: H, duration: DUR, zoomTarget: 0.38, maxZoom: 2.2,
   camera: [[0, 720, 450, 0], [0.6, 720, 450, 0], [1.8, 1100, 260, 0.9], [3.6, 1100, 260, 0.9], [5.0, 540, 360, 0.8], [6.4, 540, 420, 0.8], [8.2, 900, 560, 0.6], [9.4, 1100, 260, 0.8], [11.2, 800, 440, 0.8], [12.6, 720, 450, 0], [DUR, 720, 450, 0]],
   create(stage, lang: Lang) {
     const nl = lang === "nl";

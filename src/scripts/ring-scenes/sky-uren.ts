@@ -19,7 +19,7 @@ const PLAN = [0, 0, 0, 89, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 78, 89, 84, 58];
 const PEOPLE: [string, string, number, number, string][] = [["Emma de Wit", "Chef de Cuisine", 116, 89, "1.598"], ["Thomas Bakker", "Barchef", 111, 86, "1.290"], ["Joost Hendriks", "Kok", 83, 72, "964"], ["Sophie Janssen", "Hoofdober", 81, 66, "953"], ["Vera Hoekstra", "Hoofdober", 82, 58, "812"], ["Mila Pietersen", "Bartender", 74, 51, "612"], ["Daan Smits", "Sous-Chef", 68, 56, "868"], ["Roos Vermeer", "Ober", 62, 47, "588"], ["Lars Brouwer", "Ober", 59, 41, "513"], ["Lisa Kuiper", "Barista", 48, 45, "492"]];
 
 const def: SceneDef = {
-  w: W, h: H, duration: DUR, zoomTarget: 0.42, maxZoom: 2.2,
+  w: W, h: H, duration: DUR, zoomTarget: 0.38, maxZoom: 2.2,
   camera: [[0, 720, 450, 0], [0.5, 720, 450, 0], [1.8, 1020, 340, 1], [3.6, 1020, 340, 1], [4.8, 760, 380, 0.5], [6.2, 720, 600, 0.6], [7.4, 520, 300, 0.9], [9.4, 520, 420, 0.9], [11.6, 1010, 380, 0.9], [12.9, 720, 450, 0], [DUR, 720, 450, 0]],
   create(stage, lang) {
     const nl = lang === "nl";

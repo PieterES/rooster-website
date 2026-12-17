@@ -22,7 +22,7 @@ const person = (n: string, c: number | null, size: number, attr = "") =>
   `<svg ${attr} viewBox="0 0 120 120" width="${size}" height="${size}">${ring(60, 53, dots(n, c), 3.5)}<circle class="${working(n) ? "k-disc-on" : "k-disc"}" cx="60" cy="60" r="37"/><text class="${working(n) ? "k-t-on" : ""}" x="60" y="67" text-anchor="middle">${initials(n)}</text></svg>`;
 
 const def: SceneDef = {
-  w: W, h: H, duration: DUR, zoomTarget: 0.42, maxZoom: 2.2,
+  w: W, h: H, duration: DUR, zoomTarget: 0.38, maxZoom: 2.2,
   camera: [[0, 720, 450, 0], [0.5, 720, 450, 0], [1.8, 530, 260, 0.9], [4.1, 530, 260, 0.9], [5.3, 1010, 290, 1], [6.4, 1010, 330, 1], [7.5, 560, 260, 0.9], [7.9, 560, 260, 0.9], [9.1, 1010, 290, 1], [11.3, 1010, 420, 1], [12.3, 720, 450, 0], [DUR, 720, 450, 0]],
   create(stage, lang) {
     const nl = lang === "nl";

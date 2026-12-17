@@ -13,7 +13,7 @@ const BOXES: Box[][] = [
 ];
 
 const def: SceneDef = {
-  w: W, h: H, duration: DUR, zoomTarget: 0.42, maxZoom: 2.2,
+  w: W, h: H, duration: DUR, zoomTarget: 0.38, maxZoom: 2.2,
   camera: [[0, 720, 450, 0], [0.5, 720, 450, 0], [1.8, 1080, 300, 0.9], [2.8, 1080, 300, 0.9], [4.0, 1080, 480, 0.9], [6.2, 1080, 380, 0.9], [7.6, 800, 500, 0.8], [11.4, 760, 480, 0.8], [13.4, 720, 450, 0], [DUR, 720, 450, 0]],
   create(stage, lang) {
     const nl = lang === "nl";

@@ -1,9 +1,8 @@
 ---
 // Hoe het werkt / How it works in the app's look: setup in four steps, the rules you can set, everything that is
-// in it (rows in one card, linking to the demo pages) and short answers. The film opens the demo page.
+// in it (rows in one card) and short answers. A small link under a block, and the rows, lead to the demo pages.
 import { Image } from "astro:assets";
 import rooster from "../../assets/evening/a-rooster.webp";
-import { ring } from "../../lib/ring";
 import { demos, demoBySlug, demoHref } from "../../data/demos";
 
 interface Props {
@@ -18,7 +17,6 @@ const dh = (slug: string) => {
   return demoHref(d, lang);
 };
 
-const dial = ring({ on: 30, total: 30, title: "30", sub: t("minuten, een stip per minuut", "minutes, one dot per minute"), label: t("30 minuten", "30 minutes") });
 
 const ini = (n: string) => n.split(" ")[0][0] + n.split(" ").at(-1)![0];
 const team: [string, string, number, number][] = [
@@ -68,7 +66,15 @@ const faq: [string, string][] = nl
       ["Can I use it without the automatic generation?", "Yes. The Gedekt plan includes a full schedule builder. Automatic generation is in the Automatic plan."],
       ["What if my team isn't very technical?", "The employee app is deliberately minimal: employees see their shifts, give their availability and ask for swaps."],
     ];
-const check = (on: boolean) => (on ? "k" : "");
+// the little link under a block, to the demo that shows it
+const see = (slug: string, nlText: string, enText: string) => ({ href: dh(slug), text: t(`Bekijk hoe: ${nlText}`, `See how: ${enText}`) });
+const links = {
+  setup: see("afdelingen-en-functies", "afdelingen en functies", "departments and functions"),
+  team: see("medewerkers", "medewerkers", "employees"),
+  avail: see("medewerkers-app", "de app voor je team", "the app for your team"),
+  generate: see("rooster-maken", "een rooster maken", "creating a schedule"),
+  rules: see("claims-en-ruilverzoeken", "claims en ruilen", "claims and swaps"),
+};
 ---
 
 <section class="wrap how-hero" style="padding-top:34px">
@@ -79,7 +85,6 @@ const check = (on: boolean) => (on ? "k" : "");
       <a class="btn go" href={signup}>{t("Start je gratis maand", "Start your free month")}<i aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></i></a>
     </div>
   </div>
-  <div class="rv" style="max-width:300px;width:100%;justify-self:center;--d:120ms" set:html={dial} />
 </section>
 
 <section class="wrap" style="padding-top:60px;display:grid;gap:12px">
@@ -91,6 +96,7 @@ const check = (on: boolean) => (on ? "k" : "");
         <div class="box b2"><span>Sous-chef <span class="avs"><i>DS</i><i>IM</i></span></span>
           <div class="box b1"><span>{t("Kok", "Cook")} <span class="avs"><i>JH</i></span></span>
             <div class="box b0"><span>{t("Keukenhulp", "Kitchen hand")} <span class="avs"><i>FJ</i></span></span></div></div></div></div>
+      <a class="how-link" href={links.setup.href}>{links.setup.text}</a>
     </section>
     <section class="card pad" style="display:flex;flex-direction:column">
       <h2 class="h3">{t("Voeg je team toe", "Add your team")}</h2>
@@ -101,11 +107,12 @@ const check = (on: boolean) => (on ? "k" : "");
         ))}
       </div>
       <p class="small soft" style="margin-top:auto;padding-top:22px">{t("Een stip is twee uur: dicht is ingepland, licht hoort nog bij het contract.", "A dot is two hours: filled is scheduled, light still belongs to the contract.")}</p>
+      <a class="how-link" href={links.team.href}>{links.team.text}</a>
     </section>
   </div>
 
   <section class="card pad rv how-avail">
-    <div><h2 class="h3">{t("Medewerkers geven hun beschikbaarheid op", "Employees give their availability")}</h2><p class="soft" style="margin-top:10px">{t("Wanneer ze kunnen werken, of liever werken. Met een begin- en eindtijd per dag, of door de diensten aan te vinken: jij kiest wat bij je zaak past. Wisselen kan altijd.", "When they can work, or prefer to. With a start and end time per day, or by ticking the shifts: you choose what suits your venue. Switching is always possible.")}</p></div>
+    <div><h2 class="h3">{t("Medewerkers geven hun beschikbaarheid op", "Employees give their availability")}</h2><p class="soft" style="margin-top:10px">{t("Wanneer ze kunnen werken, of liever werken. Met een begin- en eindtijd per dag, of door de diensten aan te vinken: jij kiest wat bij je zaak past. Wisselen kan altijd.", "When they can work, or prefer to. With a start and end time per day, or by ticking the shifts: you choose what suits your venue. Switching is always possible.")}</p><a class="how-link" href={links.avail.href}>{links.avail.text}</a></div>
     <div><h3 class="h4" style="margin-bottom:8px">{t("Tijdvak per dag", "Time window per day")}</h3>
       <ul class="avail">
         <li>{t("Ma", "Mon")} <span>{t("10:00 tot 17:00", "10:00 to 17:00")}</span></li>
@@ -124,10 +131,8 @@ const check = (on: boolean) => (on ? "k" : "");
 
   <section class="card rv" style="overflow:hidden">
     <div class="pad head"><h2 class="h3" style="font-size:clamp(28px,2.7vw,38px)">{t("Genereer, controleer en publiceer", "Generate, check and publish")}</h2><p>{t("Eén klik vult het rooster in. Controleer het, pas aan wat je wilt door te slepen, en publiceer. Je team ontvangt direct een melding.", "One click fills the schedule. Check it, adjust what you want by dragging, and publish. Your team gets a notification straight away.")}</p></div>
-    <a class="film" href={dh("rooster-maken")} aria-label={t("Speel de demo af: een volledig rooster in een paar klikken", "Play the demo: a complete schedule in a few clicks")}>
-      <span class="screen" style="border-radius:0;box-shadow:none;max-height:620px"><Image src={rooster} alt={t("De weekplanning: diensten links, dagen boven, mensen in de vakken", "The week planning: shifts on the left, days on top, people in the cells")} widths={[900, 1440]} sizes="(min-width: 1440px) 1240px, 94vw" /></span>
-      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"></path></svg></span>
-    </a>
+    <span class="screen" style="border-radius:0;box-shadow:none;max-height:620px"><Image src={rooster} alt={t("De weekplanning: diensten links, dagen boven, mensen in de vakken", "The week planning: shifts on the left, days on top, people in the cells")} widths={[900, 1440]} sizes="(min-width: 1440px) 1240px, 94vw" /></span>
+    <p class="pad" style="padding-block:16px 20px"><a class="how-link" href={links.generate.href}>{links.generate.text}</a></p>
   </section>
 </section>
 
@@ -148,6 +153,7 @@ const check = (on: boolean) => (on ? "k" : "");
           <p>Leave I <mark>decide myself</mark>. A message about your shift comes <mark>2 hours ahead</mark>.</p>
         </>
       )}
+      <a class="how-link" href={links.rules.href}>{links.rules.text}</a>
     </div>
     <div class="card pad rv" style="--d:100ms">
       <h3 class="h3" style="margin-bottom:8px">{t("Alleen wat je gebruikt", "Only what you use")}</h3>
@@ -170,14 +176,7 @@ const check = (on: boolean) => (on ? "k" : "");
   </div></div>
 </section>
 
-<section class="wrap sect how-watch">
-  <div>
-    <h2 class="h2 rv">{t("Bekijk het in het echt", "See it for real")}</h2>
-    <p class="soft rv" style="margin:14px 0 24px;--d:80ms">{t("Korte video's van de echte app, geen mockups.", "Short videos of the real app, no mockups.")}</p>
-    <div class="row onsky rv" style="gap:8px;--d:140ms">
-      {demos.map((d) => <a class="chip" href={demoHref(d, lang)}>{d.menuLabel[lang]}</a>)}
-    </div>
-  </div>
+<section class="wrap sect">
   <div class="card pad faq rv" style="--d:100ms">
     <h2 class="h3" style="margin-bottom:6px">{t("Snelle antwoorden", "Quick answers")}</h2>
     {faq.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}

@@ -394,3 +394,23 @@
 .sk-bordeaux .sk { --ink: #2a1418; --ink2: #74595c; --sky-ink2: #4a2a2e; --btn: #6b1a28; --fit: #8c2f39; --fitbg: #f3e1d8; --later: #c08a8a; --sun: #c9952c; --sun-line: #c9952c; --rail: #4a121d; --rail-ink: #e3c3bd; --rule: #f0e6e0; }
 .sk-bordeaux .sk-sky, .sk-bordeaux .sk-ph-bar { background: radial-gradient(closest-side, rgb(255 214 140 / 0.95), rgb(246 204 140 / 0.5) 45%, rgb(246 204 140 / 0)) 46% 143px / 620px 700px no-repeat, linear-gradient(180deg, #c79a98 0, #dcbcb2 18%, #ecd8c6 36%, #f5dfb4 49%, #f1e7da 66%, #efe6de 100%) 0 0 / 100% 844px no-repeat; }
 .sk-bordeaux .sk-ph-nav .k-on { background: linear-gradient(160deg, #f0d9cf, #f5dfae); }
+
+/* Meer, the employee's own tab (me/meer) */
+.sk-mr-me { padding: 10px 24px 24px; text-align: center; } .sk-mr-me > span { display: grid; place-items: center; width: 84px; height: 84px; margin: 0 auto; border-radius: 99px; background: var(--btn); color: var(--on-btn); font-size: 25px; font-weight: 600; }
+.sk-mr-me h1 { margin: 14px 0 0; font: 400 38px/1.02 var(--serif); letter-spacing: -0.035em; } .sk-mr-me p { margin: 6px 0 0; font-size: 16.5px; color: var(--sky-ink2); }
+.sk-mr-notes { overflow: hidden; } .sk-mr-notes hr { margin: 8px 0 16px; border: 0; border-top: 1px solid var(--rule); }
+.sk-mr-sec { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; } .sk-mr-sec h3 { margin: 0; } .sk-mr-sec b { font-size: 14px; font-weight: 600; }
+.sk-mr-me + .sk-block h3 { font-size: 21px; }
+.sk-mr-note { display: flex; align-items: flex-start; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: 15.5px; line-height: 1.35; } .sk-mr-note:last-of-type { border: 0; }
+.sk-mr-note i { flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: 99px; background: var(--fit); } .sk-mr-note b { flex: 1; font-weight: 600; } .sk-mr-note span { font-size: 14.5px; color: var(--ink2); }
+.sk-mr-link { display: flex; align-items: center; gap: 12px; min-height: 56px; border-bottom: 1px solid var(--rule); font-size: 17px; } .sk-mr-link:last-of-type { border: 0; } .sk-mr-link svg { flex: none; margin-left: auto; color: var(--ink2); }
+.sk-mr-link em { margin-left: auto; font-size: 15px; font-style: normal; color: var(--ink2); } .sk-mr-link em + svg, .sk-mr-link i + svg { margin-left: 0; } .sk-mr-link i { width: 9px; height: 9px; margin-left: auto; margin-right: 4px; border-radius: 99px; background: var(--fit); }
+.sk-mr-rest { margin-top: 14px; border-top: 1px solid var(--rule); } .sk-mr-rest .sk-mr-link { border-bottom: 1px solid var(--rule); } .sk-mr-rest p { display: flex; align-items: center; min-height: 56px; margin: 0; font-size: 17px; color: var(--ink2); }
+.sk-mr-set h3 { margin: 22px 0 6px; font-size: 21px; } .sk-mr-set h3:first-child { margin-top: 0; }
+.sk-mr-kv { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 15.5px; } .sk-mr-kv span { width: 130px; flex: none; color: var(--ink2); }
+.sk-mr-push { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); } .sk-mr-push p { margin: 0; font-size: 16.5px; } .sk-mr-push b { display: block; font-weight: 500; } .sk-mr-push small { display: block; margin-top: 2px; font-size: 14.5px; line-height: 1.35; color: var(--ink2); }
+.sk-mr-push i { position: relative; flex: none; width: 46px; height: 28px; border-radius: 99px; background: var(--rule2); } .sk-mr-push i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 99px; background: #fff; transition: translate 0.2s; }
+.sk-mr-push i.k-on { background: var(--fit); } .sk-mr-push i.k-on::after { translate: 18px 0; }
+.sk-mr-seg { display: flex; margin-top: 8px; padding: 4px; border-radius: 99px; background: var(--sheet2); } .sk-mr-seg span { flex: 1; padding: 9px 0; border-radius: 99px; text-align: center; font-size: 15px; font-weight: 600; } .sk-mr-seg .k-on { background: #fff; box-shadow: 0 2px 8px rgb(20 35 28 / 0.12); }
+.sk-mr-cal { margin: 6px 0 0; font-size: 15.5px; } .sk-mr-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; } .sk-mr-btns span { display: grid; place-items: center; height: 44px; border: 1.5px solid var(--rule2); border-radius: 99px; font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+.sk-mr-set .sk-mr-link b { font-weight: 600; font-size: 16px; }

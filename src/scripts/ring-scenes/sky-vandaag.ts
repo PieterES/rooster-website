@@ -9,7 +9,7 @@ const DUR = 13.8;
 const END = 22 * 60 + 45;
 
 const def: SceneDef = {
-  w: W, h: H, duration: DUR, zoomTarget: 0.42, maxZoom: 2.2,
+  w: W, h: H, duration: DUR, zoomTarget: 0.38, maxZoom: 2.2,
   camera: [[0, 720, 450, 0], [0.5, 720, 450, 0], [1.7, 1150, 430, 1], [3.3, 1150, 430, 1], [4.6, 538, 250, 1], [6.8, 538, 250, 1], [8.4, 660, 420, 0.55], [12, 660, 420, 0.55], [13.2, 720, 450, 0], [DUR, 720, 450, 0]],
   create(stage, lang) {
     stage.innerHTML = `<div class="sk"><div class="sk-sky"></div>${todayHtml(lang)}${rail(lang)}</div>`;

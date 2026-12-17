@@ -17,6 +17,7 @@ const loaders: Record<string, () => Promise<{ default: SceneDef }>> = {
   "sky-beschikbaar": () => import("./sky-e-beschikbaar"),
   "sky-ruilen": () => import("./sky-e-ruilen"),
   "sky-klokken": () => import("./sky-e-klokken"),
+  "sky-meer": () => import("./sky-e-meer"),
   // only on the demo pages (src/data/demos.ts)
   "sky-afdelingen": () => import("./sky-afdelingen"),
   "sky-vast": () => import("./sky-vast"),

@@ -19,7 +19,7 @@ const STEPS: { at: number; layout: Layout; edit: boolean }[] = [
 ];
 
 const def: SceneDef = {
-  w: W, h: H, duration: DUR, zoomTarget: 0.42, maxZoom: 2.2,
+  w: W, h: H, duration: DUR, zoomTarget: 0.38, maxZoom: 2.2,
   camera: [[0, 720, 450, 0], [0.5, 720, 450, 0], [1.6, 1000, 260, 0.7], [2.4, 1000, 260, 0.7], [3.4, 1120, 560, 0.7], [5.2, 1120, 280, 0.7], [6.2, 1060, 560, 0.7], [8.0, 800, 440, 0.7], [9.4, 800, 300, 0.7], [10.8, 720, 450, 0], [DUR, 720, 450, 0]],
   create(stage, lang) {
     stage.innerHTML = `<div class="sk"><div class="sk-sky"></div>${todayHtml(lang)}${rail(lang)}<div class="sk-ghost" data-ghost>${ic("gripV")}<span></span></div></div>`;

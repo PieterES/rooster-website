@@ -10,7 +10,7 @@ const DUR = 14;
 const TYPED = { nl: "\nVera en Roos staan al", en: "\nVera and Roos are on" };
 
 const def: SceneDef = {
-  w: W, h: H, duration: DUR, zoomTarget: 0.42, maxZoom: 2.2,
+  w: W, h: H, duration: DUR, zoomTarget: 0.38, maxZoom: 2.2,
   camera: [[0, 720, 450, 0], [0.6, 720, 450, 0], [1.7, 330, 640, 1], [3.0, 330, 640, 1], [4.6, 620, 480, 0.8], [5.8, 420, 400, 0.6], [6.6, 560, 420, 0.5], [7.6, 720, 480, 1], [9.8, 720, 480, 1], [11.4, 980, 480, 0.9], [12.4, 980, 480, 0.9], [13.4, 720, 450, 0], [DUR, 720, 450, 0]],
   create(stage, lang) {
     const nl = lang === "nl";

@@ -7,7 +7,7 @@ const T = { a: 2.4, pickA: 3.9, b: 6.4, pickB: 7.9, sw: 10.2 };
 const DUR = 13;
 
 const def: SceneDef = {
-  w: W, h: H, duration: DUR, zoomTarget: 0.42, maxZoom: 2.2,
+  w: W, h: H, duration: DUR, zoomTarget: 0.38, maxZoom: 2.2,
   camera: [[0, 720, 450, 0], [0.5, 720, 450, 0], [1.8, 570, 400, 0.9], [4.6, 570, 400, 0.9], [6.0, 570, 560, 0.9], [8.6, 570, 560, 0.9], [10, 1010, 330, 0.9], [11.6, 1010, 330, 0.9], [12.5, 720, 450, 0], [DUR, 720, 450, 0]],
   create(stage, lang) {
     const nl = lang === "nl";
