@@ -1,0 +1,148 @@
+---
+// A live app scene (src/scripts/ring-scenes) in a screen or a phone, with a pause button and a bar that shows how far it
+// is. It starts by itself once it is in view. In a group (data-scene-group) one scene plays at a time, one after the other.
+// With reduced motion or a data saver it waits for a press.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  id: string;
+  lang: "nl" | "en";
+  label: string;
+  device?: "desktop" | "phone";
+}
+const { id, lang, label, device = "desktop" } = Astro.props;
+const t = (nl: string, en: string) => (lang === "nl" ? nl : en);
+const stills = import.meta.glob<{ default: ImageMetadata }>("../assets/home-ring/sky-*.webp", { eager: true });
+const still = stills[`../assets/home-ring/${id}${lang === "en" ? "-en" : ""}.webp`].default;
+const phone = device === "phone";
+---
+
+<div class:list={["scene", phone && "scene-phone"]} data-scene={id} data-lang={lang} data-state="idle">
+  <div class={phone ? "phone" : "screen"}>
+    <div class="scene-frame" data-frame>
+      <Image src={still} alt={label} loading="eager" widths={phone ? [300, 600, 780] : [900, 1440, 1760]} sizes={phone ? "300px" : "(min-width: 1440px) 1240px, 94vw"} />
+    </div>
+  </div>
+  <div class="scene-bar">
+    <button type="button" data-toggle aria-label={`${t("Afspelen", "Play")}: ${label}`} data-play={`${t("Afspelen", "Play")}: ${label}`} data-pause={`${t("Pauzeren", "Pause")}: ${label}`}>
+      <svg data-i="play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.9l11-6.8a1 1 0 0 0 0-1.8l-11-6.8A1 1 0 0 0 8 5.2z" /></svg>
+      <svg data-i="pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.4" /><rect x="13.8" y="5" width="4.2" height="14" rx="1.4" /></svg>
+    </button>
+    <span class="scene-line" aria-hidden="true"><i data-scene-line></i></span>
+  </div>
+</div>
+
+<style>
+  .scene { width: 100%; }
+  .scene-phone { max-width: 300px; margin-inline: auto; }
+  .scene-phone .phone { width: 100%; }
+  .scene-frame { position: relative; overflow: hidden; background: #cfdad2; }
+  .scene-phone .scene-frame { border-radius: 36px; }
+  .scene-frame :global(img) { display: block; width: 100%; height: auto; border-radius: 0; }
+  .scene-bar { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+  .scene-bar button { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 99px; background: var(--btn); color: var(--on-btn); cursor: pointer; transition: opacity 0.2s; }
+  .scene-bar button:hover { opacity: 0.86; }
+  .scene-bar button:focus-visible { outline: 2px solid var(--fit); outline-offset: 3px; }
+  .scene-bar svg { width: 21px; height: 21px; }
+  .scene-bar [data-i="pause"], .scene[data-state="playing"] [data-i="play"] { display: none; }
+  .scene[data-state="playing"] [data-i="pause"] { display: block; }
+  .scene-line { flex: 1; height: 6px; overflow: hidden; border-radius: 99px; background: color-mix(in srgb, var(--ink) 14%, transparent); }
+  .scene-line i { display: block; height: 100%; border-radius: 99px; background: var(--fit); transform: scaleX(0); transform-origin: 0 50%; }
+</style>
+
+<script>
+  import { mountScene, type Mounted } from "../scripts/ring-scenes/engine";
+
+  const quiet = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+
+  class Player {
+    live: Mounted | null = null;
+    seen = false;
+    button: HTMLButtonElement;
+    line: HTMLElement;
+    constructor(public el: HTMLElement, public group: Group) {
+      this.button = el.querySelector("[data-toggle]")!;
+      this.line = el.querySelector("[data-scene-line]")!;
+      this.button.addEventListener("click", () => group.press(this));
+    }
+    state(s: "idle" | "playing" | "paused") {
+      this.el.dataset.state = s;
+      this.button.setAttribute("aria-label", this.button.dataset[s === "playing" ? "pause" : "play"]!);
+    }
+    play() {
+      this.live ??= mountScene(this.el.querySelector<HTMLElement>("[data-frame]")!, this.el.dataset.scene!, this.el.dataset.lang as "nl" | "en", {
+        onTime: (part) => (this.line.style.transform = `scaleX(${part})`),
+        onEnd: () => this.group.ended(this),
+      });
+      this.live.pause(false);
+      this.state("playing");
+    }
+    pause() {
+      this.live?.pause(true);
+      if (this.live) this.state("paused");
+    }
+    /** Back to its still. */
+    stop() {
+      this.live?.destroy();
+      this.live = null;
+      this.line.style.transform = "scaleX(0)";
+      this.state("idle");
+    }
+  }
+
+  class Group {
+    players: Player[];
+    now: Player | null = null;
+    /** The visitor pressed pause: nothing starts by itself any more until they press play. */
+    held = quiet;
+    constructor(els: HTMLElement[]) {
+      this.players = els.map((e) => new Player(e, this));
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => (this.players.find((p) => p.el === e.target)!.seen = e.isIntersecting));
+        this.look();
+      }, { threshold: 0.45 });
+      els.forEach((e) => io.observe(e));
+    }
+    start(p: Player) {
+      if (this.now && this.now !== p) this.now.stop();
+      this.now = p;
+      p.play();
+    }
+    press(p: Player) {
+      if (p === this.now && p.el.dataset.state === "playing") {
+        this.held = true;
+        p.pause();
+        return;
+      }
+      this.held = false;
+      this.start(p);
+    }
+    /** Something scrolled in or out of view. */
+    look() {
+      if (this.now && !this.now.seen) this.now.pause();
+      if (this.held) return;
+      if (this.now?.seen) this.now.play();
+      else {
+        const first = this.players.find((p) => p.seen);
+        if (first) this.start(first);
+      }
+    }
+    /** True = the same scene again; otherwise the next one in view takes over. */
+    ended(p: Player) {
+      const i = this.players.indexOf(p);
+      const next = [...this.players.slice(i + 1), ...this.players.slice(0, i)].find((x) => x.seen);
+      if (!next) return true;
+      queueMicrotask(() => this.start(next));
+      return false;
+    }
+  }
+
+  const done = new Set<HTMLElement>();
+  document.querySelectorAll<HTMLElement>("[data-scene-group]").forEach((g) => {
+    const els = [...g.querySelectorAll<HTMLElement>("[data-scene]")];
+    els.forEach((e) => done.add(e));
+    new Group(els);
+  });
+  document.querySelectorAll<HTMLElement>("[data-scene]").forEach((e) => !done.has(e) && new Group([e]));
+</script>

@@ -1,8 +1,8 @@
 ---
-// One demo page in the app's look: the title, a line of context, the clip in a screen (or phones), three steps, and the other demos.
+// One demo page in the app's look: the title, a line of context, the live scene in a screen (or phones), with a pause button, three steps, and the other demos.
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import DemoVideo from "../DemoVideo.astro";
+import ScenePlayer from "../ScenePlayer.astro";
 import { demos, demoHref, type Demo } from "../../data/demos";
 import { demoStill as still } from "../../lib/demo-stills";
 
@@ -30,13 +30,13 @@ const phone = (d: Demo) => d.device === "phone";
 
   <div style="margin-top:44px" class="rv">
     {demo.device === "desktop" ? (
-      <DemoVideo name={demo.clips[0].name} lang={lang} label={demo.menuLabel[lang]} url={demo.url?.[lang]} />
+      <ScenePlayer id={demo.scenes[0].id} lang={lang} label={demo.menuLabel[lang]} />
     ) : (
-      <div class:list={["demo-phones", demo.clips.length === 4 && "four"]}>
-        {demo.clips.map((clip) => (
-          <div style="display:grid;gap:14px;justify-items:center">
-            <DemoVideo name={clip.name} lang={lang} label={clip.caption?.[lang] ?? demo.menuLabel[lang]} device="phone" />
-            {clip.caption && <p class="h4">{clip.caption[lang]}</p>}
+      <div class:list={["demo-phones", demo.scenes.length === 4 && "four"]} data-scene-group>
+        {demo.scenes.map((scene) => (
+          <div style="display:grid;gap:18px;align-content:start;justify-items:center">
+            <ScenePlayer id={scene.id} lang={lang} label={scene.caption?.[lang] ?? demo.menuLabel[lang]} device="phone" />
+            {scene.caption && <p class="h4" style="text-align:center">{scene.caption[lang]}</p>}
           </div>
         ))}
       </div>

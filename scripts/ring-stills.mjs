@@ -15,7 +15,7 @@ const dir = path.join(root, "src/scripts/ring-scenes");
 const args = process.argv.slice(2);
 const opt = (k) => args.find((a) => a.startsWith(`--${k}=`))?.split("=")[1];
 // the scene's id is its file name; the phone scenes have an extra "e-" in the file
-const files = Object.fromEntries(readdirSync(dir).filter((f) => /^sky-(?!(kit|today|phone|week)\.)/.test(f)).map((f) => [f.replace(".ts", "").replace("sky-e-", "sky-"), f]));
+const files = Object.fromEntries(readdirSync(dir).filter((f) => /^sky-(?!(kit|today|phone|week|wish)\.)/.test(f)).map((f) => [f.replace(".ts", "").replace("sky-e-", "sky-"), f]));
 const ids = args.filter((a) => !a.startsWith("--"));
 const at = opt("at")?.split(",").map(Number);
 const out = at ? opt("out") ?? path.join(root, "dist-stills") : path.join(root, "src/assets/home-ring");

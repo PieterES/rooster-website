@@ -17,11 +17,26 @@ const loaders: Record<string, () => Promise<{ default: SceneDef }>> = {
   "sky-beschikbaar": () => import("./sky-e-beschikbaar"),
   "sky-ruilen": () => import("./sky-e-ruilen"),
   "sky-klokken": () => import("./sky-e-klokken"),
+  // only on the demo pages (src/data/demos.ts)
+  "sky-afdelingen": () => import("./sky-afdelingen"),
+  "sky-vast": () => import("./sky-vast"),
+  "sky-wens-pagina": () => import("./sky-e-wens-pagina"),
+  "sky-wens-look": () => import("./sky-e-wens-look"),
+  "sky-wens-weer": () => import("./sky-e-wens-weer"),
 };
 
 export const hasScene = (id: string) => id in loaders;
 
-export function mountScene(frame: HTMLElement, id: string, lang: Lang): { destroy(): void } {
+export interface Mounted { destroy(): void; pause(on: boolean): void }
+export interface MountOptions {
+  /** 0..1 through the scene, every frame. */
+  onTime?(part: number): void;
+  /** The scene has played once; without it, or when it returns true, the scene starts again. */
+  onEnd?(): boolean;
+}
+
+export function mountScene(frame: HTMLElement, id: string, lang: Lang, o: MountOptions = {}): Mounted {
+  let paused = false;
   let dead = false;
   let raf = 0;
   let host: HTMLElement | undefined;
@@ -64,13 +79,21 @@ export function mountScene(frame: HTMLElement, id: string, lang: Lang): { destro
     });
     ro.observe(host);
 
-    let t0 = -1;
+    let clock = 0;
+    let last = -1;
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
       if (!W) return;
-      if (t0 < 0) t0 = now;
+      // a pause or a hidden tab doesn't count: the scene goes on where it was
+      if (last >= 0 && !paused) clock += Math.min(0.1, (now - last) / 1000);
+      last = now;
+      if (clock >= def.duration) {
+        clock = 0;
+        if (o.onEnd && !o.onEnd()) return;
+      }
+      o.onTime?.(clock / def.duration);
       const frozen = (window as unknown as { __rsFreeze?: number }).__rsFreeze; // lets a test render one moment
-      const t = typeof frozen === "number" ? frozen : ((now - t0) / 1000) % def.duration;
+      const t = typeof frozen === "number" ? frozen : clock;
       scene.update(t);
       const base = W / def.w;
       const cam = narrow();
@@ -87,6 +110,9 @@ export function mountScene(frame: HTMLElement, id: string, lang: Lang): { destro
   });
 
   return {
+    pause(on) {
+      paused = on;
+    },
     destroy() {
       dead = true;
       cancelAnimationFrame(raf);

@@ -1,5 +1,8 @@
 # Demo videos
 
+> Not used by the site since December 2026: the demo pages play live scenes instead (`src/components/ScenePlayer.astro`).
+> The scripts still work for recording the real app, but were written for the app's old look.
+
 Short looping clips of the real app, shown on the product tour pages via
 `src/components/DemoVideo.astro`. Output goes to `public/videos/<clip>-<lang>.{webm,mp4,jpg}`.
 
