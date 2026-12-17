@@ -30,15 +30,15 @@ const hero = size === "hero";
 ---
 
 <div
-  class="manual-search relative"
+  class:list={["ms", hero && "ms-hero"]}
   data-manual-search
   data-read-query={readQuery ? "" : undefined}
   data-none={t("Niets gevonden voor", "Nothing found for")}
   data-hint={t("Probeer een ander woord, of vraag het ons via Ondersteuning in de app.", "Try another word, or ask us through Support in the app.")}
 >
-  <label class="sr-only" for={`manual-search-${size}`}>{t("Zoek in de handleiding en gidsen", "Search the manual and guides")}</label>
-  <div class="relative">
-    <svg class:list={["absolute top-1/2 -translate-y-1/2 text-[var(--color-stone)] pointer-events-none", hero ? "left-5 w-5 h-5" : "left-3.5 w-4 h-4"]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+  <label class="sr" for={`manual-search-${size}`}>{t("Zoek in de handleiding en gidsen", "Search the manual and guides")}</label>
+  <div class="ms-box">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4 4"></path></svg>
     <input
       id={`manual-search-${size}`}
       type="search"
@@ -49,22 +49,9 @@ const hero = size === "hero";
       aria-controls={`manual-results-${size}`}
       aria-autocomplete="list"
       placeholder={hero ? t("Waar heb je hulp bij?", "What do you need help with?") : t("Zoek in de handleiding…", "Search the manual…")}
-      class:list={[
-        "w-full rounded-xl border bg-white text-[var(--color-charcoal)] placeholder:text-[var(--color-stone)]/80 focus:outline-none focus:ring-2 focus:ring-[var(--color-amber)] transition-shadow",
-        hero ? "border-transparent shadow-lg pl-13 pr-5 py-4 text-base md:text-lg" : "border-gray-200 pl-10 pr-3 py-2.5 text-sm",
-      ]}
     />
   </div>
-  <div
-    id={`manual-results-${size}`}
-    data-results
-    role="listbox"
-    hidden
-    class:list={[
-      "absolute left-0 right-0 z-30 mt-2 bg-white rounded-xl border border-gray-100 shadow-xl overflow-y-auto text-left",
-      hero ? "max-h-[60vh]" : "max-h-[70vh]",
-    ]}
-  ></div>
+  <div id={`manual-results-${size}`} data-results role="listbox" hidden class="ms-panel"></div>
   <script is:inline type="application/json" data-fallback set:html={JSON.stringify(fallbackIndex)} />
 </div>
 
@@ -162,17 +149,14 @@ const hero = size === "hero";
     function render(q: string, hits: Hit[]) {
       active = -1;
       if (!hits.length) {
-        panel.innerHTML = `<div class="px-5 py-4 text-sm text-[var(--color-stone)]"><p class="font-medium text-[var(--color-charcoal)]">${i18n.none} "${escapeHtml(q)}"</p><p class="mt-1">${i18n.hint}</p></div>`;
+        panel.innerHTML = `<div class="ms-none"><b>${i18n.none} "${escapeHtml(q)}"</b><p>${i18n.hint}</p></div>`;
       } else {
         panel.innerHTML = hits
           .map(
-            (h) => `<a role="option" href="${h.url}" class="manual-hit block px-5 py-3.5 border-b border-gray-50 last:border-0">
-              <span class="flex items-baseline justify-between gap-3">
-                <span class="font-semibold text-[var(--color-charcoal)]">${escapeHtml(h.title)}</span>
-                ${h.category ? `<span class="shrink-0 text-[11px] font-semibold uppercase tracking-wider text-[var(--color-forest)]">${escapeHtml(h.category)}</span>` : ""}
-              </span>
-              ${h.section ? `<span class="block text-xs font-medium text-[var(--color-amber)] mt-0.5">→ ${escapeHtml(h.section)}</span>` : ""}
-              <span class="block text-sm text-[var(--color-stone)] mt-1 leading-snug">${h.excerpt}</span>
+            (h) => `<a role="option" href="${h.url}" class="manual-hit">
+              <span class="ms-row"><b>${escapeHtml(h.title)}</b>${h.category ? `<i>${escapeHtml(h.category)}</i>` : ""}</span>
+              ${h.section ? `<span class="ms-sec">→ ${escapeHtml(h.section)}</span>` : ""}
+              <span class="ms-ex">${h.excerpt}</span>
             </a>`,
           )
           .join("");
@@ -226,17 +210,3 @@ const hero = size === "hero";
     if (input) { e.preventDefault(); input.focus(); }
   });
 </script>
-
-<style>
-  .manual-search :global(.manual-hit:hover),
-  .manual-search :global(.manual-hit[aria-selected="true"]) {
-    background: var(--color-cream);
-  }
-  .manual-search :global(mark) {
-    background: color-mix(in srgb, var(--color-amber) 25%, white);
-    color: inherit;
-    border-radius: 2px;
-    padding: 0 1px;
-  }
-  .pl-13 { padding-left: 3.25rem; }
-</style>

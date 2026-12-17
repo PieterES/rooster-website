@@ -1,5 +1,14 @@
 ---
-import ContactPage from "../components/ContactPage.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import EvContact from "../components/ev/EvContact.astro";
 ---
 
-<ContactPage lang="nl" />
+<BaseLayout
+  look="evening"
+  closing={{ title: "Liever eerst zelf proberen?", text: "Eerste maand gratis, daarna vanaf €2 per medewerker per maand. Geen jaarcontract." }}
+  title="Contact: bereik het team achter Gedekt"
+  description="Neem contact op met het Gedekt-team, via WhatsApp, e-mail of het formulier. We reageren binnen één werkdag. Lees ook waarom Gedekt bestaat."
+  lang="nl"
+>
+  <EvContact lang="nl" />
+</BaseLayout>

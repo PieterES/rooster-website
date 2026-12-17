@@ -1,0 +1,59 @@
+---
+// After closing time: the last call to action (home) and a plain footer. No big wordmark.
+import { contact, whatsappDemoUrl, whatsappDemoUrlEn } from "../../data/contact";
+import { whatsappPath } from "../../data/whatsapp-icon";
+
+interface Props {
+  lang?: "nl" | "en";
+  /** Show the closing block ("Weg met de chaos") above the footer. */
+  closing?: boolean | { title: string; text: string; cta?: { label: string; href: string }; ask?: string };
+}
+const { lang = "nl", closing = false } = Astro.props;
+const nl = lang === "nl";
+const t = (a: string, b: string) => (nl ? a : b);
+const signup = nl ? "/aanmelden" : "/en/sign-up";
+const links = nl
+  ? [["Hoe het werkt", "/hoe-het-werkt"], ["Prijzen", "/prijzen"], ["Handleiding", "/handleiding"], ["Contact", "/contact"], ["Privacyverklaring", "/privacy"], ["Algemene voorwaarden", "/voorwaarden"]]
+  : [["How it works", "/en/how-it-works"], ["Pricing", "/en/pricing"], ["Manual", "/en/manual"], ["Contact", "/en/contact"], ["Privacy statement", "/en/privacy"], ["Terms and conditions", "/en/terms"]];
+const contactHref = nl ? "/contact" : "/en/contact";
+---
+
+<section class:list={["night", !closing && "plain"]}>
+  {closing && (
+    <div class="wrap close">
+      <div data-stagger>
+        {typeof closing === "object" ? (
+          <>
+            <h2 class="h1 rv">{closing.title}</h2>
+            <p class="rv">{closing.text}</p>
+          </>
+        ) : (
+          <>
+            <h2 class="h1 rv">{nl ? <>Weg met de chaos.<br />Ontwerp het zoals jij wilt<span class="stop">.</span></> : <>Away with the chaos.<br />Design it the way you want<span class="stop">.</span></>}</h2>
+            <p class="rv">{t("Vanaf €2 per medewerker, eerste maand gratis.", "From €2 per employee, first month free.")}</p>
+          </>
+        )}
+      </div>
+      <div class="row stack-sm rv" style="--d:140ms">
+        <a class="btn" href={typeof closing === "object" && closing.cta ? closing.cta.href : signup}>{typeof closing === "object" && closing.cta ? closing.cta.label : t("Probeer een maand gratis", "Try a month for free")}</a>
+        <a class="btn glass" href={nl ? whatsappDemoUrl : whatsappDemoUrlEn} target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={whatsappPath}></path></svg>{typeof closing === "object" && closing.ask ? closing.ask : t("Vraag een demo", "Ask for a demo")}
+        </a>
+      </div>
+    </div>
+  )}
+  <footer class="wrap">
+    <div class="foot">
+      <p><strong>Gedekt<span class="stop">.</span></strong>{t("Personeelsplanning voor de Nederlandse horeca.", "Workforce scheduling for Dutch hospitality.")}<br />{t("Gemaakt in Nederland.", "Made in the Netherlands.")}</p>
+      <nav aria-label={t("Voettekst", "Footer")}>
+        {links.map(([label, href]) => <a href={href}>{label}</a>)}
+        <button type="button" data-consent-open>{t("Cookie-instellingen", "Cookie settings")}</button>
+      </nav>
+    </div>
+    <p class="legal">
+      {t("Gedekt, een handelsnaam van", "Gedekt, a trade name of")} {contact.legalName}. KvK {contact.kvk}, {t("btw", "VAT")} {contact.vat}.
+      <a href={`mailto:${contact.email}`}>{contact.email}</a>, <a href={contactHref}>{t("adres en telefoon", "address and phone")}</a>.
+      {t("© 2026 Gedekt, alle rechten voorbehouden.", "© 2026 Gedekt, all rights reserved.")}
+    </p>
+  </footer>
+</section>

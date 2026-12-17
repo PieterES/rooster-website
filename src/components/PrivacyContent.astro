@@ -1,4 +1,5 @@
 ---
+import EvLegal from "./ev/EvLegal.astro";
 // PrivacyContent.astro — privacy & cookie statement for the website, NL and EN.
 // Covers gedekt.com only; keep it in sync with what the site actually loads (BaseLayout, ConsentBanner, contact form).
 import { contact } from "../data/contact";
@@ -106,65 +107,4 @@ const t = lang === "nl" ? {
   ],
 };
 ---
-<section class="bg-[var(--color-cream)] pt-32 pb-12 px-6 lg:px-8">
-  <div class="max-w-3xl mx-auto">
-    <h1 class="font-display font-bold text-4xl md:text-5xl text-[var(--color-charcoal)] leading-tight mb-3">{t.title}</h1>
-    <p class="text-[var(--color-stone)] text-sm">{t.updated}</p>
-  </div>
-</section>
-
-<section class="bg-white py-16 px-6 lg:px-8">
-  <div class="privacy max-w-3xl mx-auto text-[var(--color-stone)] leading-relaxed">
-    <p class="text-lg mb-10">{t.intro}</p>
-
-    {t.sections.map((s) => (
-      <div class="mb-10">
-        <h2 class="font-display font-semibold text-2xl text-[var(--color-charcoal)] mb-4">{s.h}</h2>
-        {s.p.map((p) => p.startsWith("<ul>") ? <Fragment set:html={p} /> : <p class="mb-4" set:html={p} />)}
-        {"table" in s && s.table && (
-          <>
-            <div class="overflow-x-auto mb-6 rounded-xl border border-gray-200">
-              <table class="w-full text-sm text-left">
-                <thead class="bg-[var(--color-cream)] text-[var(--color-charcoal)]">
-                  <tr>{s.tableHead!.map((h) => <th class="px-4 py-3 font-semibold">{h}</th>)}</tr>
-                </thead>
-                <tbody>
-                  {s.table.map((row) => (
-                    <tr class="border-t border-gray-200">
-                      {row.map((cell, i) => <td class:list={["px-4 py-3 align-top", i === 0 && "font-mono text-xs text-[var(--color-charcoal)]"]}>{cell}</td>)}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p class="mb-4">{s.after}</p>
-            <button
-              type="button"
-              data-consent-open
-              class="rounded-lg border border-[var(--color-forest)] px-5 py-2.5 text-sm font-semibold text-[var(--color-forest)] hover:bg-[var(--color-cream)] transition-colors"
-            >{s.button}</button>
-          </>
-        )}
-      </div>
-    ))}
-  </div>
-</section>
-
-<style>
-  .privacy :global(a) {
-    color: var(--color-forest);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-  .privacy :global(strong) {
-    color: var(--color-charcoal);
-  }
-  .privacy :global(ul) {
-    list-style: disc;
-    padding-left: 1.25rem;
-    margin-bottom: 1rem;
-  }
-  .privacy :global(li) {
-    margin-bottom: 0.25rem;
-  }
-</style>
+<EvLegal title={t.title} updated={t.updated} intro={t.intro} sections={t.sections as any} tocLabel={lang === "nl" ? "In deze verklaring" : "In this statement"} />

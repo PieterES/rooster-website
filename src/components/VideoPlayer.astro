@@ -32,7 +32,7 @@ const t = (nl: string, en: string) => (lang === "nl" ? nl : en);
     data-label-pause={t("Video pauzeren", "Pause video")}
     data-label-replay={t("Opnieuw afspelen", "Replay video")}
   >
-    <span class="demo-icon flex items-center justify-center w-16 h-16 rounded-full bg-[var(--color-forest)]/90 text-white shadow-xl transition-all duration-200 group-hover:scale-105">
+    <span class="demo-icon flex items-center justify-center w-16 h-16 rounded-full bg-[var(--sun)] text-[#14201a] shadow-xl transition-all duration-200 group-hover:scale-105">
       <svg data-icon="play" class="w-7 h-7 ml-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
       <svg data-icon="pause" class="w-7 h-7 hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
       <svg data-icon="replay" class="w-7 h-7 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 3 3 9 9 9"/></svg>
@@ -40,7 +40,7 @@ const t = (nl: string, en: string) => (lang === "nl" ? nl : en);
   </button>
 
   <div class="absolute left-0 right-0 bottom-0 h-1 bg-black/10 pointer-events-none">
-    <div class="demo-progress h-full w-0 bg-[var(--color-amber)]"></div>
+    <div class="demo-progress h-full w-0 bg-[var(--sun)]"></div>
   </div>
 </div>
 

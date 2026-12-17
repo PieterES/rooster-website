@@ -1,0 +1,65 @@
+---
+// A text page that reads (privacy statement, terms): a contents list that follows you, and the article in a narrow column.
+// Used by PrivacyContent and TermsContent, which hold the texts.
+interface Section {
+  h: string;
+  p: string[];
+  table?: string[][];
+  tableHead?: string[];
+  after?: string;
+  button?: string;
+}
+interface Props {
+  title: string;
+  updated: string;
+  intro: string;
+  sections: Section[];
+  tocLabel: string;
+}
+const { title, updated, intro, sections, tocLabel } = Astro.props;
+---
+
+<section class="wrap book" style="padding-top:34px">
+  <nav class="toc" aria-label={tocLabel} data-toc>
+    {sections.map((s, i) => <a href={`#p${i}`}>{s.h}</a>)}
+  </nav>
+  <article class="read">
+    <h1 class="h1" style="font-size:clamp(40px,4.4vw,62px)">{title}</h1>
+    <p class="crumb">{updated}</p>
+    <p>{intro}</p>
+    {sections.map((s, i) => (
+      <>
+        <h2 class="h3" id={`p${i}`}>{s.h}</h2>
+        {s.p.map((p) => (p.startsWith("<ul>") ? <Fragment set:html={p} /> : <p set:html={p} />))}
+        {s.table && (
+          <>
+            <div class="scroll card" style="margin-block:1.2em">
+              <table class="tbl legal-tbl">
+                <thead><tr>{s.tableHead!.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+                <tbody>{s.table.map((row) => <tr>{row.map((c, k) => (k === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}</tr>)}</tbody>
+              </table>
+            </div>
+            {s.after && <p>{s.after}</p>}
+            {s.button && <button type="button" data-consent-open class="btn softb">{s.button}</button>}
+          </>
+        )}
+      </>
+    ))}
+  </article>
+</section>
+
+<script>
+  // the contents list marks the section you are reading
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-toc] a")];
+  const heads = links.map((a) => document.querySelector<HTMLElement>(a.hash)!).filter(Boolean);
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((a) => a.toggleAttribute("aria-current", a.hash === `#${e.target.id}`));
+      }),
+    { rootMargin: "-20% 0px -70% 0px" },
+  );
+  heads.forEach((h) => io.observe(h));
+  links[0]?.setAttribute("aria-current", "true");
+</script>

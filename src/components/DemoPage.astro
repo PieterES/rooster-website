@@ -1,72 +1,23 @@
 ---
-// Clean single-demo page: title, one line of context, the clip, three steps.
+// A demo page (/hoe-het-werkt/<slug>, /en/how-it-works/<slug>), in the app's look.
 import BaseLayout from "../layouts/BaseLayout.astro";
-import DemoVideo from "./DemoVideo.astro";
-import { demos, demoHref, type Demo } from "../data/demos";
+import EvDemo from "./ev/EvDemo.astro";
+import type { Demo } from "../data/demos";
 
 interface Props {
   demo: Demo;
   lang: "nl" | "en";
 }
-
 const { demo, lang } = Astro.props;
 const t = (nl: string, en: string) => (lang === "nl" ? nl : en);
-
-const index = demos.indexOf(demo);
-const next = demos[(index + 1) % demos.length];
-const overviewHref = lang === "nl" ? "/hoe-het-werkt" : "/en/how-it-works";
 ---
 
-<BaseLayout title={`${demo.menuLabel[lang]} – ${t("video demo rooster app", "scheduling app video demo")}`} description={demo.lede[lang]} lang={lang}>
-  <section class="bg-white pt-32 pb-20 px-6 lg:px-8">
-    <div class="max-w-5xl mx-auto">
-      <div class="max-w-2xl mx-auto text-center mb-10">
-        <a href={overviewHref} class="inline-flex items-center gap-1.5 text-sm text-[var(--color-stone)] hover:text-[var(--color-forest)] transition-colors mb-6">
-          ← {t("Hoe het werkt", "How it works")}
-        </a>
-        <h1 class="font-display font-bold text-4xl md:text-5xl text-[var(--color-charcoal)] leading-tight mb-5">
-          {demo.title[lang]}
-        </h1>
-        <p class="text-lg text-[var(--color-stone)] leading-relaxed">{demo.lede[lang]}</p>
-      </div>
-
-      <ol class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto mb-12">
-        {demo.steps.map((step, i) => (
-          <li class="flex sm:flex-col items-center sm:text-center gap-3">
-            <span class="w-8 h-8 rounded-full bg-[#E8F5EE] text-[var(--color-forest)] font-display font-semibold text-sm flex items-center justify-center shrink-0">{i + 1}</span>
-            <span class="text-[var(--color-charcoal)] text-sm leading-snug">{step[lang]}</span>
-          </li>
-        ))}
-      </ol>
-
-      {demo.device === "desktop" ? (
-        <DemoVideo name={demo.clips[0].name} lang={lang} label={demo.menuLabel[lang]} url={demo.url?.[lang]} class="shadow-2xl" />
-      ) : (
-        <div class:list={["grid grid-cols-1 gap-12 sm:gap-8 mx-auto", demo.clips.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4 max-w-6xl" : "sm:grid-cols-3 max-w-4xl"]}>
-          {demo.clips.map((clip) => (
-            <div class="flex flex-col items-center gap-4">
-              <DemoVideo name={clip.name} lang={lang} label={clip.caption?.[lang] ?? demo.menuLabel[lang]} device="phone" />
-              {clip.caption && <p class="font-display font-semibold text-sm text-[var(--color-charcoal)]">{clip.caption[lang]}</p>}
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  </section>
-
-  <section class="bg-[var(--color-cream)] py-14 px-6 lg:px-8">
-    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-      <a href={demoHref(next, lang)} class="group text-center sm:text-left">
-        <span class="block text-xs font-semibold uppercase tracking-widest text-[var(--color-amber)] mb-1">{t("Volgende", "Next")}</span>
-        <span class="font-display font-semibold text-xl text-[var(--color-charcoal)] group-hover:text-[var(--color-forest)] transition-colors">{next.menuLabel[lang]} →</span>
-      </a>
-      <a
-        href={lang === "nl" ? "/contact" : "/en/contact"}
-        class="bg-[var(--color-forest)] text-white text-sm font-semibold px-6 py-3 rounded-lg hover:bg-[var(--color-forest-light)] transition-colors"
-      >
-        {t("Probeer het zelf →", "Try it yourself →")}
-      </a>
-    </div>
-  </section>
+<BaseLayout
+  look="evening"
+  closing={{ title: t("Probeer het zelf", "Try it yourself"), text: t("Eerste maand gratis, daarna vanaf €2 per medewerker per maand. Geen jaarcontract.", "First month free, then from €2 per employee per month. No annual contract.") }}
+  title={`${demo.menuLabel[lang]} – ${t("video demo rooster app", "scheduling app video demo")}`}
+  description={demo.lede[lang]}
+  lang={lang}
+>
+  <EvDemo demo={demo} lang={lang} />
 </BaseLayout>
-

@@ -1,0 +1,27 @@
+---
+// The frame of a page in the new look: the sky, the top bar, the page, and after closing time the footer.
+// Importing the stylesheet here keeps it off the pages that still have the old look.
+import "../../styles/evening.css";
+import EvNav from "./EvNav.astro";
+import EvFooter from "./EvFooter.astro";
+import EvReveal from "./EvReveal.astro";
+
+interface Props {
+  lang: "nl" | "en";
+  currentPath: string;
+  closing?: boolean | { title: string; text: string; cta?: { label: string; href: string }; ask?: string };
+  /** A lower, shorter sky for pages that are not the home page. */
+  low?: boolean;
+}
+const { lang, currentPath, closing = false, low = false } = Astro.props;
+---
+
+<div class="page">
+  <div class:list={["sky", low && "sky-low"]} aria-hidden="true"></div>
+  <EvNav currentPath={currentPath} />
+  <main>
+    <slot />
+  </main>
+  <EvFooter lang={lang} closing={closing} />
+</div>
+<EvReveal />

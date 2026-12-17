@@ -1,0 +1,31 @@
+---
+// Home, "Mis je iets? Beschrijf het": you type what you miss in the app, it gets built, and it is in your app.
+interface Props {
+  lang?: "nl" | "en";
+}
+const { lang = "nl" } = Astro.props;
+const t = (a: string, b: string) => (lang === "nl" ? a : b);
+const tally: [string, number][] = [["Thomas Bakker", 9], ["Mila Pietersen", 7], ["Sanne de Graaf", 6], ["Jesse Bos", 4], ["Lisa Kuiper", 2]];
+---
+
+<section class="wrap sect">
+  <div class="head">
+    <h2 class="h2 rv">{t("Mis je iets? Beschrijf het", "Missing something? Describe it")}</h2>
+    <p class="rv" style="--d:90ms">{t(
+      "Iedere zaak is anders, maar iedere roosterapp werkt hetzelfde. Hier typ je in de app wat je nodig hebt. Wij bouwen het meteen, en even later staat het in je app.",
+      "Every venue is different, but every scheduling app works the same. Here you type in the app what you need. We build it right away, and shortly after it's in your app.",
+    )}</p>
+  </div>
+  <div class="wish">
+    <p class="say rv" style="--d:60ms">{t("Een overzicht van wie de meeste sluitdiensten draait", "An overview of who works the most closing shifts")}</p>
+    <div class="work rv" style="--d:200ms"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>{t("wij bouwen het", "we build it")}</div>
+    <div class="card pad tally rv" style="--d:340ms" data-rv-in>
+      <h3 class="h3" style="margin-bottom:12px">{t("Sluitdiensten", "Closing shifts")}</h3>
+      <ul>
+        {tally.map(([name, n], r) => (
+          <li>{name}<span class="dots" aria-hidden="true">{Array.from({ length: n }, (_, k) => <i style={`--k:${r * 2 + k}`}></i>)}</span><b>{n}</b></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

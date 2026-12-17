@@ -1,5 +1,14 @@
 ---
-import ContactPage from "../../components/ContactPage.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import EvContact from "../../components/ev/EvContact.astro";
 ---
 
-<ContactPage lang="en" />
+<BaseLayout
+  look="evening"
+  closing={{ title: "Rather try it yourself first?", text: "First month free, then from €2 per employee per month. No annual contract." }}
+  title="Contact: reach the team behind Gedekt"
+  description="Get in touch with the Gedekt team by WhatsApp, email or the form. We respond within one business day. Read why Gedekt exists, too."
+  lang="en"
+>
+  <EvContact lang="en" />
+</BaseLayout>

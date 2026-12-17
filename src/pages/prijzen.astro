@@ -1,141 +1,17 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PricingFeatureCycle from "../components/PricingFeatureCycle.astro";
-import PricingCard from "../components/PricingCard.astro";
-import PricingChat from "../components/PricingChat.astro";
-import HeroEdge from "../components/HeroEdge.astro";
-import RevealScript from "../components/RevealScript.astro";
-import { whatsappDemoUrl } from "../data/contact";
-import { whatsappPath } from "../data/whatsapp-icon";
+import EvPricing from "../components/ev/EvPricing.astro";
 import { faqPage, softwareApplication } from "../data/seo";
-import { faq, faqCats } from "../data/pricing-faq";
-
-// Plan "Gedekt" has everything except the automatic features (plan "Automatisch") and the help assistant (plan "AI assistent").
-// The internal keys stay starter / pro / business (the ?plan= links and the app's plan tiers).
-const starterFeatures = [
-  { text: "Alles wat je nodig hebt voor roosteren", included: true },
-  { text: "Rooster maken met vaste diensten en templates", included: true },
-  { text: "Beschikbaarheid doorgeven door je team", included: true },
-  { text: "Ruilen, open diensten en claims", included: true },
-  { text: "In- en uitklokken en urenregistratie", included: true },
-  { text: "Verlof en ziekmelden, met goedkeuring", included: true },
-  { text: "Uren, loonkosten en loonexport", included: true },
-  { text: "Afdelingen, functies en meerdere locaties", included: true },
-  { text: "Mededelingen, teamchat en checklists", included: true },
-  { text: "Automatisch roosteren", included: false, tag: "Automatisch" },
-  { text: "Open diensten automatisch aanbieden", included: false, tag: "Automatisch" },
-  { text: "Gedekt AI: de hulpassistent voor beheerders", included: false, tag: "AI assistent" },
-];
-
-const proFeatures = [
-  { text: "Alles in Gedekt", included: true },
-  { text: "Automatisch rooster genereren, de best mogelijke week", included: true },
-  { text: "Automatisch genereren op een vaste dag", included: true },
-  { text: "Herinneringen om beschikbaarheid door te geven", included: true },
-  { text: "Automatische dienstherinneringen voor je team", included: true },
-  { text: "Open diensten automatisch aanbieden", included: true },
-  { text: "Ruilen en claims automatisch goedkeuren", included: true },
-  { text: "Verlof en urencorrecties automatisch goedkeuren", included: true },
-  { text: "Uitgebreide roosterinstellingen", included: true },
-];
-
-const businessFeatures = [
-  { text: "Alles in Automatisch", included: true },
-  { text: "Gedekt AI: de hulpassistent voor beheerders", included: true },
-];
-
+import { faq } from "../data/pricing-faq";
 ---
 
 <BaseLayout
+  look="evening"
+  closing={{ title: "Klaar om te beginnen?", text: "Eerste maand gratis, daarna vanaf €2 per medewerker per maand. Geen jaarcontract." }}
   title="Prijzen rooster app horeca – vanaf €2 per medewerker"
   description="Probeer Gedekt een maand gratis. Daarna vanaf €2 per medewerker per maand, zonder jaarcontract. Eigen functies en een eigen look vraag je aan in de app."
   lang="nl"
   jsonLd={[softwareApplication("nl"), faqPage(faq)]}
 >
-
-  <!-- Hero (data-hm-hero is the anchor RevealScript uses: everything below floats up on scroll) -->
-  <div data-hm-hero class="relative overflow-hidden" style="background: radial-gradient(120% 70% at 80% 0%, #2d6a4f 0%, #1b4332 45%, #10291f 100%)">
-  <div class="absolute -right-24 top-10 w-80 h-80 rounded-full bg-[#d97706] opacity-40 blur-[70px] pointer-events-none" aria-hidden="true"></div>
-  <span class="hero-grid" aria-hidden="true"></span>
-  <section class="relative text-white pt-28 pb-2 px-6 lg:px-8">
-    <div class="relative max-w-5xl mx-auto text-center">
-      <h1 class="font-display font-bold text-[clamp(1.2rem,6.4vw,1.9rem)] sm:text-5xl lg:text-6xl leading-tight">
-        <span class="whitespace-nowrap"><span class="text-[#FBBF24]">Alles</span> om je zaak te managen,</span><br />voor een <span class="text-[#FBBF24]">eerlijke</span> prijs.
-      </h1>
-      <PricingFeatureCycle items={starterFeatures.filter((f) => f.included).map((f) => f.text)} />
-    </div>
-  </section>
-
-  <!-- Abonnementskaarten -->
-  <section class="relative pt-4 pb-20 px-6 lg:px-8">
-    <div class="max-w-5xl mx-auto">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start" data-reveal-group="x">
-
-        <PricingCard
-          tier="Gedekt"
-          visible={1}
-          moreLabel="Andere functies tonen"
-          lessLabel="Minder tonen"
-          priceMonthly="\u20ac2,00"
-          periodLabel=" per medewerker / maand"
-          features={starterFeatures}
-          cta="Probeer Gedekt gratis"
-          ctaHref="/aanmelden?plan=starter"
-        />
-
-        <PricingCard
-          tier="Automatisch"
-          visible={2}
-          moreLabel="Andere functies tonen"
-          lessLabel="Minder tonen"
-          priceMonthly="\u20ac2,50"
-          countFrom={2}
-          periodLabel=" per medewerker / maand"
-          features={proFeatures}
-          cta="Probeer Automatisch gratis"
-          ctaHref="/aanmelden?plan=pro"
-          highlighted={true}
-          badge="Meest populair"
-        />
-
-        <PricingCard
-          tier="AI assistent"
-          priceMonthly="\u20ac3,00"
-          countFrom={2.5}
-          periodLabel=" per medewerker / maand"
-          features={businessFeatures}
-          cta="Probeer AI assistent gratis"
-          ctaHref="/aanmelden?plan=business"
-        />
-      </div>
-
-    </div>
-  </section>
-  </div>
-  <HeroEdge />
-
-  <!-- FAQ and Gedekt AI example in one chat with topic tabs -->
-  <PricingChat
-    lang="nl"
-    items={faq}
-    cats={faqCats}
-  />
-
-  <!-- Afsluiting CTA: the same ways to start as on the homepage -->
-  <section class="bg-[var(--color-dark)] py-20 px-6 lg:px-8">
-    <div class="max-w-2xl mx-auto text-center text-white">
-      <h2 class="font-display font-bold text-3xl md:text-4xl mb-4">Klaar om te beginnen?</h2>
-      <p class="text-white/80 mb-8">Eerste maand gratis, daarna vanaf €2 per medewerker per maand. Geen jaarcontract.</p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-        <a href="/aanmelden" class="w-full sm:w-auto bg-[var(--color-amber)] hover:bg-[var(--color-amber-light)] text-white font-semibold text-base px-8 py-4 rounded-xl transition-colors shadow-[0_10px_40px_-8px_rgba(217,119,6,0.7)]">Probeer een maand gratis</a>
-        <a href={whatsappDemoUrl} target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold text-base px-8 py-4 rounded-xl transition-colors">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={whatsappPath} /></svg>
-          Vraag een demo
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <RevealScript />
-
+  <EvPricing lang="nl" faq={faq} />
 </BaseLayout>

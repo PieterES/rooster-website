@@ -1,0 +1,210 @@
+---
+// "Vraag het gewoon": the pricing questions as a chat. Pick a topic, tap a question: it types itself into the input bar, is sent,
+// and Gedekt types the answer. The conversation stays on screen; when a topic is empty the bar becomes a WhatsApp link.
+// The "Gedekt AI" topic holds the example questions with demo data (src/data/gedekt-ai-demo.ts) next to the FAQ entries about it.
+// Answers are only added by the script, so a <noscript> list keeps them in the HTML.
+import EvLogo from "./EvLogo.astro";
+import { aiDemo } from "../../data/gedekt-ai-demo";
+import { contact } from "../../data/contact";
+import { whatsappPath } from "../../data/whatsapp-icon";
+
+interface Item {
+  q: string;
+  a: string;
+  cat?: string;
+}
+interface Props {
+  lang: "nl" | "en";
+  items: Item[];
+  cats: { key: string; label: string }[];
+}
+const { lang, items, cats } = Astro.props;
+const nl = lang === "nl";
+const t = (a: string, b: string) => (nl ? a : b);
+const ai = aiDemo[lang];
+
+const waUrl = `https://wa.me/${contact.phone.replace(/\D/g, "")}?text=${encodeURIComponent(t("Hoi! Ik heb een vraag over de prijzen van Gedekt.", "Hi! I have a question about Gedekt's pricing."))}`;
+// every question in the chat; in the "ai" topic the example questions (demo answers) come first
+const all = [
+  ...ai.qa.map((i) => ({ cat: "ai", q: i.q, lines: i.a, demo: true })),
+  ...items.map((i) => ({ cat: i.cat ?? "", q: i.q, lines: [i.a], demo: false })),
+];
+const tabs = cats.filter((c) => all.some((i) => i.cat === c.key));
+const data = {
+  all,
+  tab: tabs[0].key,
+  hello: t("Hoi! Waar ben je benieuwd naar? Kies een onderwerp en tik op een vraag.", "Hi! What are you curious about? Pick a topic and tap a question."),
+  empty: t("Dat waren alle vragen over dit onderwerp. Staat jouw vraag er niet bij? Stel hem gerust via WhatsApp.", "That was every question on this topic. Not on the list? Feel free to ask us on WhatsApp."),
+  demoNote: t("Voorbeeld met demogegevens. Kan vragen beantwoorden, maar kan niets voor je wijzigen.", "Example with demo data. Can answer questions, but can't change anything for you."),
+  placeholder: t("Kies een vraag hieronder…", "Pick a question below…"),
+};
+---
+
+<section class="wrap sect" id="vragen" data-cc>
+  <h2 class="h2 rv">{t("Vraag het gewoon", "Just ask")}</h2>
+  <div class="card cc rv" style="--d:100ms">
+    <header class="cc-head">
+      <span class="cc-av"><EvLogo size={40} /></span>
+      <span class="cc-who"><b>Gedekt</b><small>{t("Veelgestelde vragen", "Frequently asked questions")}</small></span>
+      <button type="button" class="cc-clear" data-clear hidden>{t("Gesprek wissen", "Clear chat")}</button>
+    </header>
+    <div class="cc-tabs" role="tablist" aria-label={t("Onderwerpen", "Topics")}>
+      {tabs.map((c, n) => <button type="button" role="tab" class="chip" data-tab={c.key} aria-selected={String(n === 0)} aria-pressed={String(n === 0)}>{c.label}</button>)}
+    </div>
+    <div class="cc-body" data-body role="log" aria-live="polite"><p class="cc-b in">{data.hello}</p></div>
+    <div class="cc-sugg" data-sugg></div>
+    <div class="cc-bar">
+      <div class="cc-input" data-input role="textbox" aria-readonly="true" tabindex="0"><span data-typed class="ph">{data.placeholder}</span></div>
+      <a class="btn cc-wa" href={waUrl} target="_blank" rel="noopener" data-wa hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={whatsappPath}></path></svg>{t("Stel je eigen vraag", "Ask your own question")}
+      </a>
+      <button type="button" class="cc-send" data-send disabled aria-label={t("Verstuur", "Send")}>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
+      </button>
+    </div>
+  </div>
+  <script is:inline type="application/json" data-cc-data set:html={JSON.stringify(data)} />
+  <noscript>
+    <dl class="read" style="margin-top:24px">
+      {items.map((i) => (<><dt><b>{i.q}</b></dt><dd>{i.a}</dd></>))}
+    </dl>
+  </noscript>
+</section>
+
+<script>
+  type Q = { cat: string; q: string; lines: string[]; demo: boolean };
+  const root = document.querySelector<HTMLElement>("[data-cc]");
+  if (root) {
+    const data = JSON.parse(root.querySelector("[data-cc-data]")!.textContent!) as { all: Q[]; tab: string; hello: string; empty: string; demoNote: string; placeholder: string };
+    const body = root.querySelector<HTMLElement>("[data-body]")!;
+    const sugg = root.querySelector<HTMLElement>("[data-sugg]")!;
+    const input = root.querySelector<HTMLElement>("[data-input]")!;
+    const typed = root.querySelector<HTMLElement>("[data-typed]")!;
+    const send = root.querySelector<HTMLButtonElement>("[data-send]")!;
+    const wa = root.querySelector<HTMLElement>("[data-wa]")!;
+    const clear = root.querySelector<HTMLButtonElement>("[data-clear]")!;
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-tab]")];
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, reduce ? 0 : ms));
+    let cat = data.tab;
+    let busy = false;
+    let flush: (() => void) | null = null;
+    const asked = new Set<number>();
+
+    const toEnd = () => body.scrollTo({ top: body.scrollHeight, behavior: reduce ? "instant" : "smooth" });
+    const bubble = (cls: string) => {
+      const b = document.createElement("div");
+      b.className = `cc-b ${cls}`;
+      body.append(b);
+      toEnd();
+      return b;
+    };
+
+    const draw = () => {
+      const left = data.all.map((q, i) => ({ q, i })).filter((x) => x.q.cat === cat && !asked.has(x.i));
+      sugg.replaceChildren();
+      if (!left.length) {
+        const p = document.createElement("p");
+        p.className = "small soft";
+        p.textContent = data.empty;
+        sugg.append(p);
+      } else {
+        left.forEach(({ q, i }) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip";
+          b.textContent = q.q;
+          b.disabled = busy;
+          b.addEventListener("click", () => ask(i));
+          sugg.append(b);
+        });
+      }
+      wa.hidden = left.length > 0;
+      input.hidden = left.length === 0;
+      send.hidden = left.length === 0;
+      clear.hidden = asked.size === 0;
+    };
+
+    async function ask(i: number) {
+      if (busy) return;
+      busy = true;
+      sugg.querySelectorAll("button").forEach((b) => (b.disabled = true));
+      const q = data.all[i];
+      // the question types itself into the bar
+      input.classList.add("is-typing");
+      typed.classList.remove("ph");
+      typed.textContent = "";
+      for (const ch of q.q) {
+        typed.textContent += ch;
+        if (!reduce) await sleep(20);
+      }
+      send.disabled = false;
+      await Promise.race([sleep(380), new Promise<void>((r) => (flush = r))]);
+      flush = null;
+      send.disabled = true;
+      input.classList.remove("is-typing");
+      typed.textContent = data.placeholder;
+      typed.classList.add("ph");
+      asked.add(i);
+      bubble("out").textContent = q.q;
+      // Gedekt types back
+      const wait = bubble("in typing");
+      wait.innerHTML = "<i></i><i></i><i></i>";
+      await sleep(750);
+      wait.className = "cc-b in";
+      wait.replaceChildren();
+      const total = q.lines.join("").length;
+      const per = Math.min(14, 1800 / total);
+      for (const line of q.lines) {
+        const p = document.createElement("p");
+        wait.append(p);
+        if (reduce) p.textContent = line;
+        else for (const ch of line) {
+          p.textContent += ch;
+          await sleep(per);
+          if (Math.random() < 0.12) toEnd();
+        }
+      }
+      if (q.demo && !body.querySelector(".cc-note")) {
+        const n = document.createElement("p");
+        n.className = "cc-note small soft";
+        n.textContent = data.demoNote;
+        body.append(n);
+      }
+      toEnd();
+      busy = false;
+      draw();
+    }
+
+    send.addEventListener("click", () => flush?.());
+    input.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      e.preventDefault();
+      if (flush) return flush();
+      const first = sugg.querySelector<HTMLButtonElement>("button");
+      if (first && !busy) first.click();
+    });
+    tabs.forEach((t) =>
+      t.addEventListener("click", () => {
+        cat = t.dataset.tab!;
+        tabs.forEach((x) => {
+          const on = x === t;
+          x.setAttribute("aria-selected", String(on));
+          x.setAttribute("aria-pressed", String(on));
+        });
+        draw();
+      }),
+    );
+    clear.addEventListener("click", () => {
+      if (busy) return;
+      asked.clear();
+      body.replaceChildren();
+      const hello = document.createElement("p");
+      hello.className = "cc-b in";
+      hello.textContent = data.hello;
+      body.append(hello);
+      draw();
+    });
+    draw();
+  }
+</script>

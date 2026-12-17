@@ -18,28 +18,13 @@ const base = `/videos/${name}-${lang}`;
 ---
 
 {device === "desktop" ? (
-  <div class={`rounded-xl overflow-hidden shadow-xl border border-gray-200 bg-white ${className}`}>
-    <div class="bg-[#f1f5f9] px-4 py-2.5 flex items-center gap-2 border-b border-gray-200">
-      <div class="flex gap-1.5">
-        <div class="w-3 h-3 rounded-full bg-red-400"></div>
-        <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
-        <div class="w-3 h-3 rounded-full bg-green-400"></div>
-      </div>
-      {url && (
-        <div class="flex-1 mx-4">
-          <div class="bg-white rounded-md px-3 py-1 text-xs text-gray-400 font-mono truncate">{url}</div>
-        </div>
-      )}
-    </div>
+  <div class={`screen ${className}`}>
     <VideoPlayer base={base} label={label} aspect="aspect-[8/5]" lang={lang} />
   </div>
 ) : (
-  <div class={`relative w-full max-w-[300px] mx-auto ${className}`}>
-    <div class="bg-[#1C1C1E] rounded-[2.5rem] px-[8px] pt-3 pb-5 shadow-2xl ring-1 ring-white/5">
-      <div class="rounded-[1.5rem] overflow-hidden bg-gray-200">
-        <VideoPlayer base={base} label={label} aspect="aspect-[390/844]" lang={lang} />
-      </div>
+  <div class={`phone ${className}`} style="width:100%;max-width:300px;margin-inline:auto">
+    <div style="border-radius:36px;overflow:hidden;background:#cfdad2">
+      <VideoPlayer base={base} label={label} aspect="aspect-[390/844]" lang={lang} />
     </div>
-    <div class="absolute top-3 left-1/2 -translate-x-1/2 w-16 h-[14px] bg-[#1C1C1E] rounded-b-xl z-10 pointer-events-none"></div>
   </div>
 )}

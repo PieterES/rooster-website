@@ -1,0 +1,111 @@
+---
+// Prijzen / Pricing in the app's look: the dial with a slider (dots per employee), three plans in one row,
+// what is in which plan, and the questions next to an example of Gedekt AI.
+// Plan names and prices: keep in sync with src/data/seo.ts, the homepage, landing pages and guides (see CLAUDE.md).
+import { ring } from "../../lib/ring";
+import EvChat from "./EvChat.astro";
+
+interface Faq {
+  q: string;
+  a: string;
+  cat?: string;
+}
+interface Props {
+  lang?: "nl" | "en";
+  faq: Faq[];
+}
+const { lang = "nl", faq } = Astro.props;
+const nl = lang === "nl";
+const t = (a: string, b: string) => (nl ? a : b);
+const signup = (plan: string) => `${nl ? "/aanmelden" : "/en/sign-up"}?plan=${plan}`;
+
+const names = [t("Gedekt", "Gedekt"), t("Automatisch", "Automatic"), t("AI-assistent", "AI assistant")];
+const prices = nl ? ["€2,00", "€2,50", "€3,00"] : ["€2.00", "€2.50", "€3.00"];
+const keys = ["starter", "pro", "business"];
+const bullets = nl
+  ? [
+      ["Alles wat je nodig hebt voor roosteren", "Ruilen, open diensten, klokken en uren", "Verlof, checklists en teamchat"],
+      ["Alles in Gedekt", "Automatisch rooster genereren, de best mogelijke week", "Herinneringen en automatisch goedkeuren"],
+      ["Alles in Automatisch", "Gedekt AI, de hulpassistent voor beheerders"],
+    ]
+  : [
+      ["Everything you need for scheduling", "Swaps, open shifts, clocking and hours", "Leave, checklists and team chat"],
+      ["Everything in Gedekt", "Auto-generate the schedule, the best possible week", "Reminders and automatic approval"],
+      ["Everything in Automatic", "Gedekt AI, the help assistant for admins"],
+    ];
+
+const euro = (n: number) => (nl ? `€ ${n.toFixed(2).replace(".", ",")}` : `€ ${n.toFixed(2)}`);
+const ringSvg = ring({ on: 17, total: 60, title: euro(17 * 2.5), sub: t("per maand, Automatisch", "per month, Automatic"), label: t("Prijs per maand", "Price per month") });
+
+const cats = nl
+  ? [{ key: "prijs", label: "Prijs" }, { key: "aanpassen", label: "Functie" }, { key: "ai", label: "Gedekt AI" }]
+  : [{ key: "price", label: "Price" }, { key: "custom", label: "Features" }, { key: "ai", label: "Gedekt AI" }];
+const check = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>';
+---
+
+<section class="wrap" style="padding-top:34px">
+  <h1 class="h1 rv" style="max-width:15em">{t("Alles om je zaak te managen, voor een eerlijke prijs", "Everything to run your business, for a fair price")}<span class="stop">.</span></h1>
+  <p class="lead rv" style="margin-top:20px;--d:90ms">{t(
+    "Eerste maand gratis, zonder betaalgegevens. Daarna per actieve medewerker per maand, zonder jaarcontract.",
+    "First month free, no payment details. After that per active employee per month, with no annual contract.",
+  )}</p>
+  <div class="pricing">
+    <section class="green pad rv" style="--d:140ms;display:flex;flex-direction:column;gap:20px;justify-content:space-between" data-price="2.5" data-lang={lang}>
+      <div style="max-width:330px;margin-inline:auto;width:100%" set:html={ringSvg} />
+      <label class="range"><span><b data-n>17</b> {t("medewerkers", "employees")}</span><input type="range" min="3" max="60" value="17" aria-label={t("Aantal medewerkers", "Number of employees")} /></label>
+    </section>
+    <div class="plans" data-stagger>
+      {names.map((n, i) => (
+        <section class="card plan" data-plan-card>
+          <input type="radio" name="price-plan" class="plan-radio sr" value={i === 0 ? "2" : i === 1 ? "2.5" : "3"} data-name={n} checked={i === 1} aria-label={`${n}: ${prices[i]} ${t("per medewerker per maand", "per employee per month")}`} />
+          <h2 class="h3">{n}</h2>
+          <p style="display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;margin-top:16px"><span class="num" style="margin:0">{prices[i]}</span>{i === 1 && <span class="tag">{t("Meest populair", "Most popular")}</span>}</p>
+          <p class="small soft" style="margin-top:6px">{t("per medewerker per maand", "per employee per month")}</p>
+          <ul>{bullets[i].map((b) => <li><Fragment set:html={check} />{b}</li>)}</ul>
+          <a class="btn" href={signup(keys[i])}>{t(`Probeer ${n} gratis`, `Try ${n} free`)}</a>
+        </section>
+      ))}
+    </div>
+  </div>
+</section>
+
+<EvChat lang={lang} items={faq} cats={cats} />
+<script>
+  // the dial and the price follow the slider (€2,50 per employee: the plan Automatisch)
+  document.querySelectorAll<HTMLElement>("[data-price]").forEach((box) => {
+    const plans = [...document.querySelectorAll<HTMLInputElement>(".plan-radio")];
+    const per = box.dataset.lang === "nl" ? "per maand, " : "per month, ";
+    const sub = box.querySelector(".pring .s")!;
+    const nl = box.dataset.lang === "nl";
+    const input = box.querySelector<HTMLInputElement>("input[type=range]")!;
+    const dots = box.querySelectorAll(".pring circle");
+    const title = box.querySelector(".pring .t")!;
+    const n = box.querySelector("[data-n]")!;
+    const fill = () => {
+      const v = Number(input.value);
+      n.textContent = String(v);
+      dots.forEach((c, i) => c.setAttribute("class", i < v ? "d" : "e"));
+      const euro = (v * Number(box.dataset.price)).toFixed(2);
+      title.textContent = `€ ${nl ? euro.replace(".", ",") : euro}`;
+      input.style.setProperty("--fill", `${((v - 3) / 57) * 100}%`);
+    };
+    const pick = () => {
+      const on = plans.find((r) => r.checked)!;
+      box.dataset.price = on.value;
+      sub.textContent = per + on.dataset.name;
+      fill();
+    };
+    plans.forEach((r) => r.addEventListener("change", pick));
+    // a click anywhere on a plan (but not on its sign-up button) chooses it
+    document.querySelectorAll<HTMLElement>("[data-plan-card]").forEach((card) =>
+      card.addEventListener("click", (e) => {
+        if ((e.target as HTMLElement).closest("a")) return;
+        const r = card.querySelector<HTMLInputElement>(".plan-radio")!;
+        r.checked = true;
+        r.dispatchEvent(new Event("change"));
+      }),
+    );
+    input.addEventListener("input", fill);
+    pick();
+  });
+</script>

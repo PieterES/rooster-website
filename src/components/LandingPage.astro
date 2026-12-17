@@ -1,9 +1,9 @@
 ---
 // A Dutch keyword landing page (see src/data/landing-pages.ts), rendered by src/pages/[slug].astro.
-import HeroEdge from "./HeroEdge.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Button from "./Button.astro";
-import DemoVideo from "./DemoVideo.astro";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { demoStill } from "../lib/demo-stills";
 import { landingPages, type LandingPage } from "../data/landing-pages";
 import { demoBySlug, demoHref } from "../data/demos";
 import { guides, guideHref } from "../data/guides";
@@ -20,6 +20,12 @@ const relatedGuides = page.guides
   .map((id) => guides.find((g) => g.id === id && g.lang === "nl"))
   .filter((g) => g !== undefined);
 
+const imgs = import.meta.glob<{ default: ImageMetadata }>("../assets/evening/*.webp", { eager: true });
+const pic = (n: string) => imgs[`../assets/evening/${n}.webp`].default;
+const check = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>';
+// the first section with a screen demo gets the big film
+const filmDemo = page.sections.map((s) => (s.demo ? demoBySlug(s.demo, "nl") : undefined)).find((d) => d && d.device === "desktop");
+
 const jsonLd = [
   softwareApplication("nl"),
   breadcrumbs([
@@ -30,117 +36,69 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout title={page.title} description={page.description} lang="nl" jsonLd={jsonLd}>
-
-  <!-- Hero -->
-  <section class="relative overflow-hidden bg-[var(--color-forest)] pt-32 pb-20 px-6 lg:px-8 text-white">
-    <span class="hero-grid" aria-hidden="true"></span>
-    <div class="relative max-w-3xl mx-auto text-center">
-      <p class="text-[var(--color-amber)] font-semibold text-sm uppercase tracking-widest mb-3">{page.eyebrow}</p>
-      <h1 class="font-display font-bold text-4xl md:text-5xl leading-tight mb-6">{page.h1}</h1>
-      <p class="text-white/80 text-lg leading-relaxed mb-8">{page.intro}</p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-        <Button href="/aanmelden" variant="secondary" size="lg">Probeer een maand gratis →</Button>
-        <a href="/hoe-het-werkt" class="text-white/90 underline underline-offset-4 font-medium hover:text-white transition-colors">Bekijk hoe het werkt →</a>
+<BaseLayout
+  look="evening"
+  closing={{ title: "Klaar om het te proberen?", text: "Eerste maand gratis, daarna vanaf €2 per medewerker per maand. Geen betaalgegevens nodig.", cta: { label: "Start je gratis maand", href: "/aanmelden" } }}
+  title={page.title}
+  description={page.description}
+  lang="nl"
+  jsonLd={jsonLd}
+>
+  <section class="wrap how-hero" style="padding-top:34px;align-items:center">
+    <div style="min-width:0">
+      <h1 class="h1 rv" style="font-size:clamp(38px,4.7vw,68px)">{page.h1.replace(/\.$/, "")}<span class="stop">.</span></h1>
+      <p class="lead rv" style="margin-top:20px;--d:90ms">{page.intro}</p>
+      <div class="row stack-sm rv" style="margin-top:28px;--d:160ms">
+        <a class="btn go" href="/aanmelden">Probeer een maand gratis<i aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></i></a>
+        <a class="btn glass" href="/hoe-het-werkt">Bekijk hoe het werkt</a>
       </div>
     </div>
+    <span class="phone rv" style="--d:140ms;justify-self:center"><Image src={pic("e-beschikbaar")} alt="De app van een medewerker" widths={[280, 560]} sizes="280px" loading="eager" /></span>
   </section>
-  <HeroEdge />
 
-  <!-- Sections, each with a demo clip -->
-  <section class="bg-white py-20 px-6 lg:px-8">
-    <div class="max-w-6xl mx-auto space-y-24">
-      {page.sections.map((s, i) => {
+  <section class="wrap" style="padding-top:60px">
+    <div class="land-cards" data-stagger>
+      {page.sections.map((s) => {
         const demo = s.demo ? demoBySlug(s.demo, "nl") : undefined;
         return (
-          <div class:list={["flex flex-col md:flex-row gap-12 items-center", i % 2 === 1 && "md:flex-row-reverse"]}>
-            <div class="flex-1">
-              <h2 class="font-display font-bold text-2xl md:text-3xl text-[var(--color-charcoal)] mb-3">{s.title}</h2>
-              <p class="text-[var(--color-stone)] leading-relaxed text-lg mb-5">{s.body}</p>
-              <ul class="space-y-2 mb-5">
-                {s.bullets.map((b) => (
-                  <li class="flex items-start gap-2 text-[var(--color-stone)]">
-                    <svg class="w-5 h-5 text-[var(--color-forest)] mt-0.5 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                    {b}
-                  </li>
-                ))}
-              </ul>
-              {demo && (
-                <a href={demoHref(demo, "nl")} class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-forest)] hover:text-[var(--color-amber)] transition-colors">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                  Bekijk de demo
-                </a>
-              )}
-            </div>
-            {demo && (
-              <div class="flex-1 w-full">
-                {demo.device === "phone" ? (
-                  <DemoVideo name={s.clip ?? demo.clips[0].name} lang="nl" label={s.title} device="phone" />
-                ) : (
-                  <DemoVideo name={demo.clips[0].name} lang="nl" label={s.title} url={demo.url?.nl} />
-                )}
-              </div>
-            )}
-          </div>
+          <section class="card pad land-card">
+            <h2 class="h3">{s.title}</h2>
+            <p class="soft" style="margin-top:12px">{s.body}</p>
+            <ul class="ticks" style="margin-top:18px">{s.bullets.map((b) => <li><Fragment set:html={check} /><span>{b}</span></li>)}</ul>
+            {demo && <a class="link" style="margin-top:auto;padding-top:20px" href={demoHref(demo, "nl")}>Bekijk de demo →</a>}
+          </section>
         );
       })}
     </div>
   </section>
 
-  <!-- Customization teaser -->
-  <section class="bg-[var(--color-cream)] py-16 px-6 lg:px-8">
-    <div class="max-w-3xl mx-auto text-center">
-      <h2 class="font-display font-bold text-2xl md:text-3xl text-[var(--color-charcoal)] mb-3">Ingesteld op jouw zaak</h2>
-      <p class="text-[var(--color-stone)] text-lg leading-relaxed mb-6">Kies hoe je team beschikbaarheid doorgeeft, welke verzoeken jouw goedkeuring nodig hebben, hoe vaak je roostert en welke onderdelen je gebruikt.</p>
-      <a href="/hoe-het-werkt#instellingen" class="inline-flex items-center gap-1.5 font-semibold text-[var(--color-forest)] hover:text-[var(--color-amber)] transition-colors">Bekijk alle instellingen →</a>
-    </div>
-  </section>
+  {filmDemo && (
+    <section class="wrap" style="padding-top:12px">
+      <a class="film rv" href={demoHref(filmDemo, "nl")} aria-label={`Speel af: ${filmDemo.menuLabel.nl}`}>
+        <span class="screen"><Image src={pic(demoStill[filmDemo.slug.nl])} alt={filmDemo.title.nl} widths={[900, 1440]} sizes="(min-width: 1440px) 1240px, 94vw" /></span>
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"></path></svg></span>
+      </a>
+    </section>
+  )}
 
-  <!-- FAQ -->
-  <section class="bg-white py-20 px-6 lg:px-8">
-    <div class="max-w-4xl mx-auto">
-      <h2 class="font-display font-bold text-2xl text-[var(--color-charcoal)] mb-8 text-center">Veelgestelde vragen</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {page.faq.map((item) => (
-          <div class="bg-[var(--color-cream)] rounded-2xl p-6">
-            <h3 class="font-semibold text-[var(--color-charcoal)] mb-2 text-sm">{item.q}</h3>
-            <p class="text-[var(--color-stone)] text-sm leading-relaxed">{item.a}</p>
-          </div>
-        ))}
+  <section class="wrap sect">
+    <div class="qa-grid" style="margin-top:0">
+      <div class="card pad faq rv">
+        <h2 class="h3" style="margin-bottom:6px">Veelgestelde vragen</h2>
+        {page.faq.map((item, i) => <details open={i === 0}><summary>{item.q}</summary><p>{item.a}</p></details>)}
       </div>
-    </div>
-  </section>
-
-  <!-- Further reading -->
-  <section class="bg-[var(--color-cream)] py-16 px-6 lg:px-8">
-    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
-      <div>
-        <h2 class="font-display font-semibold text-lg text-[var(--color-charcoal)] mb-4">Lees verder in onze gidsen</h2>
-        <ul class="space-y-2">
+      <div class="rv" style="--d:100ms">
+        <h2 class="h2">Lees verder</h2>
+        <div class="rows" style="margin-top:22px">
           {relatedGuides.map((g) => (
-            <li><a href={guideHref(g!)} class="text-[var(--color-forest)] hover:text-[var(--color-amber)] transition-colors">{g!.title} →</a></li>
+            <a href={guideHref(g!)} class="item"><span><b>{g!.title}</b></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
           ))}
-        </ul>
-      </div>
-      <div>
-        <h2 class="font-display font-semibold text-lg text-[var(--color-charcoal)] mb-4">Meer over Gedekt</h2>
-        <ul class="space-y-2">
           {others.map((p) => (
-            <li><a href={`/${p.slug}`} class="text-[var(--color-forest)] hover:text-[var(--color-amber)] transition-colors">{p.title} →</a></li>
+            <a href={`/${p.slug}`} class="item"><span><b>{p.title}</b></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
           ))}
-          <li><a href="/prijzen" class="text-[var(--color-forest)] hover:text-[var(--color-amber)] transition-colors">Prijzen →</a></li>
-        </ul>
+          <a href="/prijzen" class="item"><span><b>Prijzen</b></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+        </div>
       </div>
     </div>
   </section>
-
-  <!-- CTA -->
-  <section class="bg-[var(--color-dark)] py-20 px-6 lg:px-8">
-    <div class="max-w-2xl mx-auto text-center text-white">
-      <h2 class="font-display font-bold text-3xl md:text-4xl mb-4">Klaar om het te proberen?</h2>
-      <p class="text-white/70 mb-8">Eerste maand gratis, daarna vanaf €2 per medewerker per maand. Geen betaalgegevens nodig.</p>
-      <Button href="/aanmelden" variant="secondary" size="lg">Start je gratis maand →</Button>
-    </div>
-  </section>
-
 </BaseLayout>

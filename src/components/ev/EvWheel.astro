@@ -1,0 +1,216 @@
+---
+// Home, "Eén app, twee kanten": a wheel of the app's screens. Native scroll-snap gives the momentum; the cards
+// turn in perspective towards the middle one, which plays its live scene (src/scripts/ring-scenes). The switch
+// picks a side (what you see / what your team sees), the arrows and keys step through.
+// Data: src/data/home-ring.ts.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { ringCardsFor, ringSuffix } from "../../data/home-ring";
+
+interface Props {
+  lang?: "nl" | "en";
+}
+const { lang = "nl" } = Astro.props;
+const t = (a: string, b: string) => (lang === "nl" ? a : b);
+const cards = ringCardsFor(lang);
+const sides = [
+  { id: "admin", label: t("Wat jij ziet", "What you see") },
+  { id: "employee", label: t("Wat je team ziet", "What your team sees") },
+] as const;
+const stills = import.meta.glob<{ default: ImageMetadata }>("../../assets/home-ring/*.webp", { eager: true });
+const still = (id: string) => stills[`../../assets/home-ring/${id}${ringSuffix(lang)}.webp`].default;
+---
+
+<section class="wrap sect wheel" data-wheel data-lang={lang} data-side="admin">
+  <div class="head">
+    <h2 class="h2 rv">{t("Eén app, twee kanten", "One app, two sides")}</h2>
+  </div>
+
+  <div class="wheel-bar rv" style="--d:120ms">
+    <div class="seg" role="group" aria-label={t("Kies een kant", "Choose a side")}>
+      {sides.map((s) => <button type="button" data-side={s.id} aria-pressed={String(s.id === "admin")}>{s.label}</button>)}
+    </div>
+  </div>
+
+  <div class="wheel-deck rv" style="--d:180ms" data-deck tabindex="0" aria-label={t("Galerij van app-schermen. Veeg of gebruik de pijltjestoetsen.", "Gallery of app screens. Swipe or use the arrow keys.")}>
+    <div class="wheel-track" data-track>
+      <span class="wheel-pad" aria-hidden="true"></span>
+      {cards.map((c) => (
+        <figure class:list={["wheel-card", c.side === "admin" ? "is-admin" : "is-employee"]} data-card data-id={c.id} data-side={c.side} hidden={c.side !== "admin"}>
+          <div class="wf">
+            <Image src={still(c.id)} alt={c.title} draggable="false" loading="lazy" widths={c.side === "employee" ? [290, 580] : [880, 1440]} sizes={c.side === "employee" ? "(min-width: 500px) 290px, 58vw" : "(min-width: 1120px) 880px, 78vw"} />
+          </div>
+        </figure>
+      ))}
+      <span class="wheel-pad" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <div class="wheel-foot rv" style="--d:100ms">
+    <button type="button" class="wheel-arrow" data-step="-1" aria-label={t("Vorig scherm", "Previous screen")}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+    <div class="wheel-cap" aria-live="polite"><b data-cap-title></b><span data-cap-text></span></div>
+    <button type="button" class="wheel-arrow" data-step="1" aria-label={t("Volgend scherm", "Next screen")}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+  </div>
+  <div class="wheel-dots" aria-hidden="true" data-dots></div>
+</section>
+
+<script>
+  import { ringCardsFor } from "../../data/home-ring";
+  import { hasScene, mountScene } from "../../scripts/ring-scenes/engine";
+
+  const root = document.querySelector<HTMLElement>("[data-wheel]")!;
+  const lang = (root.dataset.lang ?? "nl") as "nl" | "en";
+  const info = new Map(ringCardsFor(lang).map((c) => [c.id, c]));
+  const deck = root.querySelector<HTMLElement>("[data-deck]")!;
+  const track = root.querySelector<HTMLElement>("[data-track]")!;
+  const cards = [...root.querySelectorAll<HTMLElement>("[data-card]")];
+  const dots = root.querySelector<HTMLElement>("[data-dots]")!;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+  const visible = () => cards.filter((c) => !c.hidden);
+
+  let front: HTMLElement | null = null;
+  let inView = false;
+  let settle = 0;
+  let moved = false;
+
+  const centerOf = (el: HTMLElement) => el.offsetLeft + el.offsetWidth / 2 - deck.clientWidth / 2;
+  const goTo = (el: HTMLElement, smooth = true) => deck.scrollTo({ left: centerOf(el), behavior: smooth && !reduce ? "smooth" : "instant" });
+
+  // The middle card plays its live scene; the others go back to their still and free the scene.
+  const live = new Map<HTMLElement, { destroy(): void }>();
+  const play = () => {
+    cards.forEach((c) => {
+      if (!hasScene(c.dataset.id!)) return;
+      const on = c === front && inView && !reduce && !saver;
+      if (on && !live.has(c)) live.set(c, mountScene(c.querySelector<HTMLElement>(".wf")!, c.dataset.id!, lang));
+      else if (!on && live.has(c)) {
+        live.get(c)!.destroy();
+        live.delete(c);
+      }
+    });
+  };
+
+  const fill = (sel: string, text: string) => {
+    const el = root.querySelector<HTMLElement>(sel)!;
+    el.classList.remove("in");
+    void el.offsetWidth; // restart the fade
+    el.textContent = text;
+    el.classList.add("in");
+  };
+  const showFront = () => {
+    const c = info.get(front!.dataset.id!)!;
+    fill("[data-cap-title]", c.title);
+    fill("[data-cap-text]", c.detail);
+    [...dots.children].forEach((d, i) => d.classList.toggle("on", visible()[i] === front));
+  };
+
+  // Turn, shrink and fade each card by its distance from the middle; the nearest one is the front.
+  const draw = () => {
+    const mid = deck.scrollLeft + deck.clientWidth / 2;
+    let best: HTMLElement | null = null;
+    let bestD = Infinity;
+    visible().forEach((el) => {
+      const d = el.offsetLeft + el.offsetWidth / 2 - mid;
+      if (Math.abs(d) < bestD) {
+        bestD = Math.abs(d);
+        best = el;
+      }
+      const a = Math.min(1.5, Math.abs(d) / (deck.clientWidth * 0.5));
+      const dir = Math.sign(d);
+      el.style.transform = `translate3d(0,${a * 22}px,${-a * 120}px) rotateY(${dir * Math.min(a, 1.2) * 24}deg) scale(${1 - a * 0.12})`;
+      el.style.opacity = String(Math.max(0.28, 1 - a * 0.5));
+      el.style.zIndex = String(100 - Math.round(a * 50));
+    });
+    const next = best as HTMLElement | null;
+    if (next && next !== front) {
+      cards.forEach((c) => c.classList.toggle("is-front", c === next));
+      front = next;
+      showFront();
+    }
+    clearTimeout(settle);
+    settle = window.setTimeout(play, 240); // start the scene once the wheel stops
+  };
+
+  const buildDots = () => {
+    dots.replaceChildren(...visible().map(() => document.createElement("i")));
+  };
+  const setSide = (side: string) => {
+    if (root.dataset.side === side) return;
+    track.classList.add("is-swap");
+    setTimeout(() => {
+      root.dataset.side = side;
+      cards.forEach((c) => (c.hidden = c.dataset.side !== side));
+      root.querySelectorAll<HTMLElement>(".seg [data-side]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.side === side)));
+      front = null;
+      buildDots();
+      goTo(visible()[0], false);
+      draw();
+      track.classList.remove("is-swap");
+    }, 200);
+  };
+  const step = (delta: number) => {
+    const v = visible();
+    const at = Math.max(0, v.indexOf(front!));
+    goTo(v[(at + delta + v.length) % v.length]);
+  };
+
+  root.querySelectorAll<HTMLElement>(".seg [data-side]").forEach((b) => b.addEventListener("click", () => setSide(b.dataset.side!)));
+  root.querySelectorAll<HTMLElement>("[data-step]").forEach((b) => b.addEventListener("click", () => step(Number(b.dataset.step))));
+  deck.addEventListener("scroll", draw, { passive: true });
+  deck.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    step(e.key === "ArrowRight" ? 1 : -1);
+  });
+  addEventListener("resize", draw);
+  new IntersectionObserver(
+    ([e]) => {
+      inView = e.isIntersecting;
+      clearTimeout(settle);
+      play();
+    },
+    { threshold: 0.35 },
+  ).observe(root);
+
+  // Click another screen to bring it to the middle.
+  cards.forEach((c) => c.addEventListener("click", () => !moved && c !== front && goTo(c)));
+
+  // Mouse drag (touch scrolls natively). A quick flick moves one screen; a slow drag snaps to the nearest.
+  let drag: { x: number; left: number; t: number; v: number; from: HTMLElement | null } | null = null;
+  deck.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    drag = { x: e.clientX, left: deck.scrollLeft, t: e.timeStamp, v: 0, from: front };
+    moved = false;
+  });
+  addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!moved && Math.abs(dx) < 5) return;
+    moved = true;
+    deck.classList.add("is-drag");
+    drag.v = (drag.left - dx - deck.scrollLeft) / Math.max(1, e.timeStamp - drag.t);
+    drag.t = e.timeStamp;
+    deck.scrollLeft = drag.left - dx;
+  });
+  const endDrag = () => {
+    if (!drag) return;
+    const { v, from } = drag;
+    drag = null;
+    deck.classList.remove("is-drag");
+    if (moved && front) {
+      const list = visible();
+      const at = from ? list.indexOf(from) : -1;
+      if (Math.abs(v) > 0.6 && at >= 0) goTo(list[(at + (v > 0 ? 1 : -1) + list.length) % list.length]);
+      else goTo(front);
+    }
+    setTimeout(() => (moved = false), 0);
+  };
+  addEventListener("pointerup", endDrag);
+  addEventListener("pointercancel", endDrag);
+  deck.addEventListener("dragstart", (e) => e.preventDefault());
+
+  buildDots();
+  goTo(visible()[0], false);
+  draw();
+</script>

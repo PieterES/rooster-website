@@ -46,96 +46,88 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout title={guide.metaTitle} description={guide.description} lang={lang} ogType="article" jsonLd={jsonLd}>
-  <article class="bg-white pt-32 pb-16 px-6 lg:px-8">
+<BaseLayout
+  look="evening"
+  closing={{ title: t("Klaar om te beginnen?", "Ready to get started?"), text: t("Eerste maand gratis, daarna vanaf €2 per medewerker per maand. Geen jaarcontract.", "First month free, then from €2 per employee per month. No annual contract.") }}
+  title={guide.metaTitle}
+  description={guide.description}
+  lang={lang}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <section class="wrap" style="padding-top:34px" data-pagefind-ignore>
+    <nav aria-label={t("Kruimelpad", "Breadcrumb")} class="crumb rv">
+      <a href={`${overviewHref}?view=guides`}>{t("Gidsen", "Guides")}</a>
+    </nav>
+    <h1 class="h1 rv" style="font-size:clamp(38px,4.8vw,70px);max-width:15em;margin-top:12px">{guide.title}</h1>
+    <p class="crumb rv" style="margin-top:18px">{t("Bijgewerkt op", "Updated")} <time datetime={guide.updated}>{updatedLabel}</time></p>
+  </section>
+
+  <section class="wrap book art" style="padding-top:44px">
+    <nav class="toc" aria-label={t("In deze gids", "In this guide")} data-toc>
+      {guide.sections.map((s, i) => <a href={`#g${i}`}>{s.heading}</a>)}
+    </nav>
     <!-- Guides are in the help-centre search index; audience:guide keeps them out of the in-app (admin/employee) search. -->
-    <div class="max-w-3xl mx-auto" data-pagefind-body data-pagefind-filter="audience:guide" data-pagefind-meta={`category:${t("Gids", "Guide")}`}>
-      <nav aria-label={t("Kruimelpad", "Breadcrumb")} class="text-sm text-[var(--color-stone)] mb-6" data-pagefind-ignore>
-        <a href={homeHref} class="hover:text-[var(--color-forest)] transition-colors">Gedekt</a>
-        <span class="mx-1.5 text-gray-300">/</span>
-        <a href={`${overviewHref}?view=guides`} class="hover:text-[var(--color-forest)] transition-colors">{overviewLabel}</a>
-      </nav>
-
-      <h1 class="font-display font-bold text-3xl md:text-5xl text-[var(--color-charcoal)] leading-tight mb-5">
-        {guide.title}
-      </h1>
-      <p class="text-sm text-[var(--color-stone)] mb-8">
-        {t("Bijgewerkt op", "Updated")} <time datetime={guide.updated}>{updatedLabel}</time>
-      </p>
-      <p class="text-lg md:text-xl text-[var(--color-charcoal)] leading-relaxed mb-12">{guide.intro}</p>
-
-      <div class="guide-body">
-        {guide.sections.map((s) => (
-          <section>
-            <h2>{s.heading}</h2>
-            <Fragment set:html={s.html} />
-          </section>
-        ))}
-      </div>
-
-      {guide.faq && guide.faq.length > 0 && (
-        <section class="mt-16">
-          <h2 class="font-display font-bold text-2xl text-[var(--color-charcoal)] mb-6">
-            {t("Veelgestelde vragen", "Frequently asked questions")}
-          </h2>
-          <div class="divide-y divide-gray-100 border-y border-gray-100">
-            {guide.faq.map((f) => (
-              <details class="group py-4">
-                <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-[var(--color-charcoal)]">
-                  {f.q}
-                  <span class="text-[var(--color-forest)] transition-transform group-open:rotate-45 text-xl leading-none" aria-hidden="true">+</span>
-                </summary>
-                <p class="mt-3 text-[var(--color-stone)] leading-relaxed">{f.a}</p>
-              </details>
-            ))}
-          </div>
+    <article class="read" data-pagefind-body data-pagefind-filter="audience:guide" data-pagefind-meta={`category:${t("Gids", "Guide")}`}>
+      <p class="story-lead" style="max-width:32em">{guide.intro}</p>
+      {guide.sections.map((s, i) => (
+        <section class="guide-sec">
+          <h2 class="h3" id={`g${i}`} style="scroll-margin-top:24px">{s.heading}</h2>
+          <Fragment set:html={s.html} />
         </section>
-      )}
+      ))}
+    </article>
+  </section>
 
-      <aside class="mt-16 rounded-2xl bg-[var(--color-forest)] text-white p-8 md:p-10" data-pagefind-ignore>
-        <h2 class="font-display font-bold text-2xl mb-3">
-          {t("Elke dienst gedekt, zonder het gedoe.", "Every shift covered, without the hassle.")}
-        </h2>
-        <p class="text-white/80 mb-6 leading-relaxed">
-          {t(
-            "Gedekt maakt automatisch je weekrooster op basis van beschikbaarheid, functie en contracturen. Gemaakt voor de Nederlandse horeca. Eerste maand gratis, daarna vanaf €2 per medewerker per maand.",
-            "Gedekt builds your weekly rota from availability, function and contract hours. Made for Dutch hospitality. First month free, then from €2 per employee per month."
-          )}
-        </p>
-        <div class="flex flex-wrap gap-3">
-          <a href={lang === "nl" ? "/hoe-het-werkt" : "/en/how-it-works"} class="bg-white text-[var(--color-forest)] text-sm font-semibold px-6 py-3 rounded-lg hover:bg-[var(--color-cream)] transition-colors">
-            {t("Bekijk hoe het werkt →", "See how it works →")}
-          </a>
-          <a href={lang === "nl" ? "/prijzen" : "/en/pricing"} class="border border-white/40 text-white text-sm font-semibold px-6 py-3 rounded-lg hover:bg-white/10 transition-colors">
-            {t("Prijzen", "Pricing")}
-          </a>
+  <section class="wrap sect">
+    <div class="qa-grid" style="margin-top:0">
+      {guide.faq && guide.faq.length > 0 && (
+        <div class="card pad faq rv" data-pagefind-body data-pagefind-filter="audience:guide" data-pagefind-meta={`category:${t("Gids", "Guide")}`}>
+          <h2 class="h3" style="margin-bottom:6px">{t("Veelgestelde vragen", "Frequently asked questions")}</h2>
+          {guide.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        </div>
+      )}
+      <aside class="green ask rv" style="--d:100ms" data-pagefind-ignore>
+        <h2 class="h2" style="font-size:clamp(30px,3vw,42px)">{t("Elke dienst gedekt, zonder het gedoe", "Every shift covered, without the hassle")}<span class="stop">.</span></h2>
+        <p style="margin:16px 0 22px;color:var(--ink2)">{t(
+          "Gedekt maakt automatisch je weekrooster op basis van beschikbaarheid, functie en contracturen. Gemaakt voor de Nederlandse horeca.",
+          "Gedekt builds your weekly rota from availability, function and contract hours. Made for Dutch hospitality.",
+        )}</p>
+        <div class="row">
+          <a class="btn" href={lang === "nl" ? "/hoe-het-werkt" : "/en/how-it-works"}>{t("Bekijk hoe het werkt", "See how it works")}</a>
+          <a class="btn glass" href={lang === "nl" ? "/prijzen" : "/en/pricing"}>{t("Prijzen", "Pricing")}</a>
         </div>
       </aside>
-
-      <p class="mt-8 text-xs text-[var(--color-stone)] leading-relaxed">
-        {t(
-          "Deze gids is bedoeld als algemene informatie en is geen juridisch advies. Regels kunnen veranderen en je cao kan afwijkende afspraken bevatten.",
-          "This guide is general information, not legal advice. Rules can change and your collective agreement may contain different terms."
-        )}
-      </p>
     </div>
-  </article>
+  </section>
 
   {related.length > 0 && (
-    <section class="bg-[var(--color-cream)] py-16 px-6 lg:px-8">
-      <div class="max-w-5xl mx-auto">
-        <h2 class="font-display font-bold text-2xl text-[var(--color-charcoal)] mb-8 text-center">
-          {t("Lees ook", "Read next")}
-        </h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          {related.map((r) => (
-            <a href={guideHref(r)} class="group block bg-white rounded-xl border border-gray-100 p-6 hover:shadow-md transition-shadow">
-              <h3 class="font-display font-semibold text-lg text-[var(--color-charcoal)] group-hover:text-[var(--color-forest)] transition-colors mb-2">{r.title}</h3>
-              <p class="text-sm text-[var(--color-stone)] leading-relaxed">{r.description}</p>
-            </a>
-          ))}
-        </div>
-      </div>
+    <section class="wrap sect" data-pagefind-ignore>
+      <h2 class="h2 rv">{t("Lees ook", "Read next")}</h2>
+      <div class="card pad rv" style="margin-top:30px"><div class="cols rows">
+        {related.map((r) => (
+          <a href={guideHref(r)} class="item"><span><b>{r.title}</b><small>{r.description}</small></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+        ))}
+      </div></div>
+      <p class="small soft" style="margin-top:18px">{t(
+        "Deze gids is bedoeld als algemene informatie en is geen juridisch advies. Regels kunnen veranderen en je cao kan afwijkende afspraken bevatten.",
+        "This guide is general information, not legal advice. Rules can change and your collective agreement may contain different terms.",
+      )}</p>
     </section>
   )}
 </BaseLayout>
+
+<script>
+  // the contents list marks the section you are reading
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-toc] a")];
+  const heads = links.map((a) => document.querySelector<HTMLElement>(a.hash)!).filter(Boolean);
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) links.forEach((a) => a.toggleAttribute("aria-current", a.hash === `#${e.target.id}`));
+      }),
+    { rootMargin: "-20% 0px -70% 0px" },
+  );
+  heads.forEach((h) => io.observe(h));
+  links[0]?.setAttribute("aria-current", "true");
+</script>

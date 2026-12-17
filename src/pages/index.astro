@@ -1,29 +1,22 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import HomeHero from "../components/HomeHero.astro";
-import HeroEdge from "../components/HeroEdge.astro";
-import FeatureRing from "../components/FeatureRing.astro";
-import ChaosToOrder from "../components/ChaosToOrder.astro";
-import StatsCounter from "../components/StatsCounter.astro";
-import RevealScript from "../components/RevealScript.astro";
+import EvHero from "../components/ev/EvHero.astro";
+import EvWheel from "../components/ev/EvWheel.astro";
+import EvWish from "../components/ev/EvWish.astro";
 import { softwareApplication } from "../data/seo";
 ---
 
 <BaseLayout
+  look="evening"
+  sky="high"
+  closing
   title="Rooster app & personeelsplanning voor de horeca | Gedekt"
   fullTitle
   description="Begin met een complete roosterapp en pas hem aan zoals jullie willen: beschrijf in de app welke functie, pagina of look je wilt, en even later staat het erin. Eerste maand gratis, daarna vanaf €2 per medewerker per maand."
   lang="nl"
   jsonLd={[softwareApplication("nl")]}
 >
-
-  <HomeHero />
-  <StatsCounter />
-  <HeroEdge />
-  <FeatureRing />
-  <ChaosToOrder />
-
-
-  <RevealScript />
-
+  <EvHero />
+  <EvWheel />
+  <EvWish />
 </BaseLayout>

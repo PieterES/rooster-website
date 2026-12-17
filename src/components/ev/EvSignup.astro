@@ -1,0 +1,256 @@
+---
+// Aanmelden / Sign up in the app's look: the promise and a ticket on the left that fills in while you type (company, name,
+// plan), the form on the right. Posts JSON to the app's public API (HorecaRooster: src/app/api/public/signup), which
+// validates again and creates the trial company. PUBLIC_SIGNUP_API overrides the endpoint for local testing.
+// Plan names and prices: keep in sync with prijzen.astro (see CLAUDE.md).
+interface Props {
+  lang?: "nl" | "en";
+}
+const { lang = "nl" } = Astro.props;
+const nl = lang === "nl";
+const api = import.meta.env.PUBLIC_SIGNUP_API ?? "https://app.gedekt.com/api/public/signup";
+
+const t = {
+  nl: {
+    title: "Probeer Gedekt een maand gratis", lead: "Je eerste rooster staat er vandaag nog.",
+    company: "Naam zaak", companyPh: "De Gouden Lepel", name: "Jouw naam", namePh: "Voor- en achternaam",
+    email: "E-mail", emailPh: "jij@jouwzaak.nl", phone: "Telefoon (optioneel)", phonePh: "06 12345678",
+    plan: "Kies je plan", source: "Hoe heb je ons gevonden?", choose: "Maak een keuze",
+    sources: { google: "Google zoeken", ads: "Advertentie (Google / social)", word_of_mouth: "Mond-tot-mond", flyer: "Flyer", email: "E-mail van ons", other: "Anders" },
+    otherPh: "Vertel kort hoe",
+    privacy: "Ik ga akkoord met de", termsLink: "algemene voorwaarden", termsHref: "/voorwaarden", and: "en de", privacyLink: "privacyverklaring", privacyHref: "/privacy",
+    submit: "Start mijn gratis maand", sending: "Bezig…", sent: "Aangemeld ✓", close: "Sluiten",
+    success: "Gelukt! Check je mail: we hebben je een link en een tijdelijk wachtwoord gestuurd om je account te activeren.",
+    successNoMail: "Je account is aangemaakt, maar we konden de e-mail met je inloggegevens niet versturen. Geen zorgen: we nemen vandaag nog contact met je op.",
+    errors: {
+      email_taken: "Er bestaat al een account met dit e-mailadres. Log in op app.gedekt.com of vraag een nieuw wachtwoord aan.",
+      company_taken: "Er bestaat al een account voor deze zaak. Neem contact met ons op als je erbij wilt.",
+      rate_limited: "Te veel pogingen. Probeer het over een uur opnieuw.",
+      invalid: "Controleer de rood gemarkeerde velden.",
+      generic: "Er ging iets mis. Probeer het opnieuw of mail naar pieter.elsharouni@gedekt.com.",
+    },
+    tk: { head: "Eerste maand gratis", reserved: "Gereserveerd voor", done: "Bevestigd", place: "Jouw zaak", who: "op naam van", whoEmpty: "op jouw naam", from: "vanaf", pay: "Betaalgegevens", none: "niet nodig", then: "Daarna", choice: "jij kiest, niets loopt vanzelf door", locale: "nl-NL" },
+  },
+  en: {
+    title: "Try Gedekt free for a month", lead: "Your first schedule is there today.",
+    company: "Business name", companyPh: "De Gouden Lepel", name: "Your name", namePh: "First and last name",
+    email: "E-mail", emailPh: "you@yourvenue.com", phone: "Phone (optional)", phonePh: "+31 6 12345678",
+    plan: "Choose your plan", source: "How did you find us?", choose: "Choose one",
+    sources: { google: "Google search", ads: "Advert (Google / social)", word_of_mouth: "Word of mouth", flyer: "Flyer", email: "E-mail from us", other: "Other" },
+    otherPh: "Tell us briefly how",
+    privacy: "I agree to the", termsLink: "terms and conditions", termsHref: "/en/terms", and: "and the", privacyLink: "privacy policy", privacyHref: "/en/privacy",
+    submit: "Start my free month", sending: "Sending…", sent: "Signed up ✓", close: "Close",
+    success: "Done! Check your e-mail: we've sent you a link and a temporary password to activate your account.",
+    successNoMail: "Your account has been created, but we couldn't send the e-mail with your login details. Don't worry: we'll get in touch with you today.",
+    errors: {
+      email_taken: "An account with this e-mail already exists. Log in at app.gedekt.com or reset your password.",
+      company_taken: "An account for this business already exists. Contact us if you want to join it.",
+      rate_limited: "Too many attempts. Please try again in an hour.",
+      invalid: "Please check the fields marked in red.",
+      generic: "Something went wrong. Try again or e-mail pieter.elsharouni@gedekt.com.",
+    },
+    tk: { head: "First month free", reserved: "Reserved for", done: "Confirmed", place: "Your venue", who: "in the name of", whoEmpty: "in your name", from: "from", pay: "Payment details", none: "not needed", then: "After that", choice: "you choose, nothing renews by itself", locale: "en-GB" },
+  },
+}[lang];
+
+// Site names → the app's PlanTier. The ?plan= keys stay starter / pro / business.
+const plans = [
+  { key: "pro", value: "PREMIUM", name: nl ? "Automatisch" : "Automatic", price: nl ? "€2,50" : "€2.50", text: nl ? "Plus automatisch roosteren, herinneren en goedkeuren" : "Plus automatic scheduling, reminders and approvals" },
+  { key: "starter", value: "BASIC", name: "Gedekt", price: "€2", text: nl ? "Rooster, uren, ruilen en klokken" : "Scheduling, hours, swaps and clocking" },
+  { key: "business", value: "ENTERPRISE", name: nl ? "AI-assistent" : "AI assistant", price: "€3", text: nl ? "Plus Gedekt AI, de hulpassistent" : "Plus Gedekt AI, the help assistant" },
+];
+---
+
+<section class="wrap signup" style="padding-top:34px">
+  <div>
+    <h1 class="h1 rv" style="font-size:clamp(46px,5.6vw,80px)">{t.title}<span class="stop">.</span></h1>
+    <p class="lead rv" style="margin-top:20px;--d:90ms">{t.lead}</p>
+    <div class="tk-wrap rv" data-tk-wrap style="--d:160ms">
+      <section class="ticket" data-tk data-reserved={t.tk.reserved} data-done={t.tk.done} data-place={t.tk.place} data-who={t.tk.who} data-who-empty={t.tk.whoEmpty} data-locale={t.tk.locale} data-from={t.tk.from}>
+        <div class="t-head yes"><span>{t.tk.head}</span><span data-plan>{plans[0].name}</span></div>
+        <div class="t-top">
+          <p class="soft" data-kick>{t.tk.reserved}</p>
+          <h2 class="h3 tk-co empty" data-company>{t.tk.place}</h2>
+          <p class="t-sub" style="margin-top:14px !important"><b data-who class="empty">{t.tk.whoEmpty}</b><span data-date></span></p>
+        </div>
+        <div class="t-rest">
+          <p class="tk-row"><span class="soft">{t.tk.pay}</span><b>{t.tk.none}</b></p>
+          <p class="tk-row"><span class="soft">{t.tk.then}</span><b>{t.tk.choice}</b></p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="card pad" data-signup-card style="--d:100ms">
+    <form id="signup-form" novalidate data-api={api} data-lang={lang} data-errors={JSON.stringify(t.errors)} data-sending={t.sending} data-sent={t.sent}>
+      <div class="form">
+        <label class="field"><span>{t.company}</span><input type="text" id="companyName" name="companyName" required minlength="2" maxlength="100" placeholder={t.companyPh} /></label>
+        <label class="field"><span>{t.name}</span><input type="text" id="contactName" name="contactName" required minlength="2" maxlength="100" autocomplete="name" placeholder={t.namePh} /></label>
+        <label class="field"><span>{t.email}</span><input type="email" id="email" name="email" required maxlength="255" autocomplete="email" placeholder={t.emailPh} pattern={String.raw`[^@\s]+@[^@\s]+\.[^@\s]{2,}`} /></label>
+        <label class="field"><span>{t.phone}</span><input type="tel" id="phone" name="phone" autocomplete="tel" placeholder={t.phonePh} pattern={String.raw`\+?[0-9 \(\)\-]{8,20}`} /></label>
+
+        <fieldset class="all" data-field="plan" style="border:0;padding:0;margin:0;min-width:0">
+          <legend class="field-l">{t.plan}</legend>
+          <div class="plans-pick">
+            {plans.map((p) => (
+              <label class="opt">
+                <input type="radio" name="plan" value={p.value} data-key={p.key} required />
+                <b>{p.name}</b><span>{p.price}</span><small>{p.text}</small>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <label class="field all"><span>{t.source}</span>
+          <select id="source" name="source" required>
+            <option value="">{t.choose}</option>
+            {Object.entries(t.sources).map(([value, text]) => <option value={value}>{text}</option>)}
+          </select>
+        </label>
+        <label class="field all other" hidden><span class="sr">{t.otherPh}</span><input type="text" id="sourceOther" name="sourceOther" maxlength="200" placeholder={t.otherPh} /></label>
+
+        <!-- Honeypot: hidden from people, bots fill it in -->
+        <div class="sr" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off" /></div>
+
+        <label class="check all" data-field="privacyAccepted">
+          <input type="checkbox" id="privacyAccepted" name="privacyAccepted" required />
+          <span>{t.privacy} <a href={t.termsHref} target="_blank">{t.termsLink}</a> {t.and} <a href={t.privacyHref} target="_blank">{t.privacyLink}</a></span>
+        </label>
+        <button id="signup-submit" type="submit" class="btn all" style="width:100%">{t.submit}</button>
+        <p id="signup-error" class="all small form-error" role="alert" hidden></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<dialog id="signup-success" aria-labelledby="signup-success-text" data-no-mail={t.successNoMail} class="ev-dialog">
+  <p class="h3" style="margin-bottom:14px">Gedekt<span class="stop">.</span></p>
+  <p id="signup-success-text">{t.success}</p>
+  <form method="dialog" style="margin-top:22px"><button class="btn" style="width:100%">{t.close}</button></form>
+</dialog>
+
+<script>
+  import { localiseValidity } from "../../scripts/validity";
+
+  const form = document.getElementById("signup-form") as HTMLFormElement | null;
+  if (form) {
+    localiseValidity(form, document.documentElement.lang === "en" ? "en" : "nl");
+    const btn = document.getElementById("signup-submit") as HTMLButtonElement;
+    const errorBox = document.getElementById("signup-error")!;
+    const success = document.getElementById("signup-success") as HTMLDialogElement;
+    const source = form.elements.namedItem("source") as HTMLSelectElement;
+    const sourceOther = form.elements.namedItem("sourceOther") as HTMLInputElement;
+    const otherRow = sourceOther.closest("label")!;
+    const errors = JSON.parse(form.dataset.errors!) as Record<string, string>;
+    const btnText = btn.textContent;
+
+    // ?plan=starter|pro|business picks a plan (links from the pricing page); without it Automatisch, the first one, is on
+    const wanted = new URLSearchParams(location.search).get("plan");
+    const radios = [...form.querySelectorAll<HTMLInputElement>('input[name="plan"]')];
+    (radios.find((r) => r.dataset.key === wanted) ?? radios[0]).checked = true;
+
+    source.addEventListener("change", () => {
+      const other = source.value === "other";
+      otherRow.hidden = !other;
+      sourceOther.required = other;
+    });
+
+    // a field marked invalid gets a red edge (.is-bad); fieldsets and the checkbox row carry data-field
+    const markField = (name: string, bad: boolean) => {
+      const el = form.querySelector(`[data-field="${name}"]`) ?? form.querySelector(`[name="${name}"]`);
+      (el?.closest("label.field") ?? el)?.classList.toggle("is-bad", bad);
+    };
+    const clearMarks = () => form.querySelectorAll(".is-bad").forEach((el) => el.classList.remove("is-bad"));
+    const showError = (msg: string) => { errorBox.textContent = msg; errorBox.hidden = false; };
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearMarks();
+      errorBox.hidden = true;
+
+      // Browser checks first (type=email, required, pattern); the server checks again
+      if (!form.checkValidity()) {
+        form.querySelectorAll<HTMLInputElement>(":invalid").forEach((el) => markField(el.name, true));
+        showError(errors.invalid);
+        form.reportValidity();
+        return;
+      }
+
+      const data = new FormData(form);
+      const body = {
+        companyName: data.get("companyName"),
+        contactName: data.get("contactName"),
+        email: data.get("email"),
+        phone: data.get("phone") || "",
+        plan: data.get("plan"),
+        source: data.get("source"),
+        sourceOther: data.get("sourceOther") || undefined,
+        privacyAccepted: data.get("privacyAccepted") === "on",
+        website: data.get("website") || "",
+        lang: form.dataset.lang,
+      };
+
+      btn.disabled = true;
+      btn.textContent = form.dataset.sending!;
+      try {
+        const res = await fetch(form.dataset.api!, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok) {
+          // Account created but the welcome e-mail failed: Pieter is notified and gets in touch
+          if (json.emailSent === false) document.getElementById("signup-success-text")!.textContent = success.dataset.noMail!;
+          // Tell Google Ads a trial was created (only after the app accepted it; Consent Mode decides about cookies)
+          (window as any).gtag?.("event", "sign_up", { method: "trial", plan: body.plan });
+          // The form stays, with its button off so it can't be sent twice
+          btn.textContent = form.dataset.sent!;
+          document.dispatchEvent(new CustomEvent("signup:done"));
+          // on a phone the card with the form makes way for the ticket, which would take the popup with it
+          document.body.append(success);
+          setTimeout(() => success.showModal(), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 900);
+          return;
+        }
+        if (json.fields) Object.keys(json.fields).forEach((f) => markField(f, true));
+        showError(errors[json.error] ?? errors.generic);
+      } catch {
+        showError(errors.generic);
+      }
+      btn.disabled = false;
+      btn.textContent = btnText;
+    });
+
+    // the ticket: reads the form, never sends anything
+    const root = document.querySelector<HTMLElement>("[data-tk]");
+    if (root) {
+      const q = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+      const company = q("[data-company]"), who = q("[data-who]"), plan = q("[data-plan]"), kick = q("[data-kick]"), head = q(".t-head");
+      q("[data-date]").textContent = `${root.dataset.from} ${new Date().toLocaleDateString(root.dataset.locale, { day: "numeric", month: "long" })}`;
+      const val = (id: string) => ((document.getElementById(id) as HTMLInputElement | null)?.value ?? "").trim();
+      const set = (el: HTMLElement, text: string, empty: string) => { el.textContent = text || empty; el.classList.toggle("empty", !text); };
+      let finished = false;
+      const update = () => {
+        const c = val("companyName"), nm = val("contactName");
+        const radio = form.querySelector<HTMLInputElement>('input[name="plan"]:checked');
+        set(company, c.length > 26 ? c.slice(0, 25) + "…" : c, root.dataset.place!);
+        set(who, nm && `${root.dataset.who} ${nm}`, root.dataset.whoEmpty!);
+        if (radio) plan.textContent = radio.closest("label")!.querySelector("b")!.textContent;
+        kick.textContent = finished ? root.dataset.done! : root.dataset.reserved!;
+        head.classList.toggle("yes", !finished);
+        head.classList.toggle("calm", finished);
+      };
+      form.addEventListener("input", update);
+      form.addEventListener("change", update);
+      // a successful sign-up: the reservation is confirmed
+      document.addEventListener("signup:done", () => {
+        finished = true;
+        update();
+        root.classList.add("is-done");
+        if (matchMedia("(max-width: 1023px)").matches) {
+          // on a phone the ticket takes the place of the form
+          document.querySelector("[data-tk-wrap]")!.setAttribute("data-show", "");
+          document.querySelector("[data-signup-card]")!.setAttribute("hidden", "");
+          root.scrollIntoView({ block: "center" });
+        }
+      });
+      update();
+    }
+  }
+</script>

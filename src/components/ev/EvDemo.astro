@@ -1,0 +1,61 @@
+---
+// One demo page in the app's look: the title, a line of context, the clip in a screen (or phones), three steps, and the other demos.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import DemoVideo from "../DemoVideo.astro";
+import { demos, demoHref, type Demo } from "../../data/demos";
+import { demoStill as still } from "../../lib/demo-stills";
+
+interface Props {
+  demo: Demo;
+  lang: "nl" | "en";
+}
+const { demo, lang } = Astro.props;
+const t = (a: string, b: string) => (lang === "nl" ? a : b);
+const overview = lang === "nl" ? "/hoe-het-werkt" : "/en/how-it-works";
+
+const imgs = import.meta.glob<{ default: ImageMetadata }>("../../assets/evening/*.webp", { eager: true });
+const pic = (n: string) => imgs[`../../assets/evening/${n}.webp`].default;
+const at = demos.indexOf(demo);
+const others = [1, 2, 3].map((k) => demos[(at + k) % demos.length]);
+const phone = (d: Demo) => d.device === "phone";
+---
+
+<section class="wrap" style="padding-top:34px">
+  <a class="crumb rv" href={overview}>{t("Hoe het werkt", "How it works")}</a>
+  <div class="head" style="margin-top:14px;align-items:end">
+    <h1 class="h1 rv" style="font-size:clamp(40px,5.4vw,78px)">{demo.title[lang].replace(/\.$/, "")}<span class="stop">.</span></h1>
+    <p class="lead rv" style="--d:90ms">{demo.lede[lang]}</p>
+  </div>
+
+  <div style="margin-top:44px" class="rv">
+    {demo.device === "desktop" ? (
+      <DemoVideo name={demo.clips[0].name} lang={lang} label={demo.menuLabel[lang]} url={demo.url?.[lang]} />
+    ) : (
+      <div class:list={["demo-phones", demo.clips.length === 4 && "four"]}>
+        {demo.clips.map((clip) => (
+          <div style="display:grid;gap:14px;justify-items:center">
+            <DemoVideo name={clip.name} lang={lang} label={clip.caption?.[lang] ?? demo.menuLabel[lang]} device="phone" />
+            {clip.caption && <p class="h4">{clip.caption[lang]}</p>}
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+
+  <ol class="demo-steps" data-stagger>
+    {demo.steps.map((s) => <li class="card pad">{s[lang]}</li>)}
+  </ol>
+</section>
+
+<section class="wrap sect">
+  <h2 class="h2 rv">{t("Bekijk ook", "Also watch")}</h2>
+  <div class="demo-more" data-stagger>
+    {others.map((d) => (
+      <a href={demoHref(d, lang)}>
+        <span class:list={["screen", phone(d) && "demo-phone-still"]}><Image src={pic(still[d.slug.nl])} alt="" widths={[600, 1000]} sizes="(min-width: 861px) 400px, 94vw" /></span>
+        <span class="h4">{d.menuLabel[lang]}</span>
+      </a>
+    ))}
+  </div>
+</section>

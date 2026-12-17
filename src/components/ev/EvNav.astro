@@ -1,0 +1,73 @@
+---
+// The top of every page in the app's look: logo, four links, language, "Start gratis" and a menu sheet on a phone.
+import EvLogo from "./EvLogo.astro";
+import { isEnglishPath, normalisePath, translatedPath } from "../../data/routes";
+
+interface Props {
+  currentPath?: string;
+}
+const { currentPath = "/" } = Astro.props;
+const nl = !isEnglishPath(currentPath);
+const path = normalisePath(currentPath);
+const other = translatedPath(path) ?? (nl ? "/en/" : "/");
+
+const links = nl
+  ? [["Home", "/"], ["Hoe het werkt", "/hoe-het-werkt"], ["Prijzen", "/prijzen"], ["Handleiding", "/handleiding"], ["Contact", "/contact"]]
+  : [["Home", "/en/"], ["How it works", "/en/how-it-works"], ["Pricing", "/en/pricing"], ["Manual", "/en/manual"], ["Contact", "/en/contact"]];
+const signup = nl ? "/aanmelden" : "/en/sign-up";
+const cta = nl ? "Start gratis" : "Start free";
+const home = nl ? "/" : "/en/";
+// Home only matches the home page itself (every /en page starts with /en)
+const here = (href: string) => (href === "/" || href === "/en/" ? path === "/" || path === "/en" : path === href || path.startsWith(href + "/"));
+---
+
+<header class="top wrap">
+  <a class="brand" href={home} aria-label={nl ? "Gedekt, naar de homepage" : "Gedekt, to the homepage"}>
+    <EvLogo /><span>Gedekt<span class="stop">.</span></span>
+  </a>
+  <nav aria-label={nl ? "Hoofdmenu" : "Main menu"}>
+    {links.map(([label, href]) => <a href={href} aria-current={here(href) ? "page" : undefined}>{label}</a>)}
+  </nav>
+  <span class="lang">
+    {nl ? <b>NL</b> : <a href={other} hreflang="nl" aria-label="Nederlands">NL</a>}
+    {nl ? <a href={other} hreflang="en" aria-label="English">EN</a> : <b>EN</b>}
+  </span>
+  <a class="btn" href={signup}>{cta}</a>
+  <button type="button" class="burger" aria-label={nl ? "Menu openen" : "Open menu"} aria-expanded="false" aria-controls="sheet-menu" data-menu-open>
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg>
+  </button>
+</header>
+
+<div class="sheet-menu" id="sheet-menu" role="dialog" aria-modal="true" aria-label={nl ? "Menu" : "Menu"}>
+  <div class="sm-top">
+    <a class="brand" href={home}><EvLogo /><span>Gedekt<span class="stop">.</span></span></a>
+    <button type="button" class="burger" style="display:grid" aria-label={nl ? "Menu sluiten" : "Close menu"} data-menu-close>
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </div>
+  <nav aria-label={nl ? "Hoofdmenu" : "Main menu"}>
+    {links.map(([label, href]) => <a href={href}>{label}</a>)}
+  </nav>
+  <span class="lang">
+    {nl ? <b>NL</b> : <a href={other} hreflang="nl">NL</a>}
+    {nl ? <a href={other} hreflang="en">EN</a> : <b>EN</b>}
+  </span>
+  <a class="btn" href={signup}>{cta}</a>
+</div>
+
+<script>
+  const sheet = document.getElementById("sheet-menu")!;
+  const opener = document.querySelector<HTMLElement>("[data-menu-open]")!;
+  const set = (open: boolean) => {
+    sheet.toggleAttribute("data-open", open);
+    opener.setAttribute("aria-expanded", String(open));
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    if (open) sheet.querySelector<HTMLElement>("[data-menu-close]")!.focus();
+    else opener.focus();
+  };
+  opener.addEventListener("click", () => set(true));
+  sheet.querySelector("[data-menu-close]")!.addEventListener("click", () => set(false));
+  sheet.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => set(false)));
+  addEventListener("keydown", (e) => e.key === "Escape" && sheet.hasAttribute("data-open") && set(false));
+  matchMedia("(min-width: 861px)").addEventListener("change", (m) => m.matches && sheet.hasAttribute("data-open") && set(false));
+</script>

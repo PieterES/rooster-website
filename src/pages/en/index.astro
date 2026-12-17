@@ -1,28 +1,21 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import HomeHero from "../../components/HomeHero.astro";
-import HeroEdge from "../../components/HeroEdge.astro";
-import FeatureRing from "../../components/FeatureRing.astro";
-import ChaosToOrder from "../../components/ChaosToOrder.astro";
-import StatsCounter from "../../components/StatsCounter.astro";
-import RevealScript from "../../components/RevealScript.astro";
+import EvHero from "../../components/ev/EvHero.astro";
+import EvWheel from "../../components/ev/EvWheel.astro";
+import EvWish from "../../components/ev/EvWish.astro";
 import { softwareApplication } from "../../data/seo";
 ---
 
 <BaseLayout
+  look="evening"
+  sky="high"
+  closing
   title="Staff scheduling app for hospitality – automatic rotas | Gedekt"
   fullTitle
   description="Start with a complete scheduling app and shape it the way you want: describe in the app which feature, page or look you want, and shortly after it's in. First month free, then from €2 per employee per month."
   jsonLd={[softwareApplication("en")]}
 >
-
-  <HomeHero lang="en" />
-  <StatsCounter lang="en" />
-  <HeroEdge />
-  <FeatureRing lang="en" />
-  <ChaosToOrder lang="en" />
-
-
-  <RevealScript />
-
+  <EvHero lang="en" />
+  <EvWheel lang="en" />
+  <EvWish lang="en" />
 </BaseLayout>

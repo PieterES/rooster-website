@@ -1,0 +1,120 @@
+---
+// Product tour in the app's look: the phone screens for your team, then the admin screens one by one. Every "film" opens
+// the demo page with the real clip. Text per screen: only features that exist in the app.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { demos, demoHref } from "../../data/demos";
+
+interface Props {
+  lang?: "nl" | "en";
+}
+const { lang = "nl" } = Astro.props;
+const nl = lang === "nl";
+const t = (a: string, b: string) => (nl ? a : b);
+const signup = nl ? "/aanmelden" : "/en/sign-up";
+
+const imgs = import.meta.glob<{ default: ImageMetadata }>("../../assets/evening/*.webp", { eager: true });
+const pic = (n: string) => imgs[`../../assets/evening/${n}.webp`].default;
+const dh = (slug: string) => demoHref(demos.find((d) => d.slug.nl === slug)!, lang);
+
+const phones: [string, string, string, string][] = [
+  ["e-rooster", t("Rooster", "Schedule"), t("Aankomende diensten, wie er nog meer werkt en open diensten om te claimen.", "Upcoming shifts, who else is working and open shifts to claim."), "medewerkers-app"],
+  ["e-beschikbaar", t("Beschikbaarheid", "Availability"), t("Per dag aanvinken welke diensten je kunt, of liever werkt.", "Tick per day which shifts you can do, or prefer."), "medewerkers-app"],
+  ["e-ruilen", t("Ruilen en claimen", "Swaps and claims"), t("Een dienst ruilen met een collega of een open dienst oppakken.", "Swap a shift with a colleague or pick up an open shift."), "claims-en-ruilverzoeken"],
+  ["e-klokken", t("Klokken", "Clocking"), t("Inklokken en uitklokken met pauze en maaltijd, op de eigen telefoon.", "Clock in and out with break and meals, on your own phone."), "medewerkers-app"],
+];
+const tours: { n: string; slug: string; title: string; text: string; list: string[]; flip?: boolean }[] = [
+  {
+    n: "a-vandaag", slug: "vandaag", title: t("Alles in één oogopslag", "Everything at a glance"),
+    text: t("Zie hoeveel acties er openstaan, wie er vandaag werkt en hoe de bezetting er per dag uitziet.", "See how many actions are open, who is working today and what the cover looks like per day."),
+    list: nl ? ["Openstaande claims, ruilverzoeken en correcties", "Wie is ingeklokt, per afdeling", "De week en de maand, met wat nog open staat"] : ["Open claims, swap requests and corrections", "Who has clocked in, per department", "The week and the month, with what is still open"],
+  },
+  {
+    n: "a-verzoeken", slug: "claims-en-ruilverzoeken", flip: true, title: t("Aanvragen zonder appen", "Requests without the messaging"),
+    text: t("Medewerkers claimen open diensten of ruilen onderling. Jij ziet beide kanten, krijgt een waarschuwing als een functie niet past, en keurt goed of af.", "Employees claim open shifts or swap among themselves. You see both sides, get a warning when a function doesn't fit, and approve or decline."),
+    list: nl ? ["Claims, ruilen, verlof, ziek en uren in één lijst", "De dag en de week van die persoon erbij"] : ["Claims, swaps, leave, sick and hours in one list", "That person's day and week alongside"],
+  },
+  {
+    n: "a-team", slug: "medewerkers", title: t("Je hele team, één overzicht", "Your whole team, one overview"),
+    text: t("Per afdeling zie je ieders functie, contracturen en de uren van deze week. Klik op iemand voor contactgegevens en de diensten van deze week.", "Per department you see everyone's function, contract hours and this week's hours. Click someone for contact details and this week's shifts."),
+    list: nl ? ["Koppel medewerkers aan meerdere afdelingen", "Een nieuwe medewerker toevoegen in een halve minuut"] : ["Link employees to several departments", "Add a new employee in half a minute"],
+  },
+];
+const play = '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"></path></svg>';
+const check = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>';
+---
+
+<section class="wrap" style="padding-top:34px">
+  <div class="head">
+    <h1 class="h1 rv" style="font-size:clamp(56px,8vw,116px)">{t("Zie het zelf", "See it yourself")}<span class="stop">.</span></h1>
+    <div class="rv" style="--d:100ms">
+      <p class="lead" style="margin-bottom:20px">{t("Van de app voor je team tot het dashboard voor jou: zo ziet Gedekt er in de praktijk uit.", "From the app for your team to the dashboard for you: this is what Gedekt looks like in practice.")}</p>
+      <div class="row onsky"><a class="chip" href="#team">{t("Voor je team", "For your team")}</a><a class="chip" href="#jou">{t("Voor jou", "For you")}</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="team" style="padding-top:56px">
+  <div class="phones" data-stagger>
+    {phones.map(([n, title, text, slug]) => (
+      <div style="display:grid;justify-items:center;align-content:start">
+        <a class="film film-sm" href={dh(slug)} aria-label={`${t("Speel af", "Play")}: ${title}`}>
+          <span class="phone"><Image src={pic(n)} alt={title} widths={[280, 560]} sizes="(min-width: 861px) 280px, 44vw" /></span>
+          <span class="play" aria-hidden="true" set:html={play} />
+        </a>
+        <div style="max-width:280px;margin-top:22px;text-align:left;width:100%"><h2 class="h4">{title}</h2><p class="small soft" style="margin-top:5px">{text}</p></div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<section class="wrap sect" id="jou">
+  <div class="head"><h2 class="h2 rv">{nl ? <>Een volledig rooster.<br />In een paar klikken.</> : <>A complete schedule.<br />In a few clicks.</>}</h2><p class="rv" style="--d:90ms">{t("Pas je vaste toewijzingen toe, laat de roostermotor de rest invullen op basis van beschikbaarheid en contracturen, en publiceer met één klik. Je team krijgt direct een melding.", "Apply your fixed assignments, let the scheduling engine fill the rest based on availability and contract hours, and publish with one click. Your team gets a notification straight away.")}</p></div>
+  <a class="film rv" style="margin-top:38px;--d:120ms" href={dh("rooster-maken")} aria-label={t("Speel af: het weekrooster", "Play: the week schedule")}>
+    <span class="screen"><Image src={pic("a-rooster")} alt={t("Het weekrooster", "The week schedule")} widths={[900, 1440]} sizes="(min-width: 1440px) 1240px, 94vw" /></span>
+    <span class="play" aria-hidden="true" set:html={play} />
+  </a>
+</section>
+
+{tours.map((x) => (
+  <section class="wrap sect tour">
+    <div class="rv" style={`min-width:0;grid-column:var(--two);${x.flip ? "order:var(--flip)" : ""}`}>
+      <a class="film film-sm" href={dh(x.slug)} aria-label={`${t("Speel af", "Play")}: ${x.title}`}>
+        <span class="screen"><Image src={pic(x.n)} alt={x.title} widths={[700, 1100]} sizes="(min-width: 861px) 700px, 94vw" /></span>
+        <span class="play" aria-hidden="true" set:html={play} />
+      </a>
+    </div>
+    <div class="rv" style="--d:100ms">
+      <h2 class="h3" style="font-size:clamp(28px,2.6vw,38px)">{x.title}</h2>
+      <p class="soft" style="margin:14px 0 18px">{x.text}</p>
+      <ul class="ticks">{x.list.map((l) => <li><Fragment set:html={check} /><span>{l}</span></li>)}</ul>
+    </div>
+  </section>
+))}
+
+<section class="wrap sect">
+  <h2 class="h2 rv">{t("Uren die kloppen. Altijd.", "Hours that add up. Always.")}</h2>
+  <div class="two" style="margin-top:34px" data-stagger>
+    <figure class="card" style="overflow:hidden">
+      <span class="screen" style="border-radius:0;box-shadow:none;aspect-ratio:1.5"><Image src={pic("a-uren")} alt={t("De uren van een dag", "The hours of a day")} widths={[900, 1400]} sizes="(min-width: 861px) 640px, 94vw" style="width:152%;max-width:none;margin:0 0 0 -11%" /></span>
+      <figcaption class="pad"><h3 class="h3">{t("Gepland naast geklokt", "Planned next to clocked")}</h3><p class="soft" style="margin-top:8px">{t("Medewerkers vragen een correctie aan als ze vergeten in of uit te klokken. Jij ziet wat de klok zegt en wat zij zeggen, en keurt goed of af.", "Employees ask for a correction when they forget to clock in or out. You see what the clock says and what they say, and approve or decline.")}</p></figcaption>
+    </figure>
+    <figure class="card" style="overflow:hidden">
+      <span class="screen" style="border-radius:0;box-shadow:none;aspect-ratio:1.5"><Image src={pic("a-rapporten")} alt={t("Het maandrapport", "The monthly report")} widths={[900, 1400]} sizes="(min-width: 861px) 640px, 94vw" style="width:152%;max-width:none;margin:0 0 0 -11%" /></span>
+      <figcaption class="pad"><h3 class="h3">{t("Inzicht in je loonkosten", "Insight into your labour cost")}</h3><p class="soft" style="margin-top:8px">{t("Arbeidskosten, netto uren en no-shows per medewerker, per maand of over een eigen periode. Exporteer ze voor je administratie.", "Labour cost, net hours and no-shows per employee, per month or over a period of your own. Export them for your administration.")}</p></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap sect">
+  <div class="green ask rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:34px 60px;align-items:center">
+    <div>
+      <h2 class="h2">{t("Beschrijf wat je wilt. Even later staat het in je app", "Describe what you want. Shortly after, it's in your app")}<span class="stop">.</span></h2>
+      <p style="margin:16px 0 22px;color:var(--ink2)">{t("Mis je iets? Je typt in de app wat je nodig hebt. Het wordt voor jullie zaak gebouwd en je krijgt een melding als het klaar is.", "Missing something? You type in the app what you need. It's built for your venue and you get a notification when it's ready.")}</p>
+      <a class="btn" href={dh("eigen-functie-aanvragen")}>{t("Bekijk hoe dat gaat", "See how that works")}</a>
+    </div>
+    <ul class="ticks" style="font-size:21px;gap:16px">
+      {(nl ? ["Een eigen pagina of overzicht", "Een extra vraag bij het uitklokken", "Jullie eigen kleuren en logo"] : ["A page or overview of your own", "An extra question when clocking out", "Your own colours and logo"]).map((l) => <li><Fragment set:html={check} /><span>{l}</span></li>)}
+    </ul>
+  </div>
+</section>

@@ -2,74 +2,22 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout noWhatsapp title="Pagina niet gevonden" description="Deze pagina bestaat niet (meer)." lang="nl" noindex>
-  <section class="bg-[var(--color-cream)] pt-40 pb-32 px-6 lg:px-8">
-    <div class="max-w-xl mx-auto text-center">
-      <p class="text-sm font-semibold uppercase tracking-widest text-[var(--color-amber)] mb-4">404</p>
-      <h1 class="font-display font-bold text-4xl md:text-5xl text-[var(--color-charcoal)] leading-tight mb-4">
-        Deze dienst is niet gevuld.
-      </h1>
-      <p class="text-lg text-[var(--color-stone)] leading-relaxed mb-2">
-        De pagina die je zoekt bestaat niet (meer).
-      </p>
-      <p class="text-[var(--color-stone)] mb-10">This page doesn't exist (anymore).</p>
-      <button type="button" class="plate" data-plate aria-label="Til de stolp op">
-        <svg viewBox="0 0 220 150" width="220" height="150" aria-hidden="true">
-          <!-- fork and knife -->
-          <g class="cutlery" stroke="#9ca3af" stroke-width="3" stroke-linecap="round" fill="none">
-            <path d="M22 40v34M30 40v34M38 40v34M22 74q8 8 16 0M30 74v52" />
-            <path d="M192 40q12 18 0 44h-4V40zM190 84v42" />
-          </g>
-          <ellipse cx="110" cy="112" rx="62" ry="16" fill="#e5e7eb" />
-          <ellipse cx="110" cy="108" rx="62" ry="16" fill="#fff" stroke="#d1d5db" stroke-width="2" />
-          <ellipse cx="110" cy="108" rx="42" ry="9" fill="none" stroke="#e5e7eb" stroke-width="2" />
-          <!-- the cloche -->
-          <g class="cloche" data-cloche>
-            <path d="M52 106a58 58 0 0 1 116 0z" fill="#22342B" />
-            <path d="M62 100a48 48 0 0 1 28-34" stroke="#F1F3E6" stroke-opacity=".35" stroke-width="4" stroke-linecap="round" fill="none" />
-            <circle cx="110" cy="46" r="7" fill="#A9AE63" />
-          </g>
-        </svg>
-      </button>
-      <p class="plate-say" data-say aria-live="polite">Til de stolp op&hellip;</p>
-
-      <div class="flex flex-wrap justify-center gap-3">
-        <a href="/" class="bg-[var(--color-forest)] text-white text-sm font-semibold px-6 py-3 rounded-lg hover:bg-[var(--color-forest-light)] transition-colors">
-          Naar de homepage
-        </a>
-        <a href="/handleiding?view=guides" class="border border-[var(--color-forest)] text-[var(--color-forest)] text-sm font-semibold px-6 py-3 rounded-lg hover:bg-[var(--color-forest)] hover:text-white transition-colors">
-          Bekijk de gidsen
-        </a>
-        <a href="/en/" class="text-sm font-medium px-6 py-3 text-[var(--color-stone)] hover:text-[var(--color-forest)] transition-colors">
-          English site →
-        </a>
+<BaseLayout look="evening" noWhatsapp title="Pagina niet gevonden" description="Deze pagina bestaat niet (meer)." lang="nl" noindex>
+  <section class="wrap nf" style="padding-top:60px">
+    <div>
+      <h1 class="h1 rv">Deze dienst is niet gevuld<span class="stop">.</span></h1>
+      <p class="lead rv" style="margin:18px 0 6px;--d:90ms">De pagina die je zoekt bestaat niet (meer).</p>
+      <p class="soft rv" style="margin-bottom:28px;--d:120ms">This page doesn't exist (anymore).</p>
+      <div class="row stack-sm rv" style="--d:170ms">
+        <a class="btn go" href="/">Naar de homepage<i aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></i></a>
+        <a class="btn glass" href="/handleiding?view=guides">Bekijk de gidsen</a>
+        <a class="btn glass" href="/en/">English site</a>
       </div>
     </div>
+    <section class="ticket rv" style="max-width:440px;width:100%;justify-self:center;--d:200ms" aria-label="Open dienst">
+      <div class="t-head"><span>Open dienst</span><span style="font-weight:550">Pagina</span></div>
+      <div class="t-top"><div class="t-times num" style="font-size:92px;justify-content:center;letter-spacing:-.06em">404</div><p class="t-sub"><b>Niet gevonden</b><span>elke functie</span></p></div>
+      <div class="t-rest"><p style="display:flex;align-items:center;gap:12px;font-weight:600;color:var(--amber)"><span class="av open" aria-hidden="true">+</span>Nog niemand</p></div>
+    </section>
   </section>
 </BaseLayout>
-
-<style>
-  .plate { display: block; margin: 0 auto 0.5rem; cursor: pointer; }
-  .plate .cloche { transform-origin: 168px 106px; transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1); }
-  .plate.is-up .cloche { transform: translate(-6px, -34px) rotate(-18deg); }
-  .plate:hover .cloche { transform: translateY(-4px); }
-  .plate.is-up:hover .cloche { transform: translate(-6px, -34px) rotate(-18deg); }
-  .plate .cutlery { transition: transform 0.4s; transform-origin: 110px 110px; }
-  .plate:hover .cutlery { transform: scale(1.04); }
-  .plate-say { min-height: 1.6rem; margin-bottom: 1.8rem; font-weight: 600; color: var(--color-forest); }
-  @media (prefers-reduced-motion: reduce) { .plate .cloche, .plate .cutlery { transition: none; } }
-</style>
-
-<script>
-  const plate = document.querySelector<HTMLElement>("[data-plate]");
-  const say = document.querySelector<HTMLElement>("[data-say]");
-  if (plate && say) {
-    const lines = ["Ting! Er ligt niets onder.", "Nog steeds niets. Echt waar.", "De keuken is dicht, maar de homepage is open.", "Genoeg gekeken? Naar de homepage dan maar."];
-    let n = 0;
-    plate.addEventListener("click", () => {
-      const up = plate.classList.toggle("is-up");
-      plate.setAttribute("aria-label", up ? "Leg de stolp terug" : "Til de stolp op");
-      say.textContent = up ? lines[Math.min(n++, lines.length - 1)] : "Stolp er weer op.";
-    });
-  }
-</script>

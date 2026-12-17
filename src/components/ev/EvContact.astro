@@ -1,0 +1,140 @@
+---
+// Contact (and the story, #verhaal) in the app's look: a short form beside the ways to reach us, then why Gedekt exists.
+// The form goes through sendContact (to the app, with Web3Forms behind it), as before.
+import { contact } from "../../data/contact";
+import { whatsappPath } from "../../data/whatsapp-icon";
+
+interface Props {
+  lang?: "nl" | "en";
+}
+const { lang = "nl" } = Astro.props;
+const nl = lang === "nl";
+const t = (a: string, b: string) => (nl ? a : b);
+const privacy = nl ? "/privacy" : "/en/privacy";
+const wa = `https://wa.me/${contact.phone.replace(/\D/g, "")}?text=${encodeURIComponent(t("Hoi! Ik heb een vraag over Gedekt.", "Hi! I have a question about Gedekt."))}`;
+const subject = t("Nieuw contactbericht via Gedekt", "New contact message via Gedekt");
+
+const story = nl
+  ? [
+      "Met een passie voor horeca en frustratie voor dure en generieke planningstools hebben wij Gedekt opgericht. Met een achtergrond in AI en jarenlange ervaring als floormanager.",
+      "We weten ook hoe je software en een team bouwt die niet instort onder druk. Gedekt is waar die twee samenkomen.",
+      "Goede software hoeft niet duur te zijn. Een rooster maken kost een manager uren per week, tijd die niet naar je personeel en je gasten gaat. Gedekt neemt die klus uit handen, voor een eerlijke prijs per medewerker.",
+      "En omdat elke zaak anders is, vraag je zelf om een functie, pagina of look die je mist: beschrijf wat je wilt en wij bouwen het voor je.",
+    ]
+  : [
+      "We founded Gedekt out of a passion for hospitality and frustration with expensive, generic scheduling tools. With a background in AI and years of experience as a floor manager.",
+      "We also know how to build software, and a team, that doesn't fall apart under pressure. Gedekt is where those two come together.",
+      "Good software doesn't have to be expensive. Making a schedule costs a manager hours every week, time that doesn't go to your staff or your guests. Gedekt takes that job off your hands, for a fair price per employee.",
+      "And because every venue is different, you ask for the feature, page or look you're missing yourself: describe what you want and we build it for you.",
+    ];
+const lead = t(
+  "Wij weten hoe een rooster van 40+ personeel, 3 afdelingen en meerdere locaties eruitziet op een vrijdagavond om 19.00 uur, als twee mensen zich ziek melden.",
+  "We know what a roster of 40+ staff, 3 departments and multiple locations looks like on a Friday evening at 7 pm, when two people call in sick.",
+);
+const sick = t("Vrijdag 19:00, ziek gemeld", "Friday 7 pm, called in sick");
+const tickets = [
+  { dept: "Bar", from: "21:30", to: "01:00", len: t("3,5 uur", "3.5 hours"), shift: t("Sluit", "Close"), role: "Bartender" },
+  { dept: t("Keuken", "Kitchen"), from: "17:00", to: "23:00", len: t("6 uur", "6 hours"), shift: t("Diner", "Dinner"), role: t("Kok", "Cook") },
+];
+---
+
+<section class="wrap" style="padding-top:34px">
+  <h1 class="h1 rv" style="max-width:15em;font-size:clamp(40px,5.6vw,80px)">
+    {nl ? "Omdat bedrijven planningtools verdienen die echt bij ze passen" : "Because businesses deserve scheduling tools that truly fit them"}<span class="stop">.</span>
+  </h1>
+  <p class="lead rv" style="margin-top:20px;--d:90ms">{t("Je spreekt met degenen die het gebouwd hebben.", "You'll talk to the people who built it.")}</p>
+
+  <div class="ct-grid" id="bericht">
+    <div class="card pad rv" style="--d:140ms">
+      <h2 class="h3">{t("Stuur een bericht", "Send a message")}</h2>
+      <form id="contact-form" style="margin-top:18px" novalidate>
+        <input type="hidden" name="access_key" value="959378dc-1635-4f42-9948-927920b5d150" />
+        <input type="hidden" name="subject" value={subject} />
+        <div class="form">
+          <label class="field"><span>{t("Je naam", "Your name")}</span><input type="text" id="name" name="name" required autocomplete="name" placeholder={t("Voor- en achternaam", "First and last name")} /></label>
+          <label class="field"><span>{t("E-mail", "E-mail")}</span><input type="email" id="email" name="email" required autocomplete="email" placeholder={t("jij@jouwzaak.nl", "you@yourvenue.com")} /></label>
+          <label class="field all"><span>{t("Je bericht", "Your message")}</span><textarea id="message" name="message" rows="5" required placeholder={t("Vertel over je locatie en wat je nodig hebt", "Tell us about your venue and what you need")}></textarea></label>
+          <div class="row all">
+            <button id="submit-btn" type="submit" class="btn" data-send={t("Versturen", "Send")} data-sending={t("Verzenden…", "Sending…")}>{t("Versturen", "Send")}</button>
+            <span class="small soft">{t("Reactie binnen 1 werkdag. Nederlands en Engels zijn beide prima.", "Reply within 1 business day. Dutch and English are both fine.")}</span>
+          </div>
+          <p class="all small soft">{t("We gebruiken je gegevens alleen om je bericht te beantwoorden. Lees meer in onze", "We only use your details to reply to your message. See our")} <a class="link" href={privacy}>{t("privacyverklaring", "privacy statement")}</a>.</p>
+          <p id="form-error" class="all small form-error" role="alert" hidden>{t("Er is iets misgegaan. Probeer het opnieuw, stuur een WhatsApp of mail naar", "Something went wrong. Try again, send a WhatsApp or e-mail")} <a class="link" href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+        </div>
+      </form>
+      <div id="form-success" hidden style="padding:34px 0 10px">
+        <h3 class="h3">{t("Bedankt!", "Thank you!")}</h3>
+        <p class="soft" style="margin-top:8px">{t("We nemen zo snel mogelijk contact met je op.", "We'll get back to you as soon as possible.")}</p>
+        <p class="soft small" style="margin-top:6px" data-confirmed hidden>{t("We hebben je een bevestiging gemaild.", "We've e-mailed you a confirmation.")}</p>
+      </div>
+    </div>
+
+    <aside class="card pad rows rv" style="--d:220ms">
+      <a class="item" href={wa} target="_blank" rel="noopener">
+        <span class="ct-ic dark"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={whatsappPath}></path></svg></span>
+        <span><b>WhatsApp</b><small>{t("Sneller dan mail. Stuur gerust een bericht.", "Faster than e-mail. Feel free to send a message.")}</small></span>
+      </a>
+      <a class="item" href={`mailto:${contact.email}`}>
+        <span class="ct-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="M4 7.5l8 6 8-6"></path></svg></span>
+        <span><b>{t("E-mail", "E-mail")}</b><small>{contact.email}</small></span>
+      </a>
+      <a class="item" href={`tel:${contact.phone}`}>
+        <span class="ct-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.3"></circle></svg></span>
+        <span><b>{t("Adres", "Address")}</b><small>{contact.street}, {contact.postalCode} {contact.city}<br />{contact.phoneDisplay}</small></span>
+      </a>
+    </aside>
+  </div>
+</section>
+
+<section class="wrap sect" id="verhaal">
+  <div class="head">
+    <h2 class="h2 rv">{nl ? <>Gebouwd met kennis<br />van beide kanten</> : <>Built with knowledge<br />of both sides</>}</h2>
+    <div class="byline rv" style="--d:90ms"><span class="av on">PE</span><span><b>Pieter El Sharouni</b><span class="soft">{t("Oprichter van Gedekt", "Founder of Gedekt")}</span></span></div>
+  </div>
+  <div class="story">
+    <div class="story-tickets" data-stagger>
+      {tickets.map((x) => (
+        <section class="ticket">
+          <div class="t-head"><span>{sick}</span><span>{x.dept}</span></div>
+          <div class="t-top"><div class="t-times num"><span>{x.from}</span><span class="t-way"><b>{x.len}</b></span><span>{x.to}</span></div><p class="t-sub"><b>{x.shift}</b><span>{x.role}</span></p></div>
+          <div class="t-rest"><p class="give"><span class="av open" aria-hidden="true">+</span><span><b style="color:var(--amber)">{t("Nog niemand", "Nobody yet")}</b></span></p></div>
+        </section>
+      ))}
+    </div>
+    <div class="story-text" data-stagger>
+      <p class="story-lead">{lead}</p>
+      {story.map((p) => <p>{p}</p>)}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { sendContact } from "../../scripts/send-contact";
+  import { localiseValidity } from "../../scripts/validity";
+  const lang = document.documentElement.lang === "en" ? "en" : "nl";
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  const btn = document.getElementById("submit-btn") as HTMLButtonElement | null;
+  if (form) localiseValidity(form, lang);
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const success = document.getElementById("form-success")!;
+    const error = document.getElementById("form-error")!;
+    form.querySelectorAll(".is-bad").forEach((el) => el.classList.remove("is-bad"));
+    if (!form.checkValidity()) {
+      form.querySelectorAll<HTMLInputElement>(":invalid").forEach((el) => el.closest("label.field")?.classList.add("is-bad"));
+      form.reportValidity();
+      return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = btn.dataset.sending!; }
+    error.hidden = true;
+    try {
+      const { confirmed } = await sendContact(new FormData(form), lang);
+      if (confirmed) success.querySelector<HTMLElement>("[data-confirmed]")!.hidden = false;
+      form.hidden = true;
+      success.hidden = false;
+    } catch {
+      error.hidden = false;
+      if (btn) { btn.disabled = false; btn.textContent = btn.dataset.send!; }
+    }
+  });
+</script>

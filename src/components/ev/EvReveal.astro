@@ -1,0 +1,32 @@
+---
+// Content rises a few pixels as it comes into view, once, in the app's curve (.rv in evening.css).
+// Children of [data-stagger] follow each other. Without script, or with reduced motion, everything is just there.
+---
+
+<script>
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const all = [...document.querySelectorAll<HTMLElement>(".rv, [data-rv-in]")];
+  document.querySelectorAll<HTMLElement>("[data-stagger]").forEach((g) => {
+    [...g.children].forEach((c, i) => {
+      const el = c as HTMLElement;
+      el.classList.add("rv");
+      if (!el.style.getPropertyValue("--d")) el.style.setProperty("--d", `${Math.min(i, 8) * 80}ms`);
+      all.push(el);
+    });
+  });
+  const targets = [...new Set(all)];
+  if (reduce || !("IntersectionObserver" in window)) {
+    targets.forEach((el) => el.classList.add("in"));
+  } else {
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }),
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+    );
+    targets.forEach((el) => io.observe(el));
+  }
+</script>

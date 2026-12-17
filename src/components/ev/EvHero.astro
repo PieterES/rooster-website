@@ -1,0 +1,119 @@
+---
+// Home, the evening: the admin dashboard as it looks the hour before service. "Zet in" fills the open shift
+// (three radio buttons and CSS :has(), see .live in evening.css), so it works without script.
+import { dial, dialBig, type DialRow } from "../../lib/dial";
+
+interface Props {
+  lang?: "nl" | "en";
+}
+const { lang = "nl" } = Astro.props;
+const nl = lang === "nl";
+const t = (a: string, b: string) => (nl ? a : b);
+const signup = nl ? "/aanmelden" : "/en/sign-up";
+
+const rows: DialRow[] = [
+  ["Joost Hendriks", "08:00", "14:00"], ["Lars van den Berg", "11:00", "15:30"], ["Mila Pietersen", "12:00", "18:00"], ["Anna Visser", "14:30", "20:00"],
+  ["Emma de Wit", "15:00", "23:00"], ["Sophie Janssen", "17:00", "23:00"], ["Thomas Bakker", "17:00", "23:30"], ["Vera Hoekstra", "18:00", "23:00"], [null, "21:30", "01:00"],
+];
+const dialSvg = dial({
+  rows,
+  now: "17:40",
+  label: t(
+    "Vrijdag 18 december, 17:40. Acht van de negen diensten zijn gedekt. Elk streepje is één mens: groen is gewerkt, licht komt nog, oranje ontbreekt.",
+    "Friday 18 December, 17:40. Eight of nine shifts are covered. Every dash is one person: green has worked, light is still to come, orange is missing.",
+  ),
+  mid: dialBig(8, 9, "before") + dialBig(9, 9, "after"),
+  caption: t("diensten gedekt", "shifts covered"),
+});
+
+const mins = (s: string) => {
+  const [h, m] = s.split(":").map(Number);
+  return (h < 6 ? h + 24 : h) * 60 + m;
+};
+const x = (a: string, b: string) => `left:${(((mins(a) - 840) / 660) * 100).toFixed(2)}%;width:${(((mins(b) - mins(a)) / 660) * 100).toFixed(2)}%`;
+const ini = (n: string) => n.split(" ")[0][0] + n.split(" ").at(-1)![0];
+
+const lanes: [string, string, string, string, boolean][] = [
+  ["Anna Visser", t("Middag", "Afternoon"), "14:30", "20:00", true],
+  ["Emma de Wit", t("Diner", "Dinner"), "15:00", "23:00", true],
+  ["Sophie Janssen", t("Diner", "Dinner"), "17:00", "23:00", true],
+  ["Vera Hoekstra", t("Diner", "Dinner"), "18:00", "23:00", false],
+];
+const close = t("Sluit", "Close");
+const fit: [string, string][] = [["Sanne de Graaf", "9,5"], ["Milan Peters", "16"], ["Jesse Bos", "18"]];
+const hrs = (h: string) => (nl ? `${h} uur deze week` : `${h.replace(",", ".")} hours this week`);
+const week: [string, number, number, string][] = [
+  [t("ma 14", "mon 14"), 8, 8, "past"], [t("di 15", "tue 15"), 8, 8, "past"], [t("wo 16", "wed 16"), 8, 8, "past"], [t("do 17", "thu 17"), 8, 8, "past"],
+  [t("vr 18", "fri 18"), 8, 9, "now"], [t("za 19", "sat 19"), 9, 11, ""], [t("zo 20", "sun 20"), 7, 7, ""],
+];
+---
+
+<section class="wrap live" style="padding-top:26px">
+  {fit.map(([name], i) => <input type="radio" name="sluit" id={`w${i + 1}`} aria-label={name} />)}
+  <div>
+    <h1 class="h1 rv">
+      {nl ? <>Simpel roosteren.<br />Precies zoals jij het wilt<span class="stop">.</span></> : <>Simple scheduling.<br />Exactly the way you want it<span class="stop">.</span></>}
+    </h1>
+    <div class="stage">
+      <div class="stage-say">
+        <p class="lead rv" style="--d:90ms">{t(
+          "Gedekt is een complete roosterapp voor de horeca, die zich aanpast aan jullie zaak. Maar €2 per medewerker per maand.",
+          "Gedekt is a complete scheduling app for hospitality that adapts to your venue. Only €2 per employee per month.",
+        )}</p>
+        <div class="row stack-sm rv" style="--d:170ms">
+          <a class="btn go" href={signup}>{t("Eerste maand gratis", "First month free")}<i aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></i></a>
+        </div>
+      </div>
+      <div class="stage-dial" set:html={dialSvg} />
+    </div>
+    <div class="card lanes rv" style="--d:140ms">
+      <div class="lanes-top">
+        <h2 class="h4">
+          <span class="before">{t("Vrijdagavond: nog één plek en je bent gedekt", "Friday evening: one spot left and you're covered")}</span>
+          <span class="after">{t("Vrijdagavond: iedereen staat, je bent gedekt", "Friday evening: everyone is on, you're covered")}</span>
+        </h2>
+        <p class="small soft hide-sm">{t("Zo ziet jouw dag eruit in de app", "This is what your day looks like in the app")}</p>
+      </div>
+      <ul>
+        {lanes.map(([name, shift, a, b, on], i) => (
+          <li class="lane"><span><span class:list={["av", on && "on"]} aria-hidden="true">{ini(name)}</span>{name}</span><span class="track"><span class:list={["bar", on && "on"]} style={`${x(a, b)};--d:${i * 70}ms`}>{shift}</span></span></li>
+        ))}
+        <li class="lane before"><span><span class="av open" aria-hidden="true">+</span><b style="font-weight:600;color:var(--amber)">{t("Nog niemand", "Nobody yet")}</b></span><span class="track"><span class="bar hatch" style={`${x("21:30", "01:00")};--d:280ms`}>{close}</span></span></li>
+        {fit.map(([name], i) => (
+          <li class={`lane who w${i + 1}`}><span style="display:flex"><span class="av" aria-hidden="true">{ini(name)}</span>{name}</span><span class="track"><span class="bar" style={x("21:30", "01:00")}>{close}</span></span></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="side" style="display:grid;gap:14px">
+    <section class="ticket t-dark rv" style="--d:200ms" aria-label={t("Open dienst", "Open shift")}>
+      <div class="t-head"><span class="before">{t("Open dienst, vanavond", "Open shift, tonight")}</span><span class="after">{t("Gedekt", "Covered")}</span><span style="font-weight:550">Bar</span></div>
+      <div class="t-top">
+        <div class="t-times num"><span>21:30</span><span class="t-way"><b>{t("3,5 uur", "3.5 hours")}</b></span><span>01:00</span></div>
+        <p class="t-sub"><b>{close}</b><span>Bartender</span></p>
+      </div>
+      <div class="t-rest">
+        <div class="before">
+          {fit.map(([name, h], i) => (
+            <p class="give"><span class="av" style="background:rgb(255 255 255/.15);color:#f5f6ec" aria-hidden="true">{ini(name)}</span><span><b>{name}</b><small>{hrs(h)}</small></span><label class="put" for={`w${i + 1}`}>{t("Zet in", "Assign")}</label></p>
+          ))}
+        </div>
+        {fit.map(([name], i) => (
+          <div class={`who w${i + 1}`} style="padding:12px 0 4px"><p><b style="font-weight:600">{name}</b> {t("staat erop. Het team ziet het zodra je publiceert.", "is on it. Your team sees it as soon as you publish.")}</p></div>
+        ))}
+      </div>
+    </section>
+    <section class="card rv" style="padding:22px 24px 20px;--d:280ms" aria-label={t("Deze week", "This week")}>
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <h2 class="h4">{t("Deze week", "This week")}</h2>
+        <span class="small" style="color:var(--amber);font-weight:600"><span class="before">{t("nog 3 open", "3 still open")}</span><span class="after">{t("nog 2 open", "2 still open")}</span></span>
+      </div>
+      <div class="wk" aria-hidden="true">
+        {week.map(([day, n, total, cls]) => (
+          <span class={cls}><i class={n < total ? "hatch" : ""} style="box-shadow:none"><b style={`top:${n < total ? (total - n) * 13 : 0}%`}>{cls === "now" ? <><span class="before">8</span><span class="after">9</span></> : n}</b></i>{day}</span>
+        ))}
+      </div>
+    </section>
+  </div>
+</section>
