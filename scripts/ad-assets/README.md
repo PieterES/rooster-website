@@ -5,6 +5,7 @@ Everything lands in `out/` (not in git). Run from the repo root.
 ```bash
 node scripts/ad-assets/render-v3.mjs [filter]          # 12 images x 3 shapes, JPG at 2x, in out/v3/
 node scripts/ad-assets/video-v3.mjs [name] [size]      # 8 videos x 3 sizes, MP4 without sound, in out/video-v3/
+node scripts/ad-assets/render-v4.mjs [filter]          # daylight ads in 1.91:1, 1:1 and 4:5, at 3x, in out/v4/
 STILLS=1,6,-0.5 node scripts/ad-assets/video-v3.mjs rooster 16x9   # single moments, to check a layout
 ```
 
