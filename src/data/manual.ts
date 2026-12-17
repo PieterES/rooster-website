@@ -41,7 +41,7 @@ export interface ManualArticle {
   related?: string[];
 }
 
-export const manualUpdated = "2026-10-20";
+export const manualUpdated = "2026-12-17";
 
 export const manualArticles: ManualArticle[] = [...nlManual, ...enManual];
 

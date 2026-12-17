@@ -9,82 +9,94 @@ const articles: Entry[] = [
     slug: "eerste-keer-inrichten",
     category: "start",
     title: "Gedekt de eerste keer inrichten",
-    description: "In welke volgorde je afdelingen, diensten, medewerkers en je standaardweek instelt, zodat je eerste rooster meteen klopt.",
+    description: "In welke volgorde je afdelingen, medewerkers en je weekpatroon instelt, zodat je eerste rooster meteen klopt.",
     sections: [
       {
+        heading: "Het menu",
+        html: `<p>Links staat het menu: <span class="ui">Vandaag</span>, <span class="ui">Rooster</span>, <span class="ui">Team</span>, <span class="ui">Uren</span>, <span class="ui">Verzoeken</span> en <span class="ui">Instellingen</span>. De pagina's binnen zo'n groep kies je op een computer met de pictogrammen in de donkere balk onderin. Op je telefoon zit het menu onderin en vind je de rest onder <span class="ui">Meer</span>.</p>`,
+      },
+      {
         heading: "De volgorde",
-        html: `<p>Elke stap bouwt voort op de vorige. Houd deze volgorde aan, dan hoef je niets dubbel te doen:</p>
-<ol>
-<li><strong>Afdelingen en functies</strong>: bijvoorbeeld Bar, Bediening en Keuken, met functies als Manager en Bartender. Zie <a href="/handleiding/afdelingen-en-functies">Afdelingen en functies instellen</a>.</li>
-<li><strong>Locaties</strong>, alleen als je op meer dan één plek werkt. Zie <a href="/handleiding/locaties">Werken met meerdere locaties</a>.</li>
-<li><strong>Diensten</strong>: je diensten met begin- en eindtijd per afdeling. Zie <a href="/handleiding/diensten-instellen">Diensten instellen</a>.</li>
-<li><strong>Medewerkers</strong>: koppel iedereen aan een afdeling en functie. Zie <a href="/handleiding/medewerker-toevoegen">Een medewerker toevoegen</a>.</li>
-<li><strong>Vaste diensten</strong>: je standaardweek, eventueel met vaste mensen. Zie <a href="/handleiding/vaste-diensten">Je standaardweek vastleggen</a>.</li>
-<li><strong>Instellingen</strong>: hoeveel je zelf wilt goedkeuren en hoe medewerkers beschikbaarheid doorgeven. Zie <a href="/handleiding/instellingen-kiezen">De belangrijkste instellingen kiezen</a>.</li>
-<li><strong>Je eerste rooster</strong>: maken en publiceren. Zie <a href="/handleiding/rooster-maken">Een weekrooster maken</a>.</li>
+        html: `<ol>
+<li><strong>Afdelingen en functies</strong>: zie <a href="/handleiding/afdelingen-en-functies">Afdelingen en functies instellen</a>.</li>
+<li><strong>Locaties</strong>, alleen als je op meer dan één plek werkt: zie <a href="/handleiding/locaties">Werken met meerdere locaties</a>.</li>
+<li><strong>Medewerkers</strong>: zie <a href="/handleiding/medewerker-toevoegen">Een medewerker toevoegen</a>.</li>
+<li><strong>Weekpatroon</strong>: welke diensten er elke week draaien en wie er vast op staat. Zie <a href="/handleiding/vaste-diensten">Je weekpatroon vastleggen</a>.</li>
+<li><strong>Instellingen</strong>: zie <a href="/handleiding/instellingen-kiezen">De belangrijkste instellingen kiezen</a>.</li>
+<li><strong>Je eerste rooster</strong>: zie <a href="/handleiding/rooster-maken">Een weekrooster maken</a>.</li>
 </ol>`,
       },
       {
-        heading: "De rondleiding",
-        html: `<p>De eerste keer dat je inlogt, loopt een rondleiding met je door de belangrijkste schermen. Bij de instellingen stelt hij de keuzes als simpele vragen, zodat de app werkt zoals jouw zaak werkt. Medewerkers krijgen hun eigen, kortere rondleiding.</p>
-<p>Wil je een medewerker de rondleiding nog een keer laten zien? Open de medewerker en kies <span class="ui">Rondleiding opnieuw tonen</span>.</p>`,
+        heading: "Sneller beginnen met het startsheet",
+        html: `<p>Is je zaak nog leeg, dan staat op <span class="ui">Vandaag</span> <span class="ui">Startsheet downloaden</span>. Vul in het spreadsheet je diensten en medewerkers in en kies <span class="ui">Startsheet uploaden</span>. Afdelingen worden vanzelf aangemaakt. Je ziet eerst wat er wordt gemaakt en daarna klik je op <span class="ui">Importeren</span>.</p>`,
       },
       {
-        heading: "Het dashboard",
-        html: `<p>Na het inloggen kom je op het dashboard. Onder <span class="ui">Wacht op jou</span> zie je openstaande claims, ruilverzoeken, vakantieverzoeken, urencorrecties, klokproblemen en ziekmeldingen van de afgelopen 72 uur. Daaronder staat wie er vandaag werkt.</p>
-<p>Een getal naast een menu-item betekent ook dat er iets op je wacht.</p>`,
+        heading: "Aan de slag en hulp",
+        html: `<p>De kaart <span class="ui">Aan de slag</span> op <span class="ui">Vandaag</span> loopt de eerste stappen met je door en wijst aan waar je moet klikken. Je vindt ze later terug onder <span class="ui">Instellingen</span> → <span class="ui">Hulp</span>.</p>`,
       },
     ],
-    related: ["settings", "departments", "add-employee"],
+    related: ["settings", "departments", "today"],
+  },
+  {
+    id: "today",
+    slug: "vandaag-scherm",
+    category: "start",
+    title: "Het scherm Vandaag lezen en zelf indelen",
+    description: "In tien seconden zien of vandaag loopt, open diensten vullen, verzoeken afhandelen en de kaarten op je eigen volgorde zetten.",
+    path: ["Vandaag"],
+    sections: [
+      {
+        heading: "Wat je ziet",
+        html: `<p>Bovenaan staat in één zin hoe vandaag ervoor staat. De wijzerplaat ernaast loopt van de eerste tot de laatste dienst: groen is gewerkt, licht komt nog, oranje ontbreekt. Het getal in het midden is hoeveel diensten van vandaag gevuld zijn.</p>
+<ul>
+<li><strong>Open dienst</strong>: een kaartje met wie vrij en beschikbaar is. Met <span class="ui">Zet in</span> zet je iemand erop. Het team ziet het na publiceren.</li>
+<li><strong>Tijdlijn</strong>: wie er werkt, wie nog komt en wie te laat is.</li>
+<li><span class="ui">Wacht op jou</span>: verzoeken keur je hier meteen goed of af.</li>
+<li><span class="ui">Deze week</span>: de bezetting per dag, en op een computer de hele maand.</li>
+</ul>`,
+      },
+      {
+        heading: "Zelf indelen",
+        html: `<p>Op een computer klik je naast de datum op <span class="ui">Indelen</span>. Sleep de kaarten naar de plek waar je ze wilt; elke verplaatsing wordt meteen opgeslagen. <span class="ui">Klaar</span> stopt, <span class="ui">Standaard indeling</span> zet alles terug. De indeling is alleen van jou.</p>`,
+      },
+    ],
+    related: ["swaps-claims", "open-shifts", "notes"],
   },
   {
     id: "settings",
     slug: "instellingen-kiezen",
     category: "start",
     title: "De belangrijkste instellingen kiezen",
-    description: "Welke onderdelen je aanzet, hoeveel je zelf goedkeurt, hoe medewerkers beschikbaarheid doorgeven en welke herinneringen ze krijgen.",
-    path: ["Beheer", "Instellingen"],
+    description: "Welke onderdelen je aanzet, hoeveel je zelf goedkeurt, hoe medewerkers beschikbaarheid doorgeven en waar de uren vandaan komen.",
+    path: ["Instellingen", "Instellingen"],
     sections: [
       {
-        heading: "Functies: welke onderdelen gebruik je?",
-        html: `<ul>
-<li><span class="ui">Vakantie</span>: vragen medewerkers vakantie aan via de app? Laat dit aan. Uit verdwijnt vakantie uit het menu.</li>
-<li><span class="ui">Uren registratie</span>: zet dit aan als je gewerkte uren wilt bijhouden. Je krijgt dan klokken, het urenoverzicht, rapporten, de salarisexport en de klokpaal.</li>
-<li><span class="ui">Medewerkers mogen zelf klokken via hun telefoon</span>: handig als je geen tablet bij de ingang hebt. Zie <a href="/handleiding/klokken-met-telefoon">Klokken met de telefoon</a>.</li>
-</ul>`,
+        heading: "Zo werkt jouw zaak",
+        html: `<p>Bovenaan <span class="ui">Instellingen</span> staat in gewone zinnen hoe je zaak werkt. Klik op een gemarkeerd antwoord om het ter plekke te veranderen. Daaronder staan dezelfde instellingen en de rest, met uitleg.</p>`,
       },
       {
-        heading: "Verzoeken & goedkeuring",
-        html: `<p>Kies per soort verzoek hoeveel je zelf wilt zien:</p>
-<ul>
-<li><span class="ui">Open diensten claimen</span> en <span class="ui">Ruilen en overnemen</span>: kies <span class="ui">Altijd zelf goedkeuren</span>, <span class="ui">Automatisch bij zelfde functie</span> of <span class="ui">Altijd automatisch</span>. "Zelfde functie" betekent: dezelfde afdeling en een functie die de dienst mag vullen. Al het andere komt dan bij jou.</li>
-<li><span class="ui">Alleen eigen afdeling/functie mag diensten oppakken</span>: zet dit aan als een kok nooit een bardienst mag oppakken.</li>
-<li><span class="ui">Vakantieaanvragen automatisch goedkeuren</span> en <span class="ui">Urencorrecties automatisch goedkeuren</span>.</li>
+        heading: "Wat je gebruikt",
+        html: `<p>Zet onderdelen aan of uit, zoals vakantie, <span class="ui">Uren registratie</span> en klokken met de telefoon. Wat uit staat verdwijnt uit het menu.</p>`,
+      },
+      {
+        heading: "Verzoeken en goedkeuring",
+        html: `<ul>
+<li><span class="ui">Open diensten claimen</span> en <span class="ui">Ruilen en overnemen</span>: <span class="ui">Ik beslis</span>, <span class="ui">Zelfde functie gaat vanzelf</span> of <span class="ui">Altijd goed</span>.</li>
+<li><span class="ui">Alleen eigen afdeling/functie mag diensten oppakken</span>.</li>
+<li><span class="ui">Ziekmeldingen automatisch bevestigen</span> (staat standaard aan), <span class="ui">Vakantieaanvragen automatisch goedkeuren</span> en <span class="ui">Urencorrecties automatisch goedkeuren</span>.</li>
 </ul>`,
       },
       {
         heading: "Beschikbaarheid invullen",
-        html: `<p>Werk je met vaste diensten zoals Lunch, Diner en Sluit? Kies <span class="ui">Per dienst</span>, dan vinken medewerkers aan welke diensten ze kunnen. Wisselen je tijden vaak? Kies <span class="ui">Tijdvak</span>, dan vullen ze per dag een begin- en eindtijd in.</p>
-<p>Maak je het rooster een paar weken vooruit? Gebruik <span class="ui">Beschikbaarheid vergrendelen</span>. Meer hierover in <a href="/handleiding/beschikbaarheid-beheren">Beschikbaarheid van je team</a>.</p>`,
+        html: `<p>Kies <span class="ui">Tijdvak</span> (een begin- en eindtijd per dag), <span class="ui">Per dienst</span> (diensten aanvinken) of <span class="ui">Per afdeling</span> (per dag de afdeling aantikken). Met <span class="ui">Beschikbaarheid vergrendelen</span> zet je de weken vast waarvoor je al roostert.</p>`,
       },
       {
-        heading: "Herinneringen en meldingen",
-        html: `<ul>
-<li><span class="ui">Dienstherinnering</span>: medewerkers krijgen elke dag een herinnering aan hun dienst van die dag, op de tijd die jij kiest.</li>
-<li><span class="ui">Meldingen</span>: zet pushmeldingen aan op elk apparaat waarop je wilt horen dat iemand een dienst claimt of wil ruilen.</li>
-</ul>`,
+        heading: "Uren",
+        html: `<p>Bij <span class="ui">Waar komen de uren vandaan?</span> kies je <span class="ui">Van de klok</span> of <span class="ui">Van het rooster</span>. Bij <span class="ui">Van het rooster</span> klokt niemand: na afloop van een gepubliceerde dienst tellen de geplande uren.</p>`,
       },
       {
         heading: "Geavanceerde opties",
-        html: `<p>De standaardwaarden werken voor de meeste zaken. Hier vind je:</p>
-<ul>
-<li><span class="ui">Teamchat</span> aan of uit.</li>
-<li><span class="ui">Roosterritme</span>: of je per week, maand of kwartaal roostert. Dit bepaalt hoeveel weken één rooster-actie en de herinneringen tegelijk afhandelen.</li>
-<li><span class="ui">Roostermotor</span> en <span class="ui">Automatisch rooster</span> (Automatisch en AI-assistent). <span class="ui">Automatisch aanbieden</span> zit in elk plan.</li>
-<li><span class="ui">Beschikbaarheidsherinnering</span>.</li>
-<li><span class="ui">Klokpaal (kiosk)</span>. Zie <a href="/handleiding/klokpaal-instellen">De klokpaal instellen</a>.</li>
-</ul>
-<p>Onderaan staan ook het <span class="ui">Uitklok-formulier</span>, je <span class="ui">Account</span> (wachtwoord wijzigen) en de <span class="ui">Taal</span> van de app.</p>`,
+        html: `<p>Hier staan onder meer <span class="ui">Teamchat</span>, <span class="ui">Roosterritme</span>, de <span class="ui">Roostermotor</span>, <span class="ui">Automatisch rooster</span>, <span class="ui">Automatisch aanbieden</span>, de <span class="ui">Beschikbaarheidsherinnering</span> en de <span class="ui">Klokpaal (kiosk)</span>.</p>`,
       },
     ],
     related: ["setup", "swaps-claims", "availability-admin"],
@@ -97,28 +109,22 @@ const articles: Entry[] = [
     category: "staff",
     title: "Een medewerker toevoegen",
     description: "Een nieuwe medewerker aanmaken, koppelen aan een afdeling en functie, en een uitnodiging voor de app sturen.",
-    path: ["Personeel", "Medewerkers", "Medewerker toevoegen"],
+    path: ["Team", "Medewerkers"],
     sections: [
       {
         heading: "Stap voor stap",
         html: `<ol>
-<li>Ga naar <span class="ui">Personeel → Medewerkers</span> en klik op <span class="ui">Medewerker toevoegen</span>.</li>
-<li>Vul <span class="ui">Volledige naam</span>, <span class="ui">Geboortedatum</span>, <span class="ui">E-mail</span> en <span class="ui">Telefoon</span> in. De geboortedatum is nodig voor de regels voor jonge medewerkers.</li>
-<li>Kies bij <span class="ui">Bijhouden op</span> of je contract in uren of dagen bijhoudt, en vul <span class="ui">Min. contract uren / week</span> en <span class="ui">Max. dagen / week</span> in.</li>
-<li>Vul het <span class="ui">Uurloon (€)</span> in. Dat is nodig voor de loonkosten in het rooster en de rapporten.</li>
-<li>Vink bij <span class="ui">Afdelingen</span> aan waar iemand werkt en kies per afdeling een <span class="ui">Functie</span>. Werkt iemand in meer afdelingen, dan kun je per afdeling het aantal <span class="ui">Dagen/week</span> instellen.</li>
-<li>Klik op <span class="ui">Medewerker toevoegen</span>.</li>
+<li>Ga naar <span class="ui">Team</span> → <span class="ui">Medewerkers</span> en klik op <span class="ui">Toevoegen</span> (op je telefoon de ronde plus).</li>
+<li>Vul <span class="ui">Volledige naam</span>, <span class="ui">Geboortedatum</span>, <span class="ui">E-mail</span> en <span class="ui">Telefoon</span> in.</li>
+<li>Vul eventueel <span class="ui">Min. contracturen per week</span> in (leeg is een flexwerker), <span class="ui">Max. dagen per week</span> en het uurloon.</li>
+<li>Kies onder <span class="ui">Afdelingen en functies</span> waar iemand werkt en met welke functie. Bij meer afdelingen kun je per afdeling een aantal dagen instellen.</li>
+<li>Sla op.</li>
 </ol>`,
       },
       {
-        heading: "De uitnodiging voor de app",
-        html: `<p>Heb je een e-mailadres ingevuld, dan krijgt de medewerker een e-mail om het account te activeren en een wachtwoord in te stellen.</p>
-<p>Kan de e-mail niet worden verstuurd, dan toont het scherm een tijdelijk wachtwoord. Geef dat zelf door. De medewerker kiest bij de eerste keer inloggen een eigen wachtwoord.</p>
-<p>Iemand zonder e-mailadres kun je wel inroosteren, maar die heeft dan nog geen account. Later maak je dat aan via <span class="ui">Gebruikersaccount aanmaken</span> op de pagina van de medewerker.</p>`,
-      },
-      {
-        heading: "Rechten meteen meegeven",
-        html: `<p>Onder <span class="ui">Individuele rechten</span> kun je iemand laten roosteren, verzoeken laten goedkeuren of collega's laten in- en uitklokken. Zie <a href="/handleiding/rechten-en-rollen">Rechten geven</a>.</p>`,
+        heading: "De uitnodiging",
+        html: `<p><span class="ui">Uitnodiging nu versturen</span> staat standaard aan. Zet je het uit, dan nodig je later uit via <span class="ui">Uitnodiging versturen</span> op het profiel, of iedereen tegelijk met <span class="ui">Uitnodigen</span> boven de lijst.</p>
+<p>Heeft het e-mailadres al een Gedekt-inlog (iemand werkt ook elders), dan krijgt die persoon een uitnodiging om te accepteren, geen nieuw wachtwoord.</p>`,
       },
     ],
     related: ["manage-employee", "departments", "permissions"],
@@ -129,30 +135,20 @@ const articles: Entry[] = [
     category: "staff",
     title: "Een medewerker aanpassen, deactiveren of verwijderen",
     description: "Gegevens en contract wijzigen, een wachtwoord resetten, een uitnodiging opnieuw sturen of iemand uit dienst halen.",
-    path: ["Personeel", "Medewerkers", "(medewerker)"],
+    path: ["Team", "Medewerkers"],
     sections: [
       {
-        heading: "Gegevens en contract wijzigen",
-        html: `<p>Klik in <span class="ui">Personeel → Medewerkers</span> op een naam. Gebruik de zoekbalk of filter op afdeling als je team groot is.</p>
-<ul>
-<li><span class="ui">Profiel & contract</span>: naam, contact, contracturen, uurloon, <span class="ui">Vakantiedagen per jaar</span> en een <span class="ui">Interne notitie</span> die alleen beheerders zien. Sla op met <span class="ui">Profiel opslaan</span>.</li>
-<li><span class="ui">Afdelingen, rang & locaties</span>: afdelingen, functie per afdeling en locaties. Dit blok sla je los op.</li>
-</ul>
-<p>Lager op de pagina zie je het urenoverzicht en de beschikbaarheid van de medewerker.</p>`,
+        heading: "Het profiel openen",
+        html: `<p>Iedereen staat per afdeling als een ring: een stip is twee uur, dicht is deze week ingepland, licht hoort nog bij het contract. Klik op iemand en kies <span class="ui">Open profiel</span>. Onder <span class="ui">Profiel en contract</span> pas je gegevens aan en klik je op <span class="ui">Profiel opslaan</span>.</p>`,
       },
       {
-        heading: "Wachtwoord resetten",
-        html: `<p>Klik bovenaan op <span class="ui">Wachtwoord reset</span>. Je krijgt een nieuw tijdelijk wachtwoord te zien. Geef dat door: de medewerker moet het bij de eerste keer inloggen wijzigen.</p>
-<p>Heeft iemand zijn account nog niet geactiveerd? Gebruik dan <span class="ui">Activatiemail opnieuw sturen</span>. Met <span class="ui">App-links opnieuw sturen</span> krijgt de medewerker de links naar de app nog eens per e-mail.</p>`,
+        heading: "Wachtwoord en uitnodiging",
+        html: `<p>Op het profiel staan <span class="ui">Wachtwoord resetten</span>, <span class="ui">Activatiemail opnieuw sturen</span>, <span class="ui">App-links opnieuw sturen</span> en <span class="ui">Bekijk als medewerker</span>.</p>`,
       },
       {
         heading: "Deactiveren of verwijderen",
-        html: `<p>Gaat iemand uit dienst? Kies <span class="ui">Deactiveren</span>. Die persoon kan dan niet meer inloggen en wordt niet meer ingepland, maar uren en geschiedenis blijven bewaard. Met <span class="ui">Activeren</span> zet je het terug.</p>
-<p>In de <span class="ui">Gevarenzone</span> onderaan staan <span class="ui">Account verwijderen</span> (alleen de inlog) en <span class="ui">Medewerker verwijderen</span>. Verwijderen kan niet ongedaan worden gemaakt, dus deactiveren is meestal de betere keuze.</p>`,
-      },
-      {
-        heading: "Meekijken als medewerker",
-        html: `<p>Met <span class="ui">Bekijk als medewerker</span> zie je de app zoals die medewerker hem ziet. Handig als iemand vraagt waarom een dienst of knop er niet staat.</p>`,
+        html: `<p><span class="ui">Deactiveren</span> haalt iemand uit de planning en de klokpaal en logt hem uit. Zijn geplande diensten vanaf vandaag komen open en zijn beschikbaarheid en vaste diensten vervallen. Gewerkte uren blijven. <span class="ui">Activeren</span> laat hem weer inloggen, maar zet die diensten niet terug.</p>
+<p><span class="ui">Medewerker definitief verwijderen</span> kan niet ongedaan worden gemaakt. <span class="ui">Account verwijderen</span> haalt alleen de inlog weg.</p>`,
       },
     ],
     related: ["add-employee", "permissions", "documents"],
@@ -162,31 +158,21 @@ const articles: Entry[] = [
     slug: "afdelingen-en-functies",
     category: "staff",
     title: "Afdelingen en functies instellen",
-    description: "Afdelingen zoals Bar en Keuken aanmaken, functies toevoegen en bepalen wie voor wie mag invallen.",
-    path: ["Personeel", "Afdelingen beheren"],
+    description: "Afdelingen zoals Bar en Keuken aanmaken, functies op volgorde zetten en bepalen wie voor wie mag invallen.",
+    path: ["Team", "Afdelingen"],
     sections: [
       {
         heading: "Een afdeling toevoegen",
-        html: `<ol>
-<li>Klik in het menu onder <span class="ui">Personeel</span> op <span class="ui">Afdelingen beheren</span>.</li>
-<li>Klik op <span class="ui">Afdeling toevoegen</span>, vul een naam in en kies eventueel een <span class="ui">Kleur</span>. Die kleur zie je terug in het rooster.</li>
-<li>Werk je met meerdere locaties, kies dan ook de locatie van de afdeling.</li>
-</ol>`,
+        html: `<p>Ga naar <span class="ui">Team</span> → <span class="ui">Afdelingen</span> en klik op <span class="ui">Afdeling toevoegen</span>. Een nieuwe afdeling heeft minstens één functie nodig voor je er iemand in kunt roosteren.</p>`,
       },
       {
-        heading: "Functies toevoegen",
-        html: `<p>Typ bij een afdeling een <span class="ui">Naam nieuwe functie</span> in, bijvoorbeeld Manager, Bartender of Barback, en klik op <span class="ui">Functie toevoegen</span>. Met <span class="ui">Omhoog</span> en <span class="ui">Omlaag</span> zet je ze in volgorde van hoog naar laag.</p>
-<p>Functies bepalen wie welke dienst kan draaien: bij elke dienst stel je een minimale functie in.</p>`,
+        heading: "Functies als vakjes in elkaar",
+        html: `<p>De functies staan als vakjes in elkaar, de hoogste buitenom: wie buiten staat kan ook het werk daarbinnen. Klik op een functie om haar te hernoemen, omhoog of omlaag te zetten of rechten te geven. Met de plus bij een afdeling voeg je een functie toe.</p>
+<p>Met <span class="ui">Kan ook diensten invullen van:</span> laat je een functie de diensten van een andere functie overnemen, binnen dezelfde afdeling.</p>`,
       },
       {
-        heading: "Invulregels: wie mag voor wie invallen?",
-        html: `<p>Bij elke functie staat <span class="ui">Kan ook diensten invullen van:</span>. Vink daar de functies aan die deze functie mag overnemen. Een Barmanager mag bijvoorbeeld een Bartenderdienst invullen.</p>
-<p>Die regels gelden voor de roostermotor, voor claims en ruilen, en voor de waarschuwingen in het rooster. Zo blijft een dienst niet open alleen omdat precies die functie ontbreekt.</p>`,
-      },
-      {
-        heading: "Rechten per functie",
-        html: `<p>Je kunt een hele functie rechten geven: <span class="ui">Mag ruil- en claimverzoeken goedkeuren</span>, <span class="ui">Mag de klok beheren</span> en <span class="ui">Mag roosteren</span>. Iedereen met die functie krijgt dat recht. Wil je het maar aan één persoon geven, doe het dan bij die medewerker. Zie <a href="/handleiding/rechten-en-rollen">Rechten geven</a>.</p>
-<p class="tip">Een afdeling of functie verwijderen wist ook alles wat eraan gekoppeld is. Doe dat alleen als je hem echt niet meer gebruikt.</p>`,
+        heading: "Kleur, locatie en verwijderen",
+        html: `<p>De knop met schuifjes bij een afdeling heeft de kleur, de locatie en <span class="ui">Afdeling verwijderen</span>. Verwijderen kan alleen als er geen medewerkers of diensten meer bij horen; een functie alleen als niemand haar nog heeft.</p>`,
       },
     ],
     related: ["shift-types", "add-employee", "permissions"],
@@ -196,24 +182,24 @@ const articles: Entry[] = [
     slug: "rechten-en-rollen",
     category: "staff",
     title: "Rechten geven: roosteraar, goedkeurder, klokbeheer en admin",
-    description: "Een vertrouwde medewerker laten roosteren of verzoeken laten goedkeuren zonder volledige beheerderstoegang, of iemand admin maken.",
-    path: ["Personeel", "Medewerkers", "(medewerker)", "Individuele rechten"],
+    description: "Een vertrouwde medewerker laten roosteren of verzoeken laten goedkeuren zonder volledige toegang, of iemand admin maken.",
+    path: ["Team", "Medewerkers"],
     sections: [
       {
         heading: "Drie rechten",
         html: `<ul>
-<li><span class="ui">Mag roosteren</span>: de medewerker kan het rooster maken en publiceren, zonder uurlonen te zien of beheerder te worden. Ze vinden het onder <span class="ui">Meer → Roosteren</span>.</li>
-<li><span class="ui">Mag ruil- en claimverzoeken goedkeuren</span>: de medewerker krijgt <span class="ui">Meer → Goedkeuringen</span> met ruilverzoeken, claims en urencorrecties van collega's.</li>
-<li><span class="ui">Mag de klok beheren</span>: de medewerker kan collega's in- en uitklokken via <span class="ui">Meer → Collega's in-/uitklokken</span>.</li>
+<li><span class="ui">Mag roosteren</span>: rooster maken en publiceren, zonder uurlonen of instellingen te zien. De medewerker wisselt met <span class="ui">Roosteren</span> onder <span class="ui">Meer</span>.</li>
+<li><span class="ui">Mag ruil- en claimverzoeken goedkeuren</span>: verzoeken van collega's staan onder <span class="ui">Meer</span> → <span class="ui">Goedkeuringen</span>.</li>
+<li><span class="ui">Mag de klok beheren</span>: collega's in- en uitklokken via <span class="ui">Meer</span> → <span class="ui">Collega's in-/uitklokken</span>.</li>
 </ul>`,
       },
       {
         heading: "Per functie of per persoon",
-        html: `<p>Geef je een recht aan een functie (bij <a href="/handleiding/afdelingen-en-functies">Afdelingen beheren</a>), dan krijgt iedereen met die functie het. Wil je het maar aan één persoon geven, open dan de medewerker en vink het aan onder <span class="ui">Individuele rechten</span>.</p>`,
+        html: `<p>Per functie: klik op de functie onder <span class="ui">Team</span> → <span class="ui">Afdelingen</span>. Per persoon: op het profiel onder <span class="ui">Rechten</span>.</p>`,
       },
       {
         heading: "Iemand admin maken",
-        html: `<p>Open de medewerker en kies <span class="ui">Promoveer tot admin</span>. Die persoon krijgt volledige beheerderstoegang en blijft gewoon inroosterbaar. Dit kan niet worden teruggedraaid. De nieuwe admin moet opnieuw inloggen om de beheeromgeving te zien, en kan rechtsboven wisselen naar de medewerkerskant.</p>`,
+        html: `<p>Kies op het profiel <span class="ui">Promoveren tot admin</span>. Die persoon blijft inroosterbaar en wisselt via zijn initialen onderaan het menu naar zijn eigen medewerkerspagina's. Terugdraaien kan nog niet.</p>`,
       },
     ],
     related: ["departments", "manage-employee", "swaps-claims"],
@@ -223,26 +209,16 @@ const articles: Entry[] = [
     slug: "locaties",
     category: "staff",
     title: "Werken met meerdere locaties",
-    description: "Locaties toevoegen en per locatie plannen, met afdelingen, medewerkers en diensten per vestiging.",
-    path: ["Personeel", "Locaties beheren"],
-    plan: "pro",
+    description: "Locaties toevoegen en per locatie plannen, met afdelingen en medewerkers per vestiging.",
+    path: ["Team", "Afdelingen"],
     sections: [
       {
         heading: "Een locatie toevoegen",
-        html: `<ol>
-<li>Klik in het menu onder <span class="ui">Personeel</span> op <span class="ui">Locaties beheren</span>.</li>
-<li>Klik op <span class="ui">Locatie toevoegen</span>, vul de naam en eventueel het adres in.</li>
-<li>Koppel daarna bij <a href="/handleiding/afdelingen-en-functies">Afdelingen beheren</a> elke afdeling aan een locatie, en kies bij elke medewerker op welke <span class="ui">Locaties</span> die werkt.</li>
-</ol>`,
+        html: `<p>Ga naar <span class="ui">Team</span> → <span class="ui">Afdelingen</span>. In de kaarten onder de afdelingen kies je <span class="ui">Locatie toevoegen</span>. Koppel daarna afdelingen en medewerkers aan hun locatie.</p>`,
       },
       {
         heading: "Per locatie werken",
-        html: `<p>Bovenaan het scherm kies je een locatie of <span class="ui">Alle locaties</span>. Het rooster, de beschikbaarheid en de overzichten volgen die keuze. Genereer je een rooster terwijl er een locatie gekozen is, dan maakt de roostermotor alleen het rooster van die locatie.</p>
-<p>Werkt een medewerker op meer locaties, dan vraagt de klokpaal of de telefoon bij het inklokken <span class="ui">Welke locatie?</span>.</p>`,
-      },
-      {
-        heading: "Een locatie verwijderen",
-        html: `<p>Verwijder eerst de afdelingen en diensten van die locatie. Daarna kun je de locatie zelf verwijderen. Dat kan niet ongedaan worden gemaakt.</p>`,
+        html: `<p>Het rooster en de rapporten kun je op één locatie filteren. De roostermotor zet mensen alleen op diensten van hun eigen locaties. Klokt iemand zonder dienst, dan vraagt de klokpaal op welke locatie.</p>`,
       },
     ],
     related: ["departments", "build-schedule"],
@@ -253,19 +229,15 @@ const articles: Entry[] = [
     category: "staff",
     title: "Contracten en documenten van medewerkers bewaren",
     description: "Contracten en certificaten per medewerker uploaden. De medewerker downloadt alleen zijn eigen documenten.",
-    path: ["Personeel", "Medewerkers", "(medewerker)", "Documenten"],
+    path: ["Team", "Medewerkers"],
     sections: [
       {
         heading: "Een document uploaden",
-        html: `<ol>
-<li>Open de medewerker via <span class="ui">Personeel → Medewerkers</span>.</li>
-<li>Kies bij <span class="ui">Documenten</span> de <span class="ui">Soort document</span> en het bestand: PDF, JPG of PNG, maximaal 8 MB.</li>
-<li>Klik op <span class="ui">Uploaden</span>.</li>
-</ol>`,
+        html: `<p>Open het profiel van de medewerker en kies bij de documenten de soort en het bestand: PDF, JPG of PNG, maximaal 8 MB.</p>`,
       },
       {
         heading: "Wie ziet wat?",
-        html: `<p>De medewerker ziet en downloadt alleen zijn eigen documenten, onder <span class="ui">Meer → Mijn documenten</span>. Medewerkers die mogen roosteren zien de documenten niet. Documenten worden automatisch verwijderd na de wettelijke bewaartermijn.</p>`,
+        html: `<p>De medewerker ziet alleen zijn eigen documenten, onder <span class="ui">Meer</span> → <span class="ui">Mijn documenten</span>. Roosteraars zien ze niet. Documenten blijven 7 jaar na het deactiveren bewaard en worden dan verwijderd.</p>`,
       },
     ],
     related: ["manage-employee"],
@@ -277,27 +249,26 @@ const articles: Entry[] = [
     slug: "diensten-instellen",
     category: "schedule",
     title: "Diensten instellen",
-    description: "Je diensten vastleggen met dienstcode, begin- en eindtijd, minimale functie en afwijkende tijden per dag.",
-    path: ["Rooster", "Diensten"],
+    description: "Diensten toevoegen aan je weekpatroon, met tijden, dagen, minimale functie en afwijkende tijden per dag.",
+    path: ["Rooster", "Weekpatroon"],
     sections: [
       {
         heading: "Een dienst toevoegen",
         html: `<ol>
-<li>Ga naar <span class="ui">Rooster → Diensten</span>. Je hebt eerst minimaal één afdeling nodig.</li>
-<li>Klik op <span class="ui">Dienst type toevoegen</span> bij de juiste afdeling.</li>
-<li>Vul een <span class="ui">Dienstcode</span> in (bijvoorbeeld A1 of Ochtend), de <span class="ui">Start</span> en het <span class="ui">Einde</span>.</li>
-<li>Kies bij <span class="ui">Min functie</span> welke functie minimaal nodig is. Via de invulregels mogen hogere functies de dienst ook draaien.</li>
-<li>Gebruik eventueel <span class="ui">Opmerking</span> en <span class="ui">Prioriteit</span>. De roostermotor vult diensten met een hogere prioriteit eerst.</li>
-</ol>`,
+<li>Ga naar <span class="ui">Rooster</span> → <span class="ui">Weekpatroon</span>.</li>
+<li>Klik op <span class="ui">Dienst toevoegen</span> naast een afdeling, of klik op een bestaande dienst om hem te wijzigen.</li>
+<li>Vul naam, begin en einde in en kies bij <span class="ui">Draait op</span> de dagen.</li>
+<li>Stel eventueel <span class="ui">Min. functie</span>, <span class="ui">Andere tijden voor andere dagen</span>, <span class="ui">Eerst vullen bij Genereren</span> en <span class="ui">Sluitdienst</span> in.</li>
+</ol>
+<p>Elke dienst is één plek voor één persoon. Heb je drie mensen nodig, maak dan drie diensten.</p>`,
       },
       {
-        heading: "Eén dienst is één plek",
-        html: `<p>Elke dienst is één plek voor één persoon. Heb je op vrijdagavond drie mensen achter de bar nodig, maak dan drie diensten, bijvoorbeeld B1, B2 en B3. In <a href="/handleiding/vaste-diensten">Vaste diensten</a> bepaal je daarna op welke dagen elke dienst terugkomt.</p>`,
+        heading: "Direct of vanaf een week",
+        html: `<p>Bovenaan een dienst kies je <span class="ui">Direct</span> of <span class="ui">Vanaf een week</span>. Zo gaat bijvoorbeeld een andere tijd of het verwijderen van een dienst pas later in. Gepubliceerde weken blijven zoals ze zijn.</p>`,
       },
       {
-        heading: "Andere tijden op bepaalde dagen",
-        html: `<p>Begint een dienst op vrijdag later? Klik bij de dienst op <span class="ui">Tijd per dag aanpassen</span> en stel voor die dag een andere begin- of eindtijd in. Een dienst die na middernacht eindigt, krijgt het label <span class="ui">Na middernacht</span> en telt goed mee voor de rusttijd.</p>
-<p>Met <span class="ui">Omhoog</span> en <span class="ui">Omlaag</span> bepaal je de volgorde waarin diensten in het rooster staan.</p>`,
+        heading: "Alleen deze week anders",
+        html: `<p>Werkt iemand één keer korter, klik dan in <span class="ui">Rooster</span> → <span class="ui">Week</span> op de dienst en kies <span class="ui">Wijzigen</span>.</p>`,
       },
     ],
     related: ["templates", "departments", "build-schedule"],
@@ -306,22 +277,25 @@ const articles: Entry[] = [
     id: "templates",
     slug: "vaste-diensten",
     category: "schedule",
-    title: "Je standaardweek vastleggen (vaste diensten)",
-    description: "Eén keer instellen welke diensten je op welke dagen nodig hebt, eventueel met vaste medewerkers, zodat je niet elke week opnieuw begint.",
-    path: ["Rooster", "Vaste diensten"],
+    title: "Je weekpatroon vastleggen (vaste diensten)",
+    description: "Eén keer instellen hoe een normale week eruitziet, met vaste medewerkers, en werken met week A en B of een zomerpatroon.",
+    path: ["Rooster", "Weekpatroon"],
     sections: [
       {
-        heading: "De standaardweek invullen",
-        html: `<ol>
-<li>Ga naar <span class="ui">Rooster → Vaste diensten</span> en kies een afdeling.</li>
-<li>Elke rij is een dienst, elke kolom een dag. Zet een vakje aan op de dagen dat die dienst nodig is.</li>
-<li>Werkt iemand altijd een bepaalde dienst, kies die persoon dan in het vakje of sleep hem erheen vanuit <span class="ui">Team tonen</span>. Die dienst is dan vast voor hem.</li>
-</ol>
-<p>Met <span class="ui">Alleen geschikt</span> zie je alleen mensen die de dienst mogen en kunnen draaien. Medewerkers zien hun vaste diensten in de app onder <span class="ui">Mijn vaste diensten</span>.</p>`,
+        heading: "Zo werkt het weekpatroon",
+        html: `<p><span class="ui">Weekpatroon</span> is waar elke nieuwe week mee begint: links de diensten, bovenaan de dagen zonder datum. Een wijziging hier gaat naar alle komende weken die nog niet gepubliceerd zijn.</p>`,
       },
       {
-        heading: "De standaardweek gebruiken",
-        html: `<p>Een nieuwe week vult zich vanzelf met deze diensten, en de vaste mensen staan er meteen op. Wil je een nog niet gepubliceerde week terugzetten, kies dan <span class="ui">Acties → Week leegmaken</span>. Zie <a href="/handleiding/rooster-maken">Een weekrooster maken</a>.</p>`,
+        heading: "Iemand vast zetten",
+        html: `<p>Klik op een vakje en kies de persoon bij <span class="ui">Wie staat hier vast?</span>, eventueel met een einddatum. Die staat dan in elke nieuwe week op de dienst, met een slotje. <span class="ui">Per week kiezen</span> maakt de plek weer vrij. Medewerkers zien hun vaste diensten in de app.</p>`,
+      },
+      {
+        heading: "Meer weekpatronen",
+        html: `<p>Met <span class="ui">Nog een weekpatroon</span> maak je bijvoorbeeld Week B of Zomer. Bij <span class="ui">Volgorde</span> bepaal je hoe ze elkaar afwisselen en in welke week dat begint, en geef je een periode een eigen patroon. Voor één week een ander patroon kiezen kan in <span class="ui">Rooster</span> → <span class="ui">Week</span>, bij de sleutel naast de datums.</p>`,
+      },
+      {
+        heading: "Een dag of week dicht",
+        html: `<p>Een dienst die op een weekdag nooit draait, zet je hier uit. Ben je dicht, zoals met kerst, kies dan in <span class="ui">Rooster</span> → <span class="ui">Week</span> onder <span class="ui">Acties</span> <span class="ui">Dagen sluiten…</span>.</p>`,
       },
     ],
     related: ["shift-types", "build-schedule", "engine"],
@@ -331,36 +305,28 @@ const articles: Entry[] = [
     slug: "rooster-maken",
     category: "schedule",
     title: "Een weekrooster maken",
-    description: "Een week vullen vanuit je standaardweek of de vorige week, medewerkers inplannen en een briefing of extra dienst toevoegen.",
-    path: ["Rooster", "Rooster"],
+    description: "Mensen op diensten zetten, tijden aanpassen, een notitie of extra dienst toevoegen en de week opnieuw beginnen.",
+    path: ["Rooster", "Week"],
     sections: [
       {
-        heading: "De week vullen",
-        html: `<ol>
-<li>Ga naar <span class="ui">Rooster → Rooster</span> en kies de week met de pijlen, of klik op de datum.</li>
-<li>Een nieuwe week krijgt vanzelf de diensten uit je <a href="/handleiding/vaste-diensten">standaardweek</a>, met de vaste mensen al ingepland.</li>
-<li>Wil je opnieuw beginnen? Kies in een nog niet gepubliceerde week <span class="ui">Acties → Week leegmaken</span>.</li>
-</ol>
-<p>Lijkt deze week op vorige week? Kies dan <span class="ui">Kopieer vorige week</span>. Let op: dat overschrijft wat er al staat.</p>`,
+        heading: "De week",
+        html: `<p>Ga naar <span class="ui">Rooster</span> → <span class="ui">Week</span>. Links de diensten per afdeling, bovenaan de dagen, in de vakken de mensen. Een gestreept oranje veld is nog open. Met <span class="ui">Per dienst</span> of <span class="ui">Op tijd</span> kies je de weergave.</p>`,
       },
       {
-        heading: "Medewerkers inplannen",
-        html: `<p>Klik op een open dienst. Je ziet een lijst met kandidaten: eerst wie geschikt is, daaronder wie niet geschikt is en waarom (geen beschikbaarheid, verkeerde functie, te weinig rust). Kies een naam.</p>
-<p>Je kunt ook <span class="ui">Team tonen</span> openklappen en een medewerker naar een dienst slepen. Sleep je een ingeplande medewerker naar een andere dienst, dan ruilen ze van plek.</p>
-<p>Met <span class="ui">Afdelingen</span> filter je het rooster, en met <span class="ui">Medewerkerfilter</span> kies je of je alleen geschikte mensen ziet of iedereen.</p>`,
+        heading: "Mensen inplannen",
+        html: `<p>Klik op een dienst. Rechts opent een paneel: wie past staat bovenaan, bij de anderen staat waarom niet. Kies een naam, of <span class="ui">Toch inplannen</span>. Je kunt ook eerst in het tabblad <span class="ui">Team</span> mensen aanklikken (de passende open diensten worden groen) of iemand naar een dienst slepen.</p>`,
       },
       {
-        heading: "Briefing, vergrendelen en extra diensten",
+        heading: "Tijd, notitie en extra dienst",
         html: `<ul>
-<li><strong>Briefing</strong>: klik op een dienst en schrijf bij <span class="ui">Briefing voor deze dienst</span> bijvoorbeeld "groep van 20 om 19:00". De medewerker ziet het in zijn rooster.</li>
-<li><strong>Vergrendelen</strong>: met <span class="ui">Vergrendelen</span> blijft een toewijzing gegarandeerd staan als je het rooster automatisch laat vullen.</li>
-<li><strong>Extra dienst</strong>: <span class="ui">Dienst toevoegen</span> bij een afdeling, kies daarna <span class="ui">Eenmalig</span>, maakt een eenmalige dienst buiten je standaardweek, bijvoorbeeld om iemand in te werken.</li>
+<li><span class="ui">Wijzigen</span> in het paneel verandert tijd of functie, alleen voor deze datum.</li>
+<li><span class="ui">Notitie</span> zet een korte tekst bij de dienst, zichtbaar voor de medewerker.</li>
+<li><span class="ui">Extra dienst</span> naast een afdeling maakt een eenmalige dienst.</li>
 </ul>`,
       },
       {
-        heading: "Het overzicht bovenaan",
-        html: `<p>Onder de knoppen zie je hoeveel diensten zijn ingevuld, hoeveel uur er gepland is en wat de loonkosten zijn. Diensten die nog niet gepubliceerd zijn, tellen als <span class="ui">concept</span>. Wil je opnieuw beginnen, kies dan <span class="ui">Acties → Week leegmaken</span>.</p>
-<p>Is de week klaar? Lees verder bij <a href="/handleiding/rooster-publiceren">Het rooster publiceren</a>.</p>`,
+        heading: "Opnieuw beginnen",
+        html: `<p>In een niet gepubliceerde week zet <span class="ui">Acties</span> → <span class="ui">Week leegmaken</span> de week terug naar het weekpatroon.</p>`,
       },
     ],
     related: ["publish", "engine", "templates"],
@@ -370,29 +336,24 @@ const articles: Entry[] = [
     slug: "rooster-publiceren",
     category: "schedule",
     title: "Het rooster publiceren en delen",
-    description: "Een week zichtbaar maken voor je team, wijzigingen na het publiceren doorvoeren en het rooster exporteren als PDF of Excel.",
-    path: ["Rooster", "Rooster"],
+    description: "Een week zichtbaar maken voor je team, wijzigingen doorvoeren, een oude versie terugzetten en exporteren.",
+    path: ["Rooster", "Week"],
     sections: [
       {
         heading: "Publiceren",
-        html: `<p>Medewerkers zien hun diensten pas na het publiceren. Zo publiceer je een week:</p>
-<ul>
-<li>Met Automatisch of AI-assistent: open <span class="ui">Genereren & publiceren</span> en kies <span class="ui">Publiceren</span>.</li>
-<li>Met Gedekt: klik op <span class="ui">Publiceren</span>.</li>
-</ul>
-<p>Iedereen met een dienst krijgt een melding. De week krijgt het label <span class="ui">Gepubliceerd</span>.</p>`,
+        html: `<p>Klik in de groene balk boven het rooster op <span class="ui">Publiceren</span>. Daarna ziet je team de week en krijgt iedereen een melding.</p>`,
       },
       {
-        heading: "Iets wijzigen na het publiceren",
-        html: `<p>Je kunt een gepubliceerde week gewoon aanpassen. Wijzig je wie een dienst draait, dan is dat meteen zichtbaar en krijgen beide medewerkers een melding. Een open dienst in een gepubliceerde week kunnen medewerkers zelf claimen. Zie <a href="/handleiding/open-diensten-vullen">Open diensten gevuld krijgen</a>.</p>`,
+        heading: "Iets wijzigen daarna",
+        html: `<p>Wijzigingen in een gepubliceerde week zijn eerst een concept: je team ziet nog het oude rooster. Gewijzigde diensten krijgen een W. <span class="ui">Wijzigingen publiceren</span> maakt ze zichtbaar en meldt het alleen aan wie het raakt. <span class="ui">Weggooien</span> maakt ze ongedaan.</p>`,
       },
       {
-        heading: "Gepubliceerde weken terugvinden",
-        html: `<p>Onder <span class="ui">Rooster → Gepubliceerd</span> staan alle gepubliceerde weken, met het aantal diensten, medewerkers en open diensten. Open een week om hem te bekijken of te corrigeren.</p>`,
+        heading: "Versies en oude weken",
+        html: `<p>Elke publicatie is een versie. Via het versienummer zet je met <span class="ui">Deze versie terugzetten</span> een oudere terug als concept. Onder <span class="ui">Rooster</span> → <span class="ui">Gepubliceerd</span> staan de gepubliceerde weken.</p>`,
       },
       {
-        heading: "Exporteren en printen",
-        html: `<p>Kies <span class="ui">Exporteren → Exporteer PDF</span> om het rooster op te hangen, of <span class="ui">Exporteer Excel</span> om het als bestand te delen. Medewerkers kunnen hun diensten ook automatisch in hun eigen agenda zetten. Zie <a href="/handleiding/rooster-bekijken">Je rooster bekijken</a>.</p>`,
+        heading: "Exporteren",
+        html: `<p>Onder <span class="ui">Acties</span> kies je <span class="ui">Exporteer PDF</span> of <span class="ui">Exporteer Excel</span>.</p>`,
       },
     ],
     related: ["build-schedule", "open-shifts", "notifications"],
@@ -402,30 +363,29 @@ const articles: Entry[] = [
     slug: "roostermotor",
     category: "schedule",
     title: "Automatisch een rooster laten maken (roostermotor)",
-    description: "De hele week in één klik laten vullen op basis van beschikbaarheid, functie en contracturen, en zien welke diensten open bleven.",
-    path: ["Rooster", "Rooster", "Genereren & publiceren"],
+    description: "De open diensten van een week in één keer laten vullen op basis van beschikbaarheid, functie en contracturen.",
+    path: ["Rooster", "Week", "Genereren"],
+    plan: "pro",
     sections: [
       {
         heading: "Een rooster genereren",
         html: `<ol>
-<li>De diensten van de week komen uit je standaardweek. Plan eventueel al zelf mensen in en vergrendel wat zeker moet blijven.</li>
-<li>Open <span class="ui">Genereren & publiceren</span> en kies <span class="ui">Genereren</span>.</li>
-<li>Controleer het resultaat, pas aan waar nodig en kies daarna <span class="ui">Publiceren</span>.</li>
+<li>Plan eventueel eerst zelf wie zeker moet staan; dat blijft staan, net als vaste diensten.</li>
+<li>Kies onder <span class="ui">Acties</span> <span class="ui">Genereren</span>.</li>
+<li>Controleer het resultaat en klik op <span class="ui">Publiceren</span>.</li>
 </ol>`,
       },
       {
         heading: "Waar de motor rekening mee houdt",
-        html: `<p>Beschikbaarheid, goedgekeurde vakantie, functie en invulregels, contracturen en het maximum aantal dagen per week en per afdeling. Let op: de rusttijd tussen diensten controleert de motor niet. Daarnaast verdeelt hij diensten eerlijk over het team.</p>
-<p>De motor vult de open diensten. Diensten die al zijn ingevuld laat hij staan, maar om een open dienst te vullen kan hij een niet-vergrendelde toewijzing verschuiven. Vergrendelde diensten blijven altijd staan.</p>
-<p>Onder <span class="ui">Rooster → Roostermotor</span> lees je precies welke regels gelden en wie voorgaat. In <span class="ui">Instellingen → Geavanceerde opties → Roostermotor</span> zet je onderdelen aan of uit.</p>`,
+        html: `<p>Afdeling en functie, beschikbaarheid, goedgekeurde vakantie, hoogstens één dienst per dag en het maximum aantal dagen. Onder de 18 geen dienst die na 23:00 eindigt. Daarbinnen vult hij zo veel mogelijk diensten, eerst die met voorrang, dan contracturen, een eerlijke verdeling en voorkeuren. Met de <span class="ui">Roosterwensen</span> onder <span class="ui">Geavanceerde opties</span> stuur je lange reeksen en losse vrije dagen bij.</p>`,
       },
       {
         heading: "Een dienst blijft open",
-        html: `<p>Kon de motor een dienst niet vullen, dan blijft die open staan. Los dat op en genereer opnieuw, of kijk bij <a href="/handleiding/open-diensten-vullen">open diensten vullen</a>.</p>`,
+        html: `<p>Dan was er niemand die paste. Met <span class="ui">Acties</span> → <span class="ui">Roostersuggesties</span> zie je wie je kunt vragen, met zo min mogelijk vragen. Zegt iemand ja, kies dan <span class="ui">Zei ja, doorvoeren</span>.</p>`,
       },
       {
         heading: "Automatisch op een vaste dag",
-        html: `<p>Bij <span class="ui">Instellingen → Geavanceerde opties → Automatisch rooster</span> laat je het rooster op een vaste dag maken. Je kiest de <span class="ui">Dag van de week</span>, de <span class="ui">Herhaling</span> en hoeveel <span class="ui">Weken vooruit</span>. Het resultaat controleer en publiceer je zelf.</p>`,
+        html: `<p>Onder <span class="ui">Geavanceerde opties</span> → <span class="ui">Automatisch rooster</span> kies je dag, herhaling en hoeveel weken vooruit. Met <span class="ui">Ook automatisch publiceren</span> gaat het meteen naar je team.</p>`,
       },
     ],
     related: ["build-schedule", "open-shifts", "availability-admin"],
@@ -435,16 +395,19 @@ const articles: Entry[] = [
     slug: "open-diensten-vullen",
     category: "schedule",
     title: "Open diensten gevuld krijgen",
-    description: "Medewerkers open diensten laten claimen en ze automatisch laten aanbieden.",
+    description: "Zelf iemand inzetten, medewerkers open diensten laten aanvragen en ze automatisch laten aanbieden.",
     sections: [
       {
-        heading: "Medewerkers laten claimen",
-        html: `<p>Een open dienst in een gepubliceerde week zien medewerkers in de app onder <span class="ui">Meer → Diensten</span>. Ze kunnen hem <span class="ui">Claimen</span>. Afhankelijk van je instellingen keur je de claim zelf goed of gaat hij automatisch door. Zie <a href="/handleiding/ruilverzoeken-en-claims">Claims en ruilverzoeken goedkeuren</a>.</p>`,
+        heading: "Zelf inzetten",
+        html: `<p>Op <span class="ui">Vandaag</span> staat een open dienst als kaartje met wie er vrij is: klik op <span class="ui">Zet in</span>. In <span class="ui">Rooster</span> → <span class="ui">Week</span> toont het aantal open diensten bovenaan de volgende open plek.</p>`,
+      },
+      {
+        heading: "Medewerkers laten aanvragen",
+        html: `<p>Open diensten van een gepubliceerde week zien medewerkers onder <span class="ui">Ruilen</span> → <span class="ui">Open</span>. Of je de aanvraag zelf goedkeurt, stel je in bij <a href="/handleiding/ruilverzoeken-en-claims">claims en ruilverzoeken</a>.</p>`,
       },
       {
         heading: "Automatisch aanbieden",
-        html: `<p>Zet <span class="ui">Instellingen → Geavanceerde opties → Automatisch aanbieden</span> aan. Elk uur worden open, gepubliceerde diensten aangeboden aan medewerkers die ervoor in aanmerking komen. Bij <span class="ui">Vooruitblik</span> kies je hoeveel uur van tevoren dat gebeurt.</p>
-<p>Zet je <span class="ui">Direct toewijzen (geen goedkeuring)</span> aan, dan krijgt de eerste die reageert de dienst meteen.</p>`,
+        html: `<p>Zet onder <span class="ui">Geavanceerde opties</span> <span class="ui">Automatisch aanbieden</span> aan. Open diensten die binnen de <span class="ui">Vooruitblik</span> beginnen, worden aan geschikte collega's aangeboden. Met <span class="ui">Direct toewijzen (geen goedkeuring)</span> is de eerste die reageert meteen ingepland.</p>`,
       },
     ],
     related: ["engine", "swaps-claims", "sick"],
@@ -456,30 +419,28 @@ const articles: Entry[] = [
     slug: "beschikbaarheid-beheren",
     category: "availability",
     title: "Beschikbaarheid van je team bekijken en instellen",
-    description: "Zien wie wanneer kan, de beschikbaarheid van een medewerker aanpassen, invullen per dienst of tijdvak, vergrendelen en herinneringen sturen.",
+    description: "Zien wie wanneer kan, beschikbaarheid aanpassen, de manier van invullen kiezen, vergrendelen en herinneren.",
     path: ["Rooster", "Beschikbaarheid"],
     sections: [
       {
         heading: "Het overzicht",
-        html: `<p>Onder <span class="ui">Rooster → Beschikbaarheid</span> zie je per week wie <span class="ui">beschikbaar</span> is, wie <span class="ui">werkt graag</span> (voorkeursdag), wie <span class="ui">niet beschikbaar</span> is en wie <span class="ui">vakantie</span> heeft. Klik op een notitie om hem te lezen. Filter op afdeling of zoek een medewerker.</p>
-<p>Klik op een naam om de beschikbaarheid van die medewerker zelf aan te passen. Dat kan altijd, ook als de week vergrendeld is.</p>`,
+        html: `<p>Onder <span class="ui">Rooster</span> → <span class="ui">Beschikbaarheid</span> zie je per week wie kan, wie liever werkt en wie vakantie heeft of ziek is. Zoek iemand en klik op de naam om de beschikbaarheid aan te passen. Dat kan ook in een vergrendelde week; de medewerker krijgt dan een melding.</p>`,
       },
       {
-        heading: "Per dienst of per tijdvak",
-        html: `<p>In <span class="ui">Instellingen → Beschikbaarheid invullen</span> kies je de <span class="ui">Manier van invullen</span>:</p>
-<ul>
-<li><span class="ui">Tijdvak</span>: medewerkers vullen per dag een begin- en eindtijd in.</li>
-<li><span class="ui">Per dienst</span>: medewerkers vinken per dag de diensten uit je vaste diensten aan. De roostermotor plant iemand dan alleen in op aangevinkte diensten. Bij <span class="ui">Vaste diensten</span> kies je uit welk sjabloon ze kiezen.</li>
-</ul>
-<p>Wissel je later, dan blijven beide soorten gegevens bewaard.</p>`,
+        heading: "Manier van invullen",
+        html: `<ul>
+<li><span class="ui">Tijdvak</span>: per dag een begin- en eindtijd.</li>
+<li><span class="ui">Per dienst</span>: per dag de diensten aanvinken. De roostermotor plant iemand alleen op aangevinkte diensten.</li>
+<li><span class="ui">Per afdeling</span>: per dag de afdeling aantikken, één keer is kan, twee keer is liever.</li>
+</ul>`,
       },
       {
-        heading: "Beschikbaarheid vergrendelen",
-        html: `<p>Met <span class="ui">Beschikbaarheid vergrendelen</span> kunnen medewerkers hun beschikbaarheid niet meer wijzigen voor de huidige week plus het aantal weken dat je kiest. Rooster je verder vooruit, vul dan ook een <span class="ui">Vaste datum (optioneel)</span> in. Wat het verst vooruit reikt, telt.</p>`,
+        heading: "Vergrendelen",
+        html: `<p>Met <span class="ui">Beschikbaarheid vergrendelen</span> zet je de huidige week plus een aantal weken vast, of alles tot en met een datum. Een gepubliceerde week is voor medewerkers altijd vergrendeld. Jij kunt alles blijven aanpassen.</p>`,
       },
       {
-        heading: "Herinnering sturen",
-        html: `<p>Zet bij <span class="ui">Geavanceerde opties → Beschikbaarheidsherinnering</span> de herinnering aan, en kies het <span class="ui">Moment</span> en hoeveel <span class="ui">Weken vooruit</span>. De herinnering volgt je roosterritme: elke week, elke 4 weken of elke 13 weken.</p>`,
+        heading: "Herinnering",
+        html: `<p>Met de <span class="ui">Beschikbaarheidsherinnering</span> vraag je medewerkers op een vaste dag en tijd om komende weken in te vullen.</p>`,
       },
     ],
     related: ["give-availability", "engine", "settings"],
@@ -491,28 +452,21 @@ const articles: Entry[] = [
     slug: "ruilverzoeken-en-claims",
     category: "requests",
     title: "Claims en ruilverzoeken goedkeuren",
-    description: "Hoe ruilen, overnemen en claimen werkt, waar je het goedkeurt, en hoe je het automatisch laat gaan of aan een teamleider overlaat.",
-    path: ["Verzoeken", "Claims · Ruilverzoeken"],
+    description: "Hoe ruilen, weggeven en aanvragen werkt, waar je het goedkeurt, en hoe je het automatisch laat gaan.",
+    path: ["Verzoeken"],
     sections: [
       {
-        heading: "Hoe medewerkers ruilen",
-        html: `<p>Een medewerker tikt in de app op een eigen dienst en kiest:</p>
-<ul>
-<li><span class="ui">Open ruil</span>: iedereen kan reageren met een dienst in ruil.</li>
-<li><span class="ui">Open overdracht</span>: iedereen kan de dienst overnemen, zonder ruildienst.</li>
-<li><span class="ui">Geef aan collega</span>: direct overdragen aan één persoon.</li>
-<li><span class="ui">Ruil met collega</span>: een specifieke dienst van een collega voorstellen.</li>
-</ul>
-<p>Pas als een collega accepteert, komt het verzoek bij jou.</p>`,
+        heading: "Alles op één plek",
+        html: `<p>Alle verzoeken komen binnen onder <span class="ui">Verzoeken</span>. Filter met <span class="ui">Alles</span>, <span class="ui">Claims</span>, <span class="ui">Ruilen</span>, <span class="ui">Verlof</span>, <span class="ui">Uren</span> of <span class="ui">Ziek</span>.</p>`,
       },
       {
         heading: "Goedkeuren of afwijzen",
-        html: `<p>Open <span class="ui">Verzoeken → Ruilverzoeken</span> of <span class="ui">Verzoeken → Claims</span>. Bij elk verzoek zie je wie wat geeft en krijgt. Een <span class="ui">Let op</span> waarschuwt als het niet past, bijvoorbeeld door functie of rusttijd. Schrijf eventueel een <span class="ui">Opmerking voor medewerkers</span> en klik op <span class="ui">Goedkeuren</span> of <span class="ui">Afwijzen</span>. Het rooster wordt bij goedkeuring meteen bijgewerkt.</p>`,
+        html: `<p>Op een computer opent rechts wie wat wil, de uren van die persoon ervoor en erna en de dag in de afdeling. Oranje betekent: kijk even, bijvoorbeeld boven de contracturen of een functie die niet past. Klik op <span class="ui">Goedkeuren</span> of <span class="ui">Afwijzen</span>, eventueel met een <span class="ui">Opmerking voor de medewerker</span>. Het rooster werkt zichzelf bij.</p>
+<p>Vragen meer mensen dezelfde dienst, dan kies je er één; de andere aanvragen vervallen.</p>`,
       },
       {
         heading: "Minder zelf goedkeuren",
-        html: `<p>In <span class="ui">Instellingen → Verzoeken & goedkeuring</span> kies je per soort <span class="ui">Altijd zelf goedkeuren</span>, <span class="ui">Automatisch bij zelfde functie</span> of <span class="ui">Altijd automatisch</span>. Met <span class="ui">Alleen eigen afdeling/functie mag diensten oppakken</span> voorkom je dat iemand buiten zijn functie claimt of ruilt.</p>
-<p>Wil je het aan een teamleider overlaten? Geef die <span class="ui">Mag ruil- en claimverzoeken goedkeuren</span>. Zie <a href="/handleiding/rechten-en-rollen">Rechten geven</a>.</p>`,
+        html: `<p>Onder <span class="ui">Verzoeken & goedkeuring</span> kies je <span class="ui">Ik beslis</span>, <span class="ui">Zelfde functie gaat vanzelf</span> of <span class="ui">Altijd goed</span>. Of geef een teamleider <span class="ui">Mag ruil- en claimverzoeken goedkeuren</span>.</p>`,
       },
     ],
     related: ["open-shifts", "permissions", "swap-shift"],
@@ -522,26 +476,16 @@ const articles: Entry[] = [
     slug: "vakantieaanvragen",
     category: "requests",
     title: "Vakantieaanvragen beoordelen",
-    description: "Vakantie goedkeuren of afwijzen, zien hoeveel dagen iemand nog heeft, en wat er gebeurt met diensten in die periode.",
-    path: ["Verzoeken", "Vakantieverzoeken"],
+    description: "Vakantie goedkeuren of afwijzen en zien welke diensten daardoor open komen.",
+    path: ["Verzoeken"],
     sections: [
       {
         heading: "Een aanvraag beoordelen",
-        html: `<ol>
-<li>Open <span class="ui">Verzoeken → Vakantieverzoeken</span>.</li>
-<li>Bij elke aanvraag zie je de periode en, als je vakantiedagen bijhoudt, hoeveel dagen de medewerker nog over heeft.</li>
-<li>Schrijf eventueel een <span class="ui">Opmerking</span> en klik op <span class="ui">Goedkeuren</span> of <span class="ui">Afwijzen</span>.</li>
-</ol>
-<p>Afgehandelde aanvragen staan onder <span class="ui">Eerder behandeld</span>.</p>`,
+        html: `<p>Ga naar <span class="ui">Verzoeken</span> en kies <span class="ui">Verlof</span>. Bij een aanvraag zie je de periode, het saldo als je dat bijhoudt, en onder <span class="ui">Dit komt open te staan</span> welke diensten vrijkomen. Kies <span class="ui">Goedkeuren</span> of <span class="ui">Afwijzen</span>.</p>`,
       },
       {
-        heading: "Wat er gebeurt bij goedkeuring",
-        html: `<p>De medewerker is voor die datums niet beschikbaar, ook voor de roostermotor. Stond hij al ingeroosterd, dan worden die diensten vrijgegeven en krijg je een melding over welke diensten open zijn gekomen.</p>`,
-      },
-      {
-        heading: "Vakantiedagen en instellingen",
-        html: `<p>Het saldo komt uit <span class="ui">Vakantiedagen per jaar</span> bij de medewerker. Laat je dat leeg, dan wordt er geen saldo bijgehouden.</p>
-<p>Wil je aanvragen automatisch laten goedkeuren, zet dan <span class="ui">Vakantieaanvragen automatisch goedkeuren</span> aan in de instellingen. Gebruik je geen vakantie in de app, zet dan <span class="ui">Vakantie</span> uit bij <span class="ui">Functies</span>.</p>`,
+        heading: "Na goedkeuring",
+        html: `<p>De medewerker gaat van zijn diensten in die periode af en telt daar als niet beschikbaar, ook voor de roostermotor. Het saldo komt uit <span class="ui">Vakantiedagen per jaar</span> op het profiel.</p>`,
       },
     ],
     related: ["request-leave", "open-shifts", "settings"],
@@ -551,21 +495,17 @@ const articles: Entry[] = [
     slug: "ziekmeldingen",
     category: "requests",
     title: "Ziekmeldingen afhandelen",
-    description: "Wat er gebeurt als een medewerker zich ziek meldt in de app, en hoe je de dienst snel weer gevuld krijgt.",
+    description: "Wat er gebeurt als een medewerker zich ziek meldt, en hoe je de dienst weer gevuld krijgt.",
+    path: ["Verzoeken"],
     sections: [
       {
         heading: "Hoe een ziekmelding werkt",
-        html: `<p>Een medewerker tikt in de app op een eigen aankomende dienst en kiest <span class="ui">Ziek melden</span>, eventueel met een notitie voor jou. De dienst wordt meteen vrijgegeven, zodat een collega hem kan overnemen. Jij krijgt een melding.</p>
-<p>Op het dashboard zie je de ziekmeldingen van de afgelopen 72 uur. In de rapporten zie je ziekmeldingen per week.</p>`,
+        html: `<p>Een medewerker meldt zich ziek voor één dienst of voor een periode. Alle diensten in die periode komen meteen open en jij krijgt één melding.</p>
+<p>Met <span class="ui">Ziekmeldingen automatisch bevestigen</span> (standaard aan) is het daarmee klaar. Staat het uit, dan kies je onder <span class="ui">Verzoeken</span> → <span class="ui">Ziek</span> <span class="ui">Bevestigen</span> of <span class="ui">Afwijzen</span>.</p>`,
       },
       {
         heading: "De dienst weer vullen",
-        html: `<ul>
-<li>Collega's zien de vrijgekomen dienst bij de open diensten en kunnen hem claimen.</li>
-<li>Met automatisch aanbieden krijgen geschikte collega's vanzelf een bericht.</li>
-<li>Of plan zelf iemand in via het rooster. Die persoon krijgt dan een melding.</li>
-</ul>
-<p>Meer in <a href="/handleiding/open-diensten-vullen">Open diensten gevuld krijgen</a>.</p>`,
+        html: `<p>Zet iemand in vanaf <span class="ui">Vandaag</span>, laat collega's de dienst aanvragen of gebruik automatisch aanbieden. Zie <a href="/handleiding/open-diensten-vullen">Open diensten gevuld krijgen</a>.</p>`,
       },
     ],
     related: ["open-shifts", "report-sick", "swaps-claims"],
@@ -578,25 +518,23 @@ const articles: Entry[] = [
     category: "hours",
     title: "De klokpaal (kiosk) instellen",
     description: "Een tablet bij de ingang instellen zodat medewerkers in- en uitklokken door op hun naam te tikken.",
-    path: ["Beheer", "Instellingen", "Geavanceerde opties", "Klokpaal (kiosk)"],
+    path: ["Instellingen", "Instellingen", "Klokpaal (kiosk)"],
     sections: [
       {
         heading: "De klokpaal koppelen",
-        html: `<p>Zet eerst <span class="ui">Uren registratie</span> aan bij <span class="ui">Instellingen → Functies</span>.</p>
-<ol>
-<li>Ga naar <span class="ui">Instellingen → Geavanceerde opties → Klokpaal (kiosk)</span> en klik op <span class="ui">Token genereren</span>.</li>
-<li>Klik op <span class="ui">Kopieer</span>.</li>
-<li>Open op de tablet <span class="ui">clock.gedekt.com</span>, plak de code en klik op <span class="ui">Klokpaal activeren</span>.</li>
-</ol>
-<p>Dit hoeft maar één keer: de tablet onthoudt de code.</p>`,
+        html: `<ol>
+<li>Zet <span class="ui">Uren registratie</span> aan.</li>
+<li>Ga in de instellingen naar <span class="ui">Klokpaal (kiosk)</span> en klik op <span class="ui">Token genereren</span>.</li>
+<li>Kopieer de code, open op de tablet <span class="ui">clock.gedekt.com</span>, plak hem en klik op <span class="ui">Klokpaal activeren</span>.</li>
+</ol>`,
       },
       {
         heading: "Zo klokken medewerkers",
-        html: `<p>Een medewerker zoekt zijn naam of tikt erop en kiest <span class="ui">Inklokken</span> of <span class="ui">Uitklokken</span>. Er is geen pincode of nummer nodig. Heb je een <a href="/handleiding/uitklokformulier">uitklok-formulier</a>, dan vult hij dat in bij het uitklokken. Werkt iemand op meer locaties, dan kiest hij de locatie.</p>`,
+        html: `<p>Ze tikken op hun naam en kiezen inklokken of uitklokken, zonder pincode. Vragen uit je <a href="/handleiding/uitklokformulier">uitklokformulier</a> komen bij het uitklokken.</p>`,
       },
       {
         heading: "Tablet kwijt of vervangen?",
-        html: `<p>Klik op <span class="ui">Token opnieuw genereren</span>. De oude tablet werkt dan niet meer en je koppelt de nieuwe met de nieuwe code.</p>`,
+        html: `<p>Maak een nieuwe code. De oude tablet werkt dan niet meer.</p>`,
       },
     ],
     related: ["phone-clock", "clock-out-form", "hours"],
@@ -607,16 +545,15 @@ const articles: Entry[] = [
     category: "hours",
     title: "Medewerkers laten klokken met hun telefoon",
     description: "Zelf in- en uitklokken via de app aanzetten voor zaken zonder tablet bij de ingang.",
-    path: ["Beheer", "Instellingen", "Functies"],
+    path: ["Instellingen", "Instellingen"],
     sections: [
       {
         heading: "Aanzetten",
-        html: `<p>Zet in <span class="ui">Instellingen → Functies</span> eerst <span class="ui">Uren registratie</span> aan, en daarna <span class="ui">Medewerkers mogen zelf klokken via hun telefoon</span>.</p>
-<p>Medewerkers krijgen dan <span class="ui">Klokken</span> in het menu onderin, op de plek van Checklist. Checklists staan dan onder <span class="ui">Meer</span>. De klokpaal blijft gewoon werken.</p>`,
+        html: `<p>Zet bij <span class="ui">Wat je gebruikt</span> <span class="ui">Uren registratie</span> aan en daarna klokken met de telefoon. Medewerkers krijgen <span class="ui">Klokken</span> in het menu onderin; <span class="ui">Checklist</span> staat dan onder <span class="ui">Meer</span>. De klokpaal blijft werken.</p>`,
       },
       {
-        heading: "Wat de medewerker ziet",
-        html: `<p>Op <span class="ui">Klokken</span> ziet de medewerker of hij is ingeklokt, zijn dienst van vandaag en de uren die hij deze week heeft gewerkt. Inklokken wordt naar boven afgerond op het kwartier, uitklokken naar beneden.</p>`,
+        heading: "Goed om te weten",
+        html: `<p>Er is nog geen locatiecontrole. Klokt iemand zonder geplande dienst, dan komt er een extra dienst bij die dag. Niet uitgeklokt? Twaalf uur na het einde van de dienst sluit Gedekt de registratie op de geplande eindtijd.</p>`,
       },
     ],
     related: ["kiosk", "hours", "clock-in-out"],
@@ -626,25 +563,24 @@ const articles: Entry[] = [
     slug: "uren-controleren",
     category: "hours",
     title: "Gewerkte uren controleren en corrigeren",
-    description: "Per dag zien wie te laat was of vergat uit te klokken, registraties toevoegen of aanpassen en urencorrecties goedkeuren.",
-    path: ["Overzicht", "Uren"],
+    description: "Per dag gepland naast geklokt zien, uren toevoegen of aanpassen, en correcties goedkeuren.",
+    path: ["Uren", "Uren"],
     sections: [
       {
         heading: "Het dagoverzicht",
-        html: `<p>Onder <span class="ui">Overzicht → Uren</span> zie je per dag elke geplande dienst met de klokstatus: <span class="ui">Op tijd</span>, <span class="ui">Te laat</span>, <span class="ui">Te vroeg</span>, <span class="ui">Vergeten uit te checken</span> of <span class="ui">Niet ingecheckt</span>. Klokte iemand zonder geplande dienst, dan staat dat als <span class="ui">Extra (geen geplande dienst)</span>.</p>`,
-      },
-      {
-        heading: "Uren toevoegen of aanpassen",
-        html: `<p>Klik op een regel om de uren te bewerken, of gebruik <span class="ui">Handmatige registratie toevoegen</span>. Vul <span class="ui">Inchecken</span> en <span class="ui">Uitchecken</span> in en eventueel een notitie. Die notitie ziet de medewerker. Ligt de uitkloktijd vóór de inkloktijd, dan telt het als nachtdienst.</p>`,
+        html: `<p>Onder <span class="ui">Uren</span> → <span class="ui">Uren</span> is elke dienst een baan op de tijd: gestreept is gepland, groen is geklokt. Te laat, niet ingeklokt en vergeten uit te klokken zijn oranje. Klik op een dienst om de tijden aan te passen, of kies <span class="ui">Uren toevoegen</span>.</p>`,
       },
       {
         heading: "Iemand nu in- of uitklokken",
-        html: `<p>Onder <span class="ui">Overzicht → Klok</span> zoek je een medewerker op naam en klok je hem in of uit. Je ziet daar ook wie er nu is ingecheckt. Vergeten uitklokken komen hier ook terecht, zodat je ze kunt afsluiten.</p>`,
+        html: `<p>Onder <span class="ui">Uren</span> → <span class="ui">Klokken</span> tik je op een naam.</p>`,
       },
       {
-        heading: "Urencorrecties goedkeuren",
-        html: `<p>Vergat een medewerker te klokken, dan kan hij in de app een correctie aanvragen. Die vind je onder <span class="ui">Verzoeken → Uren correcties</span>. Je ziet de huidige en de aangevraagde tijden. Klik op <span class="ui">Goedkeuren</span>, of op <span class="ui">Afwijzen</span> met een reden.</p>
-<p>Wil je dit niet zelf doen, zet dan <span class="ui">Urencorrecties automatisch goedkeuren</span> aan in de instellingen, of geef een teamleider het recht om goed te keuren.</p>`,
+        heading: "Correcties",
+        html: `<p>Correcties van medewerkers staan onder <span class="ui">Verzoeken</span> → <span class="ui">Uren</span> en rechts op de urenpagina, met oud en nieuw naast elkaar. Kies <span class="ui">Klopt</span> of <span class="ui">Klopt niet</span>.</p>`,
+      },
+      {
+        heading: "Zonder klokken, en de vergrendeling",
+        html: `<p>Komen de uren <span class="ui">Van het rooster</span>, dan klokt niemand en tellen de geplande uren na afloop van de dienst. Was iemand er niet, verwijder dan de uren. Na <span class="ui">Uren vergrendelen na</span> (standaard 5 weken) kan niemand de uren meer wijzigen.</p>`,
       },
     ],
     related: ["reports", "kiosk", "hours-corrections"],
@@ -653,22 +589,17 @@ const articles: Entry[] = [
     id: "clock-out-form",
     slug: "uitklokformulier",
     category: "hours",
-    title: "Het uitklok-formulier instellen (pauze, maaltijd)",
-    description: "Eigen vragen bij het uitklokken, zoals pauzeduur of een personeelsmaaltijd met bedrag.",
-    path: ["Beheer", "Instellingen", "Uitklok-formulier"],
+    title: "Het uitklokformulier instellen (pauze, maaltijd)",
+    description: "Eigen vragen bij het uitklokken, zoals pauzetijd of een personeelsmaaltijd met bedrag.",
+    path: ["Instellingen", "Instellingen", "Uitklokformulier"],
     sections: [
       {
-        heading: "Een veld toevoegen",
-        html: `<ol>
-<li>Ga naar <span class="ui">Instellingen → Uitklok-formulier</span>.</li>
-<li>Vul bij <span class="ui">Veld toevoegen</span> een <span class="ui">Label</span> in, bijvoorbeeld "Diner".</li>
-<li>Kies het <span class="ui">Type</span>: <span class="ui">Ja/Nee (vinkje)</span>, <span class="ui">Pauzetijd (minuten)</span> of <span class="ui">Vergoeding (€)</span> met een bedrag per keer.</li>
-<li>Klik op <span class="ui">Toevoegen</span>. Met <span class="ui">Actief</span> en <span class="ui">Inactief</span> zet je een veld tijdelijk aan of uit.</li>
-</ol>`,
+        heading: "Een vraag toevoegen",
+        html: `<p>Ga in de instellingen naar de <span class="ui">Vragen bij het uitklokken</span>. Typ een vraag, kies <span class="ui">Ja/Nee (vinkje)</span>, <span class="ui">Pauzetijd (minuten)</span> of <span class="ui">Vergoeding (€)</span> en klik op <span class="ui">Toevoegen</span>. Met <span class="ui">Verplicht</span> kan niemand uitklokken zonder te antwoorden.</p>`,
       },
       {
         heading: "Waar de antwoorden terugkomen",
-        html: `<p>Medewerkers beantwoorden de vragen bij het uitklokken, op de klokpaal of op hun telefoon. De pauze gaat van de gewerkte tijd af. Pauze en vergoedingen zie je terug in de <a href="/handleiding/rapporten-en-salarisexport">rapporten en de salarisexport</a>. Ook bij een urencorrectie vult de medewerker ze in.</p>`,
+        html: `<p>In de uren, de rapporten en de loonexport. De pauze gaat van de gewerkte tijd af als <span class="ui">Pauze aftrekken van gewerkte uren</span> aan staat.</p>`,
       },
     ],
     related: ["kiosk", "reports", "hours"],
@@ -677,21 +608,17 @@ const articles: Entry[] = [
     id: "reports",
     slug: "rapporten-en-salarisexport",
     category: "hours",
-    title: "Rapporten en de salarisexport",
-    description: "Gewerkte uren, loonkosten, no-shows en contracturen per periode bekijken, en exporteren voor je loonadministratie.",
-    path: ["Overzicht", "Rapporten"],
+    title: "Rapporten en de loonexport",
+    description: "Gewerkte uren, loonkosten, no-shows en contracturen per periode bekijken en exporteren voor je loonadministratie.",
+    path: ["Uren", "Rapporten"],
     sections: [
       {
         heading: "Een rapport bekijken",
-        html: `<p>Ga naar <span class="ui">Overzicht → Rapporten</span>. Kies een maand met de pijlen, of vul bij <span class="ui">Van</span> en <span class="ui">Tot</span> een eigen periode in en klik op <span class="ui">Toepassen</span>.</p>
-<p>Bovenaan zie je de gewerkte uren (netto, na pauze), de loonkosten, no-shows en het aantal actieve medewerkers. De tabel toont per medewerker de uren, pauze, kosten, vergoedingen en hoe dat zich verhoudt tot de contracturen. Onder <span class="ui">Inzichten</span> zie je onder andere ruilverzoeken, ziekmeldingen en geplande loonkosten per week.</p>`,
+        html: `<p>Ga naar <span class="ui">Uren</span> → <span class="ui">Rapporten</span>. Je ziet een maand; klik erop voor een <span class="ui">Eigen periode</span>. Je ziet wat de periode kost, de uren per dag en per medewerker gewerkt tegen gepland, met kosten en contracturen.</p>`,
       },
       {
         heading: "Exporteren",
-        html: `<ul>
-<li><strong>PDF of Excel</strong>: het rapport als bestand.</li>
-<li><span class="ui">Salarisexport (NL)</span>: een Excel-bestand met Nederlandse kolommen (personeelsnummer, brutoloon, maaltijdvergoeding en zo verder) voor je loonadministratie.</li>
-</ul>
+        html: `<p><span class="ui">PDF</span> om te printen, <span class="ui">Excel</span> voor een spreadsheet, <span class="ui">Loonexport</span> voor je loonadministratie. Het is een algemeen Nederlands formaat; je koppelt de kolommen zelf in je salarispakket.</p>
 <p class="tip">Loonkosten kloppen alleen als bij elke medewerker een uurloon is ingevuld.</p>`,
       },
     ],
@@ -704,19 +631,18 @@ const articles: Entry[] = [
     slug: "mededelingen",
     category: "communication",
     title: "Een mededeling naar je team sturen",
-    description: "Een bericht sturen naar iedereen of naar bepaalde afdelingen, functies of locaties, eventueel met een vergaderdatum.",
-    path: ["Communicatie", "Mededelingen"],
+    description: "Een bericht plaatsen voor iedereen of voor bepaalde afdelingen, functies of locaties, eventueel met een datum.",
+    path: ["Team", "Mededelingen"],
     sections: [
       {
-        heading: "Een mededeling versturen",
+        heading: "Een mededeling plaatsen",
         html: `<ol>
-<li>Ga naar <span class="ui">Communicatie → Mededelingen</span>.</li>
-<li>Vul een <span class="ui">Titel</span> en <span class="ui">Bericht</span> in.</li>
-<li>Kies de <span class="ui">Ontvangers</span>: <span class="ui">Alle medewerkers</span>, of een selectie van afdelingen, functies of locaties.</li>
-<li>Gaat het om een vergadering, vul dan een <span class="ui">Vergaderdatum (optioneel)</span> in.</li>
-<li>Klik op <span class="ui">Mededeling versturen</span>.</li>
+<li>Ga naar <span class="ui">Team</span> → <span class="ui">Mededelingen</span>.</li>
+<li>Vul <span class="ui">Titel</span> en <span class="ui">Bericht</span> in en kies de ontvangers: <span class="ui">Iedereen</span> of een selectie.</li>
+<li>Voeg bij een vergadering een <span class="ui">Vergaderdatum (optioneel)</span> toe; die komt in de agenda van de ontvangers.</li>
+<li>Klik op <span class="ui">Plaatsen</span>.</li>
 </ol>
-<p>Ontvangers krijgen een melding. Eerdere berichten staan onder <span class="ui">Verstuurde mededelingen</span>.</p>`,
+<p>De mededeling blijft bovenaan staan tot je haar verwijdert.</p>`,
       },
     ],
     related: ["chat-logbook", "notifications"],
@@ -725,48 +651,62 @@ const articles: Entry[] = [
     id: "chat-logbook",
     slug: "chat-en-logboek",
     category: "communication",
-    title: "Teamchat en logboek",
-    description: "Chatten met het hele team of één afdeling, en dagelijkse overdrachtsnotities bijhouden met andere beheerders.",
-    path: ["Communicatie", "Chat · Logboek"],
+    title: "Teamchat",
+    description: "Chatten met het team in kanalen, in dezelfde app als het rooster.",
+    path: ["Team", "Chat"],
     sections: [
       {
-        heading: "Chat",
-        html: `<p>Onder <span class="ui">Communicatie → Chat</span> stuur je een bericht naar het hele team of naar één afdeling. Medewerkers vinden de chat onder <span class="ui">Meer → Chat</span>. Gebruik je geen chat, zet dan <span class="ui">Teamchat</span> uit bij <span class="ui">Instellingen → Geavanceerde opties</span>.</p>`,
+        heading: "De chat aanzetten",
+        html: `<p>Zet onder <span class="ui">Geavanceerde opties</span> <span class="ui">Teamchat</span> aan. Nieuwe zaken beginnen met de chat uit.</p>`,
       },
       {
-        heading: "Logboek",
-        html: `<p>Het <span class="ui">Logboek</span> is voor overdrachtsnotities tussen beheerders, per dag. Bijvoorbeeld: "koeling keuken maakt geluid, monteur komt dinsdag". Kies een dag, schrijf een notitie en klik op <span class="ui">Notitie toevoegen</span>. Met de zoekbalk doorzoek je alle notities. Medewerkers zien het logboek niet.</p>`,
+        heading: "Kanalen",
+        html: `<p>Onder <span class="ui">Team</span> → <span class="ui">Chat</span> maak je kanalen en kies je bij <span class="ui">Wie zien dit kanaal?</span> hele afdelingen of losse mensen. Beheerders zien elk kanaal. Medewerkers vinden de chat onder <span class="ui">Meer</span> → <span class="ui">Chat</span>.</p>`,
       },
     ],
-    related: ["announcements", "checklists"],
+    related: ["announcements", "notes"],
+  },
+  {
+    id: "notes",
+    slug: "notities",
+    category: "communication",
+    title: "Notities maken die op je scherm blijven",
+    description: "Losse notities voor iedereen die roostert, die op elke pagina blijven staan waar je ze neerzet.",
+    sections: [
+      {
+        heading: "Een notitie maken",
+        html: `<p>Kies <span class="ui">Notities</span> in het menu, de knop met het notitieblok boven het rooster of de plus in de kaart op <span class="ui">Vandaag</span>. De notitie slaat zichzelf op.</p>`,
+      },
+      {
+        heading: "Verplaatsen en weghalen",
+        html: `<p>Sleep een notitie aan de bovenkant naar waar je haar wilt. Het kruisje haalt haar van je scherm; ze blijft bij <span class="ui">Notities</span>. De prullenbak verwijdert haar voor iedereen.</p>
+<p>Iedereen die mag roosteren ziet de notities. Medewerkers niet.</p>`,
+      },
+    ],
+    related: ["today", "chat-logbook"],
   },
   {
     id: "checklists",
     slug: "checklists",
     category: "communication",
     title: "Checklists voor openen en sluiten",
-    description: "Vaste checklists maken voor begin of einde van de dienst, eenmalige takenlijsten toewijzen en zien wat er is afgevinkt.",
-    path: ["Overzicht", "Checklists"],
+    description: "Vaste checklists maken, eenmalige takenlijsten toewijzen en zien wat er is afgevinkt.",
+    path: ["Team", "Checklists"],
     sections: [
       {
         heading: "Een checklist maken",
-        html: `<ol>
-<li>Ga naar <span class="ui">Overzicht → Checklists</span> en klik op <span class="ui">Checklists beheren</span>.</li>
-<li>Klik op <span class="ui">Nieuw</span>, vul een <span class="ui">Naam checklist</span> en eventueel een beschrijving in, en klik op <span class="ui">Checklist aanmaken</span>.</li>
-<li>Kies het <span class="ui">Tijdstip</span>: <span class="ui">Begin van dienst</span>, <span class="ui">Tijdens dienst</span>, <span class="ui">Einde van dienst</span> of <span class="ui">Altijd</span>.</li>
-<li>Voeg taken toe. Via het pijltje bij een taak geef je medewerkers een instructie mee.</li>
-</ol>`,
+        html: `<p>Ga naar <span class="ui">Team</span> → <span class="ui">Checklists</span> en kies <span class="ui">Checklists beheren</span> → <span class="ui">Nieuw</span>. Vul een naam in, kies het <span class="ui">Tijdstip</span> en voeg taken toe. Met <span class="ui">Map</span> orden je lijsten per afdeling; iedereen ziet ze allemaal.</p>`,
       },
       {
         heading: "Eenmalige taken",
-        html: `<p>Voor klussen die één keer moeten gebeuren, maak je onder <span class="ui">Eenmalige taken</span> een takenlijst. Wijs hem toe aan iemand, of laat hem <span class="ui">Niet toegewezen</span> zodat iedereen hem ziet, en kies eventueel een deadline.</p>`,
+        html: `<p>Met <span class="ui">Nieuwe takenlijst</span> maak je een lijst voor één keer, eventueel voor één persoon en met een deadline.</p>`,
       },
       {
         heading: "Zien wat er is gedaan",
-        html: `<p>Het overzicht toont per week elke ingeleverde checklist: wie hem invulde en hoeveel taken zijn gedaan. Je kunt er een <span class="ui">Beheerdersnotitie</span> bij zetten. Via <span class="ui">Resultaten per checklist</span> zie je de geschiedenis van één lijst.</p>`,
+        html: `<p>Elke lijst is een kaart voor de gekozen dag; de groene is nu aan de beurt. Daaronder zie je twee weken terug; een overgeslagen dag is oranje. Onder <span class="ui">Eerdere dagen</span> lees je wat is ingevuld.</p>`,
       },
     ],
-    related: ["employee-checklists", "chat-logbook"],
+    related: ["employee-checklists", "announcements"],
   },
 
   // ─── Instellingen & abonnement ────────────────────────────────────────────
@@ -775,20 +715,20 @@ const articles: Entry[] = [
     slug: "meldingen",
     category: "account",
     title: "Meldingen en herinneringen instellen",
-    description: "Pushmeldingen voor jezelf aanzetten, en bepalen welke herinneringen je team krijgt over diensten en beschikbaarheid.",
-    path: ["Beheer", "Instellingen", "Meldingen"],
+    description: "Per soort bericht kiezen wat je krijgt, en welke herinneringen je team krijgt.",
+    path: ["Instellingen", "Instellingen", "Meldingen"],
     sections: [
       {
         heading: "Meldingen voor jou",
-        html: `<p>Ga op het apparaat waarop je meldingen wilt naar <span class="ui">Instellingen → Meldingen</span> en zet <span class="ui">Pushmeldingen inschakelen</span> aan. Op een iPhone moet je de app eerst op je beginscherm zetten. Met <span class="ui">Dienstclaims & ruilverzoeken</span> hoor je meteen als iemand een dienst claimt of wil ruilen.</p>`,
+        html: `<p>Zet onder <span class="ui">Meldingen</span> <span class="ui">Pushmeldingen inschakelen</span> aan op elk apparaat. Kies per soort bericht <span class="ui">Uit</span>, <span class="ui">In de app</span> of <span class="ui">App + melding</span>. Op een iPhone zet je de app eerst op je beginscherm.</p>`,
       },
       {
-        heading: "Herinneringen voor je team",
+        heading: "Voor je team",
         html: `<ul>
-<li><span class="ui">Dienstherinnering</span>: elke dag een herinnering aan de dienst van die dag, op een tijd die jij kiest.</li>
-<li><span class="ui">Beschikbaarheidsherinnering</span>: een herinnering om beschikbaarheid in te vullen (onder Geavanceerde opties).</li>
-</ul>
-<p>Medewerkers krijgen daarnaast een melding bij een nieuw rooster, een gewijzigde dienst, ruilverzoeken en vakantie. Ze kiezen zelf welke meldingen ze willen, onder <span class="ui">Meer → Instellingen</span>.</p>`,
+<li><span class="ui">Dienstherinnering</span>: een aantal uur voor de dienst, standaard 2.</li>
+<li><span class="ui">E-mail bij gepubliceerd rooster</span>: standaard uit; een melding in de app komt altijd.</li>
+<li><span class="ui">Beschikbaarheidsherinnering</span>: op een vaste dag en tijd.</li>
+</ul>`,
       },
     ],
     related: ["settings", "install-app"],
@@ -797,22 +737,25 @@ const articles: Entry[] = [
     id: "billing",
     slug: "abonnement",
     category: "account",
-    title: "Je abonnement: betalen en opzeggen",
-    description: "Na de gratis maand een plan kiezen, betalen met iDEAL en opzeggen wanneer je wilt.",
-    path: ["Beheer", "Abonnement"],
+    title: "Je abonnement: betalen, wisselen en opzeggen",
+    description: "Na de gratis maand een plan kiezen, betalen, van plan wisselen en opzeggen.",
+    path: ["Instellingen", "Abonnement"],
     sections: [
       {
+        heading: "Prijs",
+        html: `<p>Per actieve medewerker per maand, incl. btw: Gedekt €2, Automatisch €2,50, AI-assistent €3. Op de 1e van de maand tellen de medewerkers die dan actief zijn.</p>`,
+      },
+      {
         heading: "Betalen",
-        html: `<p>De eerste maand is gratis en er wordt niets automatisch afgeschreven. Wil je doorgaan, ga dan naar <span class="ui">Beheer → Abonnement</span>, kies bij <span class="ui">Kies je plan</span> Gedekt, Automatisch of AI-assistent en klik op <span class="ui">Betalen</span>.</p>
-<p>Je betaalt de eerste maand bijvoorbeeld met iDEAL. Daarna wordt het bedrag elke maand automatisch afgeschreven. Betaal je tijdens de proefperiode, dan begint de betaalde maand pas als de proefperiode voorbij is. De factuur krijg je per e-mail.</p>`,
+        html: `<p>De eerste maand is gratis. Ga naar <span class="ui">Instellingen</span> → <span class="ui">Abonnement</span>, kies een plan en klik op <span class="ui">Betalen</span> (bijvoorbeeld met iDEAL). Je betaalt eerst de dagen tot de volgende 1e; daarna gaat het elke 1e vanzelf.</p>`,
       },
       {
-        heading: "Opzeggen",
-        html: `<p>Klik op <span class="ui">Abonnement opzeggen</span>. Je kunt Gedekt blijven gebruiken tot het einde van de betaalde periode. Daarna kun je alles nog bekijken, maar niets meer aanpassen.</p>`,
+        heading: "Van plan wisselen",
+        html: `<p>Klik op een ander plan en kies <span class="ui">Plan wijzigen</span>. Het gaat meteen in; het verschil wordt verrekend op de volgende 1e.</p>`,
       },
       {
-        heading: "Een ander plan",
-        html: `<p>Wil je overstappen naar een ander plan? Neem contact op via <span class="ui">Beheer → Ondersteuning</span>, dan regelen we het. Wat er in elk plan zit, zie je op de <a href="/prijzen">prijzenpagina</a>.</p>`,
+        heading: "Opzeggen en niet betalen",
+        html: `<p>Met <span class="ui">Abonnement opzeggen</span> blijft alles werken tot de betaalde datum. Daarna, of als een betaling meer dan 7 dagen mislukt, kun je alles nog bekijken maar niets meer wijzigen.</p>`,
       },
     ],
     related: ["support"],
@@ -821,22 +764,17 @@ const articles: Entry[] = [
     id: "support",
     slug: "hulp-en-support",
     category: "account",
-    title: "Hulp vragen, een fout melden of een idee insturen",
+    title: "Hulp vragen, een fout melden of een eigen functie aanvragen",
     description: "Waar je terechtkunt als je iets niet kunt vinden, iets niet werkt of je een functie mist.",
-    path: ["Beheer", "Ondersteuning"],
+    path: ["Instellingen", "Hulp"],
     sections: [
       {
         heading: "Eerst zoeken",
-        html: `<p>De meeste vragen staan in deze handleiding. Zoek op wat je wilt doen, bijvoorbeeld "ruil goedkeuren" of "klokpaal". Dat kan bovenaan de <a href="/handleiding">handleiding</a>, of in de app bovenaan <span class="ui">Beheer → Ondersteuning</span>.</p>`,
+        html: `<p>Onder <span class="ui">Instellingen</span> → <span class="ui">Hulp</span> zoek je in deze handleiding en start je de <span class="ui">Aan de slag</span>-stappen opnieuw.</p>`,
       },
       {
-        heading: "Een vraag stellen",
-        html: `<p>Niet gevonden? Kies onder <span class="ui">Antwoord niet gevonden?</span> voor <span class="ui">Vraag</span> en schrijf wat je wilt weten. Vond de zoekbalk niets, dan zet <span class="ui">Stel deze vraag</span> je zoekwoorden er meteen in. Je krijgt het antwoord per e-mail.</p>`,
-      },
-      {
-        heading: "Een fout melden of een functie aanvragen",
-        html: `<p>Kies op dezelfde plek <span class="ui">Bugmelding</span> of <span class="ui">Functieverzoek</span>. Beschrijf bij een fout wat je deed, wat er gebeurde en wat je verwachtte. Je krijgt een ticketnummer. We lezen elk verzoek zelf, dus zo bepaal je mee wat we hierna bouwen.</p>
-<p>Liever mailen of bellen? Kijk op de <a href="/contact">contactpagina</a>.</p>`,
+        heading: "Een vraag, fout of eigen functie",
+        html: `<p>Naast de zoekbalk stel je een vraag, meld je een probleem of kies je <span class="ui">Eigen functie</span>: beschrijf een functie, pagina of look die je mist, en wij bouwen die voor jullie zaak. Antwoord op vragen komt per e-mail.</p>`,
       },
     ],
     related: ["setup", "billing"],
@@ -852,21 +790,18 @@ const articles: Entry[] = [
     sections: [
       {
         heading: "Je account activeren",
-        html: `<p>Je krijgt een e-mail van Gedekt. Klik op de link en kies een wachtwoord. Kreeg je een tijdelijk wachtwoord van je leidinggevende, dan kies je bij de eerste keer inloggen een eigen wachtwoord.</p>`,
+        html: `<p>Je krijgt een e-mail met een link en een tijdelijk wachtwoord. Activeer je account en kies bij het eerste inloggen je eigen wachtwoord. Had je al een Gedekt-inlog, dan log je daarmee in en accepteer je de uitnodiging.</p>`,
       },
       {
         heading: "Op je beginscherm zetten",
-        html: `<p>Gedekt werkt als app zonder app store:</p>
-<ul>
+        html: `<ul>
 <li><strong>iPhone</strong>: open app.gedekt.com in Safari, tik op het deelicoon en kies <em>Zet op beginscherm</em>.</li>
-<li><strong>Android</strong>: open app.gedekt.com in Chrome, tik op het menu (drie puntjes) en kies <em>App installeren</em> of <em>Toevoegen aan startscherm</em>.</li>
+<li><strong>Android</strong>: open app.gedekt.com in Chrome, open het menu en kies <em>App installeren</em> of <em>Toevoegen aan startscherm</em>.</li>
 </ul>`,
       },
       {
-        heading: "Meldingen aanzetten",
-        html: `<p>Ga naar <span class="ui">Meer → Instellingen</span> en zet <span class="ui">Pushmeldingen</span> aan. Kies bij <span class="ui">Meldingsvoorkeuren</span> waarover je een bericht wilt: roosterwijzigingen, ruilverzoeken, vakantie, herinneringen en de teamchat.</p>
-<p>Krijg je geen meldingen op je iPhone? Zet de app dan eerst op je beginscherm, en controleer of meldingen voor Gedekt aanstaan in de instellingen van je telefoon.</p>
-<p>Daar kies je ook de <span class="ui">Taal</span> en de <span class="ui">Donkere modus</span>.</p>`,
+        heading: "Meldingen, taal en weergave",
+        html: `<p>Onder <span class="ui">Meer</span> → <span class="ui">Instellingen</span> zet je <span class="ui">Pushmeldingen</span> aan en kies je per soort bericht <span class="ui">Uit</span>, <span class="ui">In de app</span> of <span class="ui">App + melding</span>. Daar staan ook <span class="ui">Taal</span> en <span class="ui">Donkere modus</span>.</p>`,
       },
     ],
     related: ["give-availability", "view-schedule"],
@@ -876,21 +811,24 @@ const articles: Entry[] = [
     slug: "beschikbaarheid-doorgeven",
     category: "employee",
     title: "Je beschikbaarheid doorgeven",
-    description: "Je vaste beschikbaarheid instellen, één week anders invullen, en een voorkeursdag of notitie toevoegen.",
+    description: "Je vaste week instellen, één week anders invullen en aangeven hoeveel dagen je wilt werken.",
     path: ["Beschikbaar"],
     sections: [
       {
-        heading: "Je standaardweek",
-        html: `<p>Tik onderin op <span class="ui">Beschikbaar</span>. Op het tabblad <span class="ui">Standaard beschikbaarheid</span> geef je aan wanneer je normaal kunt werken. Afhankelijk van je zaak vul je per dag een begin- en eindtijd in, of vink je de diensten aan die je kunt draaien. Dit geldt elke week, tot je het wijzigt.</p>
-<p>Markeer een dag <span class="ui">Als voorkeur</span> als je dan graag werkt, kies eventueel een <span class="ui">Voorkeur dienst</span> en voeg een notitie toe.</p>`,
+        heading: "Je vaste week",
+        html: `<p>Tik onderin op <span class="ui">Beschikbaar</span>. <span class="ui">Vaste week</span> geldt elke week. Per dag vul je, afhankelijk van je zaak, een tijd in, vink je diensten aan of tik je de afdeling aan (één keer is kan, twee keer is liever). Zet ook hoeveel dagen je maximaal wilt werken.</p>`,
       },
       {
         heading: "Eén week anders",
-        html: `<p>Kun je één week anders, bijvoorbeeld door een afspraak? Ga naar het tabblad <span class="ui">Week overschrijving</span>, kies de week en pas alleen die dagen aan. Je standaardweek blijft gewoon staan.</p>`,
+        html: `<p>Tik op <span class="ui">Tik voor per week</span>, kies de week en pas alleen die aan. Je vaste week blijft staan.</p>`,
       },
       {
-        heading: "\"Deze week is vergrendeld\"",
-        html: `<p>Is je leidinggevende al met het rooster bezig, dan kun je die weken niet meer wijzigen. Moet er toch iets veranderen? Neem contact op met je leidinggevende. Hoe eerder je je beschikbaarheid invult, hoe beter het rooster rekening met je kan houden.</p>`,
+        heading: "Vergeet niet op te slaan",
+        html: `<p>Onderaan verschijnt <span class="ui">Nog niet opgeslagen</span>: tik op <span class="ui">Opslaan</span>.</p>`,
+      },
+      {
+        heading: "Vergrendelde week",
+        html: `<p>Een gepubliceerde of vergrendelde week kun je alleen bekijken. Kun je toch niet, ruil dan je dienst of overleg met je leidinggevende.</p>`,
       },
     ],
     related: ["view-schedule", "request-leave"],
@@ -900,21 +838,16 @@ const articles: Entry[] = [
     slug: "rooster-bekijken",
     category: "employee",
     title: "Je rooster bekijken en in je agenda zetten",
-    description: "Je diensten per week of maand zien, briefings lezen, en je rooster automatisch in Google Agenda of Apple Agenda zetten.",
+    description: "Je volgende dienst, je week of maand, wie er nog meer werkt, en je diensten in je eigen agenda.",
     path: ["Rooster"],
     sections: [
       {
         heading: "Je rooster",
-        html: `<p>Op <span class="ui">Vandaag</span> zie je je aankomende diensten. Onder <span class="ui">Rooster</span> zie je je diensten per week of per maand. Je ziet alleen gepubliceerde diensten. Staat er een briefing bij een dienst, dan kun je die openen.</p>`,
+        html: `<p><span class="ui">Rooster</span> opent met je volgende dienst en met wie je werkt. Daaronder <span class="ui">Deze week</span> en <span class="ui">Komende diensten</span>. Tik op de titel om tussen week en <span class="ui">Maand</span> te wisselen. Je ziet alleen gepubliceerde weken. Tik op een dienst voor de details en de notitie.</p>`,
       },
       {
         heading: "In je eigen agenda",
-        html: `<p>Ga naar <span class="ui">Meer → Instellingen</span> en kies bij <span class="ui">Abonneren op agenda</span>:</p>
-<ul>
-<li><strong>iPhone</strong>: tik op <span class="ui">Openen in Agenda</span>.</li>
-<li><strong>Android of Google Agenda</strong>: tik op <span class="ui">Agendalink kopiëren</span> en voeg de link toe in Google Agenda (Andere agenda's → Via URL).</li>
-</ul>
-<p>Je diensten blijven daarna vanzelf bijgewerkt.</p>`,
+        html: `<p>Kies onder <span class="ui">Meer</span> → <span class="ui">Instellingen</span> bij <span class="ui">Agenda</span> voor <span class="ui">Google</span>, <span class="ui">Apple</span> of <span class="ui">Link kopiëren</span>. Je diensten blijven daarna vanzelf bijgewerkt.</p>`,
       },
     ],
     related: ["swap-shift", "give-availability"],
@@ -923,28 +856,22 @@ const articles: Entry[] = [
     id: "swap-shift",
     slug: "dienst-ruilen",
     category: "employee",
-    title: "Een dienst ruilen of aan een collega geven",
-    description: "Een dienst die je niet kunt werken ruilen, overdragen of aanbieden aan het hele team.",
-    path: ["Meer", "Diensten"],
+    title: "Een dienst ruilen of weggeven",
+    description: "Een dienst die je niet kunt werken ruilen of weggeven, aan een collega of aan iedereen.",
+    path: ["Ruilen"],
     sections: [
       {
-        heading: "Een dienst aanbieden",
+        heading: "Zo doe je dat",
         html: `<ol>
-<li>Ga naar <span class="ui">Meer → Diensten</span> en tik op de dienst.</li>
-<li>Kies hoe:
-<ul>
-<li><span class="ui">Open ruil</span>: iedereen kan reageren met een dienst in ruil.</li>
-<li><span class="ui">Open overdracht</span>: iedereen kan de dienst overnemen.</li>
-<li><span class="ui">Geef aan collega</span>: direct aan één persoon.</li>
-<li><span class="ui">Ruil met collega</span>: kies een collega en een dienst van die collega.</li>
-</ul></li>
-<li>Voeg eventueel een notitie toe en tik op <span class="ui">Bevestigen</span>.</li>
+<li>Tik op je dienst op <span class="ui">Rooster</span>, of kies onder <span class="ui">Ruilen</span> <span class="ui">Dienst ruilen of weggeven</span>.</li>
+<li>Kies <span class="ui">Ruilen</span> of <span class="ui">Weggeven</span>.</li>
+<li>Kies een collega of <span class="ui">Open voor iedereen</span>. Bij ruilen met een collega kies je ook de dienst die je terug wilt.</li>
+<li>Voeg eventueel een opmerking toe en tik op <span class="ui">Bevestigen</span>.</li>
 </ol>`,
       },
       {
-        heading: "Wat er daarna gebeurt",
-        html: `<p>Accepteert een collega, dan gaat het verzoek naar je leidinggevende, tenzij je zaak dit automatisch goedkeurt. Tot die tijd blijft de dienst van jou. Je krijgt een melding zodra het rond is.</p>
-<p>Al je verzoeken staan onder <span class="ui">Meer → Aanvragen</span>. Daar kun je een verzoek <span class="ui">Intrekken</span>, en verzoeken van collega's aan jou <span class="ui">Accepteren</span> of <span class="ui">Afwijzen</span>.</p>`,
+        heading: "Daarna",
+        html: `<p>Tot het rond is, blijft de dienst van jou. Onder <span class="ui">Ruilen</span> → <span class="ui">Mijn verzoeken</span> zie je de stand en kun je <span class="ui">Intrekken</span>.</p>`,
       },
     ],
     related: ["claim-shift", "report-sick"],
@@ -954,17 +881,16 @@ const articles: Entry[] = [
     slug: "open-dienst-claimen",
     category: "employee",
     title: "Een open dienst oppakken",
-    description: "Extra werken door een open dienst te claimen of een dienst van een collega over te nemen.",
-    path: ["Meer", "Diensten"],
+    description: "Extra werken door een open dienst aan te vragen of een dienst van een collega over te nemen.",
+    path: ["Ruilen"],
     sections: [
       {
         heading: "Open diensten",
-        html: `<p>Onder <span class="ui">Meer → Diensten</span> staan de open diensten. Tik op <span class="ui">Claimen</span>. Krijg je een waarschuwing, bijvoorbeeld omdat je die dag niet beschikbaar was, lees die dan eerst. Je kunt daarna nog kiezen voor <span class="ui">Toch claimen</span>.</p>`,
+        html: `<p>Tik onder <span class="ui">Ruilen</span> op <span class="ui">Open</span>, tik op een dienst en kies <span class="ui">Aanvragen</span>. Lees een eventuele waarschuwing eerst.</p>`,
       },
       {
         heading: "Diensten van collega's",
-        html: `<p>Bij <span class="ui">Aangeboden door collega's</span> tik je op <span class="ui">Overnemen</span>. Bij <span class="ui">Open ruilaanbiedingen</span> tik je op <span class="ui">Reageren</span> en kies je een van jouw diensten om te ruilen.</p>
-<p>Soms is de dienst meteen van jou, soms keurt je leidinggevende hem eerst goed. Je krijgt in beide gevallen een melding.</p>`,
+        html: `<p>Onder <span class="ui">Aangeboden</span> zie je wat collega's weggeven of willen ruilen. Kies <span class="ui">Overnemen</span>. Soms is de dienst meteen van jou, soms keurt je leidinggevende hem eerst goed.</p>`,
       },
     ],
     related: ["swap-shift", "view-schedule"],
@@ -974,18 +900,17 @@ const articles: Entry[] = [
     slug: "ziek-melden",
     category: "employee",
     title: "Je ziek melden",
-    description: "Je ziek melden voor een dienst, zodat je leidinggevende het meteen weet en een collega de dienst kan overnemen.",
-    path: ["Meer", "Diensten"],
+    description: "Je ziek melden voor een dienst of een periode, zodat je leidinggevende het meteen weet.",
+    path: ["Meer", "Verlof & ziek"],
     sections: [
       {
-        heading: "Zo meld je je ziek",
-        html: `<ol>
-<li>Ga naar <span class="ui">Meer → Diensten</span> en tik op de dienst.</li>
-<li>Kies <span class="ui">Ziek melden</span>.</li>
-<li>Schrijf eventueel een notitie voor je leidinggevende en bevestig.</li>
-</ol>
-<p>Je leidinggevende krijgt meteen een melding en de dienst komt vrij, zodat een collega hem kan overnemen.</p>
-<p class="tip">Heeft je zaak afspraken over ziekmelden, zoals ook even bellen? Houd je daar ook aan.</p>`,
+        heading: "Voor één dienst",
+        html: `<p>Tik op <span class="ui">Rooster</span> op de dienst en kies <span class="ui">Ziek melden</span>.</p>`,
+      },
+      {
+        heading: "Voor meer dagen",
+        html: `<p>Ga naar <span class="ui">Meer</span> → <span class="ui">Verlof & ziek</span> (of <span class="ui">Ziek melden</span>), kies <span class="ui">Ziek melden</span> en vul de eerste en laatste dag in. Al je diensten in die periode komen vrij.</p>
+<p class="tip">Heeft je zaak afgesproken dat je ook even belt? Doe dat dan ook.</p>`,
       },
     ],
     related: ["swap-shift", "request-leave"],
@@ -996,16 +921,16 @@ const articles: Entry[] = [
     category: "employee",
     title: "Vakantie aanvragen",
     description: "Vrij vragen via de app, de status volgen en zien hoeveel vakantiedagen je nog hebt.",
-    path: ["Meer", "Vakantie"],
+    path: ["Meer", "Verlof & ziek"],
     sections: [
       {
         heading: "Een aanvraag doen",
         html: `<ol>
-<li>Ga naar <span class="ui">Meer → Vakantie</span> en tik op <span class="ui">Vakantie aanvragen</span>.</li>
-<li>Kies <span class="ui">Van</span> en <span class="ui">Tot</span> en schrijf eventueel een reden.</li>
-<li>Verstuur de aanvraag.</li>
+<li>Ga naar <span class="ui">Meer</span> → <span class="ui">Verlof & ziek</span>.</li>
+<li>Kies bij <span class="ui">Nieuwe aanvraag</span> <span class="ui">Van</span> en <span class="ui">Tot en met</span>, eventueel met een bericht.</li>
+<li>Tik op <span class="ui">Aanvragen</span>.</li>
 </ol>
-<p>Je krijgt een melding als je leidinggevende hem heeft goedgekeurd of afgewezen. Een aanvraag die nog in behandeling is, kun je annuleren. Houdt je zaak vakantiedagen bij, dan zie je hoeveel je er nog hebt.</p>`,
+<p>Onder <span class="ui">Mijn aanvragen</span> zie je de stand. Zolang die openstaat kun je <span class="ui">Intrekken</span>.</p>`,
       },
     ],
     related: ["give-availability", "report-sick"],
@@ -1019,11 +944,11 @@ const articles: Entry[] = [
     sections: [
       {
         heading: "Op de klokpaal",
-        html: `<p>Zoek je naam op de tablet of tik erop, en kies <span class="ui">Inklokken</span>. Aan het eind van je dienst doe je hetzelfde en kies je <span class="ui">Uitklokken</span>. Vraagt het scherm iets, zoals je pauze of of je hebt meegegeten, vul dat dan in.</p>`,
+        html: `<p>Tik op je naam en kies inklokken, en aan het eind uitklokken. Beantwoord de vragen als die komen.</p>`,
       },
       {
         heading: "Op je telefoon",
-        html: `<p>Staat dat aan bij je zaak, dan zie je onderin <span class="ui">Klokken</span>. Tik daar op inklokken als je begint en op uitklokken als je klaar bent. Inklokken wordt naar boven afgerond op het kwartier, uitklokken naar beneden.</p>`,
+        html: `<p>Staat dat aan, dan tik je onderin op <span class="ui">Klokken</span> en daarna op <span class="ui">Inklokken</span> of <span class="ui">Uitklokken</span>. Je zaak bepaalt hoe de tijd wordt afgerond; dat staat op het scherm.</p>`,
       },
       {
         heading: "Vergeten te klokken?",
@@ -1037,16 +962,15 @@ const articles: Entry[] = [
     slug: "uren-en-correcties",
     category: "employee",
     title: "Je uren bekijken en een correctie aanvragen",
-    description: "Je gewerkte uren per week zien en een correctie aanvragen als je vergat in of uit te klokken.",
-    path: ["Meer", "Uren"],
+    description: "Je gewerkte uren per week of maand zien en een correctie aanvragen als er iets niet klopt.",
     sections: [
       {
         heading: "Je uren",
-        html: `<p>Onder <span class="ui">Meer → Uren</span> zie je per week je diensten met de uren die je hebt <span class="ui">Gewerkt</span>, wat er <span class="ui">Gepland</span> was en het <span class="ui">Verschil</span>.</p>`,
+        html: `<p>Ze staan onder <span class="ui">Klokken</span> onderin, of onder <span class="ui">Uren</span> als je zaak niet met de telefoon klokt. Tik op de titel om tussen week en maand te wisselen.</p>`,
       },
       {
         heading: "Een correctie aanvragen",
-        html: `<p>Klopt er iets niet, bijvoorbeeld omdat je vergat uit te klokken? Tik bij die dienst op <span class="ui">Correctie aanvragen</span>, vul de juiste tijden in en beantwoord eventuele vragen over pauze of maaltijd. Je leidinggevende keurt de correctie goed. Je ziet de status bij de dienst.</p>`,
+        html: `<p>Tik op de dienst en vul de juiste tijden in. Werkte je zonder dienst of vergat je in te klokken, kies dan <span class="ui">Gewerkt zonder dienst of vergeten in te klokken? Stel hier je uren in</span>. Zolang de correctie openstaat kun je haar <span class="ui">Intrekken</span>.</p>`,
       },
     ],
     related: ["clock-in-out"],
@@ -1056,13 +980,12 @@ const articles: Entry[] = [
     slug: "checklist-invullen",
     category: "employee",
     title: "Een checklist afvinken",
-    description: "Taken voor het openen of sluiten afvinken en de checklist inleveren.",
+    description: "Taken voor het openen of sluiten afvinken en de checklist verzenden.",
     path: ["Checklist"],
     sections: [
       {
         heading: "Zo werkt het",
-        html: `<p>Tik onderin op <span class="ui">Checklist</span> (of onder <span class="ui">Meer</span>, als je zaak klokken met de telefoon gebruikt). Tik op <span class="ui">Start</span> bij een checklist, vink de taken af terwijl je werkt en voeg eventueel een notitie toe. Tik daarna op <span class="ui">Checklist verzenden</span>. Je leidinggevende ziet wat er is gedaan.</p>
-<p>Eenmalige taken die aan jou zijn toegewezen, staan er ook, met een eventuele deadline.</p>`,
+        html: `<p>Tik onderin op <span class="ui">Checklist</span>, of onder <span class="ui">Meer</span> als je uren in de app staan. Kies <span class="ui">Start</span>, vink de taken af, voeg eventueel een notitie toe en tik op <span class="ui">Checklist verzenden</span>. <span class="ui">Eenmalige taken</span> voor jou staan er ook.</p>`,
       },
     ],
     related: ["clock-in-out"],

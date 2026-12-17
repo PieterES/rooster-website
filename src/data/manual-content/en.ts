@@ -9,82 +9,94 @@ const articles: Entry[] = [
     slug: "first-time-setup",
     category: "start",
     title: "Setting up Gedekt for the first time",
-    description: "The order to set up departments, shifts, employees and your standard week in, so your first schedule is right straight away.",
+    description: "The order in which to set up departments, employees and your week pattern, so your first schedule is right.",
     sections: [
       {
+        heading: "The menu",
+        html: `<p>The menu is on the left: <span class="ui">Today</span>, <span class="ui">Schedule</span>, <span class="ui">Team</span>, <span class="ui">Hours</span>, <span class="ui">Requests</span> and <span class="ui">Settings</span>. On a computer you pick the pages within a group with the icons in the dark bar at the bottom. On a phone the menu is at the bottom and the rest is under <span class="ui">More</span>.</p>`,
+      },
+      {
         heading: "The order",
-        html: `<p>Each step builds on the one before. Follow this order and you won't have to redo anything:</p>
-<ol>
-<li><strong>Departments and functions</strong>: for example Bar, Floor and Kitchen, with functions such as Manager and Bartender. See <a href="/en/manual/departments-and-functions">Setting up departments and functions</a>.</li>
-<li><strong>Locations</strong>, only if you work at more than one site. See <a href="/en/manual/locations">Working with multiple locations</a>.</li>
-<li><strong>Shift types</strong>: your shifts with start and end times per department. See <a href="/en/manual/shift-types">Setting up shift types</a>.</li>
-<li><strong>Employees</strong>: link everyone to a department and function. See <a href="/en/manual/add-employee">Adding an employee</a>.</li>
-<li><strong>Fixed shifts</strong>: your standard week, optionally with fixed people. See <a href="/en/manual/fixed-shifts">Setting up your standard week</a>.</li>
-<li><strong>Settings</strong>: how much you approve yourself and how employees enter availability. See <a href="/en/manual/choosing-settings">Choosing the key settings</a>.</li>
-<li><strong>Your first schedule</strong>: build it and publish it. See <a href="/en/manual/build-schedule">Building a weekly schedule</a>.</li>
+        html: `<ol>
+<li><strong>Departments and functions</strong>: see <a href="/en/manual/departments-and-functions">Setting up departments and functions</a>.</li>
+<li><strong>Locations</strong>, only if you work at more than one site: see <a href="/en/manual/locations">Working with several locations</a>.</li>
+<li><strong>Employees</strong>: see <a href="/en/manual/add-employee">Adding an employee</a>.</li>
+<li><strong>Week pattern</strong>: which shifts run every week and who is fixed on them. See <a href="/en/manual/fixed-shifts">Setting up your week pattern</a>.</li>
+<li><strong>Settings</strong>: see <a href="/en/manual/choosing-settings">Choosing the main settings</a>.</li>
+<li><strong>Your first schedule</strong>: see <a href="/en/manual/build-schedule">Building a weekly schedule</a>.</li>
 </ol>`,
       },
       {
-        heading: "The guided tour",
-        html: `<p>The first time you log in, a guided tour walks you through the main screens. For the settings it asks simple questions, so the app works the way your venue does. Employees get their own, shorter tour.</p>
-<p>Want an employee to see the tour again? Open the employee and choose <span class="ui">Reset guide</span>.</p>`,
+        heading: "A quicker start",
+        html: `<p>While your business is still empty, <span class="ui">Today</span> offers a start sheet to download. Fill in your shifts and employees in the spreadsheet and upload it. Departments are created automatically. You first see what will be made and then confirm.</p>`,
       },
       {
-        heading: "The dashboard",
-        html: `<p>After logging in you land on the dashboard. Under <span class="ui">Waiting on you</span> you see pending claims, swap requests, vacation requests, hours corrections, clock issues and sick calls from the last 72 hours. Below that you see who is working today.</p>
-<p>A number next to a menu item also means something is waiting for you.</p>`,
+        heading: "Getting started and help",
+        html: `<p>The getting started card on <span class="ui">Today</span> walks you through the first steps and points at where to click. You can find them again under <span class="ui">Settings</span> → <span class="ui">Help</span>.</p>`,
       },
     ],
-    related: ["settings", "departments", "add-employee"],
+    related: ["settings", "departments", "today"],
+  },
+  {
+    id: "today",
+    slug: "today-page",
+    category: "start",
+    title: "Reading the Today page and arranging it",
+    description: "See in ten seconds whether today is on track, fill open shifts, decide requests and put the cards in your own order.",
+    path: ["Today"],
+    sections: [
+      {
+        heading: "What you see",
+        html: `<p>At the top one sentence says how today stands. The dial next to it runs from the first shift to the last: green has worked, pale is still to come, amber is missing. The number in the middle is how many of today's shifts are filled.</p>
+<ul>
+<li><strong>Open shift</strong>: a ticket with who is free and available. One press puts somebody on it; the team sees it once you publish.</li>
+<li><strong>Timeline</strong>: who is working, who is still coming and who is late.</li>
+<li><strong>Waiting for you</strong>: approve or decline requests right there.</li>
+<li><strong>This week</strong>: the cover per day, and on a computer the whole month.</li>
+</ul>`,
+      },
+      {
+        heading: "Arranging it yourself",
+        html: `<p>On a computer, press the arrange button next to the date. Drag the cards where you want them; every move is saved at once. The arrangement is only yours, and you can go back to the standard one.</p>`,
+      },
+    ],
+    related: ["swaps-claims", "open-shifts", "notes"],
   },
   {
     id: "settings",
     slug: "choosing-settings",
     category: "start",
-    title: "Choosing the key settings",
-    description: "Which parts you switch on, how much you approve yourself, how employees enter availability and which reminders they get.",
-    path: ["Admin", "Settings"],
+    title: "Choosing the main settings",
+    description: "Which parts you use, how much you approve yourself, how employees give availability and where hours come from.",
+    path: ["Settings", "Settings"],
     sections: [
       {
-        heading: "Functions: which parts do you use?",
-        html: `<ul>
-<li><span class="ui">Vacation</span>: do employees request time off through the app? Leave it on. When it's off, vacation disappears from the menu.</li>
-<li><span class="ui">Hours tracking</span>: switch it on if you want to track hours worked. You get clocking, the hours overview, reports, the payroll export and the clock kiosk.</li>
-<li><span class="ui">Employees may clock in from their own phone</span>: useful if you have no tablet at the entrance. See <a href="/en/manual/phone-clocking">Clocking in by phone</a>.</li>
-</ul>`,
+        heading: "How your business works",
+        html: `<p>At the top of <span class="ui">Settings</span> plain sentences say how your business works. Click a marked answer to change it on the spot. Below are the same settings and the rest, each explained.</p>`,
       },
       {
-        heading: "Requests & approval",
-        html: `<p>Choose for each type of request how much you want to see yourself:</p>
-<ul>
-<li><span class="ui">Claiming open shifts</span> and <span class="ui">Swaps and handoffs</span>: choose <span class="ui">Always approve manually</span>, <span class="ui">Auto when same function</span> or <span class="ui">Always automatic</span>. "Same function" means: the same department and a function that is allowed to fill the shift. Anything else comes to you.</li>
-<li><span class="ui">Only own department/function can pick up shifts</span>: switch this on if a cook should never pick up a bar shift.</li>
-<li><span class="ui">Auto-approve vacation requests</span> and <span class="ui">Auto-approve hours corrections</span>.</li>
+        heading: "What you use",
+        html: `<p>Switch parts on or off, such as vacation, <span class="ui">Hours tracking</span> and clocking with the phone. What is off disappears from the menu.</p>`,
+      },
+      {
+        heading: "Requests and approval",
+        html: `<ul>
+<li><span class="ui">Claiming open shifts</span> and <span class="ui">Swaps and handoffs</span>: <span class="ui">I decide</span>, <span class="ui">Same function automatic</span> or <span class="ui">Always approved</span>.</li>
+<li><span class="ui">Only own department/function can pick up shifts</span>.</li>
+<li><span class="ui">Auto-confirm sick reports</span> (on by default), <span class="ui">Auto-approve vacation requests</span> and <span class="ui">Auto-approve hours corrections</span>.</li>
 </ul>`,
       },
       {
         heading: "Entering availability",
-        html: `<p>Do you work with fixed shifts such as Lunch, Dinner and Close? Choose <span class="ui">Per shift</span>, and employees tick the shifts they can work. Do your times change a lot? Choose <span class="ui">Time window</span>, and they enter a start and end time per day.</p>
-<p>Do you schedule a few weeks ahead? Use <span class="ui">Lock availability</span>. More in <a href="/en/manual/team-availability">Your team's availability</a>.</p>`,
+        html: `<p>Choose <span class="ui">Time window</span> (a start and end time per day), <span class="ui">Per shift</span> (ticking shifts) or <span class="ui">Per department</span> (tapping the department per day). <span class="ui">Lock availability</span> fixes the weeks you are already scheduling.</p>`,
       },
       {
-        heading: "Reminders and notifications",
-        html: `<ul>
-<li><span class="ui">Shift reminder</span>: employees get a daily reminder of that day's shift, at a time you choose.</li>
-<li><span class="ui">Notifications</span>: switch on push notifications on every device where you want to hear that someone claims a shift or wants to swap.</li>
-</ul>`,
+        heading: "Hours",
+        html: `<p>Under <span class="ui">Where do hours come from?</span> choose <span class="ui">From the clock</span> or <span class="ui">From the schedule</span>. From the schedule, nobody clocks: once a published shift has ended, its planned hours count.</p>`,
       },
       {
         heading: "Advanced options",
-        html: `<p>The defaults work for most venues. Here you'll find:</p>
-<ul>
-<li><span class="ui">Team chat</span> on or off.</li>
-<li><span class="ui">Scheduling cadence</span>: whether you schedule per week, month or quarter. This sets how many weeks one scheduling action and the reminders handle at once.</li>
-<li>The scheduling engine and <span class="ui">Auto-schedule</span> (Automatic and AI assistant). <span class="ui">Auto-offer</span> is in every plan.</li>
-<li><span class="ui">Availability reminder</span>.</li>
-<li><span class="ui">Clock kiosk</span>. See <a href="/en/manual/clock-kiosk">Setting up the clock kiosk</a>.</li>
-</ul>
-<p>At the bottom you'll also find the <span class="ui">Clock-out form</span>, your <span class="ui">Account</span> (change password) and the app <span class="ui">Language</span>.</p>`,
+        html: `<p>Here you find, among others, team chat, the scheduling rhythm, the scheduling engine, automatic scheduling, automatic offering, the availability reminder and the <span class="ui">Clock kiosk</span>.</p>`,
       },
     ],
     related: ["setup", "swaps-claims", "availability-admin"],
@@ -96,29 +108,23 @@ const articles: Entry[] = [
     slug: "add-employee",
     category: "staff",
     title: "Adding an employee",
-    description: "Create a new employee, link them to a department and function, and send an invitation to the app.",
-    path: ["Staff", "Employees", "Add employee"],
+    description: "Create a new employee, give them a department and function, and send an invitation to the app.",
+    path: ["Team", "Employees"],
     sections: [
       {
         heading: "Step by step",
         html: `<ol>
-<li>Go to <span class="ui">Staff → Employees</span> and click <span class="ui">Add employee</span>.</li>
-<li>Fill in <span class="ui">Full name</span>, <span class="ui">Date of birth</span>, <span class="ui">Email</span> and <span class="ui">Phone</span>. The date of birth is needed for the rules on young workers.</li>
-<li>Under <span class="ui">Track by</span>, choose whether you track the contract in hours or days, then fill in <span class="ui">Min. contract hours / week</span> and <span class="ui">Max. days / week</span>.</li>
-<li>Fill in the <span class="ui">Hourly rate (€)</span>. It's needed for labour costs in the schedule and reports.</li>
-<li>Under <span class="ui">Departments</span>, tick where the person works and choose a <span class="ui">Function</span> for each department. If someone works in several departments, you can set the number of <span class="ui">Days/week</span> per department.</li>
-<li>Click <span class="ui">Add employee</span>.</li>
+<li>Go to <span class="ui">Team</span> → <span class="ui">Employees</span> and press <span class="ui">Add</span> (on a phone the round plus).</li>
+<li>Fill in name, date of birth, e-mail and phone.</li>
+<li>Optionally set <span class="ui">Min. contract hours per week</span> (empty means flex worker), the maximum days per week and the hourly rate.</li>
+<li>Under <span class="ui">Departments and functions</span> choose where they work and as what. With several departments you can set days per department.</li>
+<li>Save.</li>
 </ol>`,
       },
       {
-        heading: "The invitation to the app",
-        html: `<p>If you filled in an email address, the employee gets an email to activate their account and set a password.</p>
-<p>If the email can't be sent, the screen shows a temporary password. Pass it on yourself. The employee picks their own password the first time they log in.</p>
-<p>You can schedule someone without an email address, but they won't have an account yet. You can create one later with <span class="ui">Create user account</span> on the employee's page.</p>`,
-      },
-      {
-        heading: "Giving permissions straight away",
-        html: `<p>Under <span class="ui">Individual permissions</span> you can let someone build schedules, approve requests or clock colleagues in and out. See <a href="/en/manual/permissions-and-roles">Giving permissions</a>.</p>`,
+        heading: "The invitation",
+        html: `<p>The invitation is sent straight away unless you switch that off. You can send it later from the profile, or to everyone at once with <span class="ui">Invite</span> above the list.</p>
+<p>If the e-mail address already has a Gedekt login (they also work elsewhere), they get an invitation to accept, not a new password.</p>`,
       },
     ],
     related: ["manage-employee", "departments", "permissions"],
@@ -128,31 +134,21 @@ const articles: Entry[] = [
     slug: "manage-employee",
     category: "staff",
     title: "Editing, deactivating or deleting an employee",
-    description: "Change details and contract, reset a password, resend an invitation or take someone off the team.",
-    path: ["Staff", "Employees", "(employee)"],
+    description: "Change details and contract, reset a password, resend an invitation or end someone's employment.",
+    path: ["Team", "Employees"],
     sections: [
       {
-        heading: "Changing details and contract",
-        html: `<p>In <span class="ui">Staff → Employees</span>, click a name. Use the search bar or filter by department if your team is large.</p>
-<ul>
-<li><span class="ui">Profile & contract</span>: name, contact details, contract hours, hourly rate, <span class="ui">Vacation days per year</span> and an <span class="ui">Internal note</span> only admins see. Save with <span class="ui">Save profile</span>.</li>
-<li><span class="ui">Departments, rank & locations</span>: departments, function per department and locations. This block is saved separately.</li>
-</ul>
-<p>Further down the page you see the employee's hours summary and availability.</p>`,
+        heading: "Opening the profile",
+        html: `<p>Everybody is a ring, per department: a dot is two hours, solid is planned this week, light still belongs to the contract. Click somebody and open their profile. Change details under <span class="ui">Profile and contract</span> and save.</p>`,
       },
       {
-        heading: "Resetting a password",
-        html: `<p>Click <span class="ui">Reset password</span> at the top. You'll see a new temporary password. Pass it on: the employee must change it the first time they log in.</p>
-<p>Hasn't the person activated their account yet? Use <span class="ui">Resend activation email</span>. <span class="ui">Resend app links</span> emails them the links to the app again.</p>`,
+        heading: "Password and invitation",
+        html: `<p>The profile lets you reset the password, resend the activation mail and the app links, and view the app as that employee.</p>`,
       },
       {
-        heading: "Deactivating or deleting",
-        html: `<p>Is someone leaving? Choose <span class="ui">Deactivate</span>. They can no longer log in and won't be scheduled, but their hours and history are kept. <span class="ui">Activate</span> turns it back on.</p>
-<p>The <span class="ui">Danger zone</span> at the bottom has <span class="ui">Delete account</span> (only the login) and <span class="ui">Delete employee</span>. Deleting can't be undone, so deactivating is usually the better choice.</p>`,
-      },
-      {
-        heading: "Seeing what the employee sees",
-        html: `<p><span class="ui">View as employee</span> shows you the app the way that employee sees it. Handy when someone asks why a shift or button isn't there.</p>`,
+        heading: "Deactivate or delete",
+        html: `<p>Deactivating takes someone out of planning and the kiosk and logs them out. Their planned shifts from today open up and their availability and fixed shifts are removed. Worked hours stay. Activating lets them log in again but does not bring those shifts back.</p>
+<p>Deleting an employee for good cannot be undone. Deleting the account only removes the login.</p>`,
       },
     ],
     related: ["add-employee", "permissions", "documents"],
@@ -162,31 +158,21 @@ const articles: Entry[] = [
     slug: "departments-and-functions",
     category: "staff",
     title: "Setting up departments and functions",
-    description: "Create departments such as Bar and Kitchen, add functions and decide who may cover for whom.",
-    path: ["Staff", "Manage departments"],
+    description: "Create departments such as Bar and Kitchen, order the functions and decide who can cover whom.",
+    path: ["Team", "Departments"],
     sections: [
       {
         heading: "Adding a department",
-        html: `<ol>
-<li>In the menu under <span class="ui">Staff</span>, click <span class="ui">Manage departments</span>.</li>
-<li>Click <span class="ui">Add department</span>, enter a name and optionally pick a <span class="ui">Color</span>. You'll see that colour in the schedule.</li>
-<li>If you work with several locations, also choose the department's location.</li>
-</ol>`,
+        html: `<p>Go to <span class="ui">Team</span> → <span class="ui">Departments</span> and add a department. It needs at least one function before anyone can be scheduled in it.</p>`,
       },
       {
-        heading: "Adding functions",
-        html: `<p>For a department, type a <span class="ui">New function name</span>, such as Manager, Bartender or Barback, and click <span class="ui">Add function</span>. Use <span class="ui">Move up</span> and <span class="ui">Move down</span> to order them from senior to junior.</p>
-<p>Functions decide who can work which shift: each shift type has a minimum function.</p>`,
+        heading: "Functions as boxes in each other",
+        html: `<p>Functions are shown as boxes in each other, the highest outside: whoever is outside can also do the work inside. Click a function to rename it, move it up or down or give it permissions. The plus on a department adds a function.</p>
+<p>A fill rule lets a function cover another function's shifts, within the same department.</p>`,
       },
       {
-        heading: "Fill rules: who may cover for whom?",
-        html: `<p>Each function has <span class="ui">Can also fill shifts of:</span>. Tick the functions this one may take over. For example, a Bar Manager may fill a Bartender shift.</p>
-<p>These rules apply to the scheduling engine, to claims and swaps, and to the warnings in the schedule. That way a shift doesn't stay open just because that exact function is missing.</p>`,
-      },
-      {
-        heading: "Permissions per function",
-        html: `<p>You can give a whole function permissions: <span class="ui">Can approve swaps & claims</span>, <span class="ui">Can manage clock</span> and <span class="ui">Can build schedules</span>. Everyone with that function gets it. To give it to just one person, do it on that employee instead. See <a href="/en/manual/permissions-and-roles">Giving permissions</a>.</p>
-<p class="tip">Deleting a department or function also deletes everything linked to it. Only do it if you really don't use it any more.</p>`,
+        heading: "Colour, location and deleting",
+        html: `<p>The sliders button on a department has the colour, the location and <span class="ui">Delete department</span>. A department can only be deleted when no people or shifts belong to it; a function only when nobody holds it.</p>`,
       },
     ],
     related: ["shift-types", "add-employee", "permissions"],
@@ -196,24 +182,24 @@ const articles: Entry[] = [
     slug: "permissions-and-roles",
     category: "staff",
     title: "Giving permissions: scheduler, approver, clock manager and admin",
-    description: "Let a trusted employee build the schedule or approve requests without full admin access, or make someone an admin.",
-    path: ["Staff", "Employees", "(employee)", "Individual permissions"],
+    description: "Let a trusted employee build schedules or approve requests without full access, or make someone an admin.",
+    path: ["Team", "Employees"],
     sections: [
       {
         heading: "Three permissions",
         html: `<ul>
-<li><span class="ui">Can build schedules</span>: the employee can build and publish the schedule, without seeing pay rates or becoming an admin. They find it under <span class="ui">More → Scheduling</span>.</li>
-<li><span class="ui">Can approve swaps & claims</span>: the employee gets <span class="ui">More → Approvals</span>, with colleagues' swap requests, claims and hours corrections.</li>
-<li><span class="ui">Can manage clock</span>: the employee can clock colleagues in and out through <span class="ui">More → Clock colleagues in/out</span>.</li>
+<li><strong>May schedule</strong>: build and publish schedules without seeing pay or settings.</li>
+<li><strong>May approve swaps and claims</strong>: colleagues' requests appear under <span class="ui">More</span> → <span class="ui">Approvals</span>.</li>
+<li><strong>May manage the clock</strong>: clock colleagues in and out under <span class="ui">More</span> → <span class="ui">Clock colleagues in/out</span>.</li>
 </ul>`,
       },
       {
         heading: "Per function or per person",
-        html: `<p>If you give a permission to a function (in <a href="/en/manual/departments-and-functions">Manage departments</a>), everyone with that function gets it. To give it to one person only, open the employee and tick it under <span class="ui">Individual permissions</span>.</p>`,
+        html: `<p>Per function: click the function under <span class="ui">Team</span> → <span class="ui">Departments</span>. Per person: on their profile under <span class="ui">Permissions</span>.</p>`,
       },
       {
         heading: "Making someone an admin",
-        html: `<p>Open the employee and choose <span class="ui">Promote to admin</span>. They get full admin access and can still be scheduled. This can't be undone. The new admin has to log in again to see the admin area, and can switch to the employee side at the top right.</p>`,
+        html: `<p>Promote them on their profile. They can still be scheduled and switch to their own employee pages through their initials at the bottom of the menu. It cannot be undone yet.</p>`,
       },
     ],
     related: ["departments", "manage-employee", "swaps-claims"],
@@ -222,27 +208,17 @@ const articles: Entry[] = [
     id: "locations",
     slug: "locations",
     category: "staff",
-    title: "Working with multiple locations",
-    description: "Add locations and schedule per location, with departments, employees and shifts per venue.",
-    path: ["Staff", "Manage locations"],
-    plan: "pro",
+    title: "Working with several locations",
+    description: "Add locations and plan per site, with departments and employees per location.",
+    path: ["Team", "Departments"],
     sections: [
       {
         heading: "Adding a location",
-        html: `<ol>
-<li>In the menu under <span class="ui">Staff</span>, click <span class="ui">Manage locations</span>.</li>
-<li>Click <span class="ui">Add location</span> and enter the name and, optionally, the address.</li>
-<li>Then, in <a href="/en/manual/departments-and-functions">Manage departments</a>, link each department to a location, and for each employee choose which <span class="ui">Locations</span> they work at.</li>
-</ol>`,
+        html: `<p>Go to <span class="ui">Team</span> → <span class="ui">Departments</span> and add a location in the cards under the departments. Then link departments and employees to it.</p>`,
       },
       {
         heading: "Working per location",
-        html: `<p>At the top of the screen you pick a location or <span class="ui">All locations</span>. The schedule, availability and overviews follow that choice. If you generate a schedule while a location is selected, the engine only builds that location's schedule.</p>
-<p>If an employee works at several locations, the kiosk or their phone asks <span class="ui">Which location?</span> when they clock in.</p>`,
-      },
-      {
-        heading: "Deleting a location",
-        html: `<p>First delete that location's departments and shifts. Then you can delete the location itself. This can't be undone.</p>`,
+        html: `<p>You can filter the schedule and reports on one location. The engine only puts people on shifts at their own locations. Someone clocking in without a shift is asked for the location.</p>`,
       },
     ],
     related: ["departments", "build-schedule"],
@@ -251,21 +227,17 @@ const articles: Entry[] = [
     id: "documents",
     slug: "documents",
     category: "staff",
-    title: "Storing employee contracts and documents",
-    description: "Upload contracts and certificates per employee. Employees only download their own documents.",
-    path: ["Staff", "Employees", "(employee)", "Documents"],
+    title: "Keeping employee contracts and documents",
+    description: "Upload contracts and certificates per employee. An employee can only download their own.",
+    path: ["Team", "Employees"],
     sections: [
       {
         heading: "Uploading a document",
-        html: `<ol>
-<li>Open the employee through <span class="ui">Staff → Employees</span>.</li>
-<li>Under <span class="ui">Documents</span>, choose the <span class="ui">Document type</span> and the file: PDF, JPG or PNG, up to 8 MB.</li>
-<li>Click <span class="ui">Upload</span>.</li>
-</ol>`,
+        html: `<p>Open the employee's profile and choose the type and file under documents: PDF, JPG or PNG, at most 8 MB.</p>`,
       },
       {
         heading: "Who sees what?",
-        html: `<p>Employees only see and download their own documents, under <span class="ui">More → My documents</span>. Employees who can build schedules don't see documents. Documents are deleted automatically after the legal retention period.</p>`,
+        html: `<p>Employees only see their own, under <span class="ui">More</span> → <span class="ui">My documents</span>. Schedulers don't see them. Documents are kept for 7 years after deactivation and then deleted.</p>`,
       },
     ],
     related: ["manage-employee"],
@@ -276,28 +248,27 @@ const articles: Entry[] = [
     id: "shift-types",
     slug: "shift-types",
     category: "schedule",
-    title: "Setting up shift types",
-    description: "Define your shifts with a shift code, start and end time, minimum function and different times on certain days.",
-    path: ["Schedule", "Shift Types"],
+    title: "Setting up shifts",
+    description: "Add shifts to your week pattern, with times, days, minimum function and different times per day.",
+    path: ["Schedule", "Week pattern"],
     sections: [
       {
-        heading: "Adding a shift type",
+        heading: "Adding a shift",
         html: `<ol>
-<li>Go to <span class="ui">Schedule → Shift Types</span>. You need at least one department first.</li>
-<li>Click <span class="ui">Add shift type</span> for the right department.</li>
-<li>Enter a <span class="ui">Shift code</span> (for example A1 or Morning), the <span class="ui">Start</span> and the <span class="ui">End</span>.</li>
-<li>Under <span class="ui">Min function</span>, choose the lowest function that can work it. Through the fill rules, higher functions can work it too.</li>
-<li>Optionally use <span class="ui">Note</span> and <span class="ui">Priority</span>. The scheduling engine fills higher-priority shifts first.</li>
-</ol>`,
+<li>Go to <span class="ui">Schedule</span> → <span class="ui">Week pattern</span>.</li>
+<li>Press <span class="ui">Add shift</span> next to a department, or click an existing shift to change it.</li>
+<li>Fill in name, start and end, and the days under <span class="ui">Runs on</span>.</li>
+<li>Optionally set <span class="ui">Min. function</span>, <span class="ui">Different times on other days</span>, <span class="ui">Fill first when generating</span> and <span class="ui">Closing shift</span>.</li>
+</ol>
+<p>Each shift is one spot for one person. Need three people? Make three shifts.</p>`,
       },
       {
-        heading: "One shift type is one spot",
-        html: `<p>Each shift type is one spot for one person. If you need three people behind the bar on Friday night, create three shift types, for example B1, B2 and B3. In <a href="/en/manual/fixed-shifts">Fixed shifts</a> you then decide on which days each one recurs.</p>`,
+        heading: "Straight away or from a week",
+        html: `<p>At the top of a shift choose <span class="ui">Straight away</span> or <span class="ui">From a week</span>, so that a new time or removing a shift takes effect later. Published weeks stay as they are.</p>`,
       },
       {
-        heading: "Different times on certain days",
-        html: `<p>Does a shift start later on Fridays? Click <span class="ui">Customize time per day</span> on the shift and set a different start or end time for that day. A shift that ends after midnight is marked <span class="ui">Past midnight</span> and counts correctly for rest time.</p>
-<p>Use <span class="ui">Move up</span> and <span class="ui">Move down</span> to set the order in which shifts appear in the schedule.</p>`,
+        heading: "Only this week",
+        html: `<p>Someone working shorter just once? Click the shift on <span class="ui">Schedule</span> → <span class="ui">Week</span> and press <span class="ui">Edit</span>.</p>`,
       },
     ],
     related: ["templates", "departments", "build-schedule"],
@@ -306,22 +277,25 @@ const articles: Entry[] = [
     id: "templates",
     slug: "fixed-shifts",
     category: "schedule",
-    title: "Setting up your standard week (fixed shifts)",
-    description: "Set up once which shifts you need on which days, optionally with fixed employees, so you don't start from scratch every week.",
-    path: ["Schedule", "Fixed shifts"],
+    title: "Setting up your week pattern (fixed shifts)",
+    description: "Set once what a normal week looks like, with fixed people, and use a week A and B or a summer pattern.",
+    path: ["Schedule", "Week pattern"],
     sections: [
       {
-        heading: "Filling in the standard week",
-        html: `<ol>
-<li>Go to <span class="ui">Schedule → Fixed shifts</span> and choose a department.</li>
-<li>Each row is a shift type, each column a day. Switch a cell on for the days that shift is needed.</li>
-<li>If someone always works a particular shift, pick that person in the cell or drag them there from <span class="ui">Show team</span>. That shift is then fixed for them.</li>
-</ol>
-<p><span class="ui">Only eligible</span> shows only people who are allowed and able to work the shift. Employees see their fixed shifts in the app under <span class="ui">My fixed shifts</span>.</p>`,
+        heading: "How the week pattern works",
+        html: `<p><span class="ui">Week pattern</span> is what every new week starts with: shifts on the left, weekdays on top without dates. A change here goes to every upcoming week that isn't published yet.</p>`,
       },
       {
-        heading: "Using the standard week",
-        html: `<p>A new week fills itself with these shifts, with the fixed people already on them. To reset an unpublished week, choose <span class="ui">Actions → Clear week</span>. See <a href="/en/manual/build-schedule">Building a weekly schedule</a>.</p>`,
+        heading: "Fixing someone",
+        html: `<p>Click a cell and pick the person under <span class="ui">Whose fixed shift is it?</span>, with an end date if you like. They are on that shift every new week, with a small lock. <span class="ui">Pick each week</span> frees the spot again.</p>`,
+      },
+      {
+        heading: "Several patterns",
+        html: `<p><span class="ui">Another week pattern</span> makes, for instance, a Week B or a Summer pattern. Under <span class="ui">Order</span> you set how they alternate and from which week, and give a period its own pattern. To use another pattern for one week, press the wrench next to the dates on <span class="ui">Schedule</span> → <span class="ui">Week</span>.</p>`,
+      },
+      {
+        heading: "Closing a day or week",
+        html: `<p>Switch off a shift that never runs on some weekday here. Closed for, say, Christmas? Choose <span class="ui">Close days…</span> under <span class="ui">Actions</span> on <span class="ui">Schedule</span> → <span class="ui">Week</span>.</p>`,
       },
     ],
     related: ["shift-types", "build-schedule", "engine"],
@@ -331,36 +305,28 @@ const articles: Entry[] = [
     slug: "build-schedule",
     category: "schedule",
     title: "Building a weekly schedule",
-    description: "Fill a week from your standard week or the previous week, schedule employees, and add a briefing or extra shift.",
-    path: ["Schedule", "Schedule"],
+    description: "Put people on shifts, change times, add a note or extra shift and start a week over.",
+    path: ["Schedule", "Week"],
     sections: [
       {
-        heading: "Filling the week",
-        html: `<ol>
-<li>Go to <span class="ui">Schedule → Schedule</span> and choose the week with the arrows, or click the date.</li>
-<li>A new week automatically gets the shifts from your <a href="/en/manual/fixed-shifts">standard week</a>, with the fixed people already scheduled.</li>
-<li>To start over, choose <span class="ui">Actions → Clear week</span> in an unpublished week.</li>
-</ol>
-<p>Is this week like last week? Choose <span class="ui">Copy prev. week</span> instead. Note: this overwrites what's already there.</p>`,
+        heading: "The week",
+        html: `<p>Go to <span class="ui">Schedule</span> → <span class="ui">Week</span>. Shifts per department on the left, days on top, people in the cells. A dashed amber field is still open. Choose the view with <span class="ui">By shift</span> or <span class="ui">By time</span>.</p>`,
       },
       {
-        heading: "Scheduling employees",
-        html: `<p>Click an open shift. You'll see a list of candidates: first who's eligible, then who isn't and why (no availability, wrong function, not enough rest). Pick a name.</p>
-<p>You can also open <span class="ui">Show team</span> and drag an employee onto a shift. If you drag a scheduled employee onto another shift, the two swap places.</p>
-<p><span class="ui">Departments</span> filters the schedule, and <span class="ui">Employee filter</span> sets whether you see only eligible people or everyone.</p>`,
+        heading: "Putting people on",
+        html: `<p>Click a shift. A panel opens: who fits is on top, the others show why not. Pick a name, or <span class="ui">Schedule anyway</span>. You can also select people in the team tab first (fitting open shifts turn green) or drag someone onto a shift.</p>`,
       },
       {
-        heading: "Briefings, locking and extra shifts",
+        heading: "Time, note and extra shift",
         html: `<ul>
-<li><strong>Briefing</strong>: click a shift and write something under <span class="ui">Briefing for this shift</span>, such as "group of 20 at 7 pm". The employee sees it in their schedule.</li>
-<li><strong>Locking</strong>: <span class="ui">Lock</span> guarantees an assignment stays put when you let the engine fill the schedule.</li>
-<li><strong>Extra shift</strong>: <span class="ui">Add shift</span> next to a department, then choosing <span class="ui">One-off</span>, creates a one-off shift outside your standard week, for example to train someone new.</li>
+<li><span class="ui">Edit</span> in the panel changes time or function, for this date only.</li>
+<li><span class="ui">Note</span> adds a short text the employee sees.</li>
+<li><span class="ui">Extra shift</span> next to a department makes a one-off shift.</li>
 </ul>`,
       },
       {
-        heading: "The summary at the top",
-        html: `<p>Below the buttons you see how many shifts are filled, how many hours are scheduled and what the labour cost is. Shifts that aren't published yet count as <span class="ui">draft</span>. To start over, choose <span class="ui">Actions → Clear week</span>.</p>
-<p>Is the week ready? Continue with <a href="/en/manual/publish-schedule">Publishing the schedule</a>.</p>`,
+        heading: "Starting over",
+        html: `<p>On an unpublished week, <span class="ui">Actions</span> → clear week puts it back to the week pattern.</p>`,
       },
     ],
     related: ["publish", "engine", "templates"],
@@ -370,29 +336,24 @@ const articles: Entry[] = [
     slug: "publish-schedule",
     category: "schedule",
     title: "Publishing and sharing the schedule",
-    description: "Make a week visible to your team, make changes after publishing and export the schedule as PDF or Excel.",
-    path: ["Schedule", "Schedule"],
+    description: "Make a week visible to your team, publish changes, restore an older version and export.",
+    path: ["Schedule", "Week"],
     sections: [
       {
         heading: "Publishing",
-        html: `<p>Employees only see their shifts once you publish. To publish a week:</p>
-<ul>
-<li>With Automatic or AI assistant: open <span class="ui">Generate & publish</span> and choose <span class="ui">Publish</span>.</li>
-<li>With Gedekt: click <span class="ui">Publish</span>.</li>
-</ul>
-<p>Everyone with a shift gets a notification. The week is labelled <span class="ui">Published</span>.</p>`,
+        html: `<p>Press <span class="ui">Publish</span> in the green bar above the schedule. Your team then sees the week and everyone is notified.</p>`,
       },
       {
-        heading: "Changing things after publishing",
-        html: `<p>You can still edit a published week. If you change who works a shift, it's visible right away and both employees get a notification. Employees can claim an open shift in a published week themselves. See <a href="/en/manual/fill-open-shifts">Getting open shifts filled</a>.</p>`,
+        heading: "Changing it afterwards",
+        html: `<p>Changes to a published week are a draft first: your team still sees the old schedule. Changed shifts get a W. <span class="ui">Publish changes</span> makes them visible and notifies only the people affected. <span class="ui">Discard</span> drops them.</p>`,
       },
       {
-        heading: "Finding published weeks",
-        html: `<p><span class="ui">Schedule → Published</span> lists all published weeks, with the number of shifts, employees and open shifts. Open a week to view or correct it.</p>`,
+        heading: "Versions and old weeks",
+        html: `<p>Every publish is a version. Through the version number you can restore an older one as a draft. <span class="ui">Schedule</span> → <span class="ui">Published</span> lists published weeks.</p>`,
       },
       {
-        heading: "Exporting and printing",
-        html: `<p>Choose <span class="ui">Export → Export PDF</span> to put the schedule on the wall, or <span class="ui">Export Excel</span> to share it as a file. Employees can also add their shifts to their own calendar automatically. See <a href="/en/manual/view-schedule">Viewing your schedule</a>.</p>`,
+        heading: "Exporting",
+        html: `<p>Export to PDF or Excel under <span class="ui">Actions</span>.</p>`,
       },
     ],
     related: ["build-schedule", "open-shifts", "notifications"],
@@ -401,31 +362,30 @@ const articles: Entry[] = [
     id: "engine",
     slug: "scheduling-engine",
     category: "schedule",
-    title: "Letting the scheduling engine build the schedule",
-    description: "Fill the whole week in one click based on availability, function and contract hours, and see which shifts stayed open.",
-    path: ["Schedule", "Schedule", "Generate & publish"],
+    title: "Generating a schedule automatically",
+    description: "Fill a week's open shifts in one go, based on availability, function and contract hours.",
+    path: ["Schedule", "Week"],
+    plan: "pro",
     sections: [
       {
-        heading: "Generating a schedule",
+        heading: "Generating",
         html: `<ol>
-<li>The week's shifts come from your standard week. If you like, schedule some people yourself first and lock what must stay.</li>
-<li>Open <span class="ui">Generate & publish</span> and choose <span class="ui">Generate</span>.</li>
-<li>Check the result, adjust where needed and then choose <span class="ui">Publish</span>.</li>
+<li>Optionally place the people who must be there first; they stay, as do fixed shifts.</li>
+<li>Choose generate under <span class="ui">Actions</span>.</li>
+<li>Check the result and press <span class="ui">Publish</span>.</li>
 </ol>`,
       },
       {
         heading: "What the engine takes into account",
-        html: `<p>Availability, approved vacation, function and fill rules, contract hours, the maximum days per week and per department. Note that the engine does not check the rest time between shifts. It also spreads shifts fairly across the team.</p>
-<p>The engine fills open shifts. It leaves filled shifts alone, but to fill an open shift it may move an assignment that isn't locked. Locked shifts always stay put.</p>
-<p><span class="ui">Schedule → Engine Guide</span> explains exactly which rules apply and who goes first. In <span class="ui">Settings → Advanced options</span> you switch parts of the engine on or off.</p>`,
+        html: `<p>Department and function, availability, approved leave, at most one shift a day and the maximum number of days. Under 18s get no shift ending after 23:00. Within that it fills as many shifts as possible, priority shifts first, then contract hours, a fair split and preferences. The schedule wishes under advanced options steer long runs and single days off.</p>`,
       },
       {
         heading: "A shift stays open",
-        html: `<p>If the engine couldn't fill a shift, it stays open. Fix that and generate again, or see <a href="/en/manual/fill-open-shifts">filling open shifts</a>.</p>`,
+        html: `<p>Then nobody fitted. <span class="ui">Actions</span> → <span class="ui">Schedule suggestions</span> shows whom to ask, with as few requests as possible. When they agree, press <span class="ui">Said yes, apply</span>.</p>`,
       },
       {
         heading: "Automatically on a set day",
-        html: `<p>Under <span class="ui">Settings → Advanced options → Auto-schedule</span> you have the schedule built on a set day. Choose the <span class="ui">Day of week</span>, the <span class="ui">Repeat interval</span> and how many <span class="ui">Weeks ahead</span>. You check and publish the result yourself.</p>`,
+        html: `<p>Under advanced options, automatic schedule, choose the day, how often and how many weeks ahead. It can publish right away too.</p>`,
       },
     ],
     related: ["build-schedule", "open-shifts", "availability-admin"],
@@ -435,16 +395,19 @@ const articles: Entry[] = [
     slug: "fill-open-shifts",
     category: "schedule",
     title: "Getting open shifts filled",
-    description: "Let employees claim open shifts and offer them automatically.",
+    description: "Put someone on yourself, let employees ask for open shifts and offer them automatically.",
     sections: [
       {
-        heading: "Letting employees claim",
-        html: `<p>Employees see open shifts in a published week in the app under <span class="ui">More → Shifts</span>, and can <span class="ui">Claim</span> them. Depending on your settings, you approve the claim yourself or it goes through automatically. See <a href="/en/manual/swaps-and-claims">Approving claims and swap requests</a>.</p>`,
+        heading: "Putting someone on",
+        html: `<p>On <span class="ui">Today</span> an open shift is a ticket showing who is free. On <span class="ui">Schedule</span> → <span class="ui">Week</span> the number of open shifts at the top jumps to the next one.</p>`,
       },
       {
-        heading: "Auto-offer",
-        html: `<p>Switch on <span class="ui">Settings → Advanced options → Auto-offer</span>. Every hour, open published shifts are offered to employees who qualify. Under <span class="ui">Lookahead window</span> you choose how many hours in advance that happens.</p>
-<p>If you switch on <span class="ui">Auto-assign (skip approval)</span>, the first person to respond gets the shift straight away.</p>`,
+        heading: "Letting employees ask",
+        html: `<p>Employees see the open shifts of a published week under <span class="ui">Swap</span> → <span class="ui">Open</span>. Whether you approve each request is set for <a href="/en/manual/swaps-and-claims">claims and swaps</a>.</p>`,
+      },
+      {
+        heading: "Offering automatically",
+        html: `<p>Switch on automatic offering under advanced options. Open shifts starting within the look-ahead are offered to colleagues who fit. With direct assignment the first to answer gets the shift.</p>`,
       },
     ],
     related: ["engine", "swaps-claims", "sick"],
@@ -455,31 +418,29 @@ const articles: Entry[] = [
     id: "availability-admin",
     slug: "team-availability",
     category: "availability",
-    title: "Viewing and managing your team's availability",
-    description: "See who can work when, edit an employee's availability, choose per shift or time window, lock weeks and send reminders.",
+    title: "Viewing and setting your team's availability",
+    description: "See who can work when, change availability, choose how it is entered, lock it and send reminders.",
     path: ["Schedule", "Availability"],
     sections: [
       {
         heading: "The overview",
-        html: `<p><span class="ui">Schedule → Availability</span> shows per week who is <span class="ui">available</span>, who <span class="ui">prefers</span> to work (preferred day), who is <span class="ui">unavailable</span> and who is on <span class="ui">vacation</span>. Click a note to read it. Filter by department or search for an employee.</p>
-<p>Click a name to edit that employee's availability yourself. You can always do this, even when the week is locked.</p>`,
+        html: `<p><span class="ui">Schedule</span> → <span class="ui">Availability</span> shows per week who can, who prefers to and who is on leave or sick. Click a name to change their availability, even in a locked week; they are notified.</p>`,
       },
       {
-        heading: "Per shift or per time window",
-        html: `<p>Under <span class="ui">Settings → Entering availability</span> you choose the <span class="ui">Input method</span>:</p>
-<ul>
-<li><span class="ui">Time window</span>: employees enter a start and end time per day.</li>
-<li><span class="ui">Per shift</span>: employees tick the shifts from your fixed shifts for each day. The engine then only schedules someone on ticked shifts. Under <span class="ui">Fixed shifts</span> you choose which template they pick from.</li>
-</ul>
-<p>If you switch later, both kinds of data are kept.</p>`,
+        heading: "Input method",
+        html: `<ul>
+<li><span class="ui">Time window</span>: a start and end time per day.</li>
+<li><span class="ui">Per shift</span>: ticking shifts per day. The engine only uses ticked shifts.</li>
+<li><span class="ui">Per department</span>: tapping the department per day, once is can, twice is prefer.</li>
+</ul>`,
       },
       {
-        heading: "Locking availability",
-        html: `<p>With <span class="ui">Lock availability</span>, employees can no longer change their availability for the current week plus the number of weeks you choose. If you schedule further ahead, also fill in a <span class="ui">Fixed date (optional)</span>. Whichever reaches furthest wins.</p>`,
+        heading: "Locking",
+        html: `<p><span class="ui">Lock availability</span> locks the current week plus a number of weeks, or everything through a date. A published week is always locked for employees. You can still change anything.</p>`,
       },
       {
-        heading: "Sending a reminder",
-        html: `<p>Under <span class="ui">Advanced options → Availability reminder</span>, switch the reminder on and choose <span class="ui">When</span> and how many <span class="ui">Weeks ahead</span>. The reminder follows your scheduling cadence: every week, every 4 weeks or every 13 weeks.</p>`,
+        heading: "Reminder",
+        html: `<p>The availability reminder asks employees to fill in the coming weeks on a set day and time.</p>`,
       },
     ],
     related: ["give-availability", "engine", "settings"],
@@ -491,28 +452,21 @@ const articles: Entry[] = [
     slug: "swaps-and-claims",
     category: "requests",
     title: "Approving claims and swap requests",
-    description: "How swapping, handing off and claiming work, where you approve them, and how to automate it or leave it to a team lead.",
-    path: ["Requests", "Claims · Swap Requests"],
+    description: "How swapping, giving away and asking work, where you approve them and how to automate it.",
+    path: ["Requests"],
     sections: [
       {
-        heading: "How employees swap",
-        html: `<p>An employee taps one of their own shifts in the app and chooses:</p>
-<ul>
-<li><span class="ui">Open swap</span>: anyone can respond with a shift in exchange.</li>
-<li><span class="ui">Open handoff</span>: anyone can take the shift, no swap needed.</li>
-<li><span class="ui">Give to colleague</span>: hand it straight to one person.</li>
-<li><span class="ui">Swap with colleague</span>: propose a specific shift of a colleague.</li>
-</ul>
-<p>Only when a colleague accepts does the request come to you.</p>`,
+        heading: "Everything in one place",
+        html: `<p>All requests arrive under <span class="ui">Requests</span>. Filter with <span class="ui">All</span>, <span class="ui">Claims</span>, <span class="ui">Swaps</span>, <span class="ui">Leave</span>, <span class="ui">Hours</span> or <span class="ui">Sick</span>.</p>`,
       },
       {
-        heading: "Approving or denying",
-        html: `<p>Open <span class="ui">Requests → Swap Requests</span> or <span class="ui">Requests → Claims</span>. Each request shows who gives and gets what. A <span class="ui">Warning</span> flags when it doesn't fit, for example because of function or rest time. Optionally add a note for the employees and click <span class="ui">Approve</span> or <span class="ui">Deny</span>. On approval the schedule is updated right away.</p>`,
+        heading: "Approving or declining",
+        html: `<p>On a computer the panel on the right shows who wants what, their hours before and after and the day in that department. Amber means look twice, for example over contract hours. Press <span class="ui">Approve</span> or <span class="ui">Decline</span>, with a <span class="ui">Note for the employee</span> if you like. The schedule updates itself.</p>
+<p>If several people ask for the same shift you pick one and the others lapse.</p>`,
       },
       {
         heading: "Approving less yourself",
-        html: `<p>Under <span class="ui">Settings → Requests & approval</span>, choose per type <span class="ui">Always approve manually</span>, <span class="ui">Auto when same function</span> or <span class="ui">Always automatic</span>. <span class="ui">Only own department/function can pick up shifts</span> stops people from claiming or swapping outside their function.</p>
-<p>Want a team lead to handle it? Give them <span class="ui">Can approve swaps & claims</span>. See <a href="/en/manual/permissions-and-roles">Giving permissions</a>.</p>`,
+        html: `<p>Under requests and approval choose <span class="ui">I decide</span>, <span class="ui">Same function automatic</span> or <span class="ui">Always approved</span>. Or give a team lead the permission to approve.</p>`,
       },
     ],
     related: ["open-shifts", "permissions", "swap-shift"],
@@ -521,27 +475,17 @@ const articles: Entry[] = [
     id: "leave",
     slug: "vacation-requests",
     category: "requests",
-    title: "Handling vacation requests",
-    description: "Approve or deny time off, see how many days someone has left, and what happens to their shifts in that period.",
-    path: ["Requests", "Vacation Requests"],
+    title: "Deciding on vacation requests",
+    description: "Approve or decline vacation and see which shifts open up.",
+    path: ["Requests"],
     sections: [
       {
-        heading: "Handling a request",
-        html: `<ol>
-<li>Open <span class="ui">Requests → Vacation Requests</span>.</li>
-<li>Each request shows the period and, if you track vacation days, how many days the employee has left.</li>
-<li>Optionally add a note and click <span class="ui">Approve</span> or <span class="ui">Deny</span>.</li>
-</ol>
-<p>Handled requests are listed under <span class="ui">Recently handled</span>.</p>`,
+        heading: "Deciding",
+        html: `<p>Go to <span class="ui">Requests</span> and choose <span class="ui">Leave</span>. A request shows the period, the balance if you keep one, and which shifts would open up. Press <span class="ui">Approve</span> or <span class="ui">Decline</span>.</p>`,
       },
       {
-        heading: "What happens on approval",
-        html: `<p>The employee is unavailable for those dates, also for the scheduling engine. If they were already scheduled, those shifts are released and you get a notification about which shifts opened up.</p>`,
-      },
-      {
-        heading: "Vacation days and settings",
-        html: `<p>The balance comes from <span class="ui">Vacation days per year</span> on the employee. Leave it empty and no balance is tracked.</p>
-<p>To approve requests automatically, switch on <span class="ui">Auto-approve vacation requests</span> in the settings. If you don't use vacation in the app, switch off <span class="ui">Vacation</span> under <span class="ui">Functions</span>.</p>`,
+        heading: "After approval",
+        html: `<p>The employee comes off their shifts in that period and counts as unavailable, for the engine too. The balance comes from <span class="ui">Vacation days per year</span> on their profile.</p>`,
       },
     ],
     related: ["request-leave", "open-shifts", "settings"],
@@ -551,21 +495,17 @@ const articles: Entry[] = [
     slug: "sick-calls",
     category: "requests",
     title: "Handling sick calls",
-    description: "What happens when an employee reports sick in the app, and how to get the shift filled again quickly.",
+    description: "What happens when an employee reports sick, and how to fill the shift again.",
+    path: ["Requests"],
     sections: [
       {
         heading: "How a sick call works",
-        html: `<p>An employee taps one of their upcoming shifts in the app and chooses <span class="ui">Report sick</span>, optionally with a note for you. The shift is released straight away, so a colleague can take it. You get a notification.</p>
-<p>The dashboard shows sick calls from the last 72 hours. The reports show sick calls per week.</p>`,
+        html: `<p>An employee reports sick for one shift or for a period. All shifts in that period open at once and you get one notification.</p>
+<p>With <span class="ui">Auto-confirm sick reports</span> (on by default) that is it. With it off, press <span class="ui">Confirm</span> or <span class="ui">Decline</span> under <span class="ui">Requests</span> → <span class="ui">Sick</span>.</p>`,
       },
       {
-        heading: "Filling the shift again",
-        html: `<ul>
-<li>Colleagues see the released shift among the open shifts and can claim it.</li>
-<li>With auto-offer, suitable colleagues get a message automatically.</li>
-<li>Or schedule someone yourself in the schedule. They'll get a notification.</li>
-</ul>
-<p>More in <a href="/en/manual/fill-open-shifts">Getting open shifts filled</a>.</p>`,
+        heading: "Filling the shift",
+        html: `<p>Put someone on from <span class="ui">Today</span>, let colleagues ask for it or use automatic offering. See <a href="/en/manual/fill-open-shifts">Getting open shifts filled</a>.</p>`,
       },
     ],
     related: ["open-shifts", "report-sick", "swaps-claims"],
@@ -577,26 +517,24 @@ const articles: Entry[] = [
     slug: "clock-kiosk",
     category: "hours",
     title: "Setting up the clock kiosk",
-    description: "Set up a tablet at the entrance so employees clock in and out by tapping their name.",
-    path: ["Admin", "Settings", "Advanced options", "Clock kiosk"],
+    description: "A tablet at the entrance where employees clock in and out by tapping their name.",
+    path: ["Settings", "Settings", "Clock kiosk"],
     sections: [
       {
         heading: "Linking the kiosk",
-        html: `<p>First switch on <span class="ui">Hours tracking</span> under <span class="ui">Settings → Functions</span>.</p>
-<ol>
-<li>Go to <span class="ui">Settings → Advanced options → Clock kiosk</span> and click <span class="ui">Generate token</span>.</li>
-<li>Click <span class="ui">Copy</span>.</li>
-<li>On the tablet, open <span class="ui">clock.gedekt.com</span>, paste the token and click <span class="ui">Activate kiosk</span>.</li>
-</ol>
-<p>You only do this once: the tablet remembers the token.</p>`,
+        html: `<ol>
+<li>Switch <span class="ui">Hours tracking</span> on.</li>
+<li>In the settings go to <span class="ui">Clock kiosk</span> and press <span class="ui">Generate token</span>.</li>
+<li>Copy the code, open <span class="ui">clock.gedekt.com</span> on the tablet, paste it and press <span class="ui">Activate kiosk</span>.</li>
+</ol>`,
       },
       {
         heading: "How employees clock",
-        html: `<p>An employee searches for or taps their name and chooses <span class="ui">Clock In</span> or <span class="ui">Clock Out</span>. No PIN or number is needed. If you have a <a href="/en/manual/clock-out-form">clock-out form</a>, they fill it in when clocking out. If someone works at several locations, they pick the location.</p>`,
+        html: `<p>They tap their name and choose clock in or clock out, without a PIN. The questions of your <a href="/en/manual/clock-out-form">clock-out form</a> appear at clock-out.</p>`,
       },
       {
         heading: "Tablet lost or replaced?",
-        html: `<p>Click <span class="ui">Regenerate token</span>. The old tablet stops working and you link the new one with the new token.</p>`,
+        html: `<p>Generate a new code. The old tablet then stops working.</p>`,
       },
     ],
     related: ["phone-clock", "clock-out-form", "hours"],
@@ -605,18 +543,17 @@ const articles: Entry[] = [
     id: "phone-clock",
     slug: "phone-clocking",
     category: "hours",
-    title: "Letting employees clock in by phone",
-    description: "Switch on clocking in and out through the app, for venues without a tablet at the entrance.",
-    path: ["Admin", "Settings", "Functions"],
+    title: "Letting employees clock with their phone",
+    description: "Turn on clocking in the app for businesses without a tablet at the entrance.",
+    path: ["Settings", "Settings"],
     sections: [
       {
-        heading: "Switching it on",
-        html: `<p>Under <span class="ui">Settings → Functions</span>, first switch on <span class="ui">Hours tracking</span>, then <span class="ui">Employees may clock in from their own phone</span>.</p>
-<p>Employees then get <span class="ui">Clock</span> in the bottom menu, in place of Checklist. Checklists move to <span class="ui">More</span>. The kiosk keeps working as before.</p>`,
+        heading: "Turning it on",
+        html: `<p>Under what you use, switch <span class="ui">Hours tracking</span> on and then clocking with the phone. Employees get <span class="ui">Clock</span> in the bottom menu; <span class="ui">Checklist</span> moves to <span class="ui">More</span>. The kiosk keeps working.</p>`,
       },
       {
-        heading: "What the employee sees",
-        html: `<p>On <span class="ui">Clock</span> the employee sees whether they're clocked in, today's shift and the hours they've worked this week. Clock-in times are rounded up to the quarter hour, clock-out times down.</p>`,
+        heading: "Good to know",
+        html: `<p>There is no location check yet. Clocking in without a planned shift adds an extra shift that day. Forgot to clock out? Twelve hours after the shift ended, Gedekt closes it at the planned end time.</p>`,
       },
     ],
     related: ["kiosk", "hours", "clock-in-out"],
@@ -625,26 +562,25 @@ const articles: Entry[] = [
     id: "hours",
     slug: "check-hours",
     category: "hours",
-    title: "Checking and correcting hours worked",
-    description: "See per day who was late or forgot to clock out, add or edit time records and approve hours corrections.",
-    path: ["Overview", "Hours"],
+    title: "Checking and correcting worked hours",
+    description: "See planned next to clocked per day, add or change hours and approve corrections.",
+    path: ["Hours", "Hours"],
     sections: [
       {
-        heading: "The daily overview",
-        html: `<p><span class="ui">Overview → Hours</span> shows every scheduled shift of the day with its clock status: <span class="ui">On time</span>, <span class="ui">Late</span>, <span class="ui">Early</span>, <span class="ui">Forgot to clock out</span> or <span class="ui">No clock-in</span>. If someone clocked in without a scheduled shift, it shows as <span class="ui">Extra (no scheduled shift)</span>.</p>`,
-      },
-      {
-        heading: "Adding or editing hours",
-        html: `<p>Click a row to edit the hours, or use <span class="ui">Add manual log</span>. Fill in <span class="ui">Clock in</span> and <span class="ui">Clock out</span> and optionally a note. The employee can see that note. If the clock-out time is before the clock-in time, it counts as a night shift.</p>`,
+        heading: "The day",
+        html: `<p>On <span class="ui">Hours</span> → <span class="ui">Hours</span> every shift is a lane on a time axis: hatched is planned, green is clocked. Late, not clocked in and forgotten clock-outs are amber. Click a shift to change the times, or add hours.</p>`,
       },
       {
         heading: "Clocking someone in or out now",
-        html: `<p>Under <span class="ui">Overview → Clock</span>, search for an employee by name and clock them in or out. You also see who's clocked in right now. Forgotten clock-outs show up here too, so you can close them.</p>`,
+        html: `<p>Go to <span class="ui">Hours</span> → <span class="ui">Clock</span> and tap a name.</p>`,
       },
       {
-        heading: "Approving hours corrections",
-        html: `<p>If an employee forgot to clock, they can request a correction in the app. You'll find it under <span class="ui">Requests → Hours corrections</span>, with the current and the requested times. Click <span class="ui">Approve</span>, or reject it with a reason.</p>
-<p>Don't want to do this yourself? Switch on <span class="ui">Auto-approve hours corrections</span> in the settings, or give a team lead permission to approve.</p>`,
+        heading: "Corrections",
+        html: `<p>Employees' corrections are under <span class="ui">Requests</span> → <span class="ui">Hours</span> and on the hours page, old and new side by side. Approve or decline them there.</p>`,
+      },
+      {
+        heading: "Without clocking, and the lock",
+        html: `<p>With hours <span class="ui">From the schedule</span>, nobody clocks and planned hours count once the shift has ended. If someone didn't come, delete the hours. After <span class="ui">Lock hours after</span> (5 weeks by default) nobody can change them.</p>`,
       },
     ],
     related: ["reports", "kiosk", "hours-corrections"],
@@ -653,22 +589,17 @@ const articles: Entry[] = [
     id: "clock-out-form",
     slug: "clock-out-form",
     category: "hours",
-    title: "Setting up the clock-out form (breaks, meals)",
-    description: "Your own questions at clock-out, such as break length or a staff meal with an amount.",
-    path: ["Admin", "Settings", "Clock-out form"],
+    title: "Setting up the clock-out form (break, meal)",
+    description: "Your own questions at clock-out, such as break time or a staff meal with an amount.",
+    path: ["Settings", "Settings", "Clock-out form"],
     sections: [
       {
-        heading: "Adding a field",
-        html: `<ol>
-<li>Go to <span class="ui">Settings → Clock-out form</span>.</li>
-<li>Under <span class="ui">Add field</span>, enter a <span class="ui">Label</span>, for example "Dinner".</li>
-<li>Choose the <span class="ui">Type</span>: <span class="ui">Yes/No (checkbox)</span>, <span class="ui">Break time (minutes)</span> or a value in euros per time.</li>
-<li>Click <span class="ui">Add</span>. <span class="ui">Active</span> and <span class="ui">Inactive</span> switch a field on or off for a while.</li>
-</ol>`,
+        heading: "Adding a question",
+        html: `<p>In the settings go to <span class="ui">Questions when clocking out</span>. Type a question, choose <span class="ui">Yes/No (checkbox)</span>, <span class="ui">Break time (minutes)</span> or a value in euros and press <span class="ui">Add</span>. With <span class="ui">Required</span>, nobody can clock out without answering.</p>`,
       },
       {
-        heading: "Where the answers end up",
-        html: `<p>Employees answer the questions when they clock out, on the kiosk or their phone. The break is deducted from the time worked. You'll see breaks and allowances in the <a href="/en/manual/reports-and-payroll-export">reports and payroll export</a>. Employees also fill them in when they request an hours correction.</p>`,
+        heading: "Where the answers go",
+        html: `<p>Into hours, reports and the payroll export. Breaks are taken off worked time when deducting breaks is on.</p>`,
       },
     ],
     related: ["kiosk", "reports", "hours"],
@@ -678,21 +609,17 @@ const articles: Entry[] = [
     slug: "reports-and-payroll-export",
     category: "hours",
     title: "Reports and the payroll export",
-    description: "View hours worked, labour cost, no-shows and contract hours for any period, and export them for your payroll administration.",
-    path: ["Overview", "Reports"],
+    description: "See worked hours, labour cost, no-shows and contract hours per period and export them for payroll.",
+    path: ["Hours", "Reports"],
     sections: [
       {
         heading: "Viewing a report",
-        html: `<p>Go to <span class="ui">Overview → Reports</span>. Pick a month with the arrows, or enter your own period under <span class="ui">From</span> and <span class="ui">To</span> and click <span class="ui">Apply</span>.</p>
-<p>At the top you see the hours worked (net, after breaks), labour cost, no-shows and the number of active employees. The table shows hours, breaks, cost, allowances and contract hours per employee. <span class="ui">Insights</span> shows, among other things, swap requests, sick calls and scheduled labour cost per week.</p>`,
+        html: `<p>Go to <span class="ui">Hours</span> → <span class="ui">Reports</span>. You see a month; click it for your <span class="ui">Own period</span>. It shows what the period costs, the hours per day and per employee worked against planned, with cost and contract hours.</p>`,
       },
       {
         heading: "Exporting",
-        html: `<ul>
-<li><strong>PDF or Excel</strong>: the report as a file.</li>
-<li><span class="ui">Salarisexport (NL)</span>: an Excel file with Dutch column names (employee number, gross pay, meal allowance and so on) for your payroll administration.</li>
-</ul>
-<p class="tip">Labour costs are only right if every employee has an hourly rate.</p>`,
+        html: `<p>PDF for printing, Excel for a spreadsheet, <span class="ui">Payroll export</span> for your payroll. It is a generic Dutch format with Dutch column names; you map the columns in your payroll software.</p>
+<p class="tip">Labour cost is only right when every employee has an hourly rate.</p>`,
       },
     ],
     related: ["hours", "clock-out-form"],
@@ -704,19 +631,18 @@ const articles: Entry[] = [
     slug: "announcements",
     category: "communication",
     title: "Sending an announcement to your team",
-    description: "Send a message to everyone or to certain departments, functions or locations, optionally with a meeting date.",
-    path: ["Communication", "Announcements"],
+    description: "Post a message to everyone or to certain departments, functions or locations, with a date if you like.",
+    path: ["Team", "Announcements"],
     sections: [
       {
-        heading: "Sending an announcement",
+        heading: "Posting one",
         html: `<ol>
-<li>Go to <span class="ui">Communication → Announcements</span>.</li>
-<li>Enter a <span class="ui">Title</span> and <span class="ui">Message</span>.</li>
-<li>Choose the <span class="ui">Recipients</span>: <span class="ui">All employees</span>, or a selection of departments, functions or locations.</li>
-<li>If it's about a meeting, add a <span class="ui">Meeting date (optional)</span>.</li>
-<li>Click <span class="ui">Send announcement</span>.</li>
+<li>Go to <span class="ui">Team</span> → <span class="ui">Announcements</span>.</li>
+<li>Fill in title and message and choose the recipients: <span class="ui">Everyone</span> or a selection.</li>
+<li>For a meeting add a date; it shows in the recipients' calendar.</li>
+<li>Press <span class="ui">Post</span>.</li>
 </ol>
-<p>Recipients get a notification. Earlier messages are under <span class="ui">Sent announcements</span>.</p>`,
+<p>It stays at the top until you remove it.</p>`,
       },
     ],
     related: ["chat-logbook", "notifications"],
@@ -725,48 +651,62 @@ const articles: Entry[] = [
     id: "chat-logbook",
     slug: "chat-and-logbook",
     category: "communication",
-    title: "Team chat and logbook",
-    description: "Chat with the whole team or one department, and keep daily handover notes with other admins.",
-    path: ["Communication", "Chat · Logbook"],
+    title: "Team chat",
+    description: "Chat with the team in channels, in the same app as the schedule.",
+    path: ["Team", "Chat"],
     sections: [
       {
-        heading: "Chat",
-        html: `<p>Under <span class="ui">Communication → Chat</span> you send a message to the whole team or to one department. Employees find the chat under <span class="ui">More → Chat</span>. If you don't use chat, switch off <span class="ui">Team chat</span> under <span class="ui">Settings → Advanced options</span>.</p>`,
+        heading: "Turning chat on",
+        html: `<p>Switch on team chat under advanced options. New businesses start with it off.</p>`,
       },
       {
-        heading: "Logbook",
-        html: `<p>The <span class="ui">Logbook</span> holds handover notes between admins, per day. For example: "kitchen fridge is making a noise, engineer comes Tuesday". Pick a day, write a note and click <span class="ui">Add entry</span>. The search bar searches all notes. Employees don't see the logbook.</p>`,
+        heading: "Channels",
+        html: `<p>Under <span class="ui">Team</span> → <span class="ui">Chat</span> you create channels and choose who sees each one: whole departments or single people. Admins see every channel. Employees find the chat under <span class="ui">More</span> → <span class="ui">Chat</span>.</p>`,
       },
     ],
-    related: ["announcements", "checklists"],
+    related: ["announcements", "notes"],
+  },
+  {
+    id: "notes",
+    slug: "notes",
+    category: "communication",
+    title: "Making notes that stay on your screen",
+    description: "Loose notes for everyone who schedules, staying on every page where you put them.",
+    sections: [
+      {
+        heading: "Making a note",
+        html: `<p>Choose <span class="ui">Notes</span> in the menu, the notebook button above the schedule or the plus on the card on <span class="ui">Today</span>. A note saves itself.</p>`,
+      },
+      {
+        heading: "Moving and removing",
+        html: `<p>Drag a note by its head to where you want it. The cross takes it off your screen; it stays under <span class="ui">Notes</span>. The bin deletes it for everyone.</p>
+<p>Everyone who may schedule sees notes. Employees don't.</p>`,
+      },
+    ],
+    related: ["today", "chat-logbook"],
   },
   {
     id: "checklists",
     slug: "checklists",
     category: "communication",
-    title: "Opening and closing checklists",
-    description: "Create checklists for the start or end of a shift, assign one-off task lists and see what was ticked off.",
-    path: ["Overview", "Checklists"],
+    title: "Checklists for opening and closing",
+    description: "Make recurring checklists, assign one-off task lists and see what was ticked off.",
+    path: ["Team", "Checklists"],
     sections: [
       {
-        heading: "Creating a checklist",
-        html: `<ol>
-<li>Go to <span class="ui">Overview → Checklists</span> and click <span class="ui">Manage checklists</span>.</li>
-<li>Click <span class="ui">New</span>, enter a <span class="ui">Checklist name</span> and optionally a description, and click <span class="ui">Create checklist</span>.</li>
-<li>Choose the <span class="ui">Timing</span>: <span class="ui">Start of shift</span>, <span class="ui">During shift</span>, <span class="ui">End of shift</span> or <span class="ui">Any time</span>.</li>
-<li>Add tasks. The arrow next to a task lets you add an instruction for employees.</li>
-</ol>`,
+        heading: "Making a checklist",
+        html: `<p>Go to <span class="ui">Team</span> → <span class="ui">Checklists</span>, manage checklists, and add a new one. Name it, choose when it applies and add tasks. Folders sort lists per department; everyone sees them all.</p>`,
       },
       {
         heading: "One-off tasks",
-        html: `<p>For jobs that need doing once, create a task list under <span class="ui">One-off tasks</span>. Assign it to someone or leave it <span class="ui">Unassigned</span> so everyone sees it, and optionally set a deadline.</p>`,
+        html: `<p>A new task list is for one time, for one person if you like, with a deadline.</p>`,
       },
       {
         heading: "Seeing what was done",
-        html: `<p>The overview shows every submitted checklist per week: who filled it in and how many tasks were done. You can add an <span class="ui">Admin note</span>. <span class="ui">Per-checklist results</span> shows the history of a single list.</p>`,
+        html: `<p>Every list is a card for the chosen day; the green one is due now. Below you look two weeks back; a skipped day is amber.</p>`,
       },
     ],
-    related: ["employee-checklists", "chat-logbook"],
+    related: ["employee-checklists", "announcements"],
   },
 
   // ─── Settings & subscription ──────────────────────────────────────────────
@@ -775,20 +715,20 @@ const articles: Entry[] = [
     slug: "notifications",
     category: "account",
     title: "Setting up notifications and reminders",
-    description: "Switch on push notifications for yourself, and decide which reminders your team gets about shifts and availability.",
-    path: ["Admin", "Settings", "Notifications"],
+    description: "Choose what you get per type of message, and which reminders your team gets.",
+    path: ["Settings", "Settings"],
     sections: [
       {
-        heading: "Notifications for you",
-        html: `<p>On the device where you want notifications, go to <span class="ui">Settings → Notifications</span> and switch on <span class="ui">Enable push notifications</span>. On an iPhone you first need to add the app to your home screen. <span class="ui">Shift claims & swap requests</span> tells you right away when someone claims a shift or wants to swap.</p>`,
+        heading: "Your notifications",
+        html: `<p>Under notifications switch on push on each device. Per type of message choose off, in the app, or app and pop-up. On an iPhone, add the app to your home screen first.</p>`,
       },
       {
-        heading: "Reminders for your team",
+        heading: "For your team",
         html: `<ul>
-<li><span class="ui">Shift reminder</span>: a daily reminder of that day's shift, at a time you choose.</li>
-<li><span class="ui">Availability reminder</span>: a reminder to fill in availability (under Advanced options).</li>
-</ul>
-<p>Employees also get a notification for a new schedule, a changed shift, swap requests and vacation. They choose which notifications they want under <span class="ui">More → Settings</span>.</p>`,
+<li><span class="ui">Shift reminder</span>: a number of hours before the shift, 2 by default.</li>
+<li><span class="ui">E-mail when a schedule is published</span>: off by default; an app notification always comes.</li>
+<li><span class="ui">Availability reminder</span>: on a set day and time.</li>
+</ul>`,
       },
     ],
     related: ["settings", "install-app"],
@@ -797,22 +737,25 @@ const articles: Entry[] = [
     id: "billing",
     slug: "billing",
     category: "account",
-    title: "Your subscription: paying and cancelling",
-    description: "Choose a plan after the free month, pay with iDEAL and cancel whenever you like.",
-    path: ["Admin", "Billing"],
+    title: "Your subscription: paying, switching and cancelling",
+    description: "Choose a plan after the free month, pay, switch plans and cancel.",
+    path: ["Settings", "Billing"],
     sections: [
       {
+        heading: "Price",
+        html: `<p>Per active employee per month, incl. VAT: Gedekt €2, Automatic €2.50, AI assistant €3. The employees active on the 1st of the month are counted.</p>`,
+      },
+      {
         heading: "Paying",
-        html: `<p>The first month is free and nothing is charged automatically. To continue, go to <span class="ui">Admin → Billing</span>, choose Gedekt, Automatic or AI assistant under <span class="ui">Choose your plan</span> and click <span class="ui">Pay</span>.</p>
-<p>You pay the first month, for example with iDEAL. After that the amount is charged automatically every month. If you pay during the trial, the paid month only starts when the trial ends. You'll receive the invoice by email.</p>`,
+        html: `<p>The first month is free. Go to <span class="ui">Settings</span> → <span class="ui">Billing</span>, choose a plan and pay (for example with iDEAL). You first pay the days up to the next 1st; after that it is automatic every 1st.</p>`,
       },
       {
-        heading: "Cancelling",
-        html: `<p>Click <span class="ui">Cancel subscription</span>. You can keep using Gedekt until the end of the paid period. After that you can still view everything, but not change anything.</p>`,
+        heading: "Switching plans",
+        html: `<p>Click another plan and confirm the change. It applies at once; the difference is settled on the next 1st.</p>`,
       },
       {
-        heading: "A different plan",
-        html: `<p>Want to switch to another plan? Get in touch through <span class="ui">Admin → Support</span> and we'll sort it out. What's in each plan is on the <a href="/en/pricing">pricing page</a>.</p>`,
+        heading: "Cancelling and unpaid",
+        html: `<p>After cancelling everything works until the paid date. After that, or if a payment fails for more than 7 days, you can still look but not change anything.</p>`,
       },
     ],
     related: ["support"],
@@ -821,22 +764,17 @@ const articles: Entry[] = [
     id: "support",
     slug: "help-and-support",
     category: "account",
-    title: "Getting help, reporting a bug or suggesting an idea",
-    description: "Where to go when you can't find something, something doesn't work or you're missing a feature.",
-    path: ["Admin", "Support"],
+    title: "Asking for help, reporting a bug or requesting a feature",
+    description: "Where to go when you can't find something, something doesn't work or you miss a feature.",
+    path: ["Settings", "Help"],
     sections: [
       {
         heading: "Search first",
-        html: `<p>Most questions are answered in this manual. Search for what you want to do, such as "approve swap" or "kiosk". You can do that at the top of the <a href="/en/manual">manual</a>, or in the app at the top of <span class="ui">Admin → Support</span>.</p>`,
+        html: `<p>Under <span class="ui">Settings</span> → <span class="ui">Help</span> you can search this manual and restart the getting started steps.</p>`,
       },
       {
-        heading: "Asking a question",
-        html: `<p>Not found it? Under <span class="ui">Didn't find your answer?</span>, choose <span class="ui">Question</span> and write what you'd like to know. If the search found nothing, <span class="ui">Ask this question</span> fills in your search words for you. You'll get the answer by email.</p>`,
-      },
-      {
-        heading: "Reporting a bug or requesting a feature",
-        html: `<p>In the same place, choose <span class="ui">Bug report</span> or <span class="ui">Feature request</span>. For a bug, describe what you did, what happened and what you expected. You get a ticket number. We read every request ourselves, so you help decide what we build next.</p>
-<p>Prefer email or a call? See the <a href="/en/contact">contact page</a>.</p>`,
+        heading: "A question, problem or own feature",
+        html: `<p>Next to the search you can ask a question, report a problem or choose <span class="ui">Own feature</span>: describe a feature, page or look you miss and we build it for your business. Questions are answered by e-mail.</p>`,
       },
     ],
     related: ["setup", "billing"],
@@ -847,26 +785,23 @@ const articles: Entry[] = [
     id: "install-app",
     slug: "install-app",
     category: "employee",
-    title: "Installing the app and switching on notifications",
-    description: "Activate your account, add Gedekt to your home screen and choose which notifications you get.",
+    title: "Installing the app and turning on notifications",
+    description: "Activate your account, add Gedekt to your home screen and choose your notifications.",
     sections: [
       {
         heading: "Activating your account",
-        html: `<p>You'll get an email from Gedekt. Click the link and choose a password. If your manager gave you a temporary password, you pick your own the first time you log in.</p>`,
+        html: `<p>You get an e-mail with a link and a temporary password. Activate your account and choose your own password at first login. Already have a Gedekt login? Log in with it and accept the invitation.</p>`,
       },
       {
         heading: "Adding it to your home screen",
-        html: `<p>Gedekt works as an app without an app store:</p>
-<ul>
-<li><strong>iPhone</strong>: open app.gedekt.com in Safari, tap the share icon and choose <em>Add to Home Screen</em>.</li>
-<li><strong>Android</strong>: open app.gedekt.com in Chrome, tap the menu (three dots) and choose <em>Install app</em> or <em>Add to Home screen</em>.</li>
+        html: `<ul>
+<li><strong>iPhone</strong>: open app.gedekt.com in Safari, tap share and choose <em>Add to Home Screen</em>.</li>
+<li><strong>Android</strong>: open app.gedekt.com in Chrome, open the menu and choose <em>Install app</em> or <em>Add to Home screen</em>.</li>
 </ul>`,
       },
       {
-        heading: "Switching on notifications",
-        html: `<p>Go to <span class="ui">More → Settings</span> and switch on <span class="ui">Push notifications</span>. Under <span class="ui">Notification preferences</span>, choose what you want to hear about: schedule changes, swap requests, vacation, reminders and team chat.</p>
-<p>Not getting notifications on your iPhone? Add the app to your home screen first, and check that notifications for Gedekt are on in your phone's settings.</p>
-<p>That's also where you choose the <span class="ui">Language</span> and <span class="ui">Dark mode</span>.</p>`,
+        heading: "Notifications, language and display",
+        html: `<p>Under <span class="ui">More</span> → <span class="ui">Settings</span> turn on push notifications and choose per type of message what you get. Language and dark mode are there too.</p>`,
       },
     ],
     related: ["give-availability", "view-schedule"],
@@ -875,22 +810,25 @@ const articles: Entry[] = [
     id: "give-availability",
     slug: "give-availability",
     category: "employee",
-    title: "Entering your availability",
-    description: "Set your regular availability, change a single week, and add a preferred day or a note.",
+    title: "Giving your availability",
+    description: "Set your fixed week, fill in one week differently and say how many days you want to work.",
     path: ["Available"],
     sections: [
       {
-        heading: "Your standard week",
-        html: `<p>Tap <span class="ui">Available</span> at the bottom. On the <span class="ui">Default availability</span> tab you set when you can normally work. Depending on your venue, you enter a start and end time per day, or tick the shifts you can work. This applies every week until you change it.</p>
-<p>Use <span class="ui">Mark as preferred</span> on a day you like to work, optionally pick a <span class="ui">Preferred shift</span>, and add a note.</p>`,
+        heading: "Your fixed week",
+        html: `<p>Tap <span class="ui">Available</span> at the bottom. <span class="ui">Fixed week</span> applies every week. Per day, depending on your business, fill in a time, tick shifts or tap the department (once is can, twice is prefer). Also set the most days you want to work.</p>`,
       },
       {
-        heading: "One week different",
-        html: `<p>Can you work differently one week, for example because of an appointment? Go to the <span class="ui">Week override</span> tab, choose the week and change just those days. Your standard week stays as it is.</p>`,
+        heading: "One week differently",
+        html: `<p>Press <span class="ui">Tap for by week</span>, choose the week and change only that one. Your fixed week stays.</p>`,
       },
       {
-        heading: "\"This week is locked\"",
-        html: `<p>When your manager is already working on the schedule, you can't change those weeks any more. Need to change something anyway? Contact your manager. The earlier you fill in your availability, the better the schedule can take it into account.</p>`,
+        heading: "Don't forget to save",
+        html: `<p>A banner at the bottom says it is not saved yet: tap <span class="ui">Save</span>.</p>`,
+      },
+      {
+        heading: "Locked week",
+        html: `<p>A published or locked week can only be viewed. Can't make it after all? Swap your shift or talk to your manager.</p>`,
       },
     ],
     related: ["view-schedule", "request-leave"],
@@ -900,21 +838,16 @@ const articles: Entry[] = [
     slug: "view-schedule",
     category: "employee",
     title: "Viewing your schedule and adding it to your calendar",
-    description: "See your shifts per week or month, read briefings, and put your schedule in Google Calendar or Apple Calendar automatically.",
+    description: "Your next shift, your week or month, who else is working, and your shifts in your own calendar.",
     path: ["Schedule"],
     sections: [
       {
         heading: "Your schedule",
-        html: `<p><span class="ui">Today</span> shows your upcoming shifts. Under <span class="ui">Schedule</span> you see your shifts per week or per month. You only see published shifts. If a shift has a briefing, you can open it.</p>`,
+        html: `<p><span class="ui">Schedule</span> opens with your next shift and who you work with. Below are this week and your upcoming shifts. Tap the title to switch between week and month. You only see published weeks. Tap a shift for details and the note.</p>`,
       },
       {
         heading: "In your own calendar",
-        html: `<p>Go to <span class="ui">More → Settings</span> and under <span class="ui">Subscribe to calendar</span> choose:</p>
-<ul>
-<li><strong>iPhone</strong>: tap <span class="ui">Open in Calendar</span>.</li>
-<li><strong>Android or Google Calendar</strong>: tap <span class="ui">Copy calendar link</span> and add the link in Google Calendar (Other calendars → From URL).</li>
-</ul>
-<p>Your shifts then stay up to date by themselves.</p>`,
+        html: `<p>Under <span class="ui">More</span> → <span class="ui">Settings</span>, calendar, choose Google, Apple or copy the link. Your shifts stay up to date.</p>`,
       },
     ],
     related: ["swap-shift", "give-availability"],
@@ -923,28 +856,22 @@ const articles: Entry[] = [
     id: "swap-shift",
     slug: "swap-shift",
     category: "employee",
-    title: "Swapping a shift or giving it to a colleague",
-    description: "Swap, hand off or offer a shift you can't work to the whole team.",
-    path: ["More", "Shifts"],
+    title: "Swapping or giving away a shift",
+    description: "Swap or give away a shift you can't work, to a colleague or to everyone.",
+    path: ["Swap"],
     sections: [
       {
-        heading: "Offering a shift",
+        heading: "How to do it",
         html: `<ol>
-<li>Go to <span class="ui">More → Shifts</span> and tap the shift.</li>
-<li>Choose how:
-<ul>
-<li><span class="ui">Open swap</span>: anyone can respond with a shift in exchange.</li>
-<li><span class="ui">Open handoff</span>: anyone can take the shift.</li>
-<li><span class="ui">Give to colleague</span>: straight to one person.</li>
-<li><span class="ui">Swap with colleague</span>: pick a colleague and one of their shifts.</li>
-</ul></li>
-<li>Optionally add a note and tap <span class="ui">Confirm</span>.</li>
+<li>Tap your shift on <span class="ui">Schedule</span>, or choose <span class="ui">Swap or give away a shift</span> under <span class="ui">Swap</span>.</li>
+<li>Choose <span class="ui">Swap</span> or <span class="ui">Give away</span>.</li>
+<li>Choose a colleague or <span class="ui">Open to everyone</span>. When swapping with a colleague, also pick the shift you want back.</li>
+<li>Add a note if you like and press <span class="ui">Confirm</span>.</li>
 </ol>`,
       },
       {
-        heading: "What happens next",
-        html: `<p>When a colleague accepts, the request goes to your manager, unless your venue approves these automatically. Until then the shift stays yours. You'll get a notification once it's settled.</p>
-<p>All your requests are under <span class="ui">More → Requests</span>. There you can <span class="ui">Withdraw</span> a request, and <span class="ui">Accept</span> or decline requests from colleagues.</p>`,
+        heading: "After that",
+        html: `<p>Until it is settled the shift stays yours. Under <span class="ui">Swap</span> → <span class="ui">My requests</span> you see where it stands and can <span class="ui">Withdraw</span>.</p>`,
       },
     ],
     related: ["claim-shift", "report-sick"],
@@ -954,17 +881,16 @@ const articles: Entry[] = [
     slug: "claim-open-shift",
     category: "employee",
     title: "Picking up an open shift",
-    description: "Work extra by claiming an open shift or taking over a colleague's shift.",
-    path: ["More", "Shifts"],
+    description: "Work extra by asking for an open shift or taking over a colleague's.",
+    path: ["Swap"],
     sections: [
       {
         heading: "Open shifts",
-        html: `<p>Open shifts are listed under <span class="ui">More → Shifts</span>. Tap <span class="ui">Claim</span>. If you get a warning, for example because you weren't available that day, read it first. You can then still choose <span class="ui">Claim anyway</span>.</p>`,
+        html: `<p>Under <span class="ui">Swap</span> tap <span class="ui">Open</span>, tap a shift and ask for it. Read any warning first.</p>`,
       },
       {
         heading: "Colleagues' shifts",
-        html: `<p>Under <span class="ui">Offered by colleagues</span>, tap <span class="ui">Take over</span>. Under <span class="ui">Open swap offers</span>, tap <span class="ui">Respond</span> and pick one of your own shifts to swap.</p>
-<p>Sometimes the shift is yours straight away, sometimes your manager approves it first. Either way you'll get a notification.</p>`,
+        html: `<p><span class="ui">Offered</span> shows what colleagues give away or want to swap. Take one over. Sometimes it is yours at once, sometimes your manager approves first.</p>`,
       },
     ],
     related: ["swap-shift", "view-schedule"],
@@ -974,18 +900,17 @@ const articles: Entry[] = [
     slug: "report-sick",
     category: "employee",
     title: "Reporting sick",
-    description: "Report sick for a shift, so your manager knows right away and a colleague can take it over.",
-    path: ["More", "Shifts"],
+    description: "Report sick for one shift or a period, so your manager knows at once.",
+    path: ["More", "Leave & sick"],
     sections: [
       {
-        heading: "How to report sick",
-        html: `<ol>
-<li>Go to <span class="ui">More → Shifts</span> and tap the shift.</li>
-<li>Choose <span class="ui">Report sick</span>.</li>
-<li>Optionally write a note for your manager and confirm.</li>
-</ol>
-<p>Your manager gets a notification right away and the shift is released, so a colleague can take it.</p>
-<p class="tip">Does your venue have its own rules for calling in sick, like also phoning in? Follow those too.</p>`,
+        heading: "For one shift",
+        html: `<p>Tap the shift on <span class="ui">Schedule</span> and choose <span class="ui">Report sick</span>.</p>`,
+      },
+      {
+        heading: "For several days",
+        html: `<p>Go to <span class="ui">More</span> → <span class="ui">Leave & sick</span> (or <span class="ui">Report sick</span>), choose <span class="ui">Report sick</span> and fill in the first and last day. All your shifts in that period open up.</p>
+<p class="tip">Agreed to phone as well? Do that too.</p>`,
       },
     ],
     related: ["swap-shift", "request-leave"],
@@ -995,17 +920,17 @@ const articles: Entry[] = [
     slug: "request-vacation",
     category: "employee",
     title: "Requesting vacation",
-    description: "Ask for time off in the app, follow the status and see how many vacation days you have left.",
-    path: ["More", "Vacation"],
+    description: "Ask for time off in the app, follow its status and see your remaining days.",
+    path: ["More", "Leave & sick"],
     sections: [
       {
         heading: "Making a request",
         html: `<ol>
-<li>Go to <span class="ui">More → Vacation</span> and tap <span class="ui">Request vacation</span>.</li>
-<li>Choose <span class="ui">From</span> and <span class="ui">To</span> and optionally add a reason.</li>
-<li>Send the request.</li>
+<li>Go to <span class="ui">More</span> → <span class="ui">Leave & sick</span>.</li>
+<li>Under <span class="ui">New request</span> choose <span class="ui">From</span> and <span class="ui">Up to and including</span>, with a message if you like.</li>
+<li>Press <span class="ui">Request</span>.</li>
 </ol>
-<p>You'll get a notification when your manager approves or denies it. You can cancel a request that's still pending. If your venue tracks vacation days, you'll see how many you have left.</p>`,
+<p><span class="ui">My requests</span> shows where it stands. While it is pending you can <span class="ui">Withdraw</span>.</p>`,
       },
     ],
     related: ["give-availability", "report-sick"],
@@ -1015,19 +940,19 @@ const articles: Entry[] = [
     slug: "clock-in-out",
     category: "employee",
     title: "Clocking in and out",
-    description: "Clock in on the kiosk or your phone, and what to do if you forgot.",
+    description: "Clock at the kiosk or on your phone, and what to do if you forgot.",
     sections: [
       {
-        heading: "On the kiosk",
-        html: `<p>Find or tap your name on the tablet and choose <span class="ui">Clock In</span>. At the end of your shift, do the same and choose <span class="ui">Clock Out</span>. If the screen asks something, such as your break or whether you had a staff meal, fill it in.</p>`,
+        heading: "At the kiosk",
+        html: `<p>Tap your name and choose clock in, and at the end clock out. Answer any questions that appear.</p>`,
       },
       {
         heading: "On your phone",
-        html: `<p>If your venue has it switched on, you'll see <span class="ui">Clock</span> at the bottom. Tap clock in when you start and clock out when you're done. Clock-in times are rounded up to the quarter hour, clock-out times down.</p>`,
+        html: `<p>If switched on, tap <span class="ui">Clock</span> at the bottom and then clock in or out. Your business decides how times are rounded; the screen tells you.</p>`,
       },
       {
         heading: "Forgot to clock?",
-        html: `<p>Request a correction. See <a href="/en/manual/hours-and-corrections">Viewing your hours and requesting a correction</a>.</p>`,
+        html: `<p>Ask for a correction. See <a href="/en/manual/hours-and-corrections">Viewing your hours and asking for a correction</a>.</p>`,
       },
     ],
     related: ["hours-corrections", "view-schedule"],
@@ -1036,17 +961,16 @@ const articles: Entry[] = [
     id: "hours-corrections",
     slug: "hours-and-corrections",
     category: "employee",
-    title: "Viewing your hours and requesting a correction",
-    description: "See your hours worked per week and request a correction if you forgot to clock in or out.",
-    path: ["More", "Hours"],
+    title: "Viewing your hours and asking for a correction",
+    description: "See your worked hours per week or month and ask for a correction when something is off.",
     sections: [
       {
         heading: "Your hours",
-        html: `<p>Under <span class="ui">More → Hours</span> you see your shifts per week with the hours you <span class="ui">Worked</span>, what was <span class="ui">Scheduled</span> and the <span class="ui">Variance</span>.</p>`,
+        html: `<p>They are under <span class="ui">Clock</span> at the bottom, or under <span class="ui">Hours</span> if your business doesn't clock with the phone. Tap the title to switch between week and month.</p>`,
       },
       {
-        heading: "Requesting a correction",
-        html: `<p>Something not right, for example because you forgot to clock out? Tap <span class="ui">Request correction</span> on that shift, enter the right times and answer any questions about breaks or meals. Your manager approves the correction. You see its status on the shift.</p>`,
+        heading: "Asking for a correction",
+        html: `<p>Tap the shift and fill in the right times. Worked without a shift or forgot to clock in? Choose <span class="ui">Worked without a shift or forgot to clock in? Enter your hours here</span>. While it is pending you can <span class="ui">Withdraw</span> it.</p>`,
       },
     ],
     related: ["clock-in-out"],
@@ -1056,13 +980,12 @@ const articles: Entry[] = [
     slug: "checklist",
     category: "employee",
     title: "Ticking off a checklist",
-    description: "Tick off opening or closing tasks and submit the checklist.",
+    description: "Tick off opening or closing tasks and send the checklist.",
     path: ["Checklist"],
     sections: [
       {
         heading: "How it works",
-        html: `<p>Tap <span class="ui">Checklist</span> at the bottom (or find it under <span class="ui">More</span> if your venue uses phone clocking). Tap <span class="ui">Start</span> on a checklist, tick off the tasks as you work and optionally add a note. Then tap <span class="ui">Submit checklist</span>. Your manager sees what was done.</p>
-<p>One-off tasks assigned to you are listed there too, with a deadline if there is one.</p>`,
+        html: `<p>Tap <span class="ui">Checklist</span> at the bottom, or under <span class="ui">More</span> if your hours are in the app. Start a list, tick off the tasks, add a note if you like and send it. One-off tasks for you are there too.</p>`,
       },
     ],
     related: ["clock-in-out"],
