@@ -1,0 +1,18 @@
+# Google Ads images and videos
+
+Everything lands in `out/` (not in git). Run from the repo root.
+
+```bash
+node scripts/ad-assets/render-v3.mjs [filter]          # 12 images x 3 shapes, JPG at 2x, in out/v3/
+node scripts/ad-assets/video-v3.mjs [name] [size]      # 8 videos x 3 sizes, MP4 without sound, in out/video-v3/
+STILLS=1,6,-0.5 node scripts/ad-assets/video-v3.mjs rooster 16x9   # single moments, to check a layout
+```
+
+- `sky-kit.mjs`: the sky by day and by night, the type, the dial as a sun, the ticket, and the website's live app scenes
+  (`src/scripts/ring-scenes/sky-*.ts`) in a laptop screen or a phone. Change a scene and the ads follow.
+- The price is in `PRICE` in `sky-kit.mjs`; keep it the same as on the pricing page. Automatic scheduling is not in the
+  EUR 2 plan, so ads about it name its own price.
+- `beeld-*` images have no words: Google puts its own headlines next to them.
+- No drawn buttons: Google adds the real one.
+- `render.mjs`, `render-v2.mjs`, `cuts.mjs`, `video.mjs`, `kit.mjs` and `app-screens.mjs` make the older ads (green and
+  cream, December 2026).
