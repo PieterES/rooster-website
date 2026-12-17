@@ -105,7 +105,7 @@ export const tally = ({ x, y, w, fs, rot = 0, n = 5 }) => `<div class="crd" styl
 // ---------- the page ----------
 let code;
 /** Puts the fonts, styles and scenes in a page; call after setContent. Afterwards window.adScenes holds every scene. */
-export async function dress(page) {
+export async function dress(page, size) {
   if (!code) {
     const dir = path.join(root, "src/scripts/ring-scenes");
     const files = readdirSync(dir).filter((f) => /^sky-(?!(kit|today|phone|week|wish)\.)/.test(f));
@@ -117,7 +117,7 @@ window.adMount = async () => {
   await document.fonts.ready;
   window.adScenes = [...document.querySelectorAll("[data-scene]")].map((host) => {
     const def = S[host.dataset.scene];
-    host.classList.add("rs-stage"); host.style.width = def.w + "px"; host.style.height = def.h + "px"; host.dataset.cam = "0";
+    host.classList.add("rs-stage"); host.style.width = (window.adSize?.w || def.w) + "px"; host.style.height = (window.adSize?.h || def.h) + "px"; host.dataset.cam = "0";
     const run = def.create(host, "nl"); run.update(Number(host.dataset.t));
     return { host, def, update: (t) => run.update(t), cam: (t) => trackSmooth(def.camera, t) };
   });
@@ -127,7 +127,7 @@ window.adMount = async () => {
   }
   await page.addStyleTag({ content: code.css + css });
   await page.addScriptTag({ content: code.js });
-  await page.evaluate(() => window.adMount());
+  await page.evaluate((z) => { window.adSize = z; return window.adMount(); }, size || null);
 }
 /** `still`: without the mouse pointer. */
 export const doc = (night, body, still = true) => `<!doctype html><html lang="nl"><head><meta charset="utf-8"></head><body><div class="ad ${night ? "on-night" : ""} ${still ? "still" : ""}">${body}</div></body></html>`;

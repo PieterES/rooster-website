@@ -16,3 +16,13 @@ STILLS=1,6,-0.5 node scripts/ad-assets/video-v3.mjs rooster 16x9   # single mome
 - No drawn buttons: Google adds the real one.
 - `render.mjs`, `render-v2.mjs`, `cuts.mjs`, `video.mjs`, `kit.mjs` and `app-screens.mjs` make the older ads (green and
   cream, December 2026).
+
+## App Store and Google Play screenshots
+
+```bash
+node scripts/ad-assets/render-store.mjs [filter]   # PNGs in out/store/apple and out/store/google
+```
+
+The live `sky-*` scenes full-bleed, no captions or backgrounds, so the store shows the app as it is: iPhone 6.9" 1320x2868 and
+Android phone 1080x2160 (4 employee screens), iPad 13" 2752x2064 and laptop/tablet/Chromebook 2560x1600 (5 manager screens).
+The scene is laid out at the target's shape (`dress(page, size)` in `sky-kit.mjs`), so nothing is cropped or letterboxed.
