@@ -1,20 +1,22 @@
 // Mounts a live scene inside a ring card's frame. The scene is drawn by the browser every frame (so it
-// runs at the screen's refresh rate and stays sharp) instead of playing a recorded clip. On a narrow card
+// runs at the screen's refresh rate and stays sharp) instead of playing a recorded clip. On a phone
 // the "camera" zooms into the part of the stage that matters, so the admin screen stays readable on a phone.
 import "../../styles/ring-scenes.css";
 import { clamp, trackSmooth, type Lang, type SceneDef } from "./kit";
 
 const loaders: Record<string, () => Promise<{ default: SceneDef }>> = {
-  "a-rooster": () => import("./admin-rooster"),
-  "e-rooster": () => import("./employee-rooster"),
-  "e-beschikbaar": () => import("./employee-beschikbaar"),
-  "e-ruilen": () => import("./employee-ruilen"),
-  "e-klokken": () => import("./employee-klokken"),
-  "a-vandaag": () => import("./admin-overzicht"),
-  "a-verzoeken": () => import("./admin-verzoeken"),
-  "a-medewerkers": () => import("./admin-medewerkers"),
-  "a-uren": () => import("./admin-uren"),
-  "a-instellingen": () => import("./admin-instellingen"),
+  "sky-vandaag": () => import("./sky-vandaag"),
+  "sky-indelen": () => import("./sky-indelen"),
+  "sky-notities": () => import("./sky-notities"),
+  "sky-automatisch": () => import("./sky-automatisch"),
+  "sky-verzoeken": () => import("./sky-verzoeken"),
+  "sky-team": () => import("./sky-team"),
+  "sky-uren": () => import("./sky-uren"),
+  "sky-instellingen": () => import("./sky-instellingen"),
+  "sky-rooster": () => import("./sky-e-rooster"),
+  "sky-beschikbaar": () => import("./sky-e-beschikbaar"),
+  "sky-ruilen": () => import("./sky-e-ruilen"),
+  "sky-klokken": () => import("./sky-e-klokken"),
 };
 
 export const hasScene = (id: string) => id in loaders;
@@ -38,8 +40,10 @@ export function mountScene(frame: HTMLElement, id: string, lang: Lang): { destro
     stage.style.height = `${def.h}px`;
     host.appendChild(stage);
     frame.appendChild(host);
-    // Narrow cards zoom in with a camera; scenes with a side panel show it as a pop-up over the list there (stage.dataset.cam).
-    const narrow = () => host!.clientWidth > 0 && host!.clientWidth < 700;
+    // Only a phone zooms in with a camera (upright or on its side). It goes by the screen and not by the card: on a laptop
+    // with a low window the card gets small too, and there the whole screen stays in view.
+    const phone = matchMedia("(max-width: 640px), (pointer: coarse) and (max-height: 480px)");
+    const narrow = () => phone.matches;
     let mode = narrow();
     const make = () => {
       stage.dataset.cam = mode ? "1" : "0";
@@ -69,8 +73,7 @@ export function mountScene(frame: HTMLElement, id: string, lang: Lang): { destro
       const t = typeof frozen === "number" ? frozen : ((now - t0) / 1000) % def.duration;
       scene.update(t);
       const base = W / def.w;
-      // On a wide card (desktop) the whole screen is readable: the camera stays still. Only narrow cards zoom and pan.
-      const cam = W < 700;
+      const cam = narrow();
       const zmax = Math.min(def.maxZoom, Math.max(1, def.zoomTarget / base));
       const [cx, cy, z] = cam ? trackSmooth(def.camera, t) : [def.w / 2, def.h / 2, 0];
       const s = base * (1 + (zmax - 1) * clamp(z));
