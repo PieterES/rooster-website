@@ -135,7 +135,10 @@ const structuredData = {
         var a = e.target.closest && e.target.closest('a[href]');
         if (!a) return;
         if (/wa\.me\//.test(a.href)) gtag('event', 'whatsapp_click', { page: location.pathname });
-        else if (a.host === location.host && /^\/(aanmelden|en\/sign-up)\/?$/.test(a.pathname)) gtag('event', 'signup_click', { page: location.pathname });
+        else if (a.host === location.host && /^\/(aanmelden|en\/sign-up)\/?$/.test(a.pathname)) {
+          gtag('event', 'signup_click', { page: location.pathname });
+          gtag('event', 'conversion', { send_to: 'AW-18594787794/XgAKCOeTk9odENLj16JF' });
+        }
       });
       document.addEventListener('focusin', function started(e) {
         if (!(e.target.closest && e.target.closest('form[data-api]'))) return;
