@@ -1,0 +1,742 @@
+[
+ {
+  "assetOperation": {
+   "create": {
+    "resourceName": "customers/7396549094/assets/-1",
+    "finalUrls": [
+     "https://gedekt.com/prijzen/"
+    ],
+    "sitelinkAsset": {
+     "linkText": "Prijzen vanaf €2",
+     "description1": "Per medewerker per maand.",
+     "description2": "Maandelijks opzegbaar."
+    }
+   }
+  }
+ },
+ {
+  "campaignAssetOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24582623480",
+    "asset": "customers/7396549094/assets/-1",
+    "fieldType": "SITELINK"
+   }
+  }
+ },
+ {
+  "campaignAssetOperation": {
+   "remove": "customers/7396549094/campaignAssets/24582623480~445733063798~SITELINK"
+  }
+ },
+ {
+  "campaignOperation": {
+   "update": {
+    "resourceName": "customers/7396549094/campaigns/24582623480",
+    "geoTargetTypeSetting": {
+     "positiveGeoTargetType": "PRESENCE"
+    }
+   },
+   "updateMask": "geoTargetTypeSetting.positiveGeoTargetType"
+  }
+ },
+ {
+  "campaignAssetOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "asset": "customers/7396549094/assets/-1",
+    "fieldType": "SITELINK"
+   }
+  }
+ },
+ {
+  "campaignAssetOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "asset": "customers/7396549094/assets/445733060624",
+    "fieldType": "SITELINK"
+   }
+  }
+ },
+ {
+  "campaignAssetOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "asset": "customers/7396549094/assets/445835350024",
+    "fieldType": "SITELINK"
+   }
+  }
+ },
+ {
+  "campaignAssetOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "asset": "customers/7396549094/assets/445907531643",
+    "fieldType": "SITELINK"
+   }
+  }
+ },
+ {
+  "assetOperation": {
+   "create": {
+    "resourceName": "customers/7396549094/assets/-10",
+    "calloutAsset": {
+     "calloutText": "Eerste maand gratis"
+    }
+   }
+  }
+ },
+ {
+  "campaignAssetOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "asset": "customers/7396549094/assets/-10",
+    "fieldType": "CALLOUT"
+   }
+  }
+ },
+ {
+  "assetOperation": {
+   "create": {
+    "resourceName": "customers/7396549094/assets/-11",
+    "calloutAsset": {
+     "calloutText": "Zonder betaalgegevens"
+    }
+   }
+  }
+ },
+ {
+  "campaignAssetOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "asset": "customers/7396549094/assets/-11",
+    "fieldType": "CALLOUT"
+   }
+  }
+ },
+ {
+  "assetOperation": {
+   "create": {
+    "resourceName": "customers/7396549094/assets/-12",
+    "calloutAsset": {
+     "calloutText": "Maandelijks opzegbaar"
+    }
+   }
+  }
+ },
+ {
+  "campaignAssetOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "asset": "customers/7396549094/assets/-12",
+    "fieldType": "CALLOUT"
+   }
+  }
+ },
+ {
+  "assetOperation": {
+   "create": {
+    "resourceName": "customers/7396549094/assets/-13",
+    "calloutAsset": {
+     "calloutText": "Rooster, uren en ruilen"
+    }
+   }
+  }
+ },
+ {
+  "campaignAssetOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "asset": "customers/7396549094/assets/-13",
+    "fieldType": "CALLOUT"
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "zermelo",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "school",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "onderwijs",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "les",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "lesrooster",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "klas",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "student",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "hogeschool",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "universiteit",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "hu",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "uu",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "vu",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "uva",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "zorg",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "ziekenhuis",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "albert heijn",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "ah",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "jumbo",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "ns",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "trein",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "vacature",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "vacatures",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "baan",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "salaris",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "login",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "app store",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "excel",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "word",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "whatsapp",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "template",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "voorbeeld",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "download",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "printen",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "bbq",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "grill",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "oven",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "barbecue",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "afvoer",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "putje",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "ventilatie",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "vloer",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "airfryer",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "koken",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "bakken",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "betekenis",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "engels",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "tv",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "sport",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/24695381506",
+    "negative": true,
+    "keyword": {
+     "text": "voetbal",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ }
+]

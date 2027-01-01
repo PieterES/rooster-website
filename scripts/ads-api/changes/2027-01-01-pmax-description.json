@@ -1,0 +1,26 @@
+[
+ {
+  "assetOperation": {
+   "create": {
+    "resourceName": "customers/7396549094/assets/-1",
+    "textAsset": {
+     "text": "Vanaf €2 per medewerker per maand. Eerste maand gratis, zonder betaalgegevens."
+    }
+   }
+  }
+ },
+ {
+  "assetGroupAssetOperation": {
+   "create": {
+    "assetGroup": "customers/7396549094/assetGroups/6780109079",
+    "asset": "customers/7396549094/assets/-1",
+    "fieldType": "DESCRIPTION"
+   }
+  }
+ },
+ {
+  "assetGroupAssetOperation": {
+   "remove": "customers/7396549094/assetGroupAssets/6780109079~445900829409~DESCRIPTION"
+  }
+ }
+]

@@ -1,0 +1,454 @@
+[
+ {
+  "campaignBudgetOperation": {
+   "update": {
+    "resourceName": "customers/7396549094/campaignBudgets/16129955759",
+    "amountMicros": "7000000"
+   },
+   "updateMask": "amountMicros"
+  }
+ },
+ {
+  "campaignBudgetOperation": {
+   "create": {
+    "resourceName": "customers/7396549094/campaignBudgets/-1",
+    "name": "Zoeken horeca rooster",
+    "amountMicros": "4000000",
+    "deliveryMethod": "STANDARD",
+    "explicitlyShared": false
+   }
+  }
+ },
+ {
+  "campaignOperation": {
+   "create": {
+    "resourceName": "customers/7396549094/campaigns/-2",
+    "name": "Zoeken horeca rooster",
+    "status": "ENABLED",
+    "advertisingChannelType": "SEARCH",
+    "campaignBudget": "customers/7396549094/campaignBudgets/-1",
+    "targetSpend": {
+     "cpcBidCeilingMicros": "1500000"
+    },
+    "networkSettings": {
+     "targetGoogleSearch": true,
+     "targetSearchNetwork": false,
+     "targetContentNetwork": false,
+     "targetPartnerSearchNetwork": false
+    },
+    "geoTargetTypeSetting": {
+     "positiveGeoTargetType": "PRESENCE",
+     "negativeGeoTargetType": "PRESENCE"
+    },
+    "assetAutomationSettings": [
+     {
+      "assetAutomationType": "TEXT_ASSET_AUTOMATION",
+      "assetAutomationStatus": "OPTED_OUT"
+     }
+    ],
+    "containsEuPoliticalAdvertising": "DOES_NOT_CONTAIN_EU_POLITICAL_ADVERTISING"
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/-2",
+    "location": {
+     "geoTargetConstant": "geoTargetConstants/2528"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/-2",
+    "language": {
+     "languageConstant": "languageConstants/1010"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/-2",
+    "language": {
+     "languageConstant": "languageConstants/1000"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/-2",
+    "negative": true,
+    "keyword": {
+     "text": "inloggen",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "campaignCriterionOperation": {
+   "create": {
+    "campaign": "customers/7396549094/campaigns/-2",
+    "negative": true,
+    "keyword": {
+     "text": "afas",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "adGroupOperation": {
+   "create": {
+    "resourceName": "customers/7396549094/adGroups/-10",
+    "campaign": "customers/7396549094/campaigns/-2",
+    "name": "Horeca rooster app",
+    "status": "ENABLED",
+    "type": "SEARCH_STANDARD"
+   }
+  }
+ },
+ {
+  "adGroupCriterionOperation": {
+   "create": {
+    "adGroup": "customers/7396549094/adGroups/-10",
+    "status": "ENABLED",
+    "keyword": {
+     "text": "rooster app horeca",
+     "matchType": "EXACT"
+    }
+   }
+  }
+ },
+ {
+  "adGroupCriterionOperation": {
+   "create": {
+    "adGroup": "customers/7396549094/adGroups/-10",
+    "status": "ENABLED",
+    "keyword": {
+     "text": "horeca rooster app",
+     "matchType": "EXACT"
+    }
+   }
+  }
+ },
+ {
+  "adGroupCriterionOperation": {
+   "create": {
+    "adGroup": "customers/7396549094/adGroups/-10",
+    "status": "ENABLED",
+    "keyword": {
+     "text": "roosterprogramma horeca",
+     "matchType": "EXACT"
+    }
+   }
+  }
+ },
+ {
+  "adGroupCriterionOperation": {
+   "create": {
+    "adGroup": "customers/7396549094/adGroups/-10",
+    "status": "ENABLED",
+    "keyword": {
+     "text": "horeca rooster systeem",
+     "matchType": "EXACT"
+    }
+   }
+  }
+ },
+ {
+  "adGroupCriterionOperation": {
+   "create": {
+    "adGroup": "customers/7396549094/adGroups/-10",
+    "status": "ENABLED",
+    "keyword": {
+     "text": "roostersysteem horeca",
+     "matchType": "EXACT"
+    }
+   }
+  }
+ },
+ {
+  "adGroupCriterionOperation": {
+   "create": {
+    "adGroup": "customers/7396549094/adGroups/-10",
+    "status": "ENABLED",
+    "keyword": {
+     "text": "roostermaker horeca",
+     "matchType": "EXACT"
+    }
+   }
+  }
+ },
+ {
+  "adGroupCriterionOperation": {
+   "create": {
+    "adGroup": "customers/7396549094/adGroups/-10",
+    "status": "ENABLED",
+    "keyword": {
+     "text": "horeca rooster software",
+     "matchType": "EXACT"
+    }
+   }
+  }
+ },
+ {
+  "adGroupCriterionOperation": {
+   "create": {
+    "adGroup": "customers/7396549094/adGroups/-10",
+    "status": "ENABLED",
+    "keyword": {
+     "text": "rooster app horeca",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "adGroupCriterionOperation": {
+   "create": {
+    "adGroup": "customers/7396549094/adGroups/-10",
+    "status": "ENABLED",
+    "keyword": {
+     "text": "roosterprogramma horeca",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "adGroupCriterionOperation": {
+   "create": {
+    "adGroup": "customers/7396549094/adGroups/-10",
+    "status": "ENABLED",
+    "keyword": {
+     "text": "horeca rooster maken",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "adGroupAdOperation": {
+   "create": {
+    "adGroup": "customers/7396549094/adGroups/-10",
+    "status": "ENABLED",
+    "ad": {
+     "finalUrls": [
+      "https://gedekt.com/"
+     ],
+     "responsiveSearchAd": {
+      "headlines": [
+       {
+        "text": "Rooster app voor de horeca",
+        "pinnedField": "HEADLINE_1"
+       },
+       {
+        "text": "Roosterprogramma horeca"
+       },
+       {
+        "text": "€2 per medewerker per maand"
+       },
+       {
+        "text": "Eerste maand gratis"
+       },
+       {
+        "text": "Zonder betaalgegevens starten"
+       },
+       {
+        "text": "Maandelijks opzegbaar"
+       },
+       {
+        "text": "Rooster, uren en ruilen"
+       },
+       {
+        "text": "Je team ziet het in de app"
+       },
+       {
+        "text": "Beschikbaarheid in één app"
+       },
+       {
+        "text": "Klokken via telefoon of kiosk"
+       },
+       {
+        "text": "Gedekt: simpel roosteren"
+       },
+       {
+        "text": "Weg met Excel en groepsapps"
+       },
+       {
+        "text": "Voor café, bar en restaurant"
+       }
+      ],
+      "descriptions": [
+       {
+        "text": "Maak het weekrooster en deel het met je team. Ruilen, verlof en uren in dezelfde app."
+       },
+       {
+        "text": "Vanaf €2 per medewerker per maand. Eerste maand gratis, zonder betaalgegevens."
+       },
+       {
+        "text": "Gebouwd voor de horeca: afdelingen, functies, vaste diensten en oproepkrachten."
+       },
+       {
+        "text": "Je team geeft beschikbaarheid door in de app. Jij ziet meteen wie er kan en wie past."
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "adGroupOperation": {
+   "create": {
+    "resourceName": "customers/7396549094/adGroups/-11",
+    "campaign": "customers/7396549094/campaigns/-2",
+    "name": "Personeelsplanning horeca",
+    "status": "ENABLED",
+    "type": "SEARCH_STANDARD"
+   }
+  }
+ },
+ {
+  "adGroupCriterionOperation": {
+   "create": {
+    "adGroup": "customers/7396549094/adGroups/-11",
+    "status": "ENABLED",
+    "keyword": {
+     "text": "personeelsplanning horeca",
+     "matchType": "EXACT"
+    }
+   }
+  }
+ },
+ {
+  "adGroupCriterionOperation": {
+   "create": {
+    "adGroup": "customers/7396549094/adGroups/-11",
+    "status": "ENABLED",
+    "keyword": {
+     "text": "personeelsplanning horeca app",
+     "matchType": "EXACT"
+    }
+   }
+  }
+ },
+ {
+  "adGroupCriterionOperation": {
+   "create": {
+    "adGroup": "customers/7396549094/adGroups/-11",
+    "status": "ENABLED",
+    "keyword": {
+     "text": "personeelsplanning software horeca",
+     "matchType": "EXACT"
+    }
+   }
+  }
+ },
+ {
+  "adGroupCriterionOperation": {
+   "create": {
+    "adGroup": "customers/7396549094/adGroups/-11",
+    "status": "ENABLED",
+    "keyword": {
+     "text": "personeelsplanning restaurant",
+     "matchType": "EXACT"
+    }
+   }
+  }
+ },
+ {
+  "adGroupCriterionOperation": {
+   "create": {
+    "adGroup": "customers/7396549094/adGroups/-11",
+    "status": "ENABLED",
+    "keyword": {
+     "text": "personeelsplanning horeca",
+     "matchType": "PHRASE"
+    }
+   }
+  }
+ },
+ {
+  "adGroupAdOperation": {
+   "create": {
+    "adGroup": "customers/7396549094/adGroups/-11",
+    "status": "ENABLED",
+    "ad": {
+     "finalUrls": [
+      "https://gedekt.com/personeelsplanning/"
+     ],
+     "responsiveSearchAd": {
+      "headlines": [
+       {
+        "text": "Personeelsplanning horeca",
+        "pinnedField": "HEADLINE_1"
+       },
+       {
+        "text": "€2 per medewerker per maand"
+       },
+       {
+        "text": "Eerste maand gratis"
+       },
+       {
+        "text": "Zonder betaalgegevens starten"
+       },
+       {
+        "text": "Maandelijks opzegbaar"
+       },
+       {
+        "text": "Rooster, uren en ruilen"
+       },
+       {
+        "text": "Je team ziet het in de app"
+       },
+       {
+        "text": "Beschikbaarheid in één app"
+       },
+       {
+        "text": "Klokken via telefoon of kiosk"
+       },
+       {
+        "text": "Gedekt: simpel roosteren"
+       },
+       {
+        "text": "Weg met Excel en groepsapps"
+       },
+       {
+        "text": "Voor café, bar en restaurant"
+       },
+       {
+        "text": "120 medewerkers? €240 p.m."
+       },
+       {
+        "text": "Meerdere locaties, één account"
+       }
+      ],
+      "descriptions": [
+       {
+        "text": "Maak het weekrooster en deel het met je team. Ruilen, verlof en uren in dezelfde app."
+       },
+       {
+        "text": "Vanaf €2 per medewerker per maand. Eerste maand gratis, zonder betaalgegevens."
+       },
+       {
+        "text": "Je team geeft beschikbaarheid door in de app. Jij ziet meteen wie er kan en wie past."
+       },
+       {
+        "text": "Ook voor grote teams: 120 medewerkers voor €240 per maand, meerdere locaties erbij."
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+]
