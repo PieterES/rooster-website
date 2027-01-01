@@ -200,6 +200,7 @@ const plans = [
           if (json.emailSent === false) document.getElementById("signup-success-text")!.textContent = success.dataset.noMail!;
           // Tell Google Ads a trial was created (only after the app accepted it; Consent Mode decides about cookies)
           (window as any).gtag?.("event", "sign_up", { method: "trial", plan: body.plan });
+          (window as any).gtag?.("event", "conversion", { send_to: "AW-18594787794/rzssCPLf88MdENLj16JF" });
           // The form stays, with its button off so it can't be sent twice
           btn.textContent = form.dataset.sent!;
           document.dispatchEvent(new CustomEvent("signup:done"));

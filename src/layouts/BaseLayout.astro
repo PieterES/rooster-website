@@ -120,10 +120,28 @@ const structuredData = {
         wait_for_update: 500
       });
       gtag('set', 'ads_data_redaction', true);
+      // Without cookie consent the ad click id (gclid) would be lost on the way to the sign-up page: pass it along in our own links.
+      gtag('set', 'url_passthrough', true);
     </script>
     <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-M2XBMTQV"></script>
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=AW-18594787794"></script>
     <script is:inline>
       gtag('js', new Date());
+      gtag('config', 'AW-18594787794');
+    </script>
+    <!-- Softer steps before a sign-up, so the ads have more to learn from than the few sign-ups: a click to the sign-up page, the first field touched, a WhatsApp click. Each counts in Google Ads only when a conversion action with that event name exists. -->
+    <script is:inline>
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        if (/wa\.me\//.test(a.href)) gtag('event', 'whatsapp_click', { page: location.pathname });
+        else if (a.host === location.host && /^\/(aanmelden|en\/sign-up)\/?$/.test(a.pathname)) gtag('event', 'signup_click', { page: location.pathname });
+      });
+      document.addEventListener('focusin', function started(e) {
+        if (!(e.target.closest && e.target.closest('form[data-api]'))) return;
+        gtag('event', 'signup_start', { page: location.pathname });
+        document.removeEventListener('focusin', started);
+      });
     </script>
   </head>
   <body class="antialiased">

@@ -18,3 +18,8 @@
 /hoe-het-werkt/medewerker-toevoegen /hoe-het-werkt/medewerkers/ 301
 /en/how-it-works/adding-an-employee/ /en/how-it-works/employees/ 301
 /en/how-it-works/adding-an-employee /en/how-it-works/employees/ 301
+# The features page was merged into "how it works": a real 301 instead of Astro's meta-refresh page.
+/functies/ /hoe-het-werkt/ 301
+/functies /hoe-het-werkt/ 301
+/en/features/ /en/how-it-works/ 301
+/en/features /en/how-it-works/ 301
